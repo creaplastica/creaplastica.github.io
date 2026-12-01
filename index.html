@@ -1181,7 +1181,7 @@ body.betahide .betabar{display:none}body.board .betabar{display:none}
         <div class="hztop"><div><h4 id="hzTitle" style="margin:0 0 4px;font-size:1.15rem"></h4><p id="hzGoal" style="margin:0"></p></div>
           <div class="controls" style="margin:0"><button class="btn" id="hzHintB">💡 Pista</button><button class="btn" id="hzSolB">Ver paso a paso</button><button class="btn primary" id="hzChk">✓ Comprobar</button></div></div>
         <div class="hztools" id="hzTools">
-          <button data-ht="punto"><span>●</span>Punto</button><button data-ht="regla"><span>📏</span>Regla</button><button data-ht="compas"><span>◯</span>Compás</button><button data-ht="medida"><span>↔</span>Medida</button><button data-ht="paralela"><span>∥</span>Paralela</button><button data-ht="perp"><span>⊥</span>Perpendicular</button>
+          <button data-ht="punto"><span>●</span>Punto</button><button data-ht="regla" title="Recta completa que pasa por dos puntos"><span>📏</span>Recta</button><button data-ht="segmento" title="Solo el tramo entre dos puntos"><span>╱</span>Segmento</button><button data-ht="compas" title="Circunferencia completa"><span>◯</span>Compás</button><button data-ht="arco" title="Solo un arco para cortar"><span>◠</span>Arco</button><button data-ht="medida"><span>↔</span>Medida</button><button data-ht="paralela"><span>∥</span>Paralela</button><button data-ht="perp"><span>⊥</span>Perpendicular</button>
           <span class="hzrad"><span id="hzRad">Radio libre</span><button class="chip" id="hzFix">Fijar radio</button></span>
           <button data-ht="undo"><span>↶</span>Deshacer</button><button data-ht="clear"><span>⌫</span>Limpiar</button>
         </div>
@@ -4319,16 +4319,18 @@ $$('section.view').forEach(s=>{if(s.id==='v-inicio')return;const b=document.crea
   const up=()=>f.classList.toggle('vis',scrollY>350&&!$('#v-inicio').classList.contains('show'));addEventListener('scroll',up,{passive:true});addEventListener('hashchange',()=>setTimeout(up,50));up();})();
 
 /* ===== HAZLO TÚ · mesa de trazado con instrumentos virtuales ===== */
-const HZ={st:null,ex:0,tool:'regla',pend:[],rad:null,fix:false,hint:0,ptn:0};
+const HZ={st:null,ex:0,tool:'regla',pend:[],rad:null,fix:false,hint:0,ptn:0,lastC:'compas'};
 const HK=2.4,HT=3.2; // px/mm, tolerancia
 const hv=(a,b)=>({x:b.x-a.x,y:b.y-a.y}),hn=v=>{const l=Math.hypot(v.x,v.y)||1;return{x:v.x/l,y:v.y/l};},hcross=(a,b)=>a.x*b.y-a.y*b.x,hdot=(a,b)=>a.x*b.x+a.y*b.y;
 const hdl=(p,L)=>Math.abs(hcross(L.d,hv(L.a,p)));
 function hInter(o1,o2){const out=[];const LL=(L,M)=>{const r=hcross(L.d,M.d);if(Math.abs(r)<1e-6)return;const t=hcross(hv(L.a,M.a),M.d)/r,p={x:L.a.x+t*L.d.x,y:L.a.y+t*L.d.y};if(okS(L,p)&&okS(M,p))out.push(p);};
   const okS=(L,p)=>{if(!L.seg)return true;const t=hdot(hv(L.a,p),L.d);return t>=-2&&t<=L.len+2;};
-  const LC=(L,C)=>{const f=hv(C.c,L.a),b=hdot(f,L.d),c=hdot(f,f)-C.r*C.r,disc=b*b-c;if(disc<0)return;const s=Math.sqrt(disc);[-b-s,-b+s].forEach(t=>{const p={x:L.a.x+t*L.d.x,y:L.a.y+t*L.d.y};if(okS(L,p))out.push(p);});};
-  const CC=(A,B)=>{const d=G2.d(A.c,B.c);if(d<1e-6||d>A.r+B.r+1e-6||d<Math.abs(A.r-B.r)-1e-6)return;G2.cc(A.c,A.r,B.c,B.r).forEach(p=>out.push(p));};
+  const okA=(C,p)=>{if(!C.arc)return true;let d=Math.atan2(p.y-C.c.y,p.x-C.c.x)-C.m;d=Math.atan2(Math.sin(d),Math.cos(d));return Math.abs(d)<=C.h+.03;};
+  const LC=(L,C)=>{const f=hv(C.c,L.a),b=hdot(f,L.d),c=hdot(f,f)-C.r*C.r,disc=b*b-c;if(disc<0)return;const s=Math.sqrt(disc);[-b-s,-b+s].forEach(t=>{const p={x:L.a.x+t*L.d.x,y:L.a.y+t*L.d.y};if(okS(L,p)&&okA(C,p))out.push(p);});};
+  const CC=(A,B)=>{const d=G2.d(A.c,B.c);if(d<1e-6||d>A.r+B.r+1e-6||d<Math.abs(A.r-B.r)-1e-6)return;G2.cc(A.c,A.r,B.c,B.r).forEach(p=>{if(okA(A,p)&&okA(B,p))out.push(p);});};
   if(o1.t==='l'&&o2.t==='l')LL(o1,o2);else if(o1.t==='l')LC(o1,o2);else if(o2.t==='l')LC(o2,o1);else CC(o1,o2);return out;}
 const hLine=(a,b,seg)=>{const v=hv(a,b),len=Math.hypot(v.x,v.y);return{t:'l',a:{x:a.x,y:a.y},d:hn(v),seg:!!seg,len};};
+const hArc=(c,r,q)=>{const m=Math.atan2(q.y-c.y,q.x-c.x),h=Math.min(1,Math.max(.25,48/r));return{t:'c',c,r,arc:1,m,h};};
 const hLineD=(a,d)=>({t:'l',a:{x:a.x,y:a.y},d:hn(d),seg:false,len:0});
 
 /* ---- ejercicios ---- */
@@ -4342,7 +4344,7 @@ const HEX=[
   chk:s=>{const V=s.g.V,d=hn(G2.on(P(0,0),1,-26));return s.lns.some(L=>hdl(V,L)<HT&&Math.abs(hcross(L.d,d))<.02);}},
  {t:'Circunferencia por tres puntos',h:'Circunferencia que pasa por tres puntos',g:'Traza la circunferencia que pasa por A, B y C.',tools:['punto','regla','compas'],
   setup:()=>({pts:{A:P(170,300),B:P(430,320),C:P(360,110)},objs:[]}),
-  chk:s=>{const{A,B,C}=s.g,O=hCirc(A,B,C),R=G2.d(O,A);return s.circs.some(c=>G2.d(c.c,O)<HT&&Math.abs(c.r-R)<HT);}},
+  chk:s=>{const{A,B,C}=s.g,O=hCirc(A,B,C),R=G2.d(O,A);return s.circs.some(c=>!c.arc&&G2.d(c.c,O)<HT&&Math.abs(c.r-R)<HT);}},
  {t:'Perpendicular desde un punto exterior',h:'Perpendicular desde un punto exterior',g:'Traza la perpendicular a r que pasa por P, solo con regla y compás.',tools:['punto','regla','compas'],
   setup:()=>({pts:{P:P(330,110)},objs:[[P(60,320),P(590,270)]],lab:[[70,312,'r']]}),
   chk:s=>{const r=hn(hv(P(60,320),P(590,270)));return s.lns.some(L=>hdl(s.g.P,L)<HT&&Math.abs(hdot(L.d,r))<.025);}},
@@ -4437,10 +4439,11 @@ function hzReset(){const E=HEX[HZ.ex],S=E.setup();HZ.st={g:S.pts,pts:[],lns:[],c
   const P2=v=>typeof v==='string'?S.pts[v]:v;(S.objs||[]).forEach(([a,b])=>{const L=hLine(P2(a),P2(b),true);L.given=1;HZ.st.objs.push(L);HZ.st.lns.push(L);});
   (S.cir||[]).forEach(([c,r])=>{const C={t:'c',c,r,given:1};HZ.st.objs.push(C);HZ.st.circs.push(C);});
   HZ.st.lns=HZ.st.lns.filter(L=>!L.given);HZ.st.circs=HZ.st.circs.filter(C=>!C.given);
-  $('#hzTools').querySelectorAll('[data-ht]').forEach(b=>b.hidden=!E.tools.includes(b.dataset.ht)&&!['undo','clear'].includes(b.dataset.ht));
-  if(!E.tools.includes(HZ.tool))HZ.tool=E.tools.includes('regla')?'regla':E.tools[0];
+  $('#hzTools').querySelectorAll('[data-ht]').forEach(b=>b.hidden=!hzHas(E,b.dataset.ht)&&!['undo','clear'].includes(b.dataset.ht));
+  if(!hzHas(E,HZ.tool))HZ.tool=E.tools.includes('regla')?'regla':E.tools[0];
   $('#hzTitle').textContent=E.t;$('#hzGoal').textContent=E.g;$('#hzHint').hidden=true;$('#hzMsg').className='msg';$('#hzMsg').textContent='';
   $('#hzHintB').hidden=!E.h;$('#hzSolB').hidden=!E.h;$('#hzChk').hidden=!!E.free;$('#hzEnt').hidden=true;hzTools();hzRender();}
+function hzHas(E,t){return E.tools.includes(t)||(t==='segmento'&&E.tools.includes('regla'))||(t==='arco'&&E.tools.includes('compas'));}
 function hzPush(kind,o){HZ.st.hist.push([kind,o]);(kind==='p'?HZ.st.pts:kind==='l'?HZ.st.lns:HZ.st.circs).push(o);if(kind!=='p')HZ.st.objs.push(o);}
 function hzUndo(){const h=HZ.st.hist.pop();if(!h)return;const [k,o]=h,arr=k==='p'?HZ.st.pts:k==='l'?HZ.st.lns:HZ.st.circs;arr.splice(arr.indexOf(o),1);if(k!=='p')HZ.st.objs.splice(HZ.st.objs.indexOf(o),1);HZ.pend=[];hzRender();}
 /* imán: punto existente → corte entre objetos → punto libre */
@@ -4448,31 +4451,52 @@ function hzSnap(q,create=true){const R=14;let best=null,bd=R;HZ.st.pts.forEach(p
   const O=HZ.st.objs;let bi=null;bd=R;for(let i=0;i<O.length;i++)for(let j=i+1;j<O.length;j++)hInter(O[i],O[j]).forEach(p=>{const d=G2.d(p,q);if(d<bd){bd=d;bi=p;}});
   if(!create)return bi;if(bi){const p={x:bi.x,y:bi.y,lab:String(++HZ.ptn),der:1};hzPush('p',p);return p;}
   const p={x:q.x,y:q.y,lab:'',der:0,free:1};hzPush('p',p);return p;}
+function hzPeek(q){const R=14;let b=null,bd=R;HZ.st.pts.forEach(p=>{if(p.hid)return;const d=G2.d(p,q);if(d<bd){bd=d;b=p;}});return b||hzSnap(q,false)||q;}
 function hzNearLine(q){let best=null,bd=12;HZ.st.objs.forEach(o=>{if(o.t!=='l')return;const d=hdl(q,o);if(d<bd){bd=d;best=o;}});return best;}
 function hzClick(q){const T=HZ.tool,pd=HZ.pend;
   if(T==='punto'){hzSnap(q);}
   else if(T==='regla'){const p=hzSnap(q);pd.push(p);if(pd.length===2){if(G2.d(pd[0],pd[1])>2)hzPush('l',hLine(pd[0],pd[1]));HZ.pend=[];}}
-  else if(T==='compas'){if(HZ.fix&&HZ.rad){const c=hzSnap(q);hzPush('c',{t:'c',c,r:HZ.rad});}else{const p=hzSnap(q);pd.push(p);if(pd.length===2){const r=G2.d(pd[0],pd[1]);if(r>2){hzPush('c',{t:'c',c:pd[0],r});HZ.rad=r;}HZ.pend=[];}}}
-  else if(T==='medida'){const p=hzSnap(q);pd.push(p);if(pd.length===2){const r=G2.d(pd[0],pd[1]);if(r>2){HZ.rad=r;HZ.fix=true;HZ.tool='compas';}HZ.pend=[];}}
+  else if(T==='segmento'){const p=hzSnap(q);pd.push(p);if(pd.length===2){if(G2.d(pd[0],pd[1])>2)hzPush('l',hLine(pd[0],pd[1],true));HZ.pend=[];}}
+  else if(T==='arco'){if(HZ.fix&&HZ.rad){if(!pd.length)pd.push(hzSnap(q));else{hzPush('c',hArc(pd[0],HZ.rad,q));HZ.pend=[];}}
+    else if(pd.length<2){const p=pd.length?hzPeek(q):hzSnap(q);pd.push(p);if(pd.length===2){const r=G2.d(pd[0],pd[1]);if(r>2)HZ.rad=r;else pd.pop();}}
+    else{hzPush('c',hArc(pd[0],HZ.rad,q));HZ.pend=[];}}
+  else if(T==='compas'){if(HZ.fix&&HZ.rad){const c=hzSnap(q);hzPush('c',{t:'c',c,r:HZ.rad});}else{const p=pd.length?hzPeek(q):hzSnap(q);pd.push(p);if(pd.length===2){const r=G2.d(pd[0],pd[1]);if(r>2){hzPush('c',{t:'c',c:pd[0],r});HZ.rad=r;}HZ.pend=[];}}}
+  else if(T==='medida'){const p=hzSnap(q);pd.push(p);if(pd.length===2){const r=G2.d(pd[0],pd[1]);if(r>2){HZ.rad=r;HZ.fix=true;HZ.tool=HZ.lastC||'compas';}HZ.pend=[];}}
   else if(T==='paralela'||T==='perp'){if(!pd.length){const L=hzNearLine(q);if(L)pd.push(L);else{hzToast('Primero toca una recta.');return;}}else{const p=hzSnap(q),L=pd[0];hzPush('l',hLineD(p,T==='paralela'?L.d:{x:-L.d.y,y:L.d.x}));HZ.pend=[];}}
   hzTools();hzRender();}
 function hzToast(t){$('#hzTip').textContent=t;}
-const HZTIP={punto:'Punto. Toca para marcar un punto (se pega a puntos y cortes).',regla:'Regla. Toca dos puntos para trazar la recta que pasa por ellos.',compas:'Compás. Toca el centro y después un punto para la abertura.',compasF:'Compás con radio fijo. Toca el centro.',medida:'Medida. Toca los dos extremos de un segmento para tomar su medida con el compás.',paralela:'Paralela (escuadra y cartabón). Toca una recta y después el punto por el que pasa.',perp:'Perpendicular (escuadra). Toca una recta y después el punto por el que pasa.'};
+const HZTIP={punto:'Punto. Toca para marcar un punto (se pega a puntos y cortes).',regla:'Recta. Toca dos puntos para trazar la recta completa que pasa por ellos.',compas:'Compás. Toca el centro y después un punto para la abertura.',compasF:'Compás con radio fijo. Toca el centro.',segmento:'Segmento. Toca dos puntos para trazar solo el tramo entre ellos.',arco:'Arco. Toca el centro, después la abertura y por último dónde quieres el arco de corte.',arcoF:'Arco con radio fijo. Toca el centro y después dónde quieres el arco.',medida:'Medida. Toca los dos extremos de un segmento para tomar su medida con el compás.',paralela:'Paralela (escuadra y cartabón). Toca una recta y después el punto por el que pasa.',perp:'Perpendicular (escuadra). Toca una recta y después el punto por el que pasa.'};
 function hzTools(){$$('#hzTools [data-ht]').forEach(b=>b.classList.toggle('on',b.dataset.ht===HZ.tool));
   $('#hzRad').innerHTML=HZ.rad?`Radio <b>${(HZ.rad/HK).toFixed(1).replace('.',',')} mm</b> ${HZ.fix?'· fijo':''}`:'Radio libre';$('#hzFix').textContent=HZ.fix?'Soltar radio':'Fijar radio';$('#hzFix').disabled=!HZ.rad;
-  hzToast(HZ.pend.length?(HZ.tool==='regla'?'Toca el segundo punto.':HZ.tool==='compas'?'Toca el punto que marca la abertura.':HZ.tool==='medida'?'Toca el otro extremo.':'Toca el punto por el que pasa.'):HZTIP[HZ.tool==='compas'&&HZ.fix&&HZ.rad?'compasF':HZ.tool]);}
+  hzToast(HZ.pend.length?(HZ.tool==='arco'?(HZ.pend.length===2||HZ.fix?'Toca dónde quieres el arco de corte.':'Toca el punto que marca la abertura.'):HZ.tool==='segmento'?'Toca el segundo punto.':HZ.tool==='regla'?'Toca el segundo punto.':HZ.tool==='compas'?'Toca el punto que marca la abertura.':HZ.tool==='medida'?'Toca el otro extremo.':'Toca el punto por el que pasa.'):HZTIP[(HZ.tool==='compas'||HZ.tool==='arco')&&HZ.fix&&HZ.rad?HZ.tool+'F':HZ.tool]);}
 function hzClip(L){const W=640,H=420;if(L.seg)return[L.a,{x:L.a.x+L.d.x*L.len,y:L.a.y+L.d.y*L.len}];const ts=[];
   if(Math.abs(L.d.x)>1e-9){[0,W].forEach(x=>{const t=(x-L.a.x)/L.d.x,y=L.a.y+t*L.d.y;if(y>=-1&&y<=H+1)ts.push(t);});}
   if(Math.abs(L.d.y)>1e-9){[0,H].forEach(y=>{const t=(y-L.a.y)/L.d.y,x=L.a.x+t*L.d.x;if(x>=-1&&x<=W+1)ts.push(t);});}
   if(ts.length<2)return null;const t0=Math.min(...ts),t1=Math.max(...ts);return[{x:L.a.x+t0*L.d.x,y:L.a.y+t0*L.d.y},{x:L.a.x+t1*L.d.x,y:L.a.y+t1*L.d.y}];}
 let HZM=null;
+function hArcD(C,cl){const a=C.m-C.h,b=C.m+C.h,x1=C.c.x+C.r*Math.cos(a),y1=C.c.y+C.r*Math.sin(a),x2=C.c.x+C.r*Math.cos(b),y2=C.c.y+C.r*Math.sin(b);
+  return `<path d="M${x1.toFixed(1)} ${y1.toFixed(1)}A${C.r.toFixed(1)} ${C.r.toFixed(1)} 0 0 1 ${x2.toFixed(1)} ${y2.toFixed(1)}" class="${cl}"/>`;}
+/* compás dibujado: aguja en el centro, mina en la abertura */
+function hzCompass(m){const pd=HZ.pend,T=HZ.tool,fx=HZ.fix&&HZ.rad;let c,q;
+  if(pd.length){c=pd[0];const u=hn(hv(c,m)),r=(T==='arco'&&pd.length===2)||fx?HZ.rad:G2.d(c,m);q=G2.d(c,m)<1?{x:c.x+r,y:c.y}:{x:c.x+u.x*r,y:c.y+u.y*r};}
+  else{c=m;q={x:m.x+(fx?HZ.rad:16),y:m.y};}
+  const d=G2.d(c,q),Lg=Math.max(d*.62,78),hh=Math.sqrt(Math.max(Lg*Lg-d*d/4,100)),M=G2.mid(c,q);let n={x:-(q.y-c.y)/(d||1),y:(q.x-c.x)/(d||1)};if(n.y>0||(n.y===0&&n.x>0))n={x:-n.x,y:-n.y};
+  const H={x:M.x+n.x*hh,y:M.y+n.y*hh},t=(A,B,k)=>({x:A.x+(B.x-A.x)*k,y:A.y+(B.y-A.y)*k}),pk=t(H,q,.8),nk=t(H,c,.9),f=v=>v.x.toFixed(1)+','+v.y.toFixed(1);
+  return `<g class="hcomp" opacity=".9" pointer-events="none"><line x1="${H.x}" y1="${H.y}" x2="${H.x+n.x*20}" y2="${H.y+n.y*20}" stroke="#3a3a3a" stroke-width="6" stroke-linecap="round"/>`+
+   `<polyline points="${f(H)} ${f(nk)}" stroke="#8a8f98" stroke-width="5" stroke-linecap="round" fill="none"/><line x1="${nk.x}" y1="${nk.y}" x2="${c.x}" y2="${c.y}" stroke="#3a3a3a" stroke-width="1.6"/>`+
+   `<polyline points="${f(H)} ${f(pk)}" stroke="#8a8f98" stroke-width="5" stroke-linecap="round" fill="none"/><line x1="${pk.x}" y1="${pk.y}" x2="${q.x}" y2="${q.y}" stroke="#e0a72e" stroke-width="5" stroke-linecap="round"/><circle cx="${q.x}" cy="${q.y}" r="1.8" fill="#333"/>`+
+   `<circle cx="${H.x}" cy="${H.y}" r="6.5" fill="#4a4a4a"/><circle cx="${H.x}" cy="${H.y}" r="2.4" fill="#ccc"/></g>`;}
 function hzRender(){const s=HZ.st;let o='';
   s.objs.filter(x=>x.given).forEach(x=>{if(x.t==='l'){const c=hzClip(x);o+=`<line x1="${c[0].x}" y1="${c[0].y}" x2="${c[1].x}" y2="${c[1].y}" class="hg"/>`;}else o+=`<circle cx="${x.c.x}" cy="${x.c.y}" r="${x.r}" class="hg"/>`;});
   s.lns.forEach(L=>{const c=hzClip(L);if(c)o+=`<line x1="${c[0].x}" y1="${c[0].y}" x2="${c[1].x}" y2="${c[1].y}" class="hl"/>`;});
-  s.circs.forEach(C=>o+=`<circle cx="${C.c.x}" cy="${C.c.y}" r="${C.r}" class="hc"/>`);
+  s.circs.forEach(C=>o+=C.arc?hArcD(C,'hc'):`<circle cx="${C.c.x}" cy="${C.c.y}" r="${C.r}" class="hc"/>`);
   if(HZM){const T=HZ.tool,pd=HZ.pend,m=HZM;if(T==='regla'&&pd.length===1){const c=hzClip(hLine(pd[0],m));if(c)o+=`<line x1="${c[0].x}" y1="${c[0].y}" x2="${c[1].x}" y2="${c[1].y}" class="hp"/>`;}
     if(T==='compas'&&pd.length===1)o+=`<circle cx="${pd[0].x}" cy="${pd[0].y}" r="${G2.d(pd[0],m)}" class="hp"/>`;
     if(T==='compas'&&HZ.fix&&HZ.rad&&!pd.length)o+=`<circle cx="${m.x}" cy="${m.y}" r="${HZ.rad}" class="hp"/>`;
+    if(T==='segmento'&&pd.length===1)o+=`<line x1="${pd[0].x}" y1="${pd[0].y}" x2="${m.x}" y2="${m.y}" class="hp"/>`;
+    if(T==='arco'){const fx=HZ.fix&&HZ.rad;if(pd.length===1&&!fx)o+=`<line x1="${pd[0].x}" y1="${pd[0].y}" x2="${m.x}" y2="${m.y}" class="hp"/>`;
+      if((pd.length===2||(pd.length===1&&fx))&&G2.d(pd[0],m)>1)o+=hArcD(hArc(pd[0],HZ.rad,m),'hp');}
+    if(T==='compas'||T==='arco')o+=hzCompass(m);
     if(T==='medida'&&pd.length===1)o+=`<line x1="${pd[0].x}" y1="${pd[0].y}" x2="${m.x}" y2="${m.y}" class="hp"/>`;
     const sn=hzSnap(m,false)||HZ.st.pts.find(p=>!p.hid&&G2.d(p,m)<14);if(sn)o+=`<circle cx="${sn.x}" cy="${sn.y}" r="8" class="hs"/>`;}
   s.lab.forEach(l=>o+=`<text x="${l[0]}" y="${l[1]}" class="ht">${l[2]}</text>`);
@@ -4484,10 +4508,10 @@ function hzList(){const d=hzDone(),n=HEX.filter(e=>!e.free&&d[e.t]).length,tot=H
 function hzGo(i){HZ.ex=i;hzReset();hzList();}
 (function(){const sv=$('#hzSvg');if(!sv)return;
   const pt=e=>{const m=sv.getScreenCTM().inverse(),p=sv.createSVGPoint();p.x=e.clientX;p.y=e.clientY;const r=p.matrixTransform(m);return P(r.x,r.y);};
-  sv.addEventListener('pointerdown',e=>{e.preventDefault();hzClick(pt(e));});
+  sv.addEventListener('pointerdown',e=>{e.preventDefault();HZM=pt(e);hzClick(HZM);});
   sv.addEventListener('pointermove',e=>{HZM=pt(e);hzRender();});sv.addEventListener('pointerleave',()=>{HZM=null;hzRender();});
   $('#hzTools').addEventListener('click',e=>{const b=e.target.closest('[data-ht]');if(!b)return;const t=b.dataset.ht;
-    if(t==='undo')return hzUndo();if(t==='clear')return hzReset();HZ.tool=t;HZ.pend=[];if(t==='compas'&&!HZ.rad)HZ.fix=false;hzTools();hzRender();});
+    if(t==='undo')return hzUndo();if(t==='clear')return hzReset();HZ.tool=t;HZ.pend=[];if(t==='compas'||t==='arco')HZ.lastC=t;if((t==='compas'||t==='arco')&&!HZ.rad)HZ.fix=false;hzTools();hzRender();});
   $('#hzFix').onclick=()=>{HZ.fix=!HZ.fix;hzTools();};
   $('#hzList').addEventListener('click',e=>{const b=e.target.closest('[data-hx]');if(b)hzGo(+b.dataset.hx);});
   $('#hzHintB').onclick=()=>{const E=HEX[HZ.ex],c=TZ.find(z=>z.t===E.h);if(!c)return;const steps=c.s.map(x=>x[0]);HZ.hint=Math.min(HZ.hint+1,steps.length);
