@@ -5340,7 +5340,7 @@ toolsRender();
 
 /* móvil: el dibujo interactivo queda fijo arriba mientras se usan los controles */
 function stickyStages(){const m=innerWidth<=700;$$('.cols>.stage').forEach(st=>{st.classList.remove('stk');if(!m)return;const other=[...st.parentElement.children].find(c=>c!==st);
-  if(other&&other.querySelector('input[type=range],button.chip,select')&&st.offsetHeight>0&&st.offsetHeight<innerHeight*.42)st.classList.add('stk');});}
+  if(other&&other.querySelector('input[type=range],button.chip,button.btn,select')&&st.offsetHeight>0&&st.offsetHeight<innerHeight*.42)st.classList.add('stk');});}
 addEventListener('resize',()=>cdLater('stk',stickyStages));addEventListener('hashchange',()=>setTimeout(stickyStages,120));setTimeout(stickyStages,400);
 
 /* Compartir CreaPlástica */
