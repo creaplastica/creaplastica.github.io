@@ -423,7 +423,7 @@ body.betahide .betabar{display:none}body.board .betabar{display:none}
     <div><h4>Patrimonio y referentes</h4><a href="#patrimonio">Patrimonio artístico</a><a href="#referentes">Referentes</a></div>
     <div><h4>Geometría y forma</h4><a href="#trazados">Trazados geométricos</a><a href="#modulares2d">Estructuras modulares 2D</a><a href="#modulares3d">Estructuras modulares 3D</a></div>
     <div><h4>Dibujo técnico</h4><a href="#diedrico">Sistema diédrico</a><a href="#vistas">Vistas de piezas</a><a href="#laminas">Láminas de vistas</a><a href="#perspectivas">Perspectivas</a><a href="#normalizacion">Normalización</a><a href="#cad">CAD</a></div>
-    <div><h4>Más</h4><a href="#progreso">Mi progreso</a><a href="#galeria">Galería</a><a href="#descargas">Descargas</a><a class="solo-profe" href="#aula">Tu aula</a><a class="solo-profe" href="#profesorado">Información para el profesorado</a><a href="#legal">Aviso legal y privacidad</a></div>
+    <div><h4>Más</h4><a href="#juego">El juego</a><a href="#progreso">Mi progreso</a><a href="#galeria">Galería</a><a href="#descargas">Descargas</a><a class="solo-profe" href="#aula">Tu aula</a><a class="solo-profe" href="#profesorado">Información para el profesorado</a><a href="#legal">Aviso legal y privacidad</a></div>
   </div></div>
 </header>
 
@@ -1851,6 +1851,25 @@ body.betahide .betabar{display:none}body.board .betabar{display:none}
   <div class="topic" id="dlList"></div>
 </section>
 
+
+<!-- ================= EL JUEGO ================= -->
+<section class="view" id="v-juego">
+  <p class="eyebrow">Zona alumnado · Versión de prueba</p>
+  <h2 class="title">El juego de CreaPlástica</h2>
+  <p class="lead">Cinco mundos, uno por cada bloque de la web. Supera las fases, consigue estrellas y abre el mundo siguiente. Tus resultados le llegan a tu profesor.</p>
+  <article class="topic" id="jg-jugar"><span class="num">01</span><h3>Jugar</h3>
+    <div class="msg info" id="jgClase" role="status"></div>
+    <div id="jgMarco" style="position:relative;width:100%;aspect-ratio:16/9;max-height:78vh;background:#f7f7f7;border:1px solid var(--line);border-radius:18px;overflow:hidden">
+      <iframe id="jgFrame" title="Juego de CreaPlástica" allow="fullscreen; autoplay" allowfullscreen style="position:absolute;inset:0;width:100%;height:100%;border:0;display:block"></iframe>
+    </div>
+    <div class="controls"><button class="btn primary" id="jgFull">Pantalla completa</button><a class="btn" href="juego/" target="_blank" rel="noopener">Abrir en una pestaña nueva</a></div>
+    <p class="note">Funciona en ordenador y tableta con Chrome, Edge, Firefox o Safari. La primera vez tarda un poco en cargar.</p>
+  </article>
+  <article class="topic" id="jg-como"><span class="num">02</span><h3>Cómo funciona</h3>
+    <p>Al empezar escribes tu nombre, tu grupo y el código de clase, igual que al entregar un ejercicio. Cada vez que superas una fase se envían a tu profesor tu puntuación, tus aciertos, tus fallos y el tiempo. No se guarda nada más.</p>
+    <p>Para que le lleguen tus resultados abre antes el enlace de clase que te haya dado. Si juegas sin él, tu progreso se queda guardado en este dispositivo.</p>
+  </article>
+</section>
 
 <!-- ================= MI PROGRESO ================= -->
 <section class="view" id="v-progreso">
@@ -3568,7 +3587,7 @@ $('#sdaList').innerHTML=Object.entries(CURR).map(([id,d])=>`<a href="#${id}" cla
 $$('section.view').forEach(sec=>{if(sec.id==='v-inicio'||sec.id==='v-profesorado')return;const d=document.createElement('div');d.className='byline';
   d.innerHTML='<span class="mono">RLF</span><div class="who"><b>Rubén López Fernández</b>Docente de Secundaria y Artes · CreaPlástica</div><a class="more" href="https://createescay.com" target="_blank" rel="noopener">Más sobre el autor →</a>';sec.appendChild(d);});
 /* ================== NAVEGACIÓN ================== */
-const VIEWS=['inicio','percepcion','lenguaje','composicion','diseno','moda','producto','audiovisual','patrimonio','trazados','modulares2d','modulares3d','diedrico','vistas','laminas','perspectivas','normalizacion','cad','referentes','galeria','descargas','profesorado','aula','progreso','legal'];
+const VIEWS=['inicio','percepcion','lenguaje','composicion','diseno','moda','producto','audiovisual','patrimonio','trazados','modulares2d','modulares3d','diedrico','vistas','laminas','perspectivas','normalizacion','cad','referentes','galeria','descargas','profesorado','aula','progreso','juego','legal'];
 $$('section.view').forEach(sec=>{const nav=sec.querySelector('.subnav');if(!nav)return;nav.innerHTML=[...sec.querySelectorAll('.topic')].map(t=>`<button data-go="${t.id}">${t.querySelector('h3').textContent}</button>`).join('');});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b){document.getElementById(b.dataset.go).scrollIntoView({behavior:'smooth'});}
   const a=e.target.closest('a[data-scroll]');if(a){setTimeout(()=>document.getElementById(a.dataset.scroll).scrollIntoView({behavior:'smooth'}),60);}});
@@ -3581,8 +3600,13 @@ function route(){let h=(location.hash||'#inicio').slice(1);if(/^clase-/.test(h))
   $$('section.view').forEach(s=>s.classList.toggle('show',s.id==='v-'+h));$('#mega').classList.remove('open');window.scrollTo(0,0);
   if(h==='vistas'){simRender();modRender();genRender();}
   if(h==='perspectivas')perRender();
+  if(h==='juego')juegoAbrir();
   if(piece){genFromCode(piece);useCustom(piece);setTimeout(()=>document.getElementById('vis-sim').scrollIntoView(),50);}
 }
+function juegoAbrir(){const f=$('#jgFrame');if(f&&!f.getAttribute('src'))f.setAttribute('src','juego/index.html');
+  const CL=claseGet(),m=$('#jgClase');if(m){if(CL){m.className='msg ok';m.textContent='Estás conectado a la clase de '+(CL.p||'tu profesor')+'. Tus resultados le llegarán directamente.';}
+  else{m.className='msg info';m.textContent='Todavía no estás conectado a ninguna clase. Abre el enlace que te haya dado tu profesor para que le lleguen tus resultados.';}}}
+$('#jgFull')&&($('#jgFull').onclick=()=>{const f=$('#jgFrame');(f.requestFullscreen||f.webkitRequestFullscreen||function(){}).call(f);});
 window.addEventListener('hashchange',route);
 function loop(){if($('#v-modulares3d').classList.contains('show')){if(PV.auto){PV.view.yaw+=0.008;polyDraw();}}
   if(HERO.auto&&$('#v-inicio').classList.contains('show')){HERO.view.yaw+=0.006;heroDraw();}
@@ -3754,6 +3778,10 @@ function doPost(e) {
   var d = JSON.parse(e.postData.contents);
   var codigo = String(d.codigo || '').trim().toUpperCase();
   var valido = CODIGOS.hasOwnProperty(codigo);
+
+  // Resultados del videojuego: van a su propia pestaña «Juego»
+  if (d.tipo === 'juego') return guardarJuego(libro, d, codigo, valido);
+
   var hoja = libro.getSheetByName(valido ? 'Entregas' : 'Sin código') ||
              libro.insertSheet(valido ? 'Entregas' : 'Sin código');
   if (hoja.getLastRow() === 0) {
@@ -3770,6 +3798,24 @@ function doPost(e) {
   }
   hoja.appendRow([d.fecha, String(d.nombre).slice(0, 60), grupo, d.actividad, d.resultado,
                   String(d.detalle).slice(0, 2000), d.enlace, archivo, codigo]);
+  return ContentService.createTextOutput('ok');
+}
+
+// Una fila por fase superada en el juego. Solo los datos imprescindibles.
+function guardarJuego(libro, d, codigo, valido) {
+  var nombreHoja = valido ? 'Juego' : 'Juego sin código';
+  var hoja = libro.getSheetByName(nombreHoja) || libro.insertSheet(nombreHoja);
+  if (hoja.getLastRow() === 0) {
+    hoja.appendRow(['Fecha', 'Nombre', 'Grupo', 'Código', 'Curso', 'Mundo', 'Fase',
+                    'Puntuación', 'Aciertos', 'Fallos', 'Estrellas', 'Tiempo (s)']);
+    hoja.setFrozenRows(1);
+    hoja.getRange(1, 1, 1, 12).setFontWeight('bold');
+  }
+  var grupo = valido ? CODIGOS[codigo] : String(d.grupo || '').slice(0, 20);
+  hoja.appendRow([d.fecha, String(d.nombre || '').slice(0, 60), grupo, codigo,
+                  String(d.nivel || ''), String(d.mundo || ''), String(d.fase || ''),
+                  Number(d.puntuacion) || 0, Number(d.aciertos) || 0, Number(d.fallos) || 0,
+                  Number(d.estrellas) || 0, Number(d.tiempo) || 0]);
   return ContentService.createTextOutput('ok');
 }`;
 $('#gasCopy').onclick=()=>copyText($('#gasCode').textContent,$('#gasMsg'));
