@@ -262,11 +262,11 @@ footer a{font-weight:500;color:#000;text-decoration:none}
 .topnav a,.topnav button{white-space:nowrap}
 @media(max-width:560px){.topnav .hide-s{display:none}}
 .topnav a.aulabtn{background:var(--blue);color:#fff;padding:9px 16px}
-.aulaplan{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:0 0 22px}
+.aulaplan{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:0 0 22px}
 .aulaplan a{display:block;background:#fff;border-radius:22px;padding:20px;text-decoration:none;color:#000;border:1px solid #e6e6e6;transition:border-color .2s}
 .aulaplan a:hover{border-color:var(--blue)}.aulaplan .mono{display:inline-flex;width:28px;height:28px;border-radius:50%;background:var(--blue);color:#fff;align-items:center;justify-content:center;font-size:13px;margin-bottom:10px}
 .aulaplan b{display:block;font-size:18px;margin-bottom:4px}.aulaplan small{color:#555;font-size:13.5px;line-height:1.4}
-@media(max-width:760px){.aulaplan{grid-template-columns:1fr}}
+@media(max-width:960px){.aulaplan{grid-template-columns:1fr 1fr}}@media(max-width:560px){.aulaplan{grid-template-columns:1fr}}
 @media(max-width:560px){.topnav a.aulabtn{padding:9px 12px}}
 .locktop{display:inline-flex;align-items:center;gap:6px;background:#fff!important;color:#000!important;border:1px solid #d9d9d9!important}
 body.profe .locktop{background:#e8f1ff!important;color:var(--blue)!important;border-color:var(--blue)!important}
@@ -433,6 +433,67 @@ body.betahide .betabar{display:none}body.board .betabar{display:none}
 .prep b{color:#8a5a00}
 body.board .srchbtn{background:var(--blue)!important;color:#fff!important}
 body.en-juego #betaBar{display:none!important}
+/* ===== panel de seguimiento ===== */
+.pn-card{background:#fff;border:1px solid var(--line);border-radius:22px;padding:18px 20px;min-width:0}
+.pn-card h3{margin:0;font-size:17px}
+.pn-setup{max-width:640px;margin-top:18px}.pn-setup h3{margin-bottom:6px}
+.pn-chk{display:flex;gap:8px;align-items:center;margin:0 0 6px}
+.pn-bar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:18px 0 10px}
+.pn-groups{display:flex;gap:8px;flex-wrap:wrap}
+.pn-groups button{border:1px solid #d9d9d9;background:#fff;border-radius:50px;padding:8px 16px;font:600 14px Inter,sans-serif;cursor:pointer;color:#222}
+.pn-groups button.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.pn-tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.pn-tools input{min-width:200px}
+.pn-tools .btn{padding:8px 14px;font-size:14px}
+.pn-kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin:14px 0}
+.pn-kpi{background:#fff;border:1px solid var(--line);border-radius:22px;padding:16px 18px;display:flex;gap:14px;align-items:center;min-width:0}
+.pn-kpi .ic{flex:none;width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px}
+.pn-kpi b{display:block;font:700 28px Inter,sans-serif;line-height:1.05;letter-spacing:-.02em}
+.pn-kpi small{display:block;color:#666;font-size:13px;line-height:1.3}
+.pn-kpi em{font-style:normal;font-size:12px;font-weight:600;color:var(--green)}
+.pn-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.pn-wide{grid-column:1/-1}
+.pn-h{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.pn-leg{font-size:12.5px;color:#666;display:flex;align-items:center;gap:6px}.pn-leg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-left:8px}
+.pn-leg i.b,.pn-bars i.b{background:var(--blue)}.pn-leg i.g,.pn-bars i.g{background:var(--green)}
+.pn-weeks{display:flex;align-items:flex-end;gap:10px;height:170px;padding-top:6px}
+.pn-wk{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0;height:100%;justify-content:flex-end}
+.pn-wk .bars{display:flex;gap:3px;align-items:flex-end;height:130px;width:100%;justify-content:center}
+.pn-wk .bars i{display:block;width:42%;max-width:22px;border-radius:6px 6px 2px 2px;min-height:2px}
+.pn-wk .bars i.b{background:var(--blue)}.pn-wk .bars i.g{background:var(--green)}
+.pn-wk small{font-size:11.5px;color:#777;white-space:nowrap}
+.pn-act{display:grid;grid-template-columns:minmax(0,1fr) 120px 38px;gap:10px;align-items:center;padding:6px 0;font-size:14px}
+.pn-act span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pn-act .tr{height:9px;background:#eef1f5;border-radius:9px;overflow:hidden}.pn-act .tr i{display:block;height:100%;background:var(--blue);border-radius:9px}
+.pn-act b{text-align:right;font-size:13px}
+.pn-worlds{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.pn-world{text-align:center;font-size:12.5px;color:#444;line-height:1.3}.pn-world svg{display:block;margin:0 auto 6px;width:100%;max-width:92px;height:auto}
+.pn-world b{display:block;font-size:13px;color:#000}
+.pn-st{display:flex;align-items:center;gap:12px;padding:8px 0;border-bottom:1px solid #f1f1f1}.pn-st:last-child{border-bottom:0}
+.pn-av{flex:none;width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:700 13px Inter,sans-serif;color:#fff}
+.pn-st .who{flex:1;min-width:0}.pn-st .who b{display:block;font-size:14.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pn-st .who small{color:#777;font-size:12.5px}
+.pn-tag{flex:none;font:600 12px Inter,sans-serif;border-radius:20px;padding:4px 10px}
+.pn-tag.lo{background:#fdecea;color:#b3261e}.pn-tag.mid{background:#fff3dc;color:#8a5a00}.pn-tag.hi{background:#e5f5ec;color:#1f7a4d}.pn-tag.no{background:#eee;color:#555}
+.pn-st button,.pn-tbl button.lk{border:1px solid #cfd9ee;background:#fff;color:var(--blue);border-radius:50px;padding:5px 12px;font:600 12.5px Inter,sans-serif;cursor:pointer}
+.pn-tablewrap{overflow-x:auto}
+.pn-tbl{width:100%;border-collapse:collapse;font-size:14px}
+.pn-tbl th{text-align:left;font-weight:600;color:#666;font-size:12.5px;padding:8px 10px;border-bottom:1px solid #eee;white-space:nowrap}
+.pn-tbl td{padding:9px 10px;border-bottom:1px solid #f3f3f3;vertical-align:middle}
+.pn-tbl td.nm{white-space:nowrap}.pn-tbl td.nm button{border:none;background:none;padding:0;font:600 14px Inter,sans-serif;color:#000;cursor:pointer;text-align:left}
+.pn-tbl td.nm button:hover{color:var(--blue);text-decoration:underline}
+.pn-tbl a{color:var(--blue);font-weight:600;text-decoration:none;margin-right:10px;white-space:nowrap}
+.pn-mini{display:inline-flex;align-items:center;gap:8px}.pn-tbl .pn-mini .pn-av{width:28px;height:28px;font-size:11px}.pn-tbl td.dt{white-space:nowrap;color:#555}
+#pnDetT{font:600 18px Inter,sans-serif}
+.pn-stars{color:#f2b51d;letter-spacing:1px;white-space:nowrap}
+.pn-empty{color:#888;font-size:14px;padding:6px 0}
+.pn-warn{background:#fff8ec;border-color:#f3d39b}
+.pn-det{max-width:760px;width:min(760px,96vw);max-height:86vh;overflow:auto}
+.pn-det h4{margin:16px 0 6px;font-size:15px}
+.pn-demo{background:#fff3dc!important;border-color:#f3d39b!important;color:#6b4a00!important}
+@media(max-width:1100px){.pn-kpis{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:760px){.pn-kpis{grid-template-columns:1fr 1fr}.pn-grid{grid-template-columns:1fr}.pn-worlds{grid-template-columns:repeat(3,1fr)}.pn-tools input{min-width:0;flex:1}.pn-act{grid-template-columns:minmax(0,1fr) 70px 34px}.pn-weeks{gap:4px}.pn-wk small{font-size:10px}}
+@media(max-width:420px){.pn-kpis{grid-template-columns:1fr}.pn-kpi b{font-size:24px}}
+@media(max-width:560px){.pn-st{flex-wrap:wrap}.pn-st .who{flex:1 1 calc(100% - 50px)}.pn-st .pn-tag{margin-left:48px}.pn-st button{margin-left:auto}}
+
 
 </style>
 </head>
@@ -462,7 +523,7 @@ body.en-juego #betaBar{display:none!important}
     <div><h4>Patrimonio y referentes</h4><a href="#patrimonio">Patrimonio artístico</a><a href="#referentes">Referentes</a></div>
     <div><h4>Geometría y forma</h4><a href="#trazados">Trazados geométricos</a><a href="#modulares2d">Estructuras modulares 2D</a><a href="#modulares3d">Estructuras modulares 3D</a></div>
     <div><h4>Dibujo técnico</h4><a href="#diedrico">Sistema diédrico</a><a href="#vistas">Vistas de piezas</a><a href="#laminas">Láminas de vistas</a><a href="#perspectivas">Perspectivas</a><a href="#normalizacion">Normalización</a><a href="#cad">CAD</a></div>
-    <div><h4>Más</h4><a href="#indice">Índice completo</a><a href="#novedades">Novedades</a><a href="#juego">El juego</a><a href="#progreso">Mi progreso</a><a href="#galeria">Galería</a><a href="#descargas">Descargas</a><a class="solo-profe" href="#aula">Tu aula</a><a class="solo-profe" href="#profesorado">Información para el profesorado</a><a href="#legal">Aviso legal y privacidad</a></div>
+    <div><h4>Más</h4><a href="#indice">Índice completo</a><a href="#novedades">Novedades</a><a href="#juego">El videojuego</a><a href="#progreso">Mi progreso</a><a href="#galeria">Galería</a><a href="#descargas">Descargas</a><a class="solo-profe" href="#aula">Tu aula</a><a class="solo-profe" href="#panel">Panel de seguimiento</a><a class="solo-profe" href="#profesorado">Información para el profesorado</a><a href="#legal">Aviso legal y privacidad</a></div>
   </div></div>
 </header>
 
@@ -1894,11 +1955,11 @@ body.en-juego #betaBar{display:none!important}
 <!-- ================= EL JUEGO ================= -->
 <section class="view" id="v-juego">
   <p class="eyebrow">Zona alumnado · Versión de prueba</p>
-  <h2 class="title">El juego de CreaPlástica</h2>
+  <h2 class="title">El videojuego de CreaPlástica</h2>
   <p class="lead">Cinco mundos, uno por cada bloque de la web. Supera las fases, consigue estrellas y abre el mundo siguiente. Tus resultados le llegan a tu profesor.</p>
   <article class="topic" id="jg-jugar"><span class="num">01</span><h3>Jugar</h3>
     <div id="jgMarco" style="position:relative;width:min(100%,calc((100vh - 150px) * 16 / 9));aspect-ratio:16/9;margin:0 auto;background:#f7f7f7;border:1px solid var(--line);border-radius:18px;overflow:hidden">
-      <iframe id="jgFrame" title="Juego de CreaPlástica" allow="fullscreen; autoplay" allowfullscreen style="position:absolute;inset:0;width:100%;height:100%;border:0;display:block"></iframe>
+      <iframe id="jgFrame" title="Videojuego de CreaPlástica" allow="fullscreen; autoplay" allowfullscreen style="position:absolute;inset:0;width:100%;height:100%;border:0;display:block"></iframe>
     </div>
     <div class="controls" style="justify-content:center"><button class="btn primary" id="jgFull">Jugar a pantalla completa</button><a class="btn" href="juego/" target="_blank" rel="noopener">Abrir en una pestaña nueva</a></div>
     <div class="msg info" id="jgClase" role="status"></div>
@@ -1908,6 +1969,41 @@ body.en-juego #betaBar{display:none!important}
     <p>Al empezar escribes tu nombre, tu grupo y el código de clase, igual que al entregar un ejercicio. Cada vez que superas una fase se envían a tu profesor tu puntuación, tus aciertos, tus fallos y el tiempo. No se guarda nada más.</p>
     <p>Para que le lleguen tus resultados abre antes el enlace de clase que te haya dado. Si juegas sin él, tu progreso se queda guardado en este dispositivo.</p>
   </article>
+</section>
+
+<!-- ================= PANEL DEL PROFESORADO ================= -->
+<section class="view" id="v-panel">
+  <p class="eyebrow">Tu aula · zona del profesorado</p>
+  <h2 class="title">Panel de seguimiento</h2>
+  <p class="lead">Las entregas y el videojuego de tus grupos en una sola pantalla. Los datos se leen de tu propia hoja de cálculo.</p>
+  <div id="pnSetup" class="pn-card pn-setup">
+    <h3>Conecta tu panel</h3>
+    <p class="note">Pega la URL /exec de tu Apps Script y la clave que has puesto en <code>CLAVE_PANEL</code>. <a href="#aula/pro-panel">¿Cómo lo preparo?</a></p>
+    <label class="note">URL de tu Apps Script (/exec)</label><input type="url" id="pnUrl" placeholder="https://script.google.com/macros/s/…/exec" style="width:100%;margin:4px 0 10px">
+    <label class="note">Clave del panel</label><input type="password" id="pnKey" autocomplete="off" style="width:100%;margin:4px 0 10px">
+    <label class="note pn-chk"><input type="checkbox" id="pnRem" checked> Recordar en este ordenador (no lo marques en un ordenador compartido)</label>
+    <div class="controls"><button class="btn primary" id="pnGo">Conectar</button><button class="btn" id="pnDemo">Ver con datos de ejemplo</button></div>
+    <div class="msg" id="pnMsg" role="status"></div>
+  </div>
+  <div id="pnApp" hidden>
+    <div class="pn-bar">
+      <div class="pn-groups" id="pnGroups" role="tablist" aria-label="Grupo"></div>
+      <div class="pn-tools"><input type="search" id="pnFind" placeholder="Buscar alumno o alumna" aria-label="Buscar alumno o alumna"><button class="btn" id="pnRef">Actualizar</button><button class="btn" id="pnCfg">Cambiar conexión</button></div>
+    </div>
+    <div class="msg info" id="pnInfo" role="status"></div>
+    <div class="pn-kpis" id="pnKpis"></div>
+    <div class="pn-grid">
+      <div class="pn-card pn-wide"><div class="pn-h"><h3>Actividad de las últimas semanas</h3><span class="pn-leg"><i class="b"></i>Entregas <i class="g"></i>Fases del videojuego</span></div><div id="pnWeeks"></div></div>
+      <div class="pn-card"><div class="pn-h"><h3>Entregas por actividad</h3><span class="note" id="pnActN"></span></div><div id="pnActs"></div></div>
+      <div class="pn-card"><div class="pn-h"><h3>Videojuego por mundos</h3><span class="note">alumnado que ha superado alguna fase</span></div><div id="pnWorlds" class="pn-worlds"></div></div>
+      <div class="pn-card"><div class="pn-h"><h3>Necesitan un empujón</h3><span class="note">menos actividad o nada en 14 días</span></div><div id="pnLow"></div></div>
+      <div class="pn-card"><div class="pn-h"><h3>Van muy bien</h3><span class="note">más actividad y estrellas</span></div><div id="pnTop"></div></div>
+      <div class="pn-card pn-wide"><div class="pn-h"><h3>Últimas entregas</h3><span class="note" id="pnRecN"></span></div><div id="pnRecent" class="pn-tablewrap"></div></div>
+      <div class="pn-card pn-wide" id="pnStudents"><div class="pn-h"><h3>Todo el alumnado</h3><span class="note">pulsa un nombre para ver su detalle</span></div><div id="pnAll" class="pn-tablewrap"></div></div>
+      <div class="pn-card pn-wide pn-warn" id="pnNoCode" hidden></div>
+    </div>
+  </div>
+  <div id="pnDet" class="pinmodal" role="dialog" aria-modal="true" aria-labelledby="pnDetT" hidden><div class="mdbox pn-det"><div class="pn-h"><h3 id="pnDetT"></h3><button class="btn" id="pnDetX">Cerrar</button></div><div id="pnDetB"></div></div></div>
 </section>
 
 <!-- ================= MI PROGRESO ================= -->
@@ -1966,7 +2062,9 @@ body.en-juego #betaBar{display:none!important}
   <article class="topic" id="lg-privacidad"><span class="num">02</span><h3>Privacidad</h3>
     <ul><li><b>Sin cookies ni seguimiento.</b> La web no usa cookies, herramientas de analítica ni publicidad, y carga sus tipografías desde el propio sitio, sin servicios externos.</li>
     <li><b>Datos en tu dispositivo.</b> Tu progreso, tus respuestas y tu nombre se guardan solo en el almacenamiento local de tu navegador. Puedes borrarlos en cualquier momento desde «Mi progreso».</li>
-    <li><b>Entregas al profesor.</b> Solo al pulsar «Entregar» se envían tu nombre, tu grupo, la actividad y su resultado al profesor, que los usa únicamente para el seguimiento académico. No se recogen otros datos personales.</li></ul>
+    <li><b>Entregas al profesor.</b> Solo al pulsar «Entregar» se envían tu nombre, tu grupo, la actividad y su resultado al profesor, que los usa únicamente para el seguimiento académico. No se recogen otros datos personales.</li>
+    <li><b>Videojuego.</b> Al superar una fase se envían a tu profesor tu nombre, tu grupo, el mundo y la fase, la puntuación, los aciertos, los fallos, las estrellas y el tiempo. Nada más.</li>
+    <li><b>Dónde se guardan.</b> Las entregas y los resultados van a la hoja de cálculo de tu profesor, en su cuenta de Google o en la de su centro. El panel del profesorado lee esa hoja directamente y no guarda los datos en ningún otro servidor.</li></ul>
     <p class="note">Si utilizas esta web en un centro educativo, revisa su uso con la política de protección de datos del centro.</p>
   </article>
 </section>
@@ -1981,6 +2079,7 @@ body.en-juego #betaBar{display:none!important}
     <a href="#aula" data-scroll="pro-entregas"><span class="mono">1</span><b>Prepara</b><small>Activa tus entregas en Google (una sola vez, 10 min).</small></a>
     <a href="#aula" data-scroll="pro-clase"><span class="mono">2</span><b>Conecta</b><small>Crea tu enlace de clase y compártelo con un QR o por Classroom.</small></a>
     <a href="#aula" data-scroll="lam-pers"><span class="mono">3</span><b>Da clase</b><small>Láminas con tu centro y presentaciones para proyectar.</small></a>
+    <a href="#panel"><span class="mono">4</span><b>Sigue</b><small>Mira las entregas y el videojuego de tus grupos en tu panel.</small></a>
   </div>
   <div class="subnav"></div>
   <article class="topic" id="pro-entregas"><span class="num">01</span><h3>Activar las entregas</h3>
@@ -2018,7 +2117,19 @@ body.en-juego #betaBar{display:none!important}
     </div></div>
   </article>
 
-  <article class="topic" id="lam-pers"><span class="num">03</span><h3>Personalizar las láminas</h3>
+  <article class="topic" id="pro-panel"><span class="num">03</span><h3>Tu panel de seguimiento</h3>
+    <p>El panel reúne en una sola pantalla las entregas y los resultados del videojuego de tus grupos. Lee los datos directamente de <b>tu</b> hoja de cálculo, así que solo tú los ves y no pasan por ningún otro servidor.</p>
+    <ol class="steps">
+      <li>Abre tu Apps Script (en tu hoja, <b>Extensiones → Apps Script</b>). Si lo creaste antes del 4 de diciembre de 2026, vuelve a copiar el código de arriba, que ahora incluye el panel, y pon otra vez tus códigos de clase.</li>
+      <li>Busca la línea <code>var CLAVE_PANEL</code> y cambia <code>'cambia-esta-clave'</code> por una clave tuya. No la compartas con el alumnado.</li>
+      <li>Guarda y pulsa <b>Implementar → Gestionar implementaciones</b>. Edita la implementación (el lápiz), elige <b>Versión → Nueva versión</b> y pulsa <b>Implementar</b>. La URL /exec no cambia.</li>
+      <li>Abre el <a href="#panel">panel</a>, pega tu URL /exec y tu clave y pulsa <b>Conectar</b>.</li>
+    </ol>
+    <div class="controls"><a class="btn primary" href="#panel">Abrir mi panel</a></div>
+    <p class="note">¿Quieres verlo antes de prepararlo? En el panel puedes pulsar «Ver con datos de ejemplo».</p>
+  </article>
+
+  <article class="topic" id="lam-pers"><span class="num">04</span><h3>Personalizar las láminas</h3>
     <div class="cols"><div>
       <p>Añade el nombre y el logo de tu centro a la cabecera de las láminas que imprimas. Los datos se guardan solo en este navegador.</p>
       <label class="note">Nombre del centro</label><input type="text" id="lpCentro" maxlength="70" placeholder="p. ej. IES Ejemplo · Zaragoza" style="width:100%;margin:4px 0 12px">
@@ -2030,14 +2141,14 @@ body.en-juego #betaBar{display:none!important}
     </div><div><p class="note" style="margin:0 0 8px">Vista previa de la cabecera</p><div class="stage" style="display:block;padding:18px;background:#fff"><div id="lpPrev"></div></div></div></div>
   </article>
 
-  <article class="topic" id="pro-pres"><span class="num">04</span><h3>Presentaciones para el aula</h3>
+  <article class="topic" id="pro-pres"><span class="num">05</span><h3>Presentaciones para el aula</h3>
     <p>Cada sección tiene dos formatos de presentación.</p>
     <ul><li><b>Modo presentación en la web.</b> El botón «▶ Presentar en clase» de cada sección la convierte en diapositivas a pantalla completa con los interactivos funcionando en directo. Se avanza con las flechas del teclado o un presentador, y Esc para salir. Funciona sin conexión desde el archivo de la web.</li>
     <li><b>Presentación editable en PowerPoint.</b> Una por sección, con portada, índice, un apartado por diapositiva con la captura de su interactivo y enlace a la web, el test (respuestas en las notas del orador), la ficha curricular, la situación de aprendizaje y los recursos. Se abre con PowerPoint, Google Slides, Keynote o LibreOffice.</li></ul>
     <div id="presList" style="margin-top:10px"></div>
   </article>
 
-  <article class="topic" id="pro-pin"><span class="num">05</span><h3>Tu PIN en este ordenador</h3>
+  <article class="topic" id="pro-pin"><span class="num">06</span><h3>Tu PIN en este ordenador</h3>
     <div class="cols"><div>
       <p>Si quieres, pon un PIN personal para este navegador (por ejemplo, en el ordenador del aula). Desde ese momento podrás entrar en el modo profesorado con tu PIN, aunque el PIN común cambie.</p>
       <p class="note">Recuerda pulsar «Modo profesor» para salir antes de dejar el ordenador al alumnado.</p>
@@ -3645,13 +3756,13 @@ $('#sdaList').innerHTML=Object.entries(CURR).map(([id,d])=>`<a href="#${id}" cla
 $$('section.view').forEach(sec=>{if(sec.id==='v-inicio'||sec.id==='v-profesorado')return;const d=document.createElement('div');d.className='byline';
   d.innerHTML='<span class="mono">RLF</span><div class="who"><b>Rubén López Fernández</b>Docente de Secundaria y Artes · CreaPlástica</div><a class="more" href="https://createescay.com" target="_blank" rel="noopener">Más sobre el autor →</a>';sec.appendChild(d);});
 /* ================== NAVEGACIÓN ================== */
-const VIEWS=['inicio','percepcion','lenguaje','composicion','diseno','moda','producto','audiovisual','patrimonio','trazados','modulares2d','modulares3d','diedrico','vistas','laminas','perspectivas','normalizacion','cad','referentes','galeria','descargas','profesorado','aula','progreso','juego','legal','indice','novedades'];
+const VIEWS=['inicio','percepcion','lenguaje','composicion','diseno','moda','producto','audiovisual','patrimonio','trazados','modulares2d','modulares3d','diedrico','vistas','laminas','perspectivas','normalizacion','cad','referentes','galeria','descargas','profesorado','aula','progreso','juego','legal','indice','novedades','panel'];
 $$('section.view').forEach(sec=>{const nav=sec.querySelector('.subnav');if(!nav)return;nav.innerHTML=[...sec.querySelectorAll('.topic')].map(t=>`<button data-go="${t.id}">${t.querySelector('h3').textContent}</button>`).join('');});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b){document.getElementById(b.dataset.go).scrollIntoView({behavior:'smooth'});}
   const a=e.target.closest('a[data-scroll]');if(a){setTimeout(()=>document.getElementById(a.dataset.scroll).scrollIntoView({behavior:'smooth'}),60);}});
 $('#menuBtn').onclick=e=>{e.stopPropagation();$('#mega').classList.toggle('open');};
 document.addEventListener('click',e=>{if(!e.target.closest('#mega')&&!e.target.closest('#menuBtn'))$('#mega').classList.remove('open');});
-function route(){let h=(location.hash||'#inicio').slice(1);let tp=null;{const sl=h.indexOf('/');if(sl>0&&!/^(revisar|clase|pieza)-/.test(h)){tp=h.slice(sl+1);h=h.slice(0,sl);}}if(/^clase-/.test(h)){claseJoin(h.slice(6));history.replaceState(null,'','#inicio');h='inicio';}if((h.startsWith('profesorado')||h==='aula')&&!isProfe()){const want='#'+h;history.replaceState(null,'','#inicio');h='inicio';setTimeout(()=>openPin(want),50);}let piece=null;
+function route(){let h=(location.hash||'#inicio').slice(1);let tp=null;{const sl=h.indexOf('/');if(sl>0&&!/^(revisar|clase|pieza)-/.test(h)){tp=h.slice(sl+1);h=h.slice(0,sl);}}if(/^clase-/.test(h)){claseJoin(h.slice(6));history.replaceState(null,'','#inicio');h='inicio';}if((h.startsWith('profesorado')||h==='aula'||h.startsWith('aula/')||h==='panel')&&!isProfe()){const want='#'+h;history.replaceState(null,'','#inicio');h='inicio';setTimeout(()=>openPin(want),50);}let piece=null;
   if(/^revisar-/.test(h)){$$('section.view').forEach(s=>s.classList.toggle('show',s.id==='v-vistas'));$('#mega').classList.remove('open');if(window.loadReview)loadReview(h);return;}
   const m=h.match(/^pieza-([0-4]{16})$/);if(m){piece=m[1];h='vistas';}
   if(!VIEWS.includes(h))h='inicio';
@@ -3833,13 +3944,17 @@ var CODIGOS = {
   'ROJO-1A': '1º ESO A'
 };
 
+// Clave para ver tus datos en el panel de seguimiento de CreaPlástica.
+// Cámbiala por una tuya y no la compartas con el alumnado.
+var CLAVE_PANEL = 'cambia-esta-clave';
+
 function doPost(e) {
   var libro = SpreadsheetApp.getActiveSpreadsheet();
   var d = JSON.parse(e.postData.contents);
   var codigo = String(d.codigo || '').trim().toUpperCase();
   var valido = CODIGOS.hasOwnProperty(codigo);
 
-  // Resultados del videojuego: van a su propia pestaña «Juego»
+  // Resultados del videojuego: van a su propia pestaña «Videojuego»
   if (d.tipo === 'juego') return guardarJuego(libro, d, codigo, valido);
 
   var hoja = libro.getSheetByName(valido ? 'Entregas' : 'Sin código') ||
@@ -3861,9 +3976,9 @@ function doPost(e) {
   return ContentService.createTextOutput('ok');
 }
 
-// Una fila por fase superada en el juego. Solo los datos imprescindibles.
+// Una fila por fase superada en el videojuego. Solo los datos imprescindibles.
 function guardarJuego(libro, d, codigo, valido) {
-  var nombreHoja = valido ? 'Juego' : 'Juego sin código';
+  var nombreHoja = valido ? 'Videojuego' : 'Videojuego sin código';
   var hoja = libro.getSheetByName(nombreHoja) || libro.insertSheet(nombreHoja);
   if (hoja.getLastRow() === 0) {
     hoja.appendRow(['Fecha', 'Nombre', 'Grupo', 'Código', 'Curso', 'Mundo', 'Fase',
@@ -3877,6 +3992,35 @@ function guardarJuego(libro, d, codigo, valido) {
                   Number(d.puntuacion) || 0, Number(d.aciertos) || 0, Number(d.fallos) || 0,
                   Number(d.estrellas) || 0, Number(d.tiempo) || 0]);
   return ContentService.createTextOutput('ok');
+}
+
+// Panel de seguimiento: devuelve tus datos solo si la clave coincide.
+function doGet(e) {
+  var p = (e && e.parameter) || {};
+  var res;
+  if (CLAVE_PANEL === 'cambia-esta-clave' || String(p.clave || '') !== CLAVE_PANEL) {
+    res = { ok: false, error: CLAVE_PANEL === 'cambia-esta-clave' ? 'sin-clave' : 'clave' };
+  } else {
+    var libro = SpreadsheetApp.getActiveSpreadsheet();
+    res = { ok: true, version: 2, grupos: CODIGOS,
+            entregas: filas(libro, 'Entregas'), sinCodigo: filas(libro, 'Sin código'),
+            videojuego: filas(libro, 'Videojuego').concat(filas(libro, 'Juego')),
+            videojuegoSinCodigo: filas(libro, 'Videojuego sin código') };
+  }
+  var txt = JSON.stringify(res);
+  var cb = String(p.callback || '');
+  if (/^[A-Za-z_][A-Za-z0-9_]{0,60}$/.test(cb)) {
+    return ContentService.createTextOutput(cb + '(' + txt + ')').setMimeType(ContentService.MimeType.JAVASCRIPT);
+  }
+  return ContentService.createTextOutput(txt).setMimeType(ContentService.MimeType.JSON);
+}
+
+// Filas de una pestaña sin la cabecera (como máximo las 3000 últimas).
+function filas(libro, nombre) {
+  var h = libro.getSheetByName(nombre);
+  if (!h || h.getLastRow() < 2) return [];
+  var n = Math.min(h.getLastRow() - 1, 3000);
+  return h.getRange(h.getLastRow() - n + 1, 1, n, h.getLastColumn()).getDisplayValues();
 }`;
 $('#gasCopy').onclick=()=>copyText($('#gasCode').textContent,$('#gasMsg'));
 
@@ -5507,9 +5651,10 @@ $$('[data-share]').forEach(b=>b.addEventListener('click',()=>shareSite(b)));
 $$('[data-sugg]').forEach(b=>b.addEventListener('click',()=>$('#fbFoot').click()));
 
 /* ===== Versión, novedades, índice, buscador y avisos de error ===== */
-const CP_VER='1.4',CP_FECHA='4 de diciembre de 2026';
+const CP_VER='1.5',CP_FECHA='4 de diciembre de 2026';
 const NOVEDADES=[
- ['1.4','4 de diciembre de 2026',['Buscador en la barra superior (también con la tecla /). Encuentra secciones, apartados, construcciones, referentes, fichas y programas.','Índice completo con todas las secciones y sus apartados.','Esta página de novedades y el número de versión en el pie.','Botón «Avisar de un error» al final de cada sección.','Los contenidos que faltan aparecen señalados como «En preparación».','Primera versión de prueba de «El juego de CreaPlástica», en el menú Más.']],
+ ['1.5','4 de diciembre de 2026',['Panel de seguimiento para el profesorado. Reúne las entregas y los resultados del videojuego de tus grupos, con cifras, progreso por actividad y por mundo, quién necesita ayuda y las últimas entregas. Lee los datos de tu propia hoja de cálculo.','Se puede probar el panel con datos de ejemplo antes de prepararlo.','«El juego» pasa a llamarse «El videojuego».']],
+ ['1.4','4 de diciembre de 2026',['Buscador en la barra superior (también con la tecla /). Encuentra secciones, apartados, construcciones, referentes, fichas y programas.','Índice completo con todas las secciones y sus apartados.','Esta página de novedades y el número de versión en el pie.','Botón «Avisar de un error» al final de cada sección.','Los contenidos que faltan aparecen señalados como «En preparación».','Primera versión de prueba del videojuego de CreaPlástica, en el menú Más.']],
  ['1.3','2 de diciembre de 2026',['Fichas de polígonos estrellados para 1.º de Bachillerato. Ocho métodos resueltos, cada uno con un ejercicio tipo examen para hacer en un folio.']],
  ['1.2','1 de diciembre de 2026',['Mesa de trazado del «Hazlo tú» con herramientas nuevas. Segmento, arco de corte, compás dibujado, mover el dibujo, acercar, alejar y encuadrar.','Los dibujos interactivos ya se ven en Safari (Mac, iPhone y iPad).','En el móvil, el dibujo de los pasos queda fijo arriba mientras avanzas.']],
  ['1.1','1 de diciembre de 2026',['La web se publica en creaplastica.github.io y las fichas en PDF ya se pueden descargar.','Polígonos regulares inscritos y dado el lado, con 13 ejercicios de «Hazlo tú» y sus fichas.']],
@@ -5523,7 +5668,7 @@ const NOVEDADES=[
 /* --- datos comunes --- */
 const cpNorm=t=>(t||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\s+/g,' ').trim();
 const cpTxt=el=>{if(!el)return '';const c=el.cloneNode(true);c.querySelectorAll('script,style,svg,canvas,.tools,.errbar,.backbtn,button').forEach(x=>x.remove());if(!isProfe())c.querySelectorAll('.solo-profe').forEach(x=>x.remove());return c.textContent.replace(/\s+/g,' ').trim();};
-const CP_PRIV=['profesorado','aula'];
+const CP_PRIV=['profesorado','aula','panel'];
 function cpBlocks(){return [...document.querySelectorAll('#mega .cols3>div')].map(d=>({t:d.querySelector('h4').textContent,s:[...d.querySelectorAll('a[href^="#"]')].filter(a=>!a.classList.contains('solo-profe')||isProfe()).map(a=>a.getAttribute('href').slice(1))}));}
 const cpSecTitle=v=>{const s=document.getElementById('v-'+v);const t=s&&(s.querySelector('h2.title')||s.querySelector('h1'));return t?t.textContent.trim():v;};
 const cpTopics=v=>{const s=document.getElementById('v-'+v);return s?[...s.querySelectorAll('.topic[id]')].filter(t=>t.querySelector('h3')&&(isProfe()||!t.closest('.solo-profe'))):[];};
@@ -5587,6 +5732,130 @@ function cpMark(text,q){const toks=cpNorm(q).split(' ').filter(t=>t.length>1);le
   box.addEventListener('keydown',e=>{if(e.key==='Escape')close();});
   document.addEventListener('keydown',e=>{if(!box.hidden)return;const tg=e.target;const typing=tg&&(tg.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(tg.tagName));
     if((e.key==='/'&&!typing)||((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k')){e.preventDefault();open();}});
+})();
+
+/* ===== Panel de seguimiento del profesorado ===== */
+const PNL={d:null,g:'all',q:'',demo:false,sort:['ult',-1]};
+const PNL_MUNDOS=['El taller de la mirada','El estudio de diseño','El museo','La obra geométrica','La oficina técnica'];
+const pnEsc=t=>String(t==null?'':t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pnUrlOk=u=>/^https:\/\/[^\s"'<>]+$/.test(String(u||''));
+function pnFecha(s){s=String(s||'').trim();const m=s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{2,4})(?:[,\s]+(\d{1,2}):(\d{2})(?::(\d{2}))?)?/);
+  if(m){let y=+m[3];if(y<100)y+=2000;return new Date(y,+m[2]-1,+m[1],+(m[4]||0),+(m[5]||0),+(m[6]||0));}const t=Date.parse(s);return isNaN(t)?null:new Date(t);}
+const pnFmt=d=>d?d.toLocaleDateString('es-ES',{day:'numeric',month:'short'})+' · '+d.toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit'}):'—';
+const pnNorm=t=>String(t||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/\s+/g,' ').trim();
+function pnAv(n){const w=String(n||'?').trim().split(/\s+/);const ini=((w[0]||'?')[0]+((w[1]||'')[0]||'')).toUpperCase();let h=0;for(const c of String(n))h=(h*31+c.charCodeAt(0))%360;return `<span class="pn-av" style="background:hsl(${h},55%,48%)" aria-hidden="true">${pnEsc(ini)}</span>`;}
+const pnStars=a=>{const r=Math.round(a);return '★'.repeat(Math.max(0,Math.min(3,r)))+'☆'.repeat(Math.max(0,3-Math.min(3,r)));};
+function pnMundo(v){const s=String(v||'').trim();const m=s.match(/\d+/);if(m&&+m[0]>=1&&+m[0]<=5)return +m[0]-1;const n=pnNorm(s);const i=PNL_MUNDOS.findIndex(x=>n&&pnNorm(x).includes(n)||n.includes(pnNorm(x)));return i;}
+
+/* --- datos --- */
+function pnModel(raw){const E=(raw.entregas||[]).map(r=>({f:pnFecha(r[0]),fs:r[0],n:String(r[1]||'').trim(),g:String(r[2]||'').trim(),a:String(r[3]||'').trim(),r:String(r[4]||''),det:String(r[5]||''),rev:r[6],arc:r[7],c:r[8]})).filter(x=>x.n);
+  const V=(raw.videojuego||[]).map(r=>({f:pnFecha(r[0]),fs:r[0],n:String(r[1]||'').trim(),g:String(r[2]||'').trim(),c:r[3],cu:r[4],m:pnMundo(r[5]),ms:r[5],fa:String(r[6]||''),p:+r[7]||0,ac:+r[8]||0,fl:+r[9]||0,e:+r[10]||0,t:+r[11]||0})).filter(x=>x.n);
+  const NC=[...(raw.sinCodigo||[]).map(r=>({f:pnFecha(r[0]),n:r[1],g:r[2],a:r[3],c:r[8]})),...(raw.videojuegoSinCodigo||[]).map(r=>({f:pnFecha(r[0]),n:r[1],g:r[2],a:'Videojuego · '+(r[5]||'')+' · '+(r[6]||''),c:r[3]}))];
+  const gs=new Set(Object.values(raw.grupos||{}).map(String));E.forEach(x=>x.g&&gs.add(x.g));V.forEach(x=>x.g&&gs.add(x.g));
+  return {E,V,NC,grupos:[...gs].sort((a,b)=>a.localeCompare(b,'es',{numeric:true}))};}
+function pnFilter(){const D=PNL.d,q=pnNorm(PNL.q);const ok=x=>(PNL.g==='all'||x.g===PNL.g)&&(!q||pnNorm(x.n).includes(q));return {E:D.E.filter(ok),V:D.V.filter(ok)};}
+function pnStudents(F){const S={};const get=x=>{const k=x.g+'|'+pnNorm(x.n);return S[k]||(S[k]={k,n:x.n,g:x.g,e:0,l:0,v:0,es:0,ult:null,E:[],V:[]});};
+  F.E.forEach(x=>{const s=get(x);s.e++;if(x.arc)s.l++;s.E.push(x);if(x.f&&(!s.ult||x.f>s.ult))s.ult=x.f;});
+  F.V.forEach(x=>{const s=get(x);s.v++;s.es+=x.e;s.V.push(x);if(x.f&&(!s.ult||x.f>s.ult))s.ult=x.f;});
+  return Object.values(S).map(s=>({...s,ea:s.v?s.es/s.v:0,sc:s.e*2+s.v+s.es*.5}));}
+
+/* --- dibujo --- */
+function pnRender(){if(!PNL.d)return;const F=pnFilter(),S=pnStudents(F),now=new Date(),wk=new Date(now-7*864e5),d14=new Date(now-14*864e5);
+  $('#pnGroups').innerHTML=['all',...PNL.d.grupos].map(g=>`<button role="tab" aria-selected="${PNL.g===g}" class="${PNL.g===g?'on':''}" data-png="${pnEsc(g)}">${g==='all'?'Todos los grupos':pnEsc(g)}</button>`).join('');
+  const eW=F.E.filter(x=>x.f&&x.f>=wk).length,vW=F.V.filter(x=>x.f&&x.f>=wk).length,lam=F.E.filter(x=>x.arc).length,ea=F.V.length?F.V.reduce((a,x)=>a+x.e,0)/F.V.length:0;
+  const K=[['👩‍🎓','#eaf1ff',S.length,'Alumnado con actividad',''],['📥','#eaf1ff',F.E.length,'Entregas',eW?`+${eW} esta semana`:''],['🖼️','#fff3dc',lam,'Láminas escaneadas',''],['🎮','#e5f5ec',F.V.length,'Fases del videojuego superadas',vW?`+${vW} esta semana`:''],['⭐','#fff7d6',F.V.length?ea.toFixed(1).replace('.',',')+' / 3':'—','Estrellas de media por fase','']];
+  $('#pnKpis').innerHTML=K.map(k=>`<div class="pn-kpi"><span class="ic" style="background:${k[1]}" aria-hidden="true">${k[0]}</span><div><b>${k[2]}</b><small>${k[3]}</small>${k[4]?`<em>${k[4]}</em>`:''}</div></div>`).join('');
+  // semanas
+  const mon=d=>{const x=new Date(d.getFullYear(),d.getMonth(),d.getDate());x.setDate(x.getDate()-((x.getDay()+6)%7));return x;};const w0=mon(now);const W=[];for(let i=7;i>=0;i--){const a=new Date(w0);a.setDate(a.getDate()-7*i);const b=new Date(a);b.setDate(b.getDate()+7);W.push([a,F.E.filter(x=>x.f>=a&&x.f<b).length,F.V.filter(x=>x.f>=a&&x.f<b).length]);}
+  const mx=Math.max(1,...W.map(w=>Math.max(w[1],w[2])));
+  $('#pnWeeks').innerHTML=`<div class="pn-weeks">${W.map(w=>`<div class="pn-wk" title="Semana del ${w[0].toLocaleDateString('es-ES',{day:'numeric',month:'long'})}. ${w[1]} entregas y ${w[2]} fases"><div class="bars"><i class="b" style="height:${w[1]/mx*100}%"></i><i class="g" style="height:${w[2]/mx*100}%"></i></div><small>${w[0].toLocaleDateString('es-ES',{day:'numeric',month:'short'})}</small></div>`).join('')}</div>`;
+  // actividades
+  const A={};F.E.forEach(x=>{const fam=x.a.split(' · ')[0]||x.a;(A[fam]=A[fam]||{n:0,s:new Set()}).n++;A[fam].s.add(x.g+'|'+pnNorm(x.n));});
+  const AL=Object.entries(A).sort((a,b)=>b[1].s.size-a[1].s.size||b[1].n-a[1].n).slice(0,8),tot=Math.max(1,S.length);
+  $('#pnActN').textContent=S.length?`alumnado que la ha entregado, de ${S.length}`:'';
+  $('#pnActs').innerHTML=AL.length?AL.map(([k,v])=>`<div class="pn-act" title="${pnEsc(k)}. ${v.n} entregas"><span>${pnEsc(k)}</span><span class="tr"><i style="width:${v.s.size/tot*100}%"></i></span><b>${v.s.size}/${S.length}</b></div>`).join(''):'<p class="pn-empty">Todavía no hay entregas.</p>';
+  // mundos
+  $('#pnWorlds').innerHTML=PNL_MUNDOS.map((nm,i)=>{const r=F.V.filter(x=>x.m===i),st=new Set(r.map(x=>x.g+'|'+pnNorm(x.n))).size,pc=S.length?st/S.length:0,ae=r.length?r.reduce((a,x)=>a+x.e,0)/r.length:0,C=2*Math.PI*30;
+    return `<div class="pn-world"><svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="30" fill="none" stroke="#eef1f5" stroke-width="9"/>${pc>0?`<circle cx="40" cy="40" r="30" fill="none" stroke="${['#007aff','#d6402b','#9b2c6f','#2f7d5b','#f2b51d'][i]}" stroke-width="9" stroke-linecap="round" stroke-dasharray="${(pc*C).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 40 40)"/>`:''}<text x="40" y="45" text-anchor="middle" font-size="16" font-weight="700" font-family="Inter,sans-serif">${Math.round(pc*100)}%</text></svg><b>Mundo ${i+1}</b>${pnEsc(nm)}<br><span class="note">${r.length} ${r.length===1?'fase':'fases'}${r.length?' · '+ae.toFixed(1).replace('.',',')+' ★':''}</span></div>`;}).join('');
+  // empujón y van bien
+  const st=(s,tag,cl)=>`<div class="pn-st">${pnAv(s.n)}<div class="who"><b>${pnEsc(s.n)}</b><small>${pnEsc(s.g)} · ${s.e} ${s.e===1?'entrega':'entregas'} · ${s.v} ${s.v===1?'fase':'fases'}${s.v?' · '+s.ea.toFixed(1).replace('.',',')+' ★':''}</small></div><span class="pn-tag ${cl}">${tag}</span><button data-pns="${pnEsc(s.k)}">Ver</button></div>`;
+  const low=[...S].sort((a,b)=>((a.ult&&a.ult>=d14)?1:0)-((b.ult&&b.ult>=d14)?1:0)||a.sc-b.sc).slice(0,6);
+  $('#pnLow').innerHTML=low.length?low.map(s=>!s.ult||s.ult<d14?st(s,'Sin actividad en 14 días','lo'):st(s,'Poca actividad','mid')).join(''):'<p class="pn-empty">Sin datos todavía.</p>';
+  const top=[...S].sort((a,b)=>b.sc-a.sc).slice(0,6);
+  $('#pnTop').innerHTML=top.length?top.map(s=>st(s,s.ea>=2.5?'Excelente':'Al día','hi')).join(''):'<p class="pn-empty">Sin datos todavía.</p>';
+  // últimas entregas
+  const rec=[...F.E].sort((a,b)=>(b.f||0)-(a.f||0)).slice(0,12);$('#pnRecN').textContent=F.E.length?`${rec.length} de ${F.E.length}`:'';
+  $('#pnRecent').innerHTML=rec.length?`<table class="pn-tbl"><thead><tr><th>Fecha</th><th>Alumno o alumna</th><th>Grupo</th><th>Actividad</th><th>Resultado</th><th></th></tr></thead><tbody>${rec.map(x=>`<tr><td class="dt">${pnFmt(x.f)}</td><td class="nm"><span class="pn-mini">${pnAv(x.n)}<button data-pns="${pnEsc(x.g+'|'+pnNorm(x.n))}">${pnEsc(x.n)}</button></span></td><td>${pnEsc(x.g)}</td><td>${pnEsc(x.a)}</td><td>${pnEsc(x.r)}</td><td>${pnLinks(x)}</td></tr>`).join('')}</tbody></table>`:'<p class="pn-empty">Todavía no hay entregas.</p>';
+  // todo el alumnado
+  const [sk,sd]=PNL.sort;const key={n:s=>pnNorm(s.n),g:s=>s.g,e:s=>s.e,l:s=>s.l,v:s=>s.v,ea:s=>s.ea,ult:s=>s.ult?+s.ult:0};
+  const all=[...S].sort((a,b)=>{const x=key[sk](a),y=key[sk](b);return (x>y?1:x<y?-1:0)*sd;});const H=[['n','Nombre'],['g','Grupo'],['e','Entregas'],['l','Láminas'],['v','Fases'],['ea','Estrellas'],['ult','Última actividad']];
+  $('#pnAll').innerHTML=all.length?`<table class="pn-tbl"><thead><tr>${H.map(h=>`<th><button class="lk" data-pnsort="${h[0]}" style="border:none;padding:0;color:#666">${h[1]}${sk===h[0]?(sd>0?' ▲':' ▼'):''}</button></th>`).join('')}</tr></thead><tbody>${all.map(s=>`<tr><td class="nm"><span class="pn-mini">${pnAv(s.n)}<button data-pns="${pnEsc(s.k)}">${pnEsc(s.n)}</button></span></td><td>${pnEsc(s.g)}</td><td>${s.e}</td><td>${s.l}</td><td>${s.v}</td><td class="pn-stars" title="${s.ea.toFixed(1)} de 3">${s.v?pnStars(s.ea):'—'}</td><td class="dt">${pnFmt(s.ult)}</td></tr>`).join('')}</tbody></table><p class="note" style="margin-top:8px">Solo aparece el alumnado que ha enviado algo. Quien no ha entregado nada todavía no figura en la hoja.</p>`:'<p class="pn-empty">Nadie ha enviado nada todavía en este grupo.</p>';
+  // sin código
+  const nc=PNL.d.NC;$('#pnNoCode').hidden=!nc.length;
+  if(nc.length)$('#pnNoCode').innerHTML=`<div class="pn-h"><h3>⚠️ ${nc.length} ${nc.length===1?'envío ha llegado':'envíos han llegado'} sin un código de clase válido</h3></div><p class="note">Suele ser un código mal escrito. Están en las pestañas «Sin código» y «Videojuego sin código» de tu hoja. Si el código es de un grupo nuevo, añádelo a <code>CODIGOS</code> en tu Apps Script.</p><div class="pn-tablewrap"><table class="pn-tbl"><thead><tr><th>Fecha</th><th>Nombre</th><th>Grupo escrito</th><th>Código escrito</th><th>Actividad</th></tr></thead><tbody>${nc.slice(-10).reverse().map(x=>`<tr><td class="dt">${pnFmt(x.f)}</td><td>${pnEsc(x.n)}</td><td>${pnEsc(x.g)}</td><td>${pnEsc(x.c)}</td><td>${pnEsc(x.a)}</td></tr>`).join('')}</tbody></table></div>`;
+  PNL.S=S;}
+function pnLinks(x){let o='';if(PNL.demo){if(x.rev)o+='<span class="note">Ver respuesta</span> ';if(x.arc)o+='<span class="note">Ver lámina</span>';return o;}
+  if(pnUrlOk(x.rev))o+=`<a href="${pnEsc(x.rev)}" target="_blank" rel="noopener">Ver respuesta</a>`;if(pnUrlOk(x.arc))o+=`<a href="${pnEsc(x.arc)}" target="_blank" rel="noopener">Ver lámina</a>`;return o;}
+function pnDetail(k){const s=(PNL.S||[]).find(x=>x.k===k);if(!s)return;
+  $('#pnDetT').innerHTML=`<span class="pn-mini" style="display:inline-flex;gap:10px;align-items:center">${pnAv(s.n)}${pnEsc(s.n)} · ${pnEsc(s.g)}</span>`;
+  const E=[...s.E].sort((a,b)=>(b.f||0)-(a.f||0)),V=[...s.V].sort((a,b)=>(b.f||0)-(a.f||0));
+  $('#pnDetB').innerHTML=`<p class="note">${s.e} entregas · ${s.l} ${s.l===1?'lámina':'láminas'} · ${s.v} ${s.v===1?'fase':'fases'} del videojuego${s.v?' · '+s.ea.toFixed(1).replace('.',',')+' estrellas de media':''} · última actividad ${pnFmt(s.ult)}</p>
+  <h4>Entregas</h4>${E.length?`<div class="pn-tablewrap"><table class="pn-tbl"><thead><tr><th>Fecha</th><th>Actividad</th><th>Resultado</th><th></th></tr></thead><tbody>${E.map(x=>`<tr><td class="dt">${pnFmt(x.f)}</td><td>${pnEsc(x.a)}</td><td>${pnEsc(x.r)}</td><td>${pnLinks(x)}</td></tr>`).join('')}</tbody></table></div>`:'<p class="pn-empty">Sin entregas.</p>'}
+  <h4>Videojuego</h4>${V.length?`<div class="pn-tablewrap"><table class="pn-tbl"><thead><tr><th>Fecha</th><th>Mundo</th><th>Fase</th><th>Puntos</th><th>Aciertos</th><th>Fallos</th><th>Estrellas</th><th>Tiempo</th></tr></thead><tbody>${V.map(x=>`<tr><td class="dt">${pnFmt(x.f)}</td><td>${x.m>=0?'Mundo '+(x.m+1):pnEsc(x.ms)}</td><td>${pnEsc(x.fa)}</td><td>${x.p}</td><td>${x.ac}</td><td>${x.fl}</td><td class="pn-stars">${pnStars(x.e)}</td><td>${Math.floor(x.t/60)}:${String(Math.round(x.t%60)).padStart(2,'0')}</td></tr>`).join('')}</tbody></table></div>`:'<p class="pn-empty">Todavía no ha jugado.</p>'}`;
+  $('#pnDet').hidden=false;$('#pnDetX').focus();}
+
+/* --- conexión --- */
+function pnCfg(){try{return JSON.parse(sessionStorage.getItem('ap.panel'))||store('ap.panel');}catch(e){return store('ap.panel');}}
+function pnLoad(u,k){return new Promise((res,rej)=>{const cb='pnCb'+Date.now()+Math.floor(Math.random()*1e4),s=document.createElement('script');let done=false;
+  const fin=()=>{clearTimeout(to);try{delete window[cb];}catch(e){window[cb]=undefined;}s.remove();};const to=setTimeout(()=>{fin();rej('tiempo');},25000);
+  window[cb]=d=>{done=true;fin();res(d);};s.onerror=()=>{if(!done){fin();rej('red');}};s.onload=()=>setTimeout(()=>{if(!done){fin();rej('formato');}},400);
+  s.src=u+(u.includes('?')?'&':'?')+'clave='+encodeURIComponent(k)+'&callback='+cb+'&t='+Date.now();document.head.appendChild(s);});}
+function pnShowSetup(m,cls){$('#pnApp').hidden=true;$('#pnSetup').hidden=false;const c=pnCfg()||{};$('#pnUrl').value=c.u||($('#clUrl')&&$('#clUrl').value)||((claseGet()||{}).u)||'';$('#pnKey').value='';if(m)msg($('#pnMsg'),cls||'ko',m);else{$('#pnMsg').className='msg';$('#pnMsg').textContent='';}}
+function pnShowApp(info,demo){PNL.demo=!!demo;$('#pnSetup').hidden=true;$('#pnApp').hidden=false;$('#pnInfo').className='msg '+(demo?'info pn-demo':'ok');$('#pnInfo').textContent=info;if(!PNL.d.grupos.includes(PNL.g))PNL.g='all';pnRender();}
+async function pnConnect(u,k,silent){const el=$('#pnMsg');
+  if(!/^https:\/\/script\.google(usercontent)?\.com\//.test(u)){pnShowSetup('La URL tiene que ser la de tu Apps Script y empezar por https://script.google.com/');return;}
+  if(!k){pnShowSetup('Escribe la clave que has puesto en CLAVE_PANEL.');return;}
+  if(!silent)msg(el,'info','Conectando con tu hoja…');else{$('#pnInfo').className='msg info';$('#pnInfo').textContent='Actualizando…';}
+  try{const d=await pnLoad(u,k);
+    if(!d||!d.ok){const e=d&&d.error;pnShowSetup(e==='sin-clave'?'Tu Apps Script todavía tiene la clave de ejemplo. Cámbiala en CLAVE_PANEL, guarda y crea una nueva versión de la implementación.':'La clave no coincide con la de tu Apps Script.');return;}
+    if(PNL.demo||!PNL.d)PNL.g='all';PNL.d=pnModel(d);const c={u,k};
+    if($('#pnRem').checked){store('ap.panel',c);try{sessionStorage.removeItem('ap.panel');}catch(e){}}else{try{sessionStorage.setItem('ap.panel',JSON.stringify(c));}catch(e){}try{localStorage.removeItem('ap.panel');}catch(e){}}
+    pnShowApp('Conectado a tu hoja de cálculo. Actualizado a las '+new Date().toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit'})+'.');}
+  catch(err){pnShowSetup(err==='formato'?'Tu Apps Script no tiene todavía el panel. Copia otra vez el código de «Tu aula», pon tu clave y crea una nueva versión de la implementación.':err==='tiempo'?'Tu hoja no ha respondido. Comprueba la URL y tu conexión y vuelve a intentarlo.':'No se ha podido conectar. Comprueba la URL /exec y que la implementación tenga acceso «Cualquier usuario».');}}
+function pnOpen(){if(PNL.d&&!$('#pnApp').hidden)return;const c=pnCfg();if(c&&c.u&&c.k){$('#pnSetup').hidden=true;$('#pnApp').hidden=false;$('#pnInfo').className='msg info';$('#pnInfo').textContent='Conectando con tu hoja…';pnConnect(c.u,c.k,true);}else pnShowSetup();}
+
+/* --- datos de ejemplo (inventados) --- */
+function pnDemoData(){let sd=7;const R=()=>(sd=(sd*16807)%2147483647)/2147483647,pick=a=>a[Math.floor(R()*a.length)],now=Date.now();
+  const fs=t=>{const d=new Date(t);return d.toLocaleString('es-ES');};
+  const G=[['AZUL-2B','2º ESO B'],['VERDE-4A','4º ESO A'],['ROJO-1BT','1º Bach. Dibujo Técnico']];
+  const NOM=['Lucía','Hugo','Martina','Leo','Sara','Mateo','Julia','Daniel','Paula','Álvaro','Noa','Pablo','Emma','Marco','Carla','Iker','Vega','Adrián','Alba','Nico','Irene','Mario','Lola','Bruno','Aitana','Diego','Elena','Izan','Valeria','Gael','Claudia','Óscar','Inés','Marcos','Olivia','Unai'];
+  const AP='ABCDEFGHIJLMNOPRSTV';
+  const ACT={'2º ESO B':[['Vistas · nivel elemental · pieza ',()=>`${4+Math.floor(R()*5)}/8 aristas`,1],['Test · Elementos del lenguaje visual',()=>`${5+Math.floor(R()*6)}/10`,0],['Hazlo tú · Mediatriz',()=>'Correcto',0],['Lámina escaneada · Polígonos regulares',()=>'Entregada',2],['Análisis de una obra',()=>`${3+Math.floor(R()*4)}/6 apartados`,0]],
+    '4º ESO A':[['Storyboard',()=>'6 planos',0],['Test · Diseño de producto',()=>`${5+Math.floor(R()*6)}/10`,0],['Modelado 3D · nivel medio · pieza ',()=>R()>.3?'Correcto':'Incorrecto',1],['Lámina escaneada · Perspectiva caballera',()=>'Entregada',2],['Vistas · nivel medio · pieza ',()=>`${6+Math.floor(R()*7)}/12 aristas`,1]],
+    '1º Bach. Dibujo Técnico':[['Lámina escaneada · Polígonos estrellados',()=>'Entregada',2],['Vistas · nivel alto · pieza ',()=>`${9+Math.floor(R()*8)}/16 aristas`,1],['Test · Normalización',()=>`${6+Math.floor(R()*5)}/10`,0],['Hazlo tú · Heptágono dado el lado',()=>R()>.4?'Correcto':'Incorrecto',0]]};
+  const FASES=[['Mezcla el color','El círculo cromático','Cálido o frío','La paleta del pintor'],['Diseña un logotipo','Elige la tipografía','Maqueta el cartel'],['¿Quién la pintó?','Ordena la línea del tiempo'],['Construye el hexágono','Encaja el mosaico'],['Coloca las vistas','Acota la pieza']];
+  const E=[],V=[];let used=new Set();
+  G.forEach(([cod,g],gi)=>{const n=gi===2?9:12;for(let i=0;i<n;i++){let nm;do{nm=pick(NOM)+' '+pick(AP)+'.';}while(used.has(nm));used.add(nm);
+    const act=R(),inactive=R()<.15;const ne=inactive?Math.floor(R()*2):Math.floor(2+act*7),nv=gi===2?Math.floor(act*3):Math.floor(act*9);
+    for(let j=0;j<ne;j++){const a=pick(ACT[g]);const t=now-(inactive?(16+R()*30):R()*50)*864e5;E.push([fs(t),nm,g,a[0]+(a[2]===1?(1+Math.floor(R()*6)):''),a[1](),'',a[2]===1?'https://creaplastica.github.io/':'',a[2]===2?'https://drive.google.com/':'',cod]);}
+    let w=0,f=0;for(let j=0;j<nv;j++){const t=now-(inactive?(16+R()*20):R()*35)*864e5;const ok=R();V.push([fs(t),nm,g,cod,g.split(' ')[0],String(w+1),FASES[w][f],Math.round(400+ok*600),Math.round(6+ok*6),Math.round((1-ok)*5),ok>.66?3:ok>.33?2:1,Math.round(60+R()*240)]);f++;if(f>=FASES[w].length){w=Math.min(4,w+1);f=0;}}}});
+  const sinCodigo=[[fs(now-2*864e5),'Pedro G.','2B','Test · La composición','7/10','','','','AZUL2B']];
+  return {ok:true,grupos:Object.fromEntries(G),entregas:E,sinCodigo,videojuego:V,videojuegoSinCodigo:[]};}
+
+/* --- eventos --- */
+(function(){if(!$('#v-panel'))return;
+  $('#pnGo').onclick=()=>pnConnect($('#pnUrl').value.trim(),$('#pnKey').value);
+  $('#pnKey').addEventListener('keydown',e=>{if(e.key==='Enter')$('#pnGo').click();});
+  $('#pnDemo').onclick=()=>{PNL.d=pnModel(pnDemoData());PNL.g='all';pnShowApp('Estás viendo datos de ejemplo inventados para que veas cómo funciona el panel. Conecta tu hoja para ver los de tus grupos.',true);};
+  $('#pnCfg').onclick=()=>{PNL.d=null;pnShowSetup();};
+  $('#pnRef').onclick=()=>{if(PNL.demo){$('#pnDemo').click();return;}const c=pnCfg();if(c)pnConnect(c.u,c.k,true);};
+  $('#pnFind').addEventListener('input',e=>{PNL.q=e.target.value;pnRender();});
+  $('#v-panel').addEventListener('click',e=>{const g=e.target.closest('[data-png]');if(g){PNL.g=g.dataset.png;pnRender();return;}
+    const s=e.target.closest('[data-pns]');if(s){pnDetail(s.dataset.pns);return;}
+    const o=e.target.closest('[data-pnsort]');if(o){const k=o.dataset.pnsort;PNL.sort=[k,PNL.sort[0]===k?-PNL.sort[1]:(k==='n'||k==='g'?1:-1)];pnRender();return;}
+    if(e.target===$('#pnDet')||e.target===$('#pnDetX'))$('#pnDet').hidden=true;});
+  $('#pnDet').addEventListener('keydown',e=>{if(e.key==='Escape')$('#pnDet').hidden=true;});
+  window.addEventListener('hashchange',()=>{if(location.hash==='#panel')pnOpen();});if(location.hash==='#panel')setTimeout(pnOpen,200);
 })();
 
 </script>
