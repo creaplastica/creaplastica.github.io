@@ -262,6 +262,9 @@ footer a{font-weight:500;color:#000;text-decoration:none}
 .topnav a,.topnav button{white-space:nowrap}
 @media(max-width:560px){.topnav .hide-s{display:none}}
 .topnav a.aulabtn{background:var(--blue);color:#fff;padding:9px 16px}
+.vidcard{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:22px;align-items:center;background:#fff;border:1px solid #e6e6e6;border-radius:22px;padding:16px;margin:0 0 26px}
+.vidcard video{width:100%;aspect-ratio:16/9;border-radius:14px;background:#000;display:block}.vidcard h3{margin:4px 0 8px;font-size:20px}
+@media(max-width:760px){.vidcard{grid-template-columns:1fr}}
 .aulaplan{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:0 0 22px}
 .aulaplan a{display:block;background:#fff;border-radius:22px;padding:20px;text-decoration:none;color:#000;border:1px solid #e6e6e6;transition:border-color .2s}
 .aulaplan a:hover{border-color:var(--blue)}.aulaplan .mono{display:inline-flex;width:28px;height:28px;border-radius:50%;background:var(--blue);color:#fff;align-items:center;justify-content:center;font-size:13px;margin-bottom:10px}
@@ -1978,7 +1981,7 @@ body.en-juego #betaBar{display:none!important}
   <p class="lead">Las entregas y el videojuego de tus grupos en una sola pantalla. Los datos se leen de tu propia hoja de cálculo.</p>
   <div id="pnSetup" class="pn-card pn-setup">
     <h3>Conecta tu panel</h3>
-    <p class="note">Pega la URL /exec de tu Apps Script y la clave que has puesto en <code>CLAVE_PANEL</code>. <a href="#aula/pro-panel">¿Cómo lo preparo?</a></p>
+    <p class="note">Pega la URL /exec de tu Apps Script y la clave que has puesto en <code>CLAVE_PANEL</code>. <a href="#aula/pro-panel">¿Cómo lo preparo?</a> · <a href="#aula/pro-video">Ver el vídeo de 2 minutos</a></p>
     <label class="note">URL de tu Apps Script (/exec)</label><input type="url" id="pnUrl" placeholder="https://script.google.com/macros/s/…/exec" style="width:100%;margin:4px 0 10px">
     <label class="note">Clave del panel</label><input type="password" id="pnKey" autocomplete="off" style="width:100%;margin:4px 0 10px">
     <label class="note pn-chk"><input type="checkbox" id="pnRem" checked> Recordar en este ordenador (no lo marques en un ordenador compartido)</label>
@@ -2080,6 +2083,10 @@ body.en-juego #betaBar{display:none!important}
     <a href="#aula" data-scroll="pro-clase"><span class="mono">2</span><b>Conecta</b><small>Crea tu enlace de clase y compártelo con un QR o por Classroom.</small></a>
     <a href="#aula" data-scroll="lam-pers"><span class="mono">3</span><b>Da clase</b><small>Láminas con tu centro y presentaciones para proyectar.</small></a>
     <a href="#panel"><span class="mono">4</span><b>Sigue</b><small>Mira las entregas y el videojuego de tus grupos en tu panel.</small></a>
+  </div>
+  <div class="vidcard" id="pro-video">
+    <video controls preload="none" playsinline poster="videos/guia-profesorado.jpg" aria-label="Vídeo guía para activar CreaPlástica con tus grupos"><source src="videos/guia-profesorado.mp4" type="video/mp4"></video>
+    <div><p class="eyebrow">Vídeo · 2 minutos</p><h3>Cómo se activa todo, paso a paso</h3><p class="note">Hoja de cálculo y Apps Script, código, implementación, enlace de clase, entrega de prueba y panel de seguimiento. Las pantallas de Google aparecen simplificadas y pueden cambiar un poco. Los pasos detallados están justo debajo.</p></div>
   </div>
   <div class="subnav"></div>
   <article class="topic" id="pro-entregas"><span class="num">01</span><h3>Activar las entregas</h3>
@@ -5653,7 +5660,7 @@ $$('[data-sugg]').forEach(b=>b.addEventListener('click',()=>$('#fbFoot').click()
 /* ===== Versión, novedades, índice, buscador y avisos de error ===== */
 const CP_VER='1.5',CP_FECHA='4 de diciembre de 2026';
 const NOVEDADES=[
- ['1.5','4 de diciembre de 2026',['Panel de seguimiento para el profesorado. Reúne las entregas y los resultados del videojuego de tus grupos, con cifras, progreso por actividad y por mundo, quién necesita ayuda y las últimas entregas. Lee los datos de tu propia hoja de cálculo.','Se puede probar el panel con datos de ejemplo antes de prepararlo.','«El juego» pasa a llamarse «El videojuego».']],
+ ['1.5','4 de diciembre de 2026',['Panel de seguimiento para el profesorado. Reúne las entregas y los resultados del videojuego de tus grupos, con cifras, progreso por actividad y por mundo, quién necesita ayuda y las últimas entregas. Lee los datos de tu propia hoja de cálculo.','Se puede probar el panel con datos de ejemplo antes de prepararlo.','Vídeo de 2 minutos en «Tu aula» que explica cómo activarlo todo, paso a paso.','«El juego» pasa a llamarse «El videojuego».']],
  ['1.4','4 de diciembre de 2026',['Buscador en la barra superior (también con la tecla /). Encuentra secciones, apartados, construcciones, referentes, fichas y programas.','Índice completo con todas las secciones y sus apartados.','Esta página de novedades y el número de versión en el pie.','Botón «Avisar de un error» al final de cada sección.','Los contenidos que faltan aparecen señalados como «En preparación».','Primera versión de prueba del videojuego de CreaPlástica, en el menú Más.']],
  ['1.3','2 de diciembre de 2026',['Fichas de polígonos estrellados para 1.º de Bachillerato. Ocho métodos resueltos, cada uno con un ejercicio tipo examen para hacer en un folio.']],
  ['1.2','1 de diciembre de 2026',['Mesa de trazado del «Hazlo tú» con herramientas nuevas. Segmento, arco de corte, compás dibujado, mover el dibujo, acercar, alejar y encuadrar.','Los dibujos interactivos ya se ven en Safari (Mac, iPhone y iPad).','En el móvil, el dibujo de los pasos queda fijo arriba mientras avanzas.']],
