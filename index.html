@@ -574,6 +574,10 @@ body.en-juego #betaBar{display:none!important}
 @media(max-width:960px){.tlab{grid-template-columns:1fr}.tlab-stage{order:-1;top:138px;height:48vh;z-index:4}.tlab-hint{display:none}}
 
 body.alumno #profeTop,body.alumno #profeBtn{display:none!important}
+
+.tscroll{overflow-x:auto}#dpdTab th{width:170px;text-align:left;vertical-align:top;padding:10px 12px 10px 0}#dpdTab td{padding:10px 0;vertical-align:top}#dpdTab tr{border-bottom:1px solid var(--line)}
+
+.cpshare{background:#fff;border-radius:18px;padding:16px 18px;margin-top:18px;box-shadow:0 1px 0 #e3e7ee}
 </style>
 </head>
 <body><a class="skip" href="#main" onclick="document.getElementById('main').focus();return false;">Saltar al contenido</a>
@@ -1646,7 +1650,7 @@ body.alumno #profeTop,body.alumno #profeBtn{display:none!important}
       <p>Las <b>vistas</b> son las proyecciones ortogonales de una pieza vista de frente desde distintas direcciones. Las tres principales son estas.</p>
       <ul><li><b>Alzado.</b> La pieza vista de frente. Es la vista principal y se elige la que más información da.</li>
       <li><b>Planta.</b> La pieza vista desde arriba. En el sistema europeo se dibuja <b>debajo</b> del alzado.</li>
-      <li><b>Perfil.</b> La pieza vista de lado. En el sistema europeo cada vista se coloca en el lado <b>contrario</b> al que se mira. La pieza vista desde la derecha se dibuja a la <b>izquierda</b> del alzado, y vista desde la izquierda, a su derecha. En este simulador la flecha PERFIL mira la pieza desde la derecha, así que el perfil se dibuja a la izquierda del alzado.</li></ul>
+      <li><b>Perfil.</b> La pieza vista de lado. En el sistema europeo cada vista se coloca en el lado <b>contrario</b> al que se mira. El <b>perfil izquierdo</b> (la pieza vista desde la izquierda) se dibuja a la <b>derecha</b> del alzado, y el perfil derecho, a su izquierda. En CreaPlástica usamos siempre el perfil izquierdo, igual que en el laboratorio del triedro. La flecha PERFIL mira la pieza desde la izquierda y su vista aparece a la derecha del alzado.</li></ul>
       <p>Las vistas están <b>alineadas</b>. El alzado y la planta tienen la misma anchura, y el alzado y el perfil la misma altura. La profundidad es la misma en planta y perfil.</p>
       <p class="note">Las aristas visibles se dibujan con línea continua gruesa y las ocultas con línea discontinua. En el simulador puedes activar o no las aristas ocultas.</p>
     </div><div class="stage"><svg id="visTeo" viewBox="0 0 420 330"></svg></div></div>
@@ -2148,6 +2152,11 @@ body.alumno #profeTop,body.alumno #profeBtn{display:none!important}
     <div id="prEnt"></div>
     <div class="msg info" id="prClase" hidden></div>
     <div class="controls"><button class="btn" id="prReset">Borrar mi progreso de este dispositivo</button></div>
+    <div class="cpshare" id="cpShare"><h4 style="margin:0 0 6px">¿Usas un ordenador compartido?</h4>
+      <p class="note" style="margin:0 0 8px">En el aula de informática varios alumnos usan el mismo ordenador. Activa este modo para que nadie entregue con tu nombre ni vea tu progreso.</p>
+      <label class="note" style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="cpShOn"> Este es un ordenador compartido del centro</label>
+      <div class="controls"><button class="btn primary" id="cpShEnd">Cerrar mi sesión en este ordenador</button></div>
+      <div class="msg" id="cpShMsg" role="status"></div></div>
   </article>
 </section>
 
@@ -2177,13 +2186,61 @@ body.alumno #profeTop,body.alumno #profeBtn{display:none!important}
     <p>Esta web es un proyecto educativo de <b>Rubén López Fernández</b>, docente de Secundaria y Artes. Más información en <a href="https://createescay.com" target="_blank" rel="noopener">createescay.com</a>. Su finalidad es exclusivamente didáctica y no tiene fines comerciales.</p>
     <p>Los contenidos, interactivos y simuladores son de elaboración propia y se publican bajo licencia <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es" target="_blank" rel="noopener">Creative Commons BY-NC-SA 4.0</a>. Pueden compartirse y adaptarse citando la autoría, sin fines comerciales y con la misma licencia.</p>
   </article>
-  <article class="topic" id="lg-privacidad"><span class="num">02</span><h3>Privacidad</h3>
-    <ul><li><b>Sin cookies ni seguimiento.</b> La web no usa cookies, herramientas de analítica ni publicidad, y carga sus tipografías desde el propio sitio, sin servicios externos.</li>
-    <li><b>Datos en tu dispositivo.</b> Tu progreso, tus respuestas y tu nombre se guardan solo en el almacenamiento local de tu navegador. Puedes borrarlos en cualquier momento desde «Mi progreso».</li>
-    <li><b>Entregas al profesor.</b> Solo al pulsar «Entregar» se envían tu nombre, tu grupo, la actividad y su resultado al profesor, que los usa únicamente para el seguimiento académico. No se recogen otros datos personales.</li>
-    <li><b>Videojuego.</b> Al superar una fase se envían a tu profesor tu nombre, tu grupo, el mundo y la fase, la puntuación, los aciertos, los fallos, las estrellas y el tiempo. Nada más.</li>
-    <li><b>Dónde se guardan.</b> Las entregas y los resultados van a la hoja de cálculo de tu profesor, en su cuenta de Google o en la de su centro. El panel del profesorado lee esa hoja directamente y no guarda los datos en ningún otro servidor.</li></ul>
-    <p class="note">Si utilizas esta web en un centro educativo, revisa su uso con la política de protección de datos del centro.</p>
+  <article class="topic" id="lg-privacidad"><span class="num">02</span><h3>Privacidad en pocas palabras</h3>
+    <ul><li><b>Sin cuentas, sin cookies y sin seguimiento.</b> La web no pide registrarse, no usa cookies, ni analítica, ni publicidad. Las tipografías, las imágenes, los vídeos y el videojuego se cargan desde el propio sitio.</li>
+    <li><b>El autor de la web no recibe datos del alumnado.</b> CreaPlástica no tiene servidor ni base de datos propios. Lo que se guarda queda en el navegador de cada persona o en la hoja de cálculo de su profesor o profesora.</li>
+    <li><b>Las entregas son del centro.</b> Cuando un alumno pulsa «Entregar» o supera una fase del videojuego, sus datos viajan directamente a la hoja de su docente, que los trata dentro de la función educativa de su centro.</li></ul>
+  </article>
+  <article class="topic" id="lg-dispositivo"><span class="num">03</span><h3>Qué se guarda en tu dispositivo</h3>
+    <p>La web usa el almacenamiento local del navegador (localStorage) para que no pierdas tu trabajo. Estos datos <b>no salen de tu dispositivo</b> y nadie más puede verlos desde fuera.</p>
+    <ul><li><b>Progreso.</b> Ejercicios hechos, resultados de los test, insignias, el último apartado visitado y tus respuestas en algunas actividades (análisis de obras, guion gráfico, investigaciones).</li>
+    <li><b>Tus datos para entregar.</b> El nombre, el grupo y el código de clase que escribes al entregar, para no tener que repetirlos, y una lista de tus entregas.</li>
+    <li><b>Conexión a la clase.</b> La dirección de entregas de tu docente y su nombre, si has abierto su enlace de clase.</li>
+    <li><b>Preferencias.</b> El modo pizarra, si has ocultado el aviso de pruebas y, en ordenadores compartidos, la hora de la última actividad.</li>
+    <li><b>Videojuego.</b> Su progreso se guarda en el almacenamiento del navegador del propio juego.</li>
+    <li><b>Profesorado.</b> La huella cifrada del PIN, la configuración de tu aula y del panel (dirección de tu hoja y tu clave) y la personalización de las láminas.</li></ul>
+    <p>Puedes borrarlo todo cuando quieras desde <a href="#progreso">Mi progreso</a> o borrando los datos del sitio en tu navegador.</p>
+  </article>
+  <article class="topic" id="lg-entregas"><span class="num">04</span><h3>Entregas y videojuego</h3>
+    <ul><li><b>Qué se envía.</b> Al entregar una actividad, el nombre y apellidos, el grupo, el código de clase, la actividad, el resultado y, en algunas, el enlace para revisar la respuesta. Al superar una fase del videojuego, el nombre, el grupo, el mundo, la fase, la puntuación, los aciertos, los fallos, las estrellas y el tiempo.</li>
+    <li><b>Cuándo.</b> Solo cuando el alumno pulsa «Entregar» o termina una fase, y solo si su navegador está conectado a una clase con el enlace de su docente.</li>
+    <li><b>Adónde.</b> A la hoja de cálculo de Google que el docente ha creado con su cuenta del centro, a través de un pequeño programa (Apps Script) que el propio docente instala. CreaPlástica solo hace de puente y no guarda copia.</li>
+    <li><b>Quién decide sobre esos datos.</b> El centro educativo, a través de su docente. Se tratan para el seguimiento académico, dentro de la función educativa (artículo 6.1.e del RGPD y disposición adicional vigesimotercera de la LOE).</li>
+    <li><b>Panel del profesorado.</b> Lee la hoja del docente desde su propio navegador con su clave. No guarda los datos en ningún otro sitio.</li>
+    <li><b>Cuánto tiempo.</b> Lo que marque el centro. Se recomienda vaciar la hoja al terminar el curso.</li></ul>
+  </article>
+  <article class="topic" id="lg-compartidos"><span class="num">05</span><h3>Ordenadores compartidos</h3>
+    <p>En las aulas de informática varios alumnos usan el mismo ordenador. Para que nadie vea ni entregue con los datos de otra persona, la web tiene un <b>modo ordenador compartido</b>. Lo activa el docente al crear su enlace de clase o cualquiera desde «Mi progreso».</p>
+    <ul><li>Al entregar, el nombre, el grupo y el código de clase aparecen siempre en blanco.</li>
+    <li>El botón «Cerrar mi sesión» de «Mi progreso» borra el progreso, el nombre y las entregas de ese navegador y deja la conexión a la clase.</li>
+    <li>Si el navegador se abre de nuevo después de diez minutos sin uso, empieza limpio automáticamente.</li></ul>
+  </article>
+  <article class="topic" id="lg-alojamiento"><span class="num">06</span><h3>Alojamiento, enlaces y contacto</h3>
+    <ul><li><b>Alojamiento.</b> La web se publica en GitHub Pages (GitHub, Inc.). Como cualquier servidor web, puede registrar la dirección IP de las visitas por motivos técnicos y de seguridad, según su propia política de privacidad. El autor no tiene acceso a esos registros.</li>
+    <li><b>Enlaces externos.</b> Los programas y recursos enlazados (Tinkercad, Inkscape, Classroom, museos y otros) solo se abren si se pulsan, y tienen sus propias condiciones.</li>
+    <li><b>Solicitud de acceso del profesorado y sugerencias.</b> Si escribes al autor, tu correo y lo que cuentes se usan solo para responderte y gestionar el acceso. Puedes pedir que se borren en cualquier momento.</li>
+    <li><b>Zona del profesorado.</b> Está protegida con un PIN y no contiene datos personales, solo materiales, soluciones y herramientas.</li></ul>
+  </article>
+  <article class="topic" id="lg-derechos"><span class="num">07</span><h3>Tus derechos</h3>
+    <p>Para acceder, rectificar o suprimir los datos de una entrega, dirígete a tu docente o a tu centro, que son quienes los tienen. Para cualquier duda sobre la web puedes escribir a <a href="mailto:createescay@gmail.com">createescay@gmail.com</a>. Si crees que no se respetan tus derechos, puedes reclamar ante la <a href="https://www.aepd.es" target="_blank" rel="noopener">Agencia Española de Protección de Datos</a>.</p>
+    <p class="note">Última actualización, 5 de diciembre de 2026.</p>
+  </article>
+  <article class="topic" id="lg-dpd"><span class="num">08</span><h3>Ficha para el centro y su delegado de protección de datos</h3>
+    <p>Resumen para que el equipo directivo o el DPD del centro valore el uso de CreaPlástica.</p>
+    <div class="tscroll"><table class="t" id="dpdTab"><tbody>
+      <tr><th>Herramienta</th><td>CreaPlástica, web educativa estática y gratuita (creaplastica.github.io). Sin registro, sin cookies y sin analítica.</td></tr>
+      <tr><th>Tratamiento</th><td>Seguimiento de actividades y resultados del alumnado en EPVA, EA y Dibujo Técnico.</td></tr>
+      <tr><th>Responsable</th><td>El centro educativo. El docente actúa dentro de su función.</td></tr>
+      <tr><th>Datos</th><td>Nombre y apellidos, grupo, código de clase, actividad, resultado, fecha y, en el videojuego, puntuación y tiempo. Sin datos de categorías especiales, sin correo ni teléfono del alumnado.</td></tr>
+      <tr><th>Base jurídica</th><td>Función educativa (art. 6.1.e RGPD y disposición adicional vigesimotercera de la LOE).</td></tr>
+      <tr><th>Ubicación</th><td>Hoja de cálculo de Google del docente en la cuenta del centro, con un Apps Script instalado por el propio docente. El autor de la web no recibe ni almacena datos.</td></tr>
+      <tr><th>Datos en el dispositivo</th><td>Progreso y preferencias en el almacenamiento local del navegador. No se transmiten. Modo ordenador compartido para aulas de informática.</td></tr>
+      <tr><th>Terceros</th><td>Google (hoja y Apps Script del centro) y GitHub Pages como alojamiento de la web.</td></tr>
+      <tr><th>Conservación</th><td>La que fije el centro. Se recomienda vaciar la hoja al final de cada curso.</td></tr>
+      <tr><th>Medidas</th><td>Envío solo por acción del alumno y con enlace de clase. Código de clase para filtrar envíos. Panel protegido con clave del docente. Datos mínimos.</td></tr>
+      <tr><th>Recomendación</th><td>Usar siempre la cuenta del centro, nunca una cuenta personal, para la hoja de entregas.</td></tr>
+    </tbody></table></div>
+    <div class="controls"><button class="btn" id="dpdCopy">Copiar la ficha</button><button class="btn" id="dpdPrint">Imprimir la ficha</button></div><div class="msg" id="dpdMsg" role="status"></div>
   </article>
 </section>
 
@@ -2210,10 +2267,10 @@ body.alumno #profeTop,body.alumno #profeBtn{display:none!important}
     <div id="proGuide" class="guide"></div>
     <h4 style="margin-top:26px">Resumen de los pasos y código para copiar</h4>
     <p>El alumnado puede entregar ejercicios, tests y análisis con el botón <b>Entregar</b>. Las entregas llegan a una hoja de cálculo de Google del profesor, y las láminas escaneadas se guardan en una carpeta de su Google Drive. Se activa una sola vez y después creas tu enlace de clase en el apartado siguiente.</p>
-    <ol><li>Crea una hoja de cálculo nueva en Google Drive. En el menú, <b>Extensiones → Apps Script</b>.</li>
+    <ol><li>Crea una hoja de cálculo nueva en Google Drive con la <b>cuenta de tu centro</b>, nunca con una cuenta personal. En el menú, <b>Extensiones → Apps Script</b>.</li>
     <li>Borra lo que haya, pega el código de abajo y guarda.</li>
     <li>Pulsa <b>Implementar → Nueva implementación</b>, tipo <b>Aplicación web</b>, ejecutar como <b>Yo</b> y acceso <b>Cualquier usuario</b>. Autoriza los permisos.</li>
-    <li>Copia la URL que termina en <code>/exec</code> y pégala en la constante <code>ENTREGAS_URL</code> del código de la web.</li>
+    <li>Copia la URL que termina en <code>/exec</code> y pégala en «Tu enlace de clase», más abajo, para crear el enlace que darás a tus alumnos.</li>
     <li><b>Carpeta de Drive.</b> En <code>CARPETA</code> puedes poner el nombre de la carpeta donde quieres las láminas escaneadas (por ejemplo, la carpeta de Drive de tu clase de Classroom).</li>
     <li><b>Códigos de clase.</b> En la primera línea del código, en <code>CODIGOS</code>, inventa un código para cada grupo y dáselo a tus alumnos. Las entregas con código válido van a la hoja «Entregas» con el grupo correcto; las que no lo traen van a «Sin código» y sus archivos no se guardan. Si cambias un código, vuelve a implementar (<b>Implementar → Gestionar implementaciones → Editar → Nueva versión</b>).</li></ol>
     <pre id="gasCode" style="background:#1d1b18;color:#f2f2f2;border-radius:18px;padding:18px;overflow:auto;font-family:'Space Mono',monospace;font-size:13px;line-height:1.5"></pre>
@@ -2229,6 +2286,7 @@ body.alumno #profeTop,body.alumno #profeBtn{display:none!important}
       <li>Pulsa <b>Crear enlace de clase</b> y compártelo por Classroom, en la pizarra con el QR o como prefieras.</li></ol>
       <label class="note">URL de tus entregas (/exec)</label><input type="url" id="clUrl" placeholder="https://script.google.com/macros/s/…/exec" style="width:100%;margin:4px 0 10px">
       <label class="note">Tu nombre para el alumnado</label><input type="text" id="clProf" maxlength="50" placeholder="p. ej. Prof. López · Dibujo" style="width:100%;margin:4px 0 10px">
+      <label class="note" style="display:flex;gap:8px;align-items:flex-start;margin:0 0 10px"><input type="checkbox" id="clShared" style="margin-top:3px"> Mis alumnos usan ordenadores compartidos (aula de informática). Al entregar, el nombre, el grupo y el código aparecerán siempre en blanco y cada alumno podrá cerrar su sesión.</label>
       <div class="controls"><button class="btn primary" id="clMake">Crear enlace de clase</button></div>
       <div class="msg" id="clMsg" role="status"></div>
       <p class="note" style="margin-top:10px">El alumno solo tiene que abrir el enlace una vez. Su navegador queda conectado a tu clase y cada «Entregar» te llega a ti. En «Mi progreso» puede ver a qué clase está conectado.</p>
@@ -2355,13 +2413,13 @@ body.alumno #profeTop,body.alumno #profeBtn{display:none!important}
 <input type="text" id="rqNom" placeholder="Nombre y apellidos" maxlength="70" style="width:100%;margin:4px 0">
 <input type="text" id="rqCen" placeholder="Centro educativo y localidad" maxlength="90" style="width:100%;margin:4px 0">
 <input type="text" id="rqEsp" placeholder="Especialidad o materia que impartes" maxlength="70" style="width:100%;margin:4px 0">
-<div class="controls" style="margin-top:8px"><a class="btn primary" id="rqSend" href="#">Preparar el correo</a></div><div class="msg" id="rqMsg" role="status"></div></details></div></div></div>
+<div class="controls" style="margin-top:8px"><a class="btn primary" id="rqSend" href="#">Preparar el correo</a></div><div class="msg" id="rqMsg" role="status"></div><div id="rqWays"></div></details></div></div></div>
 <div id="fbModal" class="pinmodal" role="dialog" aria-modal="true" aria-labelledby="fbTitle" hidden><div class="mdbox"><h3 id="fbTitle">Enviar sugerencias</h3><p class="note">Gracias por probar CreaPlástica. Cuéntanos qué falla, qué mejorarías o qué echas en falta. Y si te gusta, compártela con tu departamento.</p>
 <label class="note">Tipo</label><div class="controls" id="fbType" style="margin:4px 0 10px"><button class="chip on" data-fb="Error">Algo no funciona</button><button class="chip" data-fb="Mejora">Mejora</button><button class="chip" data-fb="Contenido">Contenido nuevo</button></div>
 <label class="note">Apartado</label><input type="text" id="fbSec" maxlength="80" style="width:100%;margin:4px 0 10px">
 <label class="note">Tu mensaje</label><textarea id="fbMsg" rows="5" maxlength="2000" style="width:100%;margin:4px 0 10px;padding:10px 14px;border:1px solid #d9d9d9;border-radius:14px;font:inherit;resize:vertical"></textarea>
 <label class="note">Tu nombre y centro (opcional)</label><input type="text" id="fbWho" maxlength="80" style="width:100%;margin:4px 0 10px">
-<div class="controls"><a class="btn primary" id="fbSend" href="#">Preparar el correo</a><button class="btn" id="fbCancel">Cancelar</button></div><div class="msg" id="fbMsgOut" role="status"></div></div></div>
+<div class="controls"><a class="btn primary" id="fbSend" href="#">Preparar el correo</a><button class="btn" id="fbCancel">Cancelar</button></div><div class="msg" id="fbMsgOut" role="status"></div><div id="fbWays"></div></div></div>
 <div id="vidModal" class="pinmodal" role="dialog" aria-modal="true" aria-label="Vídeo guía para el profesorado" hidden><div class="mdbox vidbox"><video id="vidM" controls playsinline preload="none" poster="videos/guia-profesorado.jpg"><source src="videos/guia-profesorado.mp4" type="video/mp4"></video><div class="controls" style="justify-content:space-between;align-items:center;margin-top:12px"><span class="note">Para hacer los pasos, entra en Profesorado → Tu aula.</span><span style="display:flex;gap:8px"><a class="btn primary" href="#aula/pro-video" id="vidGo">Ir a Tu aula</a><button class="btn" id="vidX">Cerrar</button></span></div></div></div>
 <div id="srch" class="srch" role="dialog" aria-modal="true" aria-label="Buscador" hidden><div class="srch-box">
 <div class="srch-top"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg><input id="srchIn" type="search" autocomplete="off" spellcheck="false" placeholder="Buscar secciones, construcciones, referentes, fichas o programas" aria-label="Buscar" aria-controls="srchRes"><button class="srch-x" id="srchX" aria-label="Cerrar buscador">Esc</button></div>
@@ -2381,7 +2439,7 @@ function msg(el,type,html){el.className='msg '+type;el.innerHTML=html;}
 function copyText(t,el){try{navigator.clipboard.writeText(t).then(()=>msg(el,'ok','Copiado: <span style="font-family:Space Mono">'+t+'</span>'),()=>msg(el,'info','Código: <span style="font-family:Space Mono">'+t+'</span> (cópialo a mano)'));}catch(e){msg(el,'info','Código: '+t);}}
 
 /* ================== MOTOR DE PIEZAS (VÓXELES) ================== */
-const ISO={yaw:-45*D2R,pitch:35.264*D2R};
+const ISO={yaw:45*D2R,pitch:35.264*D2R};
 const FACES=[
  {n:[0,0,1], c:[[0,0,1],[1,0,1],[1,1,1],[0,1,1]], col:'#f2f7ff'},
  {n:[0,0,-1],c:[[0,0,0],[0,1,0],[1,1,0],[1,0,0]], col:'#2b5fb8'},
@@ -2393,7 +2451,7 @@ function hm2vox(h,n){const v=[];for(let y=0;y<n;y++)for(let x=0;x<n;x++){const k
 function makeProj(view,n){
   const c=n/2;
   if(view.mode==='cab'){const k=view.k??0.5,ca=Math.cos(45*D2R)*k,sa=Math.sin(45*D2R)*k;
-    return{p:(x,y,z)=>{x-=c;y-=c;z-=c;return[x+ca*y,-(z+sa*y)];},d:(x,y,z)=>-ca*x+y-sa*z};}
+    return{p:(x,y,z)=>{x-=c;y-=c;z-=c;return[x-ca*y,-(z+sa*y)];},d:(x,y,z)=>ca*x+y-sa*z};}
   const yaw=view.mode==='iso'?ISO.yaw:view.yaw,pitch=view.mode==='iso'?ISO.pitch:view.pitch;
   const cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch);
   return{p:(x,y,z)=>{x-=c;y-=c;z-=c;const x1=x*cy-y*sy,y1=x*sy+y*cy;return[x1,-(y1*sp+z*cp)];},
@@ -2434,7 +2492,7 @@ function drawPiece(cv,vox,n,view,opt={}){
       ctx.lineTo(b[0]-hl*Math.cos(ang-.45),b[1]-hl*Math.sin(ang-.45));ctx.lineTo(b[0]-hl*Math.cos(ang+.45),b[1]-hl*Math.sin(ang+.45));ctx.closePath();ctx.fill();
       ctx.font='600 12px Inter,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(txt,tp[0],tp[1]);};
     arrow(T(n/2,-2.1,0),T(n/2,-.35,0),'ALZADO',T(n/2,-2.6,0));
-    arrow(T(n+2.1,n/2,0),T(n+.35,n/2,0),'PERFIL',T(n+2.75,n/2,0));
+    arrow(T(-2.1,n/2,0),T(-.35,n/2,0),'PERFIL',T(-2.75,n/2,0));
     arrow(T(n/2,n/2,n+2.1),T(n/2,n/2,n+.3),'PLANTA',T(n/2,n/2,n+2.55));
   }
 }
@@ -2454,7 +2512,7 @@ function viewGrids(vox,n){
   for(let c=0;c<n;c++)for(let r=0;r<n;r++){
     for(let y=0;y<n;y++)if(has(c,y,r)){A[c][r]=y;break;}
     for(let z=n-1;z>=0;z--)if(has(c,r,z)){P[c][r]=z;break;}
-    for(let x=n-1;x>=0;x--)if(has(x,c,r)){L[c][r]=n-1-x;break;}
+    for(let x=0;x<n;x++)if(has(x,c,r)){L[n-1-c][r]=x;break;}
   }return{A,P,L};
 }
 function gridEdges(g,n,pre,set){const val=(c,r)=>(c<0||r<0||c>=n||r>=n)?-1:g[c][r];
@@ -2463,7 +2521,7 @@ function gridEdges(g,n,pre,set){const val=(c,r)=>(c<0||r<0||c>=n||r>=n)?-1:g[c][
 function viewAllEdges(vox,n){const S=new Set(vox.map(v=>v.join(',')));const has=(a,b,c)=>S.has(a+','+b+','+c);
   const mk=()=>Array.from({length:n},()=>Array(n).fill(-1));const A=mk(),P=mk(),L=mk();
   for(let c=0;c<n;c++)for(let r=0;r<n;r++){let a='',p='',l='';for(let k=0;k<n;k++){if(has(c,k,r))a+=k;if(has(c,r,k))p+=k;if(has(k,c,r))l+=k;}
-    A[c][r]=a||-1;P[c][r]=p||-1;L[c][r]=l||-1;}
+    A[c][r]=a||-1;P[c][r]=p||-1;L[n-1-c][r]=l||-1;}
   const s=new Set();gridEdges(A,n,'A',s);gridEdges(P,n,'P',s);gridEdges(L,n,'L',s);return s;}
 function hiddenEdges(vox,n){const v=viewEdges(vox,n);return new Set([...viewAllEdges(vox,n)].filter(k=>!v.has(k)));}
 function viewEdges(vox,n){const g=viewGrids(vox,n),s=new Set();gridEdges(g.A,n,'A',s);gridEdges(g.P,n,'P',s);gridEdges(g.L,n,'L',s);return s;}
@@ -2471,14 +2529,14 @@ function drawViews(svg,n,o){
   const cs=n<=2?54:n===3?42:34,pad=26,gap=Math.round(cs*1.25)+10,top=24;
   const W=pad*2+2*n*cs+gap,H=pad*2+top*2+2*n*cs+gap;
   svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
-  const org={L:[pad,pad+top],A:[pad+n*cs+gap,pad+top],P:[pad+n*cs+gap,pad+top*2+n*cs+gap]};
+  const org={A:[pad,pad+top],L:[pad+n*cs+gap,pad+top],P:[pad,pad+top*2+n*cs+gap]};
   const names={A:'ALZADO',L:'PERFIL',P:'PLANTA'};
   const seg=(key)=>{const v=key[0],k=key[1],[c,r]=key.slice(2).split('_').map(Number),[ox,oy]=org[v];
     return k==='h'?[ox+c*cs,oy+(n-r)*cs,ox+(c+1)*cs,oy+(n-r)*cs]:[ox+c*cs,oy+(n-r)*cs,ox+c*cs,oy+(n-r-1)*cs];};
   let h='';
   // líneas de referencia
   h+=`<g stroke="#007aff" stroke-width="1" stroke-dasharray="3 5" opacity=".3">`;
-  for(let i=0;i<=n;i++){h+=`<line x1="${org.L[0]+n*cs}" y1="${org.L[1]+i*cs}" x2="${org.A[0]}" y2="${org.A[1]+i*cs}"/><line x1="${org.A[0]+i*cs}" y1="${org.A[1]+n*cs}" x2="${org.P[0]+i*cs}" y2="${org.P[1]}"/>`;}
+  for(let i=0;i<=n;i++){h+=`<line x1="${org.A[0]+n*cs}" y1="${org.A[1]+i*cs}" x2="${org.L[0]}" y2="${org.L[1]+i*cs}"/><line x1="${org.A[0]+i*cs}" y1="${org.A[1]+n*cs}" x2="${org.P[0]+i*cs}" y2="${org.P[1]}"/>`;}
   h+='</g>';
   for(const v of ['A','L','P']){const[ox,oy]=org[v];
     h+=`<text x="${ox}" y="${oy-9}" font-size="12" font-weight="700" letter-spacing="1.2" fill="#636363" font-family="Inter">${names[v]}</text>`;
@@ -4031,7 +4089,7 @@ function perfil(){return store('ap.perfil')||{n:'',g:'',c:''};}
 function setPerfil(n,g,c){store('ap.perfil',{n,g,c});}
 const MD={cb:null};
 function entregar(actividad,resultado,detalle,enlace,el,extra){
-  const p=perfil();$('#mdAct').textContent=actividad+' · '+resultado;$('#mdName').value=p.n;$('#mdGroup').value=p.g;$('#mdCode').value=p.c||'';
+  const p=perfil(),shc=typeof cpShared==='function'&&cpShared();$('#mdAct').textContent=actividad+' · '+resultado;$('#mdName').value=shc?'':p.n;$('#mdGroup').value=shc?'':p.g;$('#mdCode').value=shc?'':(p.c||'');
   $('#modal').hidden=false;setTimeout(()=>$('#mdName').focus(),30);
   MD.cb=()=>{const n=$('#mdName').value.trim(),g=$('#mdGroup').value.trim(),c=$('#mdCode').value.trim().toUpperCase();if(!n){$('#mdName').focus();return;}if(!g){$('#mdGroup').focus();return;}if(!c){$('#mdCode').focus();return;}
     setPerfil(n,g,c);$('#modal').hidden=true;
@@ -4250,7 +4308,7 @@ function expertViews(piece,opts={}){const parts=piece.parts.map(p=>({...p,pts:bu
         const hid=front.some(F=>inPoly(F.pts,m[0],m[1])||onBoundary(F.pts,m[0],m[1]));const p0=[a[0]+(b[0]-a[0])*t0,a[1]+(b[1]-a[1])*t0],p1=[a[0]+(b[0]-a[0])*t1,a[1]+(b[1]-a[1])*t1];
         if(state===hid&&run)run.pts.push(p1);else{if(run)V.A.push(run);run={pts:[p0,p1],h:hid};state=hid;}}
       if(run)V.A.push(run);}});
-  // PLANTA (desde arriba; frente abajo) y PERFIL (desde la derecha; frente a la izquierda)
+  // PLANTA (desde arriba; frente abajo) y PERFIL (por defecto desde la derecha; con left, perfil izquierdo)
   const side=opts.left?-1:1;
   parts.forEach(P=>{const xs=P.pts.map(p=>p.x),zs=P.pts.map(p=>p.z),xmin=Math.min(...xs),xmax=Math.max(...xs),zmin=Math.min(...zs),zmax=Math.max(...zs);
     const fx={},fz={};
@@ -4281,7 +4339,7 @@ function viewSVG(lines,kind,o={}){const n=4,cs=o.cs||34,pad=10,W=n*cs+pad*2,H=n*
   lines.filter(l=>!l.h).forEach(l=>s+=`<polyline points="${l.pts.map(p=>T(p).map(v=>v.toFixed(1)).join(',')).join(' ')}" fill="none" stroke="#1d1b18" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`);
   return s+'</svg>';}
 function viewsLayoutSVG(V,o={}){const cs=o.cs||34,n=4,pad=26,gap=Math.round(cs*1.25)+10,top=24,W=pad*2+2*n*cs+gap,H=pad*2+top*2+2*n*cs+gap;
-  const org={L:[pad,pad+top],A:[pad+n*cs+gap,pad+top],P:[pad+n*cs+gap,pad+top*2+n*cs+gap]},names={A:'ALZADO',L:'PERFIL',P:'PLANTA'};
+  const org={A:[pad,pad+top],L:[pad+n*cs+gap,pad+top],P:[pad,pad+top*2+n*cs+gap]},names={A:'ALZADO',L:'PERFIL',P:'PLANTA'};
   let s=`<svg viewBox="0 0 ${W} ${H}" xmlns="${NS}">`;
   for(const v of['L','A','P']){const[ox,oy]=org[v];s+=`<text x="${ox}" y="${oy-9}" font-size="12" font-weight="700" letter-spacing="1.2" fill="#636363" font-family="Inter">${names[v]}</text><g transform="translate(${ox-10} ${oy-10})">${viewSVG(V[v],v,{cs}).replace('<svg','<svg width="'+(n*cs+20)+'" height="'+(n*cs+20)+'"')}</g>`;}
   return s+'</svg>';}
@@ -4304,7 +4362,7 @@ function drawExpert(cv,piece,view,opt={}){const ctx=cv.getContext('2d'),W=cv.wid
   for(const f of vis){const Q=f.poly.map(p=>T(...p));ctx.beginPath();Q.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));ctx.closePath();ctx.fillStyle=shade(f.n);ctx.fill();ctx.strokeStyle=ctx.fillStyle;ctx.lineWidth=1;ctx.stroke();
     ctx.strokeStyle='#1d1b18';ctx.lineWidth=lw;f.edges.forEach(([i,j])=>L(Q[i],Q[j]));}
   if(arrows){const arrow=(a,b,txt,tp)=>{ctx.strokeStyle='#3e3e3e';ctx.fillStyle='#3e3e3e';ctx.lineWidth=2.5;L(a,b);const ang=Math.atan2(b[1]-a[1],b[0]-a[0]),hl=11;ctx.beginPath();ctx.moveTo(b[0],b[1]);ctx.lineTo(b[0]-hl*Math.cos(ang-.45),b[1]-hl*Math.sin(ang-.45));ctx.lineTo(b[0]-hl*Math.cos(ang+.45),b[1]-hl*Math.sin(ang+.45));ctx.closePath();ctx.fill();ctx.font='600 12px Inter,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(txt,tp[0],tp[1]);};
-    arrow(T(n/2,-2.1,0),T(n/2,-.35,0),'ALZADO',T(n/2,-2.6,0));arrow(T(n+2.1,n/2,0),T(n+.35,n/2,0),'PERFIL',T(n+2.75,n/2,0));arrow(T(n/2,n/2,n+2.1),T(n/2,n/2,n+.3),'PLANTA',T(n/2,n/2,n+2.55));}}
+    arrow(T(n/2,-2.1,0),T(n/2,-.35,0),'ALZADO',T(n/2,-2.6,0));arrow(T(-2.1,n/2,0),T(-.35,n/2,0),'PERFIL',T(-2.75,n/2,0));arrow(T(n/2,n/2,n+2.1),T(n/2,n/2,n+.3),'PLANTA',T(n/2,n/2,n+2.55));}}
 /* --- piezas del nivel experto --- */
 const EXPERT=[
  {parts:[{y0:0,y1:4,prof:[[0,0],[4,0],[4,2],[2,4],[0,4]]}]},
@@ -4320,12 +4378,12 @@ const EXPERT=[
  {parts:[{y0:0,y1:2,prof:[[0,0],[4,0],[4,1],['a',2,1,2,0,180]]},{y0:2,y1:4,prof:[[0,0],[4,0],[4,4],[3,4],[3,2],['a',2,2,1,0,-180],[1,4],[0,4]]}]},
  {parts:[{y0:0,y1:2,prof:[[0,0],[4,0],[4,2],[1,2],[0,1]]},{y0:2,y1:4,prof:[[0,0],[4,0],[4,4],[2,4],[0,2]]}]}];
 LEVELS.x={n:4,list:EXPERT.map((_,i)=>'x'+i)};
-function expertOptions(i){const pc=EXPERT[i],V=expertViews(pc),tot=4,OPT={};
-  const back={parts:pc.parts.map(p=>({y0:tot-p.y1,y1:tot-p.y0,prof:p.prof}))},VB=expertViews(back),VLeft=expertViews(pc,{left:true});
+function expertOptions(i){const pc=EXPERT[i],V=expertViews(pc,{left:true}),tot=4,OPT={};
+  const back={parts:pc.parts.map(p=>({y0:tot-p.y1,y1:tot-p.y0,prof:p.prof}))},VB=expertViews(back,{left:true}),VRight=expertViews(pc);
   const uniq=(arr)=>{const out=[],seen=new Set();arr.forEach(l=>{const s=sigLines(l);if(!seen.has(s)){seen.add(s);out.push(l);}});return out;};
   OPT.A=uniq([V.A,mapLines(VB.A,p=>[4-p[0],p[1]]),mapLines(V.A,p=>[4-p[0],p[1]]),V.A.filter(l=>!l.h).concat(VB.A.filter(l=>l.h)),V.A.map(l=>({...l,h:false}))]);
   OPT.P=uniq([V.P,mapLines(V.P,p=>[p[0],4-p[1]]),V.P.map(l=>({...l,h:false})),mapLines(V.P,p=>[4-p[0],p[1]]),V.P.filter(l=>!l.h)]);
-  OPT.L=uniq([V.L,VLeft.L,mapLines(V.L,p=>[4-p[0],p[1]]),V.L.map(l=>({...l,h:false})),V.L.filter(l=>!l.h)]);
+  OPT.L=uniq([V.L,VRight.L,mapLines(V.L,p=>[4-p[0],p[1]]),V.L.map(l=>({...l,h:false})),V.L.filter(l=>!l.h)]);
   const extra={A:[],P:[],L:[]};
   [1,2,3].forEach(v=>{extra.A.push({pts:[[0,v],[4,v]],h:false},{pts:[[v,0],[v,4]],h:true});extra.P.push({pts:[[v,0],[v,4]],h:false},{pts:[[0,v],[4,v]],h:false});extra.L.push({pts:[[0,v],[4,v]],h:false},{pts:[[v,0],[v,4]],h:false},{pts:[[0,v],[4,v]],h:true});});
   for(const k of['A','P','L']){const base=OPT[k][0],seen=new Set(OPT[k].map(sigLines));
@@ -4340,7 +4398,7 @@ const EXP={i:0,view:{mode:'iso'},sel:{},order:{},checked:false,done:store('ap.ex
 function expRender(){const{V,OPT}=expertOptions(EXP.i);
   $('#expEx').innerHTML=EXPERT.map((_,i)=>`<button class="${i===EXP.i?'on':''} ${EXP.done[i]&&i!==EXP.i?'done':''}" data-i="${i}">${i+1}</button>`).join('');
   expDraw();
-  const names={A:'Alzado',P:'Planta',L:'Perfil (visto desde la derecha)'};let h='';
+  const names={A:'Alzado',P:'Planta',L:'Perfil izquierdo (visto desde la izquierda)'};let h='';
   for(const k of['A','P','L']){if(!EXP.order[k]){EXP.order[k]=shuffle(OPT[k].map((_,j)=>j),EXP.i*7+k.charCodeAt(0)).map(x=>x[0]);}
     h+=`<div style="margin-bottom:16px"><p class="note" style="margin:0 0 8px;font-weight:600;color:#000">${names[k]}</p><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px">`+
     EXP.order[k].map((j,pos)=>{const sel=EXP.sel[k]===j,ok=EXP.checked&&j===0,ko=EXP.checked&&sel&&j!==0;
@@ -4394,7 +4452,7 @@ function isoGridSVG(){const u=22,dx=u*0.866,W=300,H=175;let s=`<svg viewBox="0 0
   for(let a=0;a*dx<=W;a++)for(let b=-1;b*u<=H;b++){const x=a*dx,y=b*u+(a%2)*u/2;if(y>=0&&y<=H)s+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="1.8" fill="#9a9a9a"/>`;}
   return s+'</svg>';}
 function pieceImg2(l,i,arrows){if(l==='x'){const cv=document.createElement('canvas');cv.width=560;cv.height=arrows?330:300;drawExpert(cv,EXPERT[i],{mode:'iso'},{arrows});return cv.toDataURL();}const n=LEVELS[l].n,cv=document.createElement('canvas');cv.width=560;cv.height=arrows?330:300;drawPiece(cv,hm2vox(LEVELS[l].list[i],n),n,{mode:'iso'},{arrows});return cv.toDataURL();}
-function viewsSVG(l,i,mode,hid){if(l==='x'&&mode!=='blank')return viewsLayoutSVG(expertViews(EXPERT[i]));const n=LEVELS[l].n,vox=hm2vox(LEVELS[l].list[i],n),sv=document.createElementNS(NS,'svg');
+function viewsSVG(l,i,mode,hid){if(l==='x'&&mode!=='blank')return viewsLayoutSVG(expertViews(EXPERT[i],{left:true}));const n=LEVELS[l].n,vox=hm2vox(LEVELS[l].list[i],n),sv=document.createElementNS(NS,'svg');
   if(mode==='blank')drawViews(sv,n,{mode:'edit'});else drawViews(sv,n,{sol:viewEdges(vox,n),solH:hid?hiddenEdges(vox,n):null,mode:'static'});return sv.outerHTML;}
 function lamPrint(t,l,a,b,sol){const hid=$('#lamHid').checked;let cards='';
   for(let i=a;i<b;i++){let c=`<div class="pc${t==='p'?' pcp':''}"><b>Pieza ${i+1}</b>`;
@@ -4522,7 +4580,7 @@ function b64u(s){return btoa(unescape(encodeURIComponent(s))).replace(/\+/g,'-')
 function unb64u(s){s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';return decodeURIComponent(escape(atob(s)));}
 function claseGet(){const c=store('ap.clase');return c&&c.u?c:null;}
 function claseJoin(code){try{const o=JSON.parse(unb64u(code));if(!/^https:\/\/script\.google(usercontent)?\.com\//.test(o.u))throw 0;
-    store('ap.clase',{u:o.u,p:String(o.p||'tu profesor').slice(0,50),f:new Date().toLocaleDateString('es-ES')});
+    store('ap.clase',{u:o.u,p:String(o.p||'tu profesor').slice(0,50),f:new Date().toLocaleDateString('es-ES')});if(o.s)try{localStorage.setItem('ap.compartido','1');}catch(e){}
     setTimeout(()=>{claseShow();toast('Conectado a la clase de '+(o.p||'tu profesor')+'. Tus entregas le llegarán directamente.');},300);}
   catch(e){setTimeout(()=>toast('El enlace de clase no es válido. Pide a tu profesor que te lo vuelva a enviar.'),300);}}
 function toast(t){let d=document.getElementById('toast');if(!d){d=document.createElement('div');d.id='toast';d.setAttribute('role','status');
@@ -4536,15 +4594,15 @@ function qrSVG(text,px){const q=qrcode(0,'M');q.addData(text);q.make();const n=q
   for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.isDark(r,c))d+=`M${(c+m)*s} ${(r+m)*s}h${s}v${s}h-${s}z`;
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${px}" height="${px}" viewBox="0 0 ${px} ${px}"><rect width="100%" height="100%" fill="#fff"/><path d="${d}" fill="#000" shape-rendering="crispEdges"/></svg>`;}
 function baseURL(){return location.href.split('#')[0];}
-(function(){const c=store('ap.miclase')||{};$('#clUrl').value=c.u||'';$('#clProf').value=c.p||'';if(c.u)make(true);
+(function(){const c=store('ap.miclase')||{};$('#clUrl').value=c.u||'';$('#clProf').value=c.p||'';$('#clShared').checked=!!c.s;if(c.u)make(true);
   function make(silent){const u=$('#clUrl').value.trim(),pn=$('#clProf').value.trim();
     if(!/^https:\/\/script\.google\.com\/macros\/s\/[^/]+\/exec$/.test(u)){if(!silent)msg($('#clMsg'),'ko','La URL debe ser la de tu Apps Script y terminar en /exec.');return;}
     if(!pn){if(!silent)msg($('#clMsg'),'ko','Escribe tu nombre para el alumnado.');return;}
-    store('ap.miclase',{u,p:pn});const link=baseURL()+'#clase-'+b64u(JSON.stringify({u,p:pn}));
+    const sh=$('#clShared').checked?1:0;store('ap.miclase',{u,p:pn,s:sh});const link=baseURL()+'#clase-'+b64u(JSON.stringify(sh?{u,p:pn,s:1}:{u,p:pn}));
     $('#clLink').value=link;$('#clQr').innerHTML=qrSVG(link,220);$('#clName').textContent='Clase de '+pn;
     $('#clClass').href='https://classroom.google.com/share?url='+encodeURIComponent(link)+'&title='+encodeURIComponent('CreaPlástica · Clase de '+pn);
     $('#clOut').hidden=false;if(!silent)msg($('#clMsg'),'ok','Enlace creado. Compártelo con tus alumnos.');}
-  $('#clMake').onclick=()=>make(false);
+  $('#clMake').onclick=()=>make(false);$('#clShared').onchange=()=>{if($('#clUrl').value.trim())make(true);};
   $('#clCopy').onclick=()=>copyText($('#clLink').value,$('#clMsg'));
   $('#clBig').onclick=()=>{const w=document.createElement('div');w.className='pinmodal';w.innerHTML=`<div class="mdbox" style="max-width:640px;text-align:center"><h3>Clase de ${esc($('#clProf').value)}</h3><p class="note">Escanea con la cámara del móvil o la tableta</p>${qrSVG($('#clLink').value,480)}<div class="controls" style="justify-content:center"><button class="btn primary">Cerrar</button></div></div>`;
     w.querySelector('button').onclick=()=>w.remove();w.onclick=e=>{if(e.target===w)w.remove();};document.body.appendChild(w);};})();
@@ -4597,14 +4655,14 @@ function guideHTML(which){
   <h2>Activa tus entregas en 6 pasos</h2><p class="glead">Se hace <b>una sola vez</b> y lleva unos 10 minutos. Necesitas una cuenta de Google.</p>
   <div class="gflow">${gFlow()}<p><b>El alumno nunca ve tu Drive ni tu hoja.</b> La dirección que termina en <b>/exec</b> funciona como un buzón. Los alumnos pueden echar sus entregas, pero no abrirlo. Esa dirección no sale de CreaPlástica. <b>te la da Google</b> en el paso 6.</p></div>
   <div class="ggrid">
-  ${gStep(1,'Crea una hoja de cálculo','En tu Google Drive <b>+ Nuevo → Hojas de cálculo de Google</b>. Llámala, por ejemplo, «Entregas CreaPlástica».',GS.hoja)}
+  ${gStep(1,'Crea una hoja de cálculo','En el Google Drive de la <b>cuenta de tu centro</b> pulsa <b>+ Nuevo → Hojas de cálculo de Google</b>. Llámala, por ejemplo, «Entregas CreaPlástica».',GS.hoja)}
   ${gStep(2,'Abre Apps Script','Dentro de la hoja, en el menú <b>Extensiones → Apps Script</b>. Se abre el editor de código.',GS.script)}
   ${gStep(3,'Pega el código y pon tus códigos','En CreaPlástica <b>Tu aula → Activar las entregas → Copiar código</b>. Bórralo todo en el editor, pégalo, cambia los códigos de clase de ejemplo y <b>Guarda</b>.',GS.codigo)}
   ${gStep(4,'Implementa como aplicación web','<b>Implementar → Nueva implementación</b> → tipo <b>Aplicación web</b> · ejecutar como <b>Yo</b> · acceso <b>Cualquier usuario</b> → <b>Implementar</b>.',GS.impl)}
   ${gStep(5,'Autoriza los permisos','Google avisa porque el script es tuyo y no está «verificado». Pulsa <b>Configuración avanzada → Ir a… (no seguro) → Permitir</b>. Solo escribe en tu hoja y tu carpeta.',GS.auth)}
   ${gStep(6,'Copia la URL /exec y crea tu enlace','Copia la <b>URL de la aplicación web</b> (termina en /exec). En CreaPlástica <b>Tu aula → Tu clase</b>, pégala, escribe tu nombre y pulsa <b>Crear enlace de clase</b>. Compártelo por Classroom o con el QR.',GS.exec)}
   </div>
-  <div class="gtips"><b>Si algo falla.</b> Si tu cuenta del centro no deja elegir «Cualquier usuario», usa una cuenta de Gmail personal. Si cambias el código (por ejemplo, los códigos de clase), vuelve a <b>Implementar → Gestionar implementaciones → Editar → Nueva versión</b>. La URL /exec no cambia.</div>
+  <div class="gtips"><b>Si algo falla.</b> Usa siempre la cuenta de Google de tu centro, porque la hoja guardará datos del alumnado. Si tu cuenta no deja elegir «Cualquier usuario», pide al coordinador o coordinadora de tecnología de tu centro que lo active para ti. Si cambias el código (por ejemplo, los códigos de clase), vuelve a <b>Implementar → Gestionar implementaciones → Editar → Nueva versión</b>. La URL /exec no cambia.</div>
   <div class="gfoot">© Rubén López Fernández · CreaPlástica · CC BY-NC-SA 4.0</div></div>`;
   const alu=`<div class="gpage"><div class="ghead"><div class="sbrand">${creaLogo()}<span>Crea<em>Plástica</em></span></div><span>Guía para el alumnado</span></div>
   <h2>Cómo entregar tus ejercicios</h2><p class="glead">Tu profesor te dará un <b>enlace de clase</b> (por Classroom o con un código QR) y un <b>código de clase</b>. Apúntalo aquí: <span class="gline"></span></p>
@@ -5795,8 +5853,9 @@ $$('[data-share]').forEach(b=>b.addEventListener('click',()=>shareSite(b)));
 $$('[data-sugg]').forEach(b=>b.addEventListener('click',()=>$('#fbFoot').click()));
 
 /* ===== Versión, novedades, índice, buscador y avisos de error ===== */
-const CP_VER='1.9',CP_FECHA='5 de diciembre de 2026';
+const CP_VER='2.0',CP_FECHA='5 de diciembre de 2026';
 const NOVEDADES=[
+ ['2.0','5 de diciembre de 2026',['Aviso legal y privacidad completos, con una ficha para el centro y su delegado de protección de datos que se puede copiar o imprimir.','Modo ordenador compartido para las aulas de informática. Al entregar, los datos aparecen en blanco, cada alumno puede cerrar su sesión y el navegador empieza limpio tras diez minutos sin uso. El docente puede activarlo al crear su enlace de clase.','Las sugerencias y la solicitud de acceso se pueden enviar con Outlook (cuenta educa.aragon.es), con Gmail, con el programa de correo o copiando el mensaje.','Las vistas usan siempre el perfil izquierdo, dibujado a la derecha del alzado, igual que el laboratorio del triedro. Se han actualizado el simulador, el nivel experto, las láminas y las fichas de Perspectivas y CAD.','La guía de configuración pide usar siempre la cuenta del centro.']],
  ['1.9','5 de diciembre de 2026',['Más protección en la zona del profesorado. En un navegador conectado a una clase con el enlace del profesor se oculta el botón Profesorado y se muestra un aviso de zona reservada. Hay un acceso para docentes que usan un ordenador compartido. Tras cinco PIN fallidos hay que esperar quince minutos.']],
  ['1.8','5 de diciembre de 2026',['Laboratorio del triedro en Sistema diédrico. Un cuerpo en 3D semitransparente con sus proyecciones en el PV, el PH y el PP, el abatimiento de los planos paso a paso, nombres de puntos y aristas, tipos de recta, cortes con planos horizontales, frontales, de perfil, proyectantes y oblicuos con sus trazas, intersecciones y la sección en verdadera magnitud. Incluye un reto para reconocer tipos de recta.']],
  ['1.7','5 de diciembre de 2026',['Nueva imagen de CreaPlástica, con logotipo, colores y tipografía propios.','La portada tiene dos puertas, una para el alumnado y otra para el profesorado, y recuerda dónde lo dejaste.','Cada sección se ordena en tres partes, Aprende, Practica y Comprueba, con un índice de apartados siempre a mano y un botón para pasar al siguiente. El currículo y los referentes quedan en «Más recursos».']],
@@ -6305,6 +6364,61 @@ cv.addEventListener('wheel',e=>{e.preventDefault();S.zoom=cl(S.zoom*Math.exp(-e.
 cv.addEventListener('dblclick',()=>{S.zoom=1;S.yaw=38;S.pitch=24;kick();});
 syncChips();refresh();
 })();
+
+/* ===== Ordenadores compartidos, correo sin programa de correo y ficha DPD (dic. 2026) ===== */
+const CP_PERSONAL=['ap.done','ap.moddone','ap.quiz','ap.badges','ap.entregas','ap.sbdone','ap.andone','ap.sb','ap.an','ap.expdone','ap.inv','ap.auto','ap.hazlo','cp.ultimo'];
+function cpShared(){try{return localStorage.getItem('ap.compartido')==='1';}catch(e){return false;}}
+function cpWipe(){try{CP_PERSONAL.forEach(k=>localStorage.removeItem(k));localStorage.removeItem('ap.perfil');}catch(e){}
+  try{if(window.indexedDB)indexedDB.deleteDatabase('/idbfs');}catch(e){} /* progreso del videojuego (Unity) */}
+const cpHasData=()=>{try{return CP_PERSONAL.some(k=>localStorage.getItem(k))||!!((store('ap.perfil')||{}).n);}catch(e){return false;}};
+(function(){
+  /* sesión nueva en un ordenador compartido tras 10 minutos sin uso: empieza limpio */
+  try{if(cpShared()&&!sessionStorage.getItem('cp.ses')){const last=+localStorage.getItem('ap.lastseen')||0;
+      if(Date.now()-last>10*60000&&cpHasData()){cpWipe();sessionStorage.setItem('cp.ses','1');sessionStorage.setItem('cp.aviso','Ordenador compartido. Empiezas con la web limpia.');location.reload();return;}}
+    sessionStorage.setItem('cp.ses','1');
+    const av=sessionStorage.getItem('cp.aviso');if(av){sessionStorage.removeItem('cp.aviso');setTimeout(()=>{if(typeof toast==='function')toast(av);},700);}}catch(e){}
+  let t=0;const seen=()=>{const n=Date.now();if(n-t<30000)return;t=n;try{if(cpShared())localStorage.setItem('ap.lastseen',String(n));}catch(e){}};
+  ['pointerdown','keydown','scroll'].forEach(ev=>window.addEventListener(ev,seen,{passive:true}));seen();
+  const on=$('#cpShOn'),end=$('#cpShEnd');if(!on)return;
+  const sync=()=>{on.checked=cpShared();};sync();window.addEventListener('hashchange',()=>{if(location.hash==='#progreso')sync();});
+  on.onchange=()=>{try{if(on.checked)localStorage.setItem('ap.compartido','1');else localStorage.removeItem('ap.compartido');}catch(e){}
+    msg($('#cpShMsg'),'ok',on.checked?'Modo ordenador compartido activado. Al entregar, el nombre aparecerá en blanco.':'Modo ordenador compartido desactivado.');};
+  end.onclick=()=>{if(!end.dataset.c){end.dataset.c=1;end.textContent='Pulsa otra vez para borrar tus datos de este ordenador';return;}
+    cpWipe();try{sessionStorage.setItem('cp.aviso','Sesión cerrada. Tu progreso y tu nombre se han borrado de este ordenador. Lo que ya entregaste lo tiene tu docente.');}catch(e){}
+    location.hash='#inicio';location.reload();};
+  /* recordatorio tras entregar en un ordenador compartido */
+  document.addEventListener('click',e=>{if(e.target&&e.target.id==='mdOk'&&cpShared())setTimeout(()=>{if(typeof toast==='function')toast('Cuando termines, cierra tu sesión en «Mi progreso».');},2500);});
+})();
+
+/* --- enviar un correo sin depender del programa de correo --- */
+function mailWays(box,to,subject,body,pref){const e=encodeURIComponent,s=e(subject),b=e(body);
+  const ways=[['Outlook (cuenta educa.aragon.es)',`https://outlook.office.com/mail/deeplink/compose?to=${e(to)}&subject=${s}&body=${b}`],
+    ['Gmail',`https://mail.google.com/mail/?view=cm&fs=1&to=${e(to)}&su=${s}&body=${b}`],
+    ['Mi programa de correo',`mailto:${to}?subject=${s}&body=${b}`]];
+  if(pref==='gmail')ways.unshift(ways.splice(1,1)[0]);
+  box.innerHTML=`<p class="note" style="margin:10px 0 6px">Elige cómo enviarlo. Si ninguno funciona, copia el mensaje y envíalo a <b>${to}</b>.</p><div class="controls" style="margin-top:0">`+
+    ways.map((w,i)=>`<a class="btn${i===0?' primary':''}" href="${w[1]}" ${w[1].startsWith('http')?'target="_blank" rel="noopener"':''}>${w[0]}</a>`).join('')+
+    `<button class="btn" type="button" data-copy>Copiar el mensaje</button></div>`;
+  box.querySelector('[data-copy]').onclick=ev=>{const t='Para '+to+'\nAsunto '+subject+'\n\n'+body;
+    (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>ev.target.textContent='¡Copiado!',()=>{const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');ev.target.textContent='¡Copiado!';}catch(x){}ta.remove();});};}
+/* solicitud de acceso del profesorado */
+$('#rqSend').onclick=e=>{e.preventDefault();const n=$('#rqNom').value.trim(),c=$('#rqCen').value.trim(),s=$('#rqEsp').value.trim();
+  if(!n||!c||!s){msg($('#rqMsg'),'ko','Rellena los tres campos.');$('#rqWays').innerHTML='';return;}
+  const body=`Hola, Rubén:\n\nSoy docente y me gustaría acceder a la zona del profesorado de CreaPlástica.\n\nNombre ${n}\nCentro y localidad ${c}\nEspecialidad ${s}\n\nTe escribo desde la cuenta de correo de mi centro o de mi administración educativa.\n\nGracias.`;
+  $('#rqMsg').className='msg';$('#rqMsg').textContent='';mailWays($('#rqWays'),CONTACTO,'Acceso profesorado CreaPlástica · '+n,body);
+  const p=document.createElement('p');p.className='note';p.style.margin='6px 0 0';p.innerHTML='Envíalo <b>desde la cuenta de tu centro</b>. Si escribes desde un correo personal habrá que comprobar que eres docente de otra forma.';$('#rqWays').appendChild(p);};
+/* sugerencias */
+(function(){let T='Error';$$('#fbType [data-fb]').forEach(b=>b.addEventListener('click',()=>T=b.dataset.fb));
+  $('#fbSend').onclick=e=>{e.preventDefault();const m=$('#fbMsg').value.trim();if(!m){msg($('#fbMsgOut'),'ko','Escribe tu mensaje.');$('#fbWays').innerHTML='';return;}
+    const body=`Tipo ${T}\nApartado ${$('#fbSec').value}\nDirección ${location.href}\nDispositivo ${navigator.userAgent}\n\n${m}\n\n${$('#fbWho').value?'De '+$('#fbWho').value:''}`;
+    $('#fbMsgOut').className='msg';$('#fbMsgOut').textContent='';mailWays($('#fbWays'),CONTACTO,'Sugerencia CreaPlástica · '+T+' · '+$('#fbSec').value,body);};
+  const o=$('#fbOpen'),f=$('#fbFoot');[o,f].forEach(x=>x&&x.addEventListener('click',()=>{$('#fbWays').innerHTML='';}));})();
+
+/* --- ficha para el DPD --- */
+(function(){const tab=$('#dpdTab');if(!tab)return;const txt=()=>'CreaPlástica · Ficha de protección de datos para el centro\n\n'+[...tab.querySelectorAll('tr')].map(r=>r.querySelector('th').textContent+'. '+r.querySelector('td').textContent).join('\n')+'\n\nMás información en '+location.href.split('#')[0]+'#legal';
+  $('#dpdCopy').onclick=()=>{(navigator.clipboard?navigator.clipboard.writeText(txt()):Promise.reject()).then(()=>msg($('#dpdMsg'),'ok','Ficha copiada. Pégala en un correo o documento para el DPD.'),()=>msg($('#dpdMsg'),'info','No se ha podido copiar. Selecciona la tabla y cópiala a mano.'));};
+  $('#dpdPrint').onclick=()=>{const w=window.open('','_blank');if(!w){msg($('#dpdMsg'),'info','Tu navegador ha bloqueado la ventana. Usa «Copiar la ficha».');return;}
+    w.document.write(`<!doctype html><html lang="es"><head><meta charset="utf-8"><title>CreaPlástica · Ficha para el DPD</title><style>body{font:14px/1.5 system-ui,sans-serif;margin:32px;color:#1F2433}h1{font-size:20px}th{text-align:left;vertical-align:top;width:180px;padding:8px 12px 8px 0;color:#5C6175}td{padding:8px 0;vertical-align:top}tr{border-bottom:1px solid #ddd}table{border-collapse:collapse;width:100%}</style></head><body><h1>CreaPlástica · Ficha de protección de datos para el centro</h1>${tab.outerHTML}<p>Más información en ${location.href.split('#')[0]}#legal</p></body></html>`);w.document.close();setTimeout(()=>w.print(),300);};})();
 
 /* ===== Secciones por capas: Aprende · Practica · Comprueba (dic. 2026) ===== */
 const SX_TABS=[['Aprende','teoría e interactivos'],['Practica','Hazlo tú, proyectos y láminas'],['Comprueba','lectura fácil y test']];
