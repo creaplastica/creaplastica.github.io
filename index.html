@@ -572,6 +572,8 @@ body.en-juego #betaBar{display:none!important}
 .tl-info{margin-top:10px;font-size:14px;line-height:1.5}
 .tl-q .chip.ok{background:var(--green);border-color:var(--green);color:#fff}.tl-q .chip.bad{background:var(--red);border-color:var(--red);color:#fff}
 @media(max-width:960px){.tlab{grid-template-columns:1fr}.tlab-stage{order:-1;top:138px;height:48vh;z-index:4}.tlab-hint{display:none}}
+
+body.alumno #profeTop,body.alumno #profeBtn{display:none!important}
 </style>
 </head>
 <body><a class="skip" href="#main" onclick="document.getElementById('main').focus();return false;">Saltar al contenido</a>
@@ -2343,13 +2345,17 @@ body.en-juego #betaBar{display:none!important}
 <div id="doneModal" class="pinmodal" role="dialog" aria-modal="true" aria-labelledby="dnTitle" hidden><div class="mdbox"><h3 id="dnTitle">Entregado</h3><p class="note" id="dnTxt"></p>
 <div class="controls" style="flex-wrap:wrap"><a class="btn primary" id="dnClass" target="_blank" rel="noopener">Entregar también en Classroom</a><button class="btn" id="dnDown">Descargar comprobante</button><button class="btn" id="dnClose">Cerrar</button></div>
 <p class="note" style="font-size:12px;margin-top:10px">El comprobante es una imagen con tu entrega y un código QR para que tu profesor la revise. Puedes guardarla en tu Drive o adjuntarla en Classroom.</p></div></div>
-<div id="pinModal" class="pinmodal" role="dialog" aria-modal="true" aria-labelledby="pinTitle" hidden><div class="mdbox"><h3 id="pinTitle">Modo profesorado</h3><p class="note">Introduce el PIN del profesorado para ver las soluciones, la personalización de las láminas y la información para docentes.</p><input type="password" id="pinIn" inputmode="numeric" maxlength="12" autocomplete="off" aria-label="PIN" style="width:100%;font-size:24px;letter-spacing:.4em;text-align:center;margin:6px 0 4px"><div class="msg" id="pinMsg" role="status"></div><div class="controls"><button class="btn primary" id="pinOk">Entrar</button><button class="btn" id="pinCancel">Cancelar</button></div>
+<div id="pinModal" class="pinmodal" role="dialog" aria-modal="true" aria-labelledby="pinTitle" hidden><div class="mdbox">
+<div id="pinAlu" hidden><h3>Zona reservada al profesorado</h3><p class="note" style="font-size:15px">Esta parte de CreaPlástica es solo para docentes. Este navegador está conectado a la clase de <b id="pinAluP"></b>, así que lo tratamos como un dispositivo del alumnado.</p><p class="note" style="font-size:15px">Todo lo que necesitas para aprender está en los cinco bloques, en Mi progreso y en el videojuego.</p>
+<div class="controls"><button class="btn primary" id="pinAluOk">Volver a aprender</button></div>
+<details id="pinAluDoc" style="margin-top:14px;border-top:1px solid #eee;padding-top:10px"><summary class="note" style="cursor:pointer">Soy docente y estoy usando este ordenador</summary><p class="note" style="font-size:13px">Escribe el PIN del profesorado. Al entrar, este navegador deja de estar conectado a la clase.</p><input type="password" id="pinAluIn" inputmode="numeric" maxlength="12" autocomplete="off" aria-label="PIN del profesorado" style="width:100%;margin:4px 0"><div class="controls" style="margin-top:6px"><button class="btn" id="pinAluGo">Entrar como docente</button></div><div class="msg" id="pinAluMsg" role="status"></div></details></div>
+<div id="pinNorm"><h3 id="pinTitle">Modo profesorado</h3><p class="note" style="margin:0 0 8px"><b>Zona reservada al profesorado.</b> Si eres alumno o alumna no necesitas entrar aquí, todo lo tuyo está en los bloques.</p><p class="note">Introduce el PIN del profesorado para ver las soluciones, la personalización de las láminas y la información para docentes.</p><input type="password" id="pinIn" inputmode="numeric" maxlength="12" autocomplete="off" aria-label="PIN" style="width:100%;font-size:24px;letter-spacing:.4em;text-align:center;margin:6px 0 4px"><div class="msg" id="pinMsg" role="status"></div><div class="controls"><button class="btn primary" id="pinOk">Entrar</button><button class="btn" id="pinCancel">Cancelar</button></div>
 <details id="pinReq" style="margin-top:16px;border-top:1px solid #eee;padding-top:12px"><summary class="note" style="cursor:pointer">¿Eres docente y no tienes PIN? Solicita acceso</summary>
-<p class="note" style="font-size:13px">El acceso es gratuito y solo para profesorado. Rellena tus datos y envía el correo <b>desde la cuenta de correo de tu centro o de tu administración educativa</b> (por ejemplo, @educa.aragon.org). Así el autor puede comprobar que eres docente.</p>
+<p class="note" style="font-size:13px">El acceso es gratuito y solo para profesorado. Rellena tus datos y envía el correo <b>desde la cuenta de correo de tu centro o de tu administración educativa</b> (en Aragón, tu cuenta @educa.aragon.es). Así el autor puede comprobar que eres docente.</p>
 <input type="text" id="rqNom" placeholder="Nombre y apellidos" maxlength="70" style="width:100%;margin:4px 0">
 <input type="text" id="rqCen" placeholder="Centro educativo y localidad" maxlength="90" style="width:100%;margin:4px 0">
 <input type="text" id="rqEsp" placeholder="Especialidad o materia que impartes" maxlength="70" style="width:100%;margin:4px 0">
-<div class="controls" style="margin-top:8px"><a class="btn primary" id="rqSend" href="#">Preparar el correo</a></div><div class="msg" id="rqMsg" role="status"></div></details></div></div>
+<div class="controls" style="margin-top:8px"><a class="btn primary" id="rqSend" href="#">Preparar el correo</a></div><div class="msg" id="rqMsg" role="status"></div></details></div></div></div>
 <div id="fbModal" class="pinmodal" role="dialog" aria-modal="true" aria-labelledby="fbTitle" hidden><div class="mdbox"><h3 id="fbTitle">Enviar sugerencias</h3><p class="note">Gracias por probar CreaPlástica. Cuéntanos qué falla, qué mejorarías o qué echas en falta. Y si te gusta, compártela con tu departamento.</p>
 <label class="note">Tipo</label><div class="controls" id="fbType" style="margin:4px 0 10px"><button class="chip on" data-fb="Error">Algo no funciona</button><button class="chip" data-fb="Mejora">Mejora</button><button class="chip" data-fb="Contenido">Contenido nuevo</button></div>
 <label class="note">Apartado</label><input type="text" id="fbSec" maxlength="80" style="width:100%;margin:4px 0 10px">
@@ -4471,13 +4477,30 @@ function isProfe(){try{const v=localStorage.getItem('ap.profe');return v===pinH(
 let PIN_NEXT='';
 function setProfe(on,hh){try{if(on){if(hh)localStorage.setItem('ap.profe',hh);}else localStorage.removeItem('ap.profe');}catch(e){}
   document.body.classList.toggle('profe',on);$('#profeBtn').textContent=on?'🔓 Salir del modo profesorado':'🔒 Profesorado';
-  $('#profeTop .lt-txt').textContent=on?'Modo profesor':'Profesorado';$('#profeTop').title=on?'Salir del modo profesorado':'Entrar en el modo profesorado';$('#profeTop').setAttribute('aria-pressed',on);}
-function openPin(next){PIN_NEXT=next||'';$('#pinIn').value='';$('#pinMsg').className='msg';$('#pinMsg').textContent='';$('#pinModal').hidden=false;setTimeout(()=>$('#pinIn').focus(),30);}
-function tryPin(){const hh=pinHash($('#pinIn').value.trim());let pp=null;try{pp=localStorage.getItem('ap.pinp');}catch(e){}
-  if(hh===PIN_H||(pp&&hh===pp)){$('#pinModal').hidden=true;setProfe(true,hh);if(PIN_NEXT)location.hash=PIN_NEXT;}
-  else{msg($('#pinMsg'),'ko','PIN incorrecto.');$('#pinIn').select();}}
+  $('#profeTop .lt-txt').textContent=on?'Modo profesor':'Profesorado';$('#profeTop').title=on?'Salir del modo profesorado':'Entrar en el modo profesorado';$('#profeTop').setAttribute('aria-pressed',on);if(typeof alumnoMark==='function')alumnoMark();}
+/* dispositivo del alumnado: el navegador se conectó a una clase con el enlace del profesor */
+function pinAlumno(){try{return !!claseGet()&&!isProfe();}catch(e){return false;}}
+function alumnoMark(){document.body.classList.toggle('alumno',pinAlumno());}
+/* límite de intentos, 5 fallos y 15 minutos de espera */
+function pinLock(){let o=null;try{o=JSON.parse(localStorage.getItem('ap.pinf')||'null');}catch(e){}return o||{n:0,t:0};}
+function pinCheck(v,out){const L=pinLock(),now=Date.now();
+  if(L.t>now){msg(out,'ko','Demasiados intentos fallidos. Espera '+Math.ceil((L.t-now)/60000)+' min y vuelve a probar.');return null;}
+  const hh=pinHash(String(v).trim());let pp=null;try{pp=localStorage.getItem('ap.pinp');}catch(e){}
+  if(hh===PIN_H||(pp&&hh===pp)){try{localStorage.removeItem('ap.pinf');}catch(e){}return hh;}
+  L.n=(L.n||0)+1;if(L.n>=5){L.n=0;L.t=now+15*60000;}try{localStorage.setItem('ap.pinf',JSON.stringify(L));}catch(e){}
+  msg(out,'ko',L.t>now?'PIN incorrecto. Has agotado los intentos, espera 15 minutos.':'PIN incorrecto. '+(5-L.n===1?'Te queda 1 intento.':'Te quedan '+(5-L.n)+' intentos.'));return null;}
+function openPin(next){PIN_NEXT=next||'';const alu=pinAlumno();$('#pinNorm').hidden=alu;$('#pinAlu').hidden=!alu;
+  ['#pinIn','#pinAluIn'].forEach(id=>$(id).value='');['#pinMsg','#pinAluMsg'].forEach(id=>{$(id).className='msg';$(id).textContent='';});
+  if(alu){const c=claseGet();$('#pinAluP').textContent=c.p||'tu profesor';$('#pinAluDoc').open=false;}
+  $('#pinModal').hidden=false;setTimeout(()=>(alu?$('#pinAluOk'):$('#pinIn')).focus(),30);}
+function tryPin(){const hh=pinCheck($('#pinIn').value,$('#pinMsg'));
+  if(hh){$('#pinModal').hidden=true;setProfe(true,hh);if(PIN_NEXT)location.hash=PIN_NEXT;}else $('#pinIn').select();}
+$('#pinAluOk').onclick=()=>{$('#pinModal').hidden=true;location.hash='#inicio';setTimeout(()=>{const b=document.getElementById('home-bloques');if(b)b.scrollIntoView({behavior:'smooth'});},120);};
+$('#pinAluGo').onclick=()=>{const hh=pinCheck($('#pinAluIn').value,$('#pinAluMsg'));if(!hh)return;
+  try{localStorage.removeItem('ap.clase');}catch(e){}$('#pinModal').hidden=true;setProfe(true,hh);if(typeof claseShow==='function')claseShow();if(PIN_NEXT)location.hash=PIN_NEXT;};
+$('#pinAluIn').addEventListener('keydown',e=>{if(e.key==='Enter'){e.stopPropagation();$('#pinAluGo').click();}});
 $('#pinOk').onclick=tryPin;$('#pinCancel').onclick=()=>$('#pinModal').hidden=true;
-$('#pinModal').addEventListener('keydown',e=>{if(e.key==='Enter')tryPin();if(e.key==='Escape')$('#pinModal').hidden=true;});
+$('#pinModal').addEventListener('keydown',e=>{if(e.key==='Enter'&&!$('#pinNorm').hidden)tryPin();if(e.key==='Escape')$('#pinModal').hidden=true;});
 $('#profeBtn').onclick=$('#profeTop').onclick=()=>{if(isProfe()){setProfe(false);if(/^#(profesorado|aula)/.test(location.hash||''))location.hash='#inicio';}else openPin('');};
 setProfe(isProfe());
 
@@ -4505,7 +4528,7 @@ function claseJoin(code){try{const o=JSON.parse(unb64u(code));if(!/^https:\/\/sc
 function toast(t){let d=document.getElementById('toast');if(!d){d=document.createElement('div');d.id='toast';d.setAttribute('role','status');
     d.style.cssText='position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#000;color:#fff;padding:14px 22px;border-radius:50px;z-index:300;font:500 14px Inter,sans-serif;max-width:90vw;text-align:center;box-shadow:0 10px 40px rgba(0,0,0,.3)';document.body.appendChild(d);}
   d.textContent=t;d.hidden=false;clearTimeout(d._t);d._t=setTimeout(()=>d.hidden=true,6000);}
-function claseShow(){const c=claseGet(),el=$('#prClase');if(!el)return;if(!c){el.hidden=true;return;}el.hidden=false;
+function claseShow(){const c=claseGet(),el=$('#prClase');alumnoMark();if(!el)return;if(!c){el.hidden=true;return;}el.hidden=false;
   el.innerHTML=`Conectado a la clase de <b>${esc(c.p)}</b> desde el ${esc(c.f||'')}. Tus entregas le llegan directamente. <button class="btn" id="prSalirClase" style="margin-left:8px;padding:4px 12px">Desconectar</button>`;
   $('#prSalirClase').onclick=()=>{try{localStorage.removeItem('ap.clase');}catch(e){}claseShow();};}
 claseShow();
@@ -5772,8 +5795,9 @@ $$('[data-share]').forEach(b=>b.addEventListener('click',()=>shareSite(b)));
 $$('[data-sugg]').forEach(b=>b.addEventListener('click',()=>$('#fbFoot').click()));
 
 /* ===== Versión, novedades, índice, buscador y avisos de error ===== */
-const CP_VER='1.8',CP_FECHA='5 de diciembre de 2026';
+const CP_VER='1.9',CP_FECHA='5 de diciembre de 2026';
 const NOVEDADES=[
+ ['1.9','5 de diciembre de 2026',['Más protección en la zona del profesorado. En un navegador conectado a una clase con el enlace del profesor se oculta el botón Profesorado y se muestra un aviso de zona reservada. Hay un acceso para docentes que usan un ordenador compartido. Tras cinco PIN fallidos hay que esperar quince minutos.']],
  ['1.8','5 de diciembre de 2026',['Laboratorio del triedro en Sistema diédrico. Un cuerpo en 3D semitransparente con sus proyecciones en el PV, el PH y el PP, el abatimiento de los planos paso a paso, nombres de puntos y aristas, tipos de recta, cortes con planos horizontales, frontales, de perfil, proyectantes y oblicuos con sus trazas, intersecciones y la sección en verdadera magnitud. Incluye un reto para reconocer tipos de recta.']],
  ['1.7','5 de diciembre de 2026',['Nueva imagen de CreaPlástica, con logotipo, colores y tipografía propios.','La portada tiene dos puertas, una para el alumnado y otra para el profesorado, y recuerda dónde lo dejaste.','Cada sección se ordena en tres partes, Aprende, Practica y Comprueba, con un índice de apartados siempre a mano y un botón para pasar al siguiente. El currículo y los referentes quedan en «Más recursos».']],
  ['1.6','4 de diciembre de 2026',['Mundo 2 del videojuego, «El estudio de diseño», con tres fases nuevas. Señales y símbolos (reconocer y diseñar señales de seguridad), El cartel (maquetar con jerarquía y elegir el cartel que mejor se lee) y Encuadres (manejar una cámara para conseguir cada tipo de plano).','El mundo 2 estrena un diseño más vistoso como premio al progreso, con formas animadas, confeti al acertar y flash de cámara.']],
