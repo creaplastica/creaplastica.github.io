@@ -578,6 +578,21 @@ body.alumno #profeTop,body.alumno #profeBtn{display:none!important}
 .tscroll{overflow-x:auto}#dpdTab th{width:170px;text-align:left;vertical-align:top;padding:10px 12px 10px 0}#dpdTab td{padding:10px 0;vertical-align:top}#dpdTab tr{border-bottom:1px solid var(--line)}
 
 .cpshare{background:#fff;border-radius:18px;padding:16px 18px;margin-top:18px;box-shadow:0 1px 0 #e3e7ee}
+
+/* gancho inicial de sección */
+.gancho{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:center;background:#fff;border-radius:24px;padding:24px 26px;margin:22px 0 6px;box-shadow:0 1px 0 #e3e7ee;border-left:6px solid var(--yellow)}
+.g-kick{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#8a6d1c;background:#FBF3DC;border-radius:50px;padding:5px 12px}
+.gancho h3{font-family:var(--serif);font-weight:600;font-size:28px;margin:12px 0 8px}
+.gancho p{font-size:16px;line-height:1.5;margin:0 0 10px}
+.g-after{background:#EEF4F1;border-radius:14px;padding:12px 14px;color:var(--ink)}
+.g-stage{display:flex;flex-direction:column;align-items:center;gap:10px}
+.g-stage canvas{width:100%;max-width:420px;aspect-ratio:4/3;touch-action:none;cursor:grab;display:block}
+.g-shadows{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.g-shadows button{border:1px solid #e3e7ee;background:#F5F6F8;border-radius:16px;padding:10px 10px 8px;display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;font:600 13px Inter,sans-serif;color:var(--body);min-width:96px}
+.g-shadows svg{width:64px;height:64px}.g-shadows svg *{fill:#3D4256;opacity:.85}
+.g-shadows button.on{border-color:var(--navy);background:#E6ECF4}
+.g-hint{font-size:13px;color:var(--muted);margin:0}
+@media(max-width:860px){.gancho{grid-template-columns:1fr;padding:20px}.gancho h3{font-size:24px}.g-shadows button{min-width:80px}.g-shadows svg{width:48px;height:48px}}
 </style>
 </head>
 <body><a class="skip" href="#main" onclick="document.getElementById('main').focus();return false;">Saltar al contenido</a>
@@ -1649,6 +1664,25 @@ body.alumno #profeTop,body.alumno #profeBtn{display:none!important}
   <p class="eyebrow">Dibujo técnico</p>
   <h2 class="title">Vistas de piezas</h2>
   <p class="lead">La pieza aparece en perspectiva y se puede girar. Dibuja sus tres vistas principales y comprueba el resultado, o haz el camino inverso y construye la pieza a partir de sus vistas.</p>
+  <div class="gancho" id="gVistas">
+    <div class="g-txt">
+      <span class="g-kick">Para empezar · un reto</span>
+      <h3>La sombra imposible</h3>
+      <p>Un mismo objeto proyecta estas tres sombras. Desde arriba es un <b>círculo</b>, de frente un <b>cuadrado</b> y de lado un <b>triángulo</b>. ¿Te imaginas cómo es?</p>
+      <p class="note">Piénsalo un momento antes de mirar. Si tienes plastilina o un trozo de patata, intenta fabricarlo.</p>
+      <div class="controls"><button class="btn primary" id="gvShow">Ver el objeto</button></div>
+      <p class="g-after" id="gvAfter" hidden>Es un <b>cilindro cortado por dos planos inclinados</b>, como un tapón con tejado. Imaginar un objeto a partir de sus vistas, y dibujar sus vistas a partir del objeto, es justo lo que vas a aprender en esta sección. Es lo que hace cada día quien fabrica una pieza a partir de un plano.</p>
+    </div>
+    <div class="g-stage">
+      <canvas id="gvCv" hidden aria-label="Objeto en 3D que se puede girar"></canvas>
+      <div class="g-shadows" id="gvSh">
+        <button type="button" data-gv="top"><svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="22"/></svg><span>Desde arriba</span></button>
+        <button type="button" data-gv="front"><svg viewBox="0 0 60 60"><rect x="12" y="8" width="36" height="44"/></svg><span>De frente</span></button>
+        <button type="button" data-gv="side"><svg viewBox="0 0 60 60"><path d="M12 52 L30 8 L48 52 Z"/></svg><span>De lado</span></button>
+      </div>
+      <p class="g-hint" id="gvHint" hidden>Arrastra para girarlo o toca una sombra para mirarlo desde ese lado.</p>
+    </div>
+  </div>
   <div class="subnav"></div>
 
   <article class="topic" id="vis-teoria"><span class="num">01</span><h3>Las vistas en el sistema europeo</h3>
@@ -5984,7 +6018,7 @@ $$('[data-sugg]').forEach(b=>b.addEventListener('click',()=>$('#fbFoot').click()
 /* ===== Versión, novedades, índice, buscador y avisos de error ===== */
 const CP_VER='2.1',CP_FECHA='5 de diciembre de 2026';
 const NOVEDADES=[
- ['2.1','10 de diciembre de 2026',['Tangencias mucho más completas. Diez construcciones nuevas paso a paso (tangentes a dos circunferencias, circunferencias tangentes, enlaces de rectas y circunferencias, óvalo dado el eje menor, ovoide y espiral de tres centros), once ejercicios nuevos en «Hazlo tú» y fichas en PDF con soluciones.','El botón «Hazlo tú» del paso a paso vuelve a abrir la mesa de trazado.']],
+ ['2.1','10 de diciembre de 2026',['Tangencias mucho más completas. Diez construcciones nuevas paso a paso (tangentes a dos circunferencias, circunferencias tangentes, enlaces de rectas y circunferencias, óvalo dado el eje menor, ovoide y espiral de tres centros), once ejercicios nuevos en «Hazlo tú» y fichas en PDF con soluciones.','El botón «Hazlo tú» del paso a paso vuelve a abrir la mesa de trazado.','Primer reto de entrada en Vistas, «La sombra imposible». Un objeto que de arriba es un círculo, de frente un cuadrado y de lado un triángulo.']],
  ['2.0','5 de diciembre de 2026',['Aviso legal y privacidad completos, con una ficha para el centro y su delegado de protección de datos que se puede copiar o imprimir.','Modo ordenador compartido para las aulas de informática. Al entregar, los datos aparecen en blanco, cada alumno puede cerrar su sesión y el navegador empieza limpio tras diez minutos sin uso. El docente puede activarlo al crear su enlace de clase.','Las sugerencias y la solicitud de acceso se pueden enviar con Outlook (cuenta educa.aragon.es), con Gmail, con el programa de correo o copiando el mensaje.','Las vistas usan siempre el perfil izquierdo, dibujado a la derecha del alzado, igual que el laboratorio del triedro. Se han actualizado el simulador, el nivel experto, las láminas y las fichas de Perspectivas y CAD.','La guía de configuración pide usar siempre la cuenta del centro.']],
  ['1.9','5 de diciembre de 2026',['Más protección en la zona del profesorado. En un navegador conectado a una clase con el enlace del profesor se oculta el botón Profesorado y se muestra un aviso de zona reservada. Hay un acceso para docentes que usan un ordenador compartido. Tras cinco PIN fallidos hay que esperar quince minutos.']],
  ['1.8','5 de diciembre de 2026',['Laboratorio del triedro en Sistema diédrico. Un cuerpo en 3D semitransparente con sus proyecciones en el PV, el PH y el PP, el abatimiento de los planos paso a paso, nombres de puntos y aristas, tipos de recta, cortes con planos horizontales, frontales, de perfil, proyectantes y oblicuos con sus trazas, intersecciones y la sección en verdadera magnitud. Incluye un reto para reconocer tipos de recta.']],
@@ -6549,6 +6583,41 @@ $('#rqSend').onclick=e=>{e.preventDefault();const n=$('#rqNom').value.trim(),c=$
   $('#dpdCopy').onclick=()=>{(navigator.clipboard?navigator.clipboard.writeText(txt()):Promise.reject()).then(()=>msg($('#dpdMsg'),'ok','Ficha copiada. Pégala en un correo o documento para el DPD.'),()=>msg($('#dpdMsg'),'info','No se ha podido copiar. Selecciona la tabla y cópiala a mano.'));};
   $('#dpdPrint').onclick=()=>{const w=window.open('','_blank');if(!w){msg($('#dpdMsg'),'info','Tu navegador ha bloqueado la ventana. Usa «Copiar la ficha».');return;}
     w.document.write(`<!doctype html><html lang="es"><head><meta charset="utf-8"><title>CreaPlástica · Ficha para el DPD</title><style>body{font:14px/1.5 system-ui,sans-serif;margin:32px;color:#1F2433}h1{font-size:20px}th{text-align:left;vertical-align:top;width:180px;padding:8px 12px 8px 0;color:#5C6175}td{padding:8px 0;vertical-align:top}tr{border-bottom:1px solid #ddd}table{border-collapse:collapse;width:100%}</style></head><body><h1>CreaPlástica · Ficha de protección de datos para el centro</h1>${tab.outerHTML}<p>Más información en ${location.href.split('#')[0]}#legal</p></body></html>`);w.document.close();setTimeout(()=>w.print(),300);};})();
+
+/* ===== Gancho de Vistas · la sombra imposible (dic. 2026) ===== */
+(function(){const cv=document.getElementById('gvCv');if(!cv)return;const ctx=cv.getContext('2d');
+ const N=72,F=[],ring=[];for(let i=0;i<N;i++){const a=2*Math.PI*i/N;ring.push([Math.cos(a),Math.sin(a)]);}
+ const top=([x,y])=>2-2*Math.abs(y);
+ for(let i=0;i<N;i++){const p=ring[i],q=ring[(i+1)%N],m=(i+.5)*2*Math.PI/N;F.push({p:[[p[0],p[1],0],[q[0],q[1],0],[q[0],q[1],top(q)],[p[0],p[1],top(p)]],n:[Math.cos(m),Math.sin(m),0],side:1});}
+ const half=s=>ring.filter(([x,y])=>s>0?y>=-1e-9:y<=1e-9).map(([x,y])=>[x,y,top([x,y])]).sort((a,b)=>s>0?b[0]-a[0]:a[0]-b[0]);
+ F.push({p:[...half(1)],n:[0,2/Math.sqrt(5),1/Math.sqrt(5)],cap:1},{p:[...half(-1)],n:[0,-2/Math.sqrt(5),1/Math.sqrt(5)],cap:1},{p:ring.map(([x,y])=>[x,y,0]).reverse(),n:[0,0,-1],cap:1});
+ const V={yaw:-35,pitch:22},T={yaw:-35,pitch:22};let auto=true,W=0,H=0,dpr=1,raf=0,shown=false,cur='';
+ const VIEWS={top:{yaw:0,pitch:89.5},front:{yaw:0,pitch:0},side:{yaw:90,pitch:0}};
+ function basis(){const t=V.yaw*Math.PI/180,f=V.pitch*Math.PI/180,v=[-Math.sin(t)*Math.cos(f),-Math.cos(t)*Math.cos(f),Math.sin(f)],fw=v.map(c=>-c);
+  let r=[fw[1],-fw[0],0];const l=Math.hypot(r[0],r[1])||1;r=[r[0]/l,r[1]/l,0];const u=[r[1]*fw[2]-r[2]*fw[1],r[2]*fw[0]-r[0]*fw[2],r[0]*fw[1]-r[1]*fw[0]];return{v,r,u};}
+ const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
+ function draw(){if(!W)return;ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);const B=basis(),s=Math.min(W,H)*.26,cx=W/2,cy=H/2;
+  const P=p=>{const q=[p[0],p[1],p[2]-1];return[cx+s*dot(q,B.r),cy-s*dot(q,B.u)];};
+  const L=[.35,-.55,.75];const vis=F.map(f=>dot(f.n,B.v)>1e-6);
+  // sombra en el suelo
+  ctx.fillStyle='rgba(52,58,86,.08)';ctx.beginPath();ring.forEach(([x,y],i)=>{const p=P([x*1.05,y*1.05,0]);i?ctx.lineTo(p[0],p[1]+6):ctx.moveTo(p[0],p[1]+6);});ctx.fill();
+  F.forEach((f,i)=>{if(!vis[i])return;const k=.55+.45*Math.max(0,dot(f.n,L)),c=f.cap?[216,176,74]:[78,110,158];
+   ctx.fillStyle=`rgb(${c.map(x=>Math.round(x*k+40*(1-k))).join(',')})`;ctx.beginPath();f.p.forEach((p,j)=>{const q=P(p);j?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1]);});ctx.closePath();ctx.fill();if(f.side){ctx.strokeStyle=ctx.fillStyle;ctx.lineWidth=1;ctx.stroke();}});
+  ctx.strokeStyle='#1F2433';ctx.lineWidth=2;ctx.lineJoin='round';
+  F.forEach((f,i)=>{if(f.cap&&vis[i]){ctx.beginPath();f.p.forEach((p,j)=>{const q=P(p);j?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1]);});ctx.closePath();ctx.stroke();}});
+  for(let i=0;i<N;i++){const a=vis[i],b=vis[(i+1)%N];if(a!==b){const p=ring[(i+1)%N],q1=P([p[0],p[1],0]),q2=P([p[0],p[1],top(p)]);ctx.beginPath();ctx.moveTo(q1[0],q1[1]);ctx.lineTo(q2[0],q2[1]);ctx.stroke();}}}
+ function frame(){raf=0;let m=false;if(auto){V.yaw+=.35;T.yaw=V.yaw;m=true;}else{['yaw','pitch'].forEach(k=>{const d=T[k]-V[k];if(Math.abs(d)>.05){V[k]+=d*.12;m=true;}else V[k]=T[k];});}draw();if(m&&shown&&cv.offsetParent)raf=requestAnimationFrame(frame);}
+ const kick=()=>{if(!raf)raf=requestAnimationFrame(frame);};
+ new ResizeObserver(()=>{const r=cv.getBoundingClientRect();if(!r.width)return;dpr=Math.min(2,devicePixelRatio||1);W=r.width;H=r.height;cv.width=W*dpr;cv.height=H*dpr;draw();kick();}).observe(cv);
+ const mark=k=>{cur=k;document.querySelectorAll('#gvSh [data-gv]').forEach(b=>b.classList.toggle('on',b.dataset.gv===k));};
+ function go(k){auto=false;const t=VIEWS[k];let y=t.yaw;while(y-V.yaw>180)y-=360;while(V.yaw-y>180)y+=360;T.yaw=y;T.pitch=t.pitch;mark(k);kick();}
+ document.getElementById('gvShow').onclick=()=>{shown=true;cv.hidden=false;document.getElementById('gvAfter').hidden=false;document.getElementById('gvHint').hidden=false;document.getElementById('gvShow').hidden=true;
+  if(typeof sxGuardar==='function'){} kick();};
+ document.getElementById('gvSh').addEventListener('click',e=>{const b=e.target.closest('[data-gv]');if(!b)return;if(!shown)document.getElementById('gvShow').click();go(b.dataset.gv);});
+ let dr=null;cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);dr={x:e.clientX,y:e.clientY};auto=false;mark('');});
+ cv.addEventListener('pointermove',e=>{if(!dr)return;V.yaw+=(e.clientX-dr.x)*.5;V.pitch=Math.max(-10,Math.min(89.5,V.pitch+(e.clientY-dr.y)*.4));T.yaw=V.yaw;T.pitch=V.pitch;dr={x:e.clientX,y:e.clientY};draw();});
+ ['pointerup','pointercancel'].forEach(t=>cv.addEventListener(t,()=>dr=null));
+})();
 
 /* ===== Secciones por capas: Aprende · Practica · Comprueba (dic. 2026) ===== */
 const SX_TABS=[['Aprende','teoría e interactivos'],['Practica','Hazlo tú, proyectos y láminas'],['Comprueba','lectura fácil y test']];
