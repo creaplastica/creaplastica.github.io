@@ -1382,13 +1382,22 @@ body.alumno #profeTop,body.alumno #profeBtn{display:none!important}
 
 
 
-  <article class="topic" id="tra-circ"><span class="num">04</span><h3>La circunferencia y las tangencias</h3>
+  <article class="topic" id="tra-circ"><span class="num">04</span><h3>La circunferencia, las tangencias y los enlaces</h3>
     <div class="cols"><div>
       <p>La <b>circunferencia</b> es la línea curva cerrada cuyos puntos están todos a la misma distancia (radio) de un punto interior (centro). El <b>círculo</b> es la superficie que encierra.</p>
       <p><b>Elementos.</b> Centro, radio, diámetro, cuerda, arco, flecha, recta secante y recta tangente.</p>
       <p><b>Propiedades de las tangencias</b>, la clave de todos los enlaces.</p>
       <ul><li>Una recta tangente a una circunferencia es <b>perpendicular al radio</b> en el punto de tangencia.</li>
       <li>Si dos circunferencias son tangentes, el punto de tangencia está <b>alineado con sus dos centros</b>.</li></ul>
+      <p><b>Dos circunferencias</b> pueden ser exteriores, tangentes exteriores, secantes, tangentes interiores, interiores o concéntricas, según la distancia entre sus centros comparada con la suma y la diferencia de sus radios.</p>
+      <p><b>Cómo encontrar el centro en cualquier tangencia.</b> El centro buscado siempre está en un lugar geométrico.</p>
+      <ul><li>Tangente a una recta en un punto T, en la <b>perpendicular</b> a la recta por T.</li>
+      <li>Tangente a una circunferencia en un punto T, en la <b>recta que une</b> su centro con T.</li>
+      <li>Que pasa por dos puntos, en su <b>mediatriz</b>. Tangente a dos rectas que se cortan, en su <b>bisectriz</b>.</li>
+      <li>Con radio r tangente a una recta, en una <b>paralela</b> a distancia r. Tangente a una circunferencia de radio R, en una <b>concéntrica</b> de radio R + r (por fuera) o r − R (envolviéndola).</li></ul>
+      <p>Un <b>enlace</b> une dos líneas con un arco tangente a ambas, como las esquinas redondeadas de una pieza. Las curvas técnicas (óvalo, ovoide y espirales) son enlaces de arcos.</p>
+      <p class="note">Tienes cada caso resuelto en «Construcciones paso a paso», en los grupos Tangencias, Enlaces y Curvas técnicas, y puedes practicarlos en «Hazlo tú».</p>
+      <div class="controls"><a class="btn" href="fichas/Fichas_Tangencias.pdf" download="CreaPlastica_Fichas_Tangencias.pdf">⬇ Fichas de tangencias con soluciones (PDF)</a></div>
       <p class="note">Mueve el control para cambiar la posición de la recta respecto a la circunferencia.</p>
       <label class="rng">Distancia al centro <input type="range" id="posR" min="0" max="160" value="60"></label>
       <p id="posTxt" style="font-weight:600"></p>
@@ -3482,6 +3491,89 @@ cp('Triángulo equilátero dado el lado',1);cp('Cuadrado dado el lado',2);
  ['Une los puntos y obtienes el <b>heptágono</b>. Es un método aproximado que sirve para cualquier número de lados cambiando el centro.',Z.poly(V)]]);})();
 })();
 
+/* --- Tangencias, enlaces y curvas técnicas ampliadas (dic. 2026) --- */
+const tzTan=(function(){const dir=(a,b)=>{const d=G2.d(a,b);return P((b.x-a.x)/d,(b.y-a.y)/d);},add2=(p,u,k)=>P(p.x+u.x*k,p.y+u.y*k);
+ // tangentes exteriores a dos circunferencias
+ (function(){const O1=P(105,165),R1=70,O2=P(305,165),R2=32,r=R1-R2,M=G2.mid(O1,O2),m=G2.d(M,O1),[a,b]=G2.cc(O1,r,M,m),A=a.y<b.y?a:b,B=a.y<b.y?b:a,
+  uA=dir(O1,A),uB=dir(O1,B),T1=add2(O1,uA,R1),T2=add2(O1,uB,R1),T3=add2(O2,uA,R2),T4=add2(O2,uB,R2),mm=X.med(O1,O2,'t',.62,.12);
+  tzAdd('tan',3,'Rectas tangentes exteriores a dos circunferencias',[
+  ['Dadas dos circunferencias de centros <b>O1</b> y <b>O2</b> y radios distintos, buscamos las rectas que tocan a las dos <b>por el mismo lado</b>.',Z.circ(O1,R1)+Z.circ(O2,R2)+Z.pt(O1,'O1',-10,20)+Z.pt(O2,'O2',-8,20)],
+  ['Con centro en O1 traza una circunferencia auxiliar de radio <b>R1 − R2</b>, la diferencia de los radios.',Z.circ(O1,r,'a')+Z.seg(O1,O2,'t')],
+  ['Traza las tangentes desde O2 a la circunferencia auxiliar. Para ello haz la mediatriz de O1O2 y, con centro en su punto medio <b>M</b>, un arco que pase por O1. Corta a la auxiliar en <b>A</b> y <b>B</b>.',mm.svg+Z.arc(M,m,150,210,'a2')+Z.pt(M,'M',4,18)+Z.pt(A,'A',-14,-6,'#2453a6')+Z.pt(B,'B',-14,18,'#2453a6')],
+  ['Une O1 con A y con B y prolonga hasta la circunferencia grande. Obtienes los puntos de tangencia <b>T1</b> y <b>T2</b>.',Z.seg(O1,T1,'a2')+Z.seg(O1,T2,'a2')+Z.pt(T1,'T1',-6,-10,'#d6402b')+Z.pt(T2,'T2',-6,22,'#d6402b')],
+  ['Por O2 traza paralelas a O1T1 y O1T2. Cortan a la pequeña en <b>T3</b> y <b>T4</b>. Las rectas <b>T1T3</b> y <b>T2T4</b> son las tangentes exteriores.',Z.seg(O2,T3,'t')+Z.seg(O2,T4,'t')+Z.pt(T3,'T3',2,-10,'#d6402b')+Z.pt(T4,'T4',2,22,'#d6402b')+Z.line(T1,T3,'r',.3)+Z.line(T2,T4,'r',.3)]]);})();
+ // tangentes interiores
+ (function(){const O1=P(100,160),R1=58,O2=P(300,160),R2=36,r=R1+R2,M=G2.mid(O1,O2),m=G2.d(M,O1),[a,b]=G2.cc(O1,r,M,m),A=a.y<b.y?a:b,B=a.y<b.y?b:a,
+  uA=dir(O1,A),uB=dir(O1,B),T1=add2(O1,uA,R1),T2=add2(O1,uB,R1),T3=add2(O2,uA,-R2),T4=add2(O2,uB,-R2),mm=X.med(O1,O2,'t',.62,.12);
+  tzAdd('tan',4,'Rectas tangentes interiores a dos circunferencias',[
+  ['Ahora buscamos las rectas tangentes que <b>pasan entre</b> las dos circunferencias y las tocan por lados opuestos.',Z.circ(O1,R1)+Z.circ(O2,R2)+Z.pt(O1,'O1',-10,20)+Z.pt(O2,'O2',-8,20)],
+  ['Con centro en O1 traza una circunferencia auxiliar de radio <b>R1 + R2</b>, la suma de los radios.',Z.circ(O1,r,'a')+Z.seg(O1,O2,'t')],
+  ['Traza las tangentes desde O2 a la auxiliar con la circunferencia de diámetro O1O2 (centro en el punto medio <b>M</b>). Corta a la auxiliar en <b>A</b> y <b>B</b>.',mm.svg+Z.arc(M,m,110,250,'a2')+Z.pt(M,'M',4,18)+Z.pt(A,'A',4,-8,'#2453a6')+Z.pt(B,'B',4,20,'#2453a6')],
+  ['Une O1 con A y con B. Donde cortan a la primera circunferencia están <b>T1</b> y <b>T2</b>.',Z.seg(O1,A,'a2')+Z.seg(O1,B,'a2')+Z.pt(T1,'T1',-24,-4,'#d6402b')+Z.pt(T2,'T2',-24,16,'#d6402b')],
+  ['Por O2 traza paralelas hacia el lado contrario hasta <b>T3</b> y <b>T4</b>. Las rectas <b>T1T3</b> y <b>T2T4</b> son las tangentes interiores y se cruzan entre las dos circunferencias.',Z.seg(O2,T3,'t')+Z.seg(O2,T4,'t')+Z.pt(T3,'T3',6,16,'#d6402b')+Z.pt(T4,'T4',6,-6,'#d6402b')+Z.line(T1,T3,'r',.25)+Z.line(T2,T4,'r',.25)]]);})();
+ // circunferencia tangente a una recta en T y que pasa por P
+ (function(){const T=P(160,255),Pp=P(260,155),O=P(160,155),R=100,mm=X.med(T,Pp,'a2',.7,.35);
+  tzAdd('tan',5,'Circunferencia tangente a una recta en un punto y que pasa por otro punto',[
+  ['Buscamos la circunferencia tangente a la recta <b>r</b> en el punto <b>T</b> y que pasa por el punto <b>P</b>.',Z.seg(P(20,255),P(380,255))+X.T(30,247,'r')+Z.pt(T,'T',-6,22)+Z.pt(Pp,'P',8,-6)],
+  ['El centro está en la <b>perpendicular a r por T</b>, porque el radio es perpendicular a la tangente.',Z.seg(T,P(160,30),'a')+X.rt(T,0,12)],
+  ['El centro también está a la misma distancia de T y de P, así que está en la <b>mediatriz de TP</b>.',Z.seg(T,Pp,'t')+mm.svg],
+  ['Las dos rectas se cortan en el centro <b>O</b>. Con radio OT traza la circunferencia.',Z.pt(O,'O',-20,-4,'#d6402b')+Z.circ(O,R,'r')]]);})();
+ // circunferencia tangente a otra en T y que pasa por P
+ (function(){const O=P(115,195),R=62,T=G2.on(O,R,-20),u=dir(O,T),Pp=P(300,225),tp=P(T.x-Pp.x,T.y-Pp.y),t=-(tp.x*tp.x+tp.y*tp.y)/(2*(u.x*tp.x+u.y*tp.y)),C=add2(T,u,t),mm=X.med(T,Pp,'a2',.75,.3);
+  tzAdd('tan',6,'Circunferencia tangente a otra en un punto y que pasa por otro punto',[
+  ['Buscamos la circunferencia tangente a la de centro <b>O</b> en el punto <b>T</b> y que pasa por <b>P</b>.',Z.circ(O,R)+Z.pt(O,'O',-18,6)+Z.pt(T,'T',-6,-10)+Z.pt(Pp,'P',8,6)],
+  ['Si dos circunferencias son tangentes, el punto de tangencia está alineado con los dos centros. Prolonga el radio <b>OT</b>.',Z.seg(O,add2(T,u,t+60),'a')],
+  ['El centro también está en la <b>mediatriz de TP</b>.',Z.seg(T,Pp,'t')+mm.svg],
+  ['Las dos rectas se cortan en <b>C</b>. Con radio CT traza la circunferencia, que toca a la primera en T y pasa por P.',Z.pt(C,'C',8,-6,'#d6402b')+Z.circ(C,t,'r')]]);})();
+ // enlace recta y circunferencia
+ (function(){const O=P(255,140),R=55,r=40,yl=262,C=P(255-Math.sqrt(95*95-(yl-r-140)*(yl-r-140)),yl-r),T1=P(C.x,yl),T2=add2(O,dir(O,C),R);
+  tzAdd('enl',2,'Enlace de una recta y una circunferencia',[
+  ['Unimos la recta <b>r</b> con la circunferencia de centro <b>O</b> mediante un arco de radio dado <b>r1</b>, tangente a las dos.',Z.seg(P(20,yl),P(380,yl))+X.T(30,yl-8,'r')+Z.circ(O,R)+Z.pt(O,'O',8,-6)],
+  ['El centro del arco está a la distancia r1 de la recta. Traza una <b>paralela</b> a r a esa distancia.',Z.seg(P(20,yl-r),P(380,yl-r),'a')+`<line x1="60" y1="${yl}" x2="60" y2="${yl-r}" class="t"/>`+X.T(66,yl-r/2+5,'r1')],
+  ['También está a la distancia r1 de la circunferencia. Traza otra circunferencia con centro en O y radio <b>R + r1</b>. Corta a la paralela en el centro <b>C</b>.',Z.circ(O,R+r,'a2')+Z.pt(C,'C',-18,-6,'#d6402b')],
+  ['Los puntos de tangencia son el pie de la perpendicular desde C a la recta, <b>T1</b>, y el corte de la recta CO con la circunferencia, <b>T2</b>.',Z.seg(C,T1,'t')+Z.seg(C,O,'t')+Z.pt(T1,'T1',-8,20)+Z.pt(T2,'T2',6,-8)],
+  ['Traza el arco de centro C entre T1 y T2. <b>Enlace terminado.</b>',Z.arc(C,r,G2.ang(C,T2),G2.ang(C,T1),'r')+Z.seg(P(20,yl),T1,'r')]]);})();
+ // enlace exterior de dos circunferencias
+ (function(){const O1=P(105,215),R1=50,O2=P(295,215),R2=34,r=62,[a,b]=G2.cc(O1,R1+r,O2,R2+r),C=a.y<b.y?a:b,T1=add2(O1,dir(O1,C),R1),T2=add2(O2,dir(O2,C),R2);
+  tzAdd('enl',3,'Enlace exterior de dos circunferencias',[
+  ['Unimos dos circunferencias con un arco de radio <b>r</b> que las toca <b>por fuera</b>.',Z.circ(O1,R1)+Z.circ(O2,R2)+Z.pt(O1,'O1',-10,20)+Z.pt(O2,'O2',-8,20)],
+  ['Con centro en O1 traza un arco de radio <b>R1 + r</b> y con centro en O2 otro de radio <b>R2 + r</b>. Se cortan en el centro <b>C</b>.',Z.mark(O1,R1+r,C,'a',30)+Z.mark(O2,R2+r,C,'a2',30)+Z.pt(C,'C',8,-6,'#d6402b')],
+  ['Une C con O1 y con O2. Los cortes con las circunferencias son los puntos de tangencia <b>T1</b> y <b>T2</b>.',Z.seg(C,O1,'t')+Z.seg(C,O2,'t')+Z.pt(T1,'T1',-22,-4)+Z.pt(T2,'T2',8,-4)],
+  ['Traza el arco de centro C entre T1 y T2.',Z.arc(C,r,G2.ang(C,T2),G2.ang(C,T1),'r')]]);})();
+ // enlace interior de dos circunferencias
+ (function(){const O1=P(110,190),R1=42,O2=P(290,190),R2=30,r=150,[a,b]=G2.cc(O1,r-R1,O2,r-R2),C=a.y>b.y?a:b,T1=add2(C,dir(C,O1),r),T2=add2(C,dir(C,O2),r);
+  tzAdd('enl',4,'Enlace interior de dos circunferencias',[
+  ['Ahora el arco de radio <b>r</b> envuelve a las dos circunferencias y las toca <b>por dentro</b>.',Z.circ(O1,R1)+Z.circ(O2,R2)+Z.pt(O1,'O1',-10,20)+Z.pt(O2,'O2',-8,20)],
+  ['Con centro en O1 traza un arco de radio <b>r − R1</b> y con centro en O2 otro de radio <b>r − R2</b>. Se cortan en el centro <b>C</b>.',Z.mark(O1,r-R1,C,'a',22)+Z.mark(O2,r-R2,C,'a2',22)+Z.pt(C,'C',8,-6,'#d6402b')],
+  ['Une C con O1 y con O2 y prolonga. Los cortes con las circunferencias son <b>T1</b> y <b>T2</b>.',Z.seg(C,T1,'t')+Z.seg(C,T2,'t')+Z.pt(T1,'T1',-24,-2)+Z.pt(T2,'T2',8,-2)],
+  ['Traza el arco de centro C entre T1 y T2, por encima de las dos circunferencias.',Z.arc(C,r,G2.ang(C,T1),G2.ang(C,T2),'r')]]);})();
+ // óvalo dado el eje menor
+ (function(){const O=P(200,160),a=70,Cc=P(200,160-a),D=P(200,160+a),O1=P(200-a,160),O2=P(200+a,160),R=2*a,Tdl=add2(D,dir(D,O1),R),Tdr=add2(D,dir(D,O2),R),Tcl=add2(Cc,dir(Cc,O1),R),Tcr=add2(Cc,dir(Cc,O2),R);
+  tzAdd('cur',2,'Óvalo dado el eje menor',[
+  ['Dado el eje menor <b>CD</b>, traza su mediatriz, que será el eje mayor. Se cortan en <b>O</b>.',Z.seg(Cc,D)+Z.line(P(60,160),P(340,160),'t',0)+Z.pt(Cc,'C',8,-4)+Z.pt(D,'D',8,14)+Z.pt(O,'O',6,-6)],
+  ['Con centro en O y radio OC traza una circunferencia. Corta al eje mayor en <b>O1</b> y <b>O2</b>, los centros pequeños.',Z.circ(O,a,'a')+Z.pt(O1,'O1',-26,-6,'#2453a6')+Z.pt(O2,'O2',6,-6,'#2453a6')],
+  ['Une C y D con O1 y O2 y prolonga. Sobre esas rectas estarán los puntos de enlace.',[[D,Tdl],[D,Tdr],[Cc,Tcl],[Cc,Tcr]].map(([p,q])=>Z.seg(p,add2(p,dir(p,q),R+18),'t')).join('')],
+  ['Con centro en D y radio DC traza el arco superior, y con centro en C el inferior.',Z.arc(D,R,G2.ang(D,Tdl),G2.ang(D,Tdr),'r')+Z.arc(Cc,R,G2.ang(Cc,Tcr),G2.ang(Cc,Tcl),'r')+[Tdl,Tdr,Tcl,Tcr].map(t=>Z.pt(t,'',0,0,'#d6402b')).join('')],
+  ['Cierra con los arcos de centro O1 y O2 entre los puntos de enlace. <b>Óvalo terminado.</b>',Z.arc(O1,R-G2.d(D,O1),G2.ang(O1,Tcl),G2.ang(O1,Tdl),'r')+Z.arc(O2,R-G2.d(D,O2),G2.ang(O2,Tdr),G2.ang(O2,Tcr),'r')]]);})();
+ // ovoide dado el eje menor
+ (function(){const O=P(200,125),r=80,A=P(120,125),B=P(280,125),Cc=P(200,205),R=2*r,TA=add2(A,dir(A,Cc),R),TB=add2(B,dir(B,Cc),R),rc=R-G2.d(A,Cc);
+  tzAdd('cur',3,'Ovoide dado el eje menor',[
+  ['Dado el eje menor <b>AB</b>, traza la circunferencia de diámetro AB y el diámetro perpendicular. Su extremo inferior es <b>C</b>.',Z.seg(A,B)+Z.circ(O,r,'a')+Z.seg(P(200,35),P(200,300),'t')+Z.pt(A,'A',-18,4)+Z.pt(B,'B',8,4)+Z.pt(Cc,'C',8,16,'#2453a6')+Z.pt(O,'O',6,-6)],
+  ['La mitad superior de esa circunferencia es la parte redonda del ovoide.',Z.arc(O,r,180,360,'r')],
+  ['Une A y B con C y prolonga las rectas.',Z.seg(A,add2(A,dir(A,Cc),R+16),'t')+Z.seg(B,add2(B,dir(B,Cc),R+16),'t')],
+  ['Con centro en A y radio AB traza un arco desde B hasta la recta AC. Con centro en B, otro desde A hasta la recta BC.',Z.arc(A,R,0,G2.ang(A,TA),'r')+Z.arc(B,R,G2.ang(B,TB),180,'r')+Z.pt(TA,'',0,0,'#d6402b')+Z.pt(TB,'',0,0,'#d6402b')],
+  ['Cierra la punta con un arco de centro C entre los dos puntos de enlace. <b>Ovoide terminado.</b>',Z.arc(Cc,rc,G2.ang(Cc,TA),G2.ang(Cc,TB),'r')]]);})();
+ // espiral de tres centros
+ (function(){const d=20,c0=P(200,160),V=[0,1,2].map(i=>G2.on(c0,d/Math.sqrt(3),-90+120*i)),arc=k=>{const c=V[k%3],pr=V[(k+2)%3],nx=V[(k+1)%3],a0=G2.ang(c,pr),a1=G2.ang(c,P(2*c.x-nx.x,2*c.y-nx.y)),sp=((a1-a0)%360+360)%360;return sp<=180?Z.arc(c,k*d,a0,a1,'r'):Z.arc(c,k*d,a1,a0,'r');};
+  tzAdd('cur',5,'Espiral de tres centros',[
+  ['Dibuja un <b>triángulo equilátero</b> de lado d. Sus vértices <b>1</b>, <b>2</b> y <b>3</b> son los centros de la espiral.',Z.poly(V,'a')+V.map((p,i)=>Z.pt(p,String(i+1),i===0?-4:(i===1?6:-16),i===0?-8:12)).join('')],
+  ['Prolonga los lados siempre en el mismo sentido de giro. Cada arco termina sobre una de esas prolongaciones.',V.map((p,i)=>{const q=V[(i+1)%3];return Z.seg(q,add2(q,P((q.x-p.x)/d,(q.y-p.y)/d),130),'t');}).join('')],
+  ['Con centro en 2 y radio d traza el primer arco, con centro en 3 y radio 2d el segundo, con centro en 1 y radio 3d el tercero.',[1,2,3].map(arc).join('')],
+  ['Sigue rotando los centros y sumando d al radio. Cada vuelta completa tiene tres arcos de 120°.',[1,2,3,4,5,6].map(arc).join('')]]);})();
+ return 1;})();
+TZ_G.splice(TZ_G.findIndex(g=>g[0]==='tan'),1,['tan','Tangencias',''],['enl','Enlaces',''],['cur','Curvas técnicas','']);
+TZ.forEach(c=>{if(c.t==='Óvalo dado el eje mayor'){c.g='cur';c.o=1;}else if(c.t==='Espiral de dos centros'){c.g='cur';c.o=4;}else if(c.t==='Enlace de dos rectas mediante un arco'){c.g='enl';c.o=1;}});
+
 /* --- interfaz: bloques y construcciones --- */
 const TZ_ORDER=TZ.map((c,i)=>i);
 function tzUI(){const grp=$('#tzGroups');let G=TZ_G[0][0];
@@ -4885,6 +4977,46 @@ function hRing(s,O,r,th,n,need,tol=5){const ok=dir=>[...Array(need)].every((_,i)
 function hPolyL(A,B,n){const l=G2.d(A,B),R=l/(2*Math.sin(Math.PI/n)),M=G2.mid(A,B),ap=l/(2*Math.tan(Math.PI/n)),O=P(M.x,M.y-ap),a0=G2.ang(O,A),st=360/n,d=G2.d(G2.on(O,R,a0+st),B)<1?1:-1;
   return [...Array(n-2)].map((_,i)=>G2.on(O,R,a0+d*st*(i+2)));}
 function hHas(s,T){return s.pts.some(p=>p.der&&G2.d(p,T)<HT);}
+/* --- Hazlo tú · tangencias, enlaces y curvas (dic. 2026) --- */
+(function(){const mm=v=>v*HK,uniq=ls=>{const u=[];ls.forEach(L=>{if(!u.some(M=>Math.abs(hcross(L.d,M.d))<.02&&hdl(L.a,M)<HT))u.push(L);});return u.length;},
+ tg=(s,O,R)=>s.lns.filter(L=>Math.abs(hdl(O,L)-R)<HT),sd=(L,p)=>Math.sign(hcross(L.d,hv(L.a,p))),
+ hasC=(s,C,R,tol=HT*1.4)=>s.circs.some(c=>G2.d(c.c,C)<tol&&Math.abs(c.r-R)<tol),T5=['punto','regla','compas','perp','paralela','medida'];
+ const N=[];
+ {const O=P(300,215),R=mm(30),T=G2.on(O,R,-40);
+  N.push({t:'Tangente en un punto T',h:'Recta tangente en un punto de la circunferencia',g:'Traza la recta tangente a la circunferencia en el punto T.',tools:['punto','regla','compas','perp'],
+   setup:()=>({pts:{O,T},objs:[],cir:[[O,R]]}),chk:s=>{const u=hn(hv(O,T));return s.lns.some(L=>hdl(T,L)<HT&&Math.abs(hdot(L.d,u))<.03);}});}
+ {const O=P(220,215),R=mm(28),Pp=P(480,170);
+  N.push({t:'Tangentes desde un punto exterior',h:'Rectas tangentes desde un punto exterior',g:'Traza las dos rectas tangentes a la circunferencia que pasan por P.',tools:['punto','regla','compas','perp'],
+   setup:()=>({pts:{O,P:Pp},objs:[],cir:[[O,R]]}),chk:s=>uniq(tg(s,O,R).filter(L=>hdl(Pp,L)<HT))>=2});}
+ {const O1=P(190,215),R1=mm(28),O2=P(450,215),R2=mm(15);
+  N.push({t:'Tangentes exteriores a dos circunferencias',h:'Rectas tangentes exteriores a dos circunferencias',g:'Traza las dos rectas tangentes exteriores a las circunferencias de centros O1 y O2.',tools:T5,
+   setup:()=>({pts:{O1,O2},objs:[],cir:[[O1,R1],[O2,R2]]}),chk:s=>uniq(tg(s,O1,R1).filter(L=>Math.abs(hdl(O2,L)-R2)<HT&&sd(L,O1)===sd(L,O2)))>=2});}
+ {const O1=P(190,215),R1=mm(25),O2=P(460,215),R2=mm(17);
+  N.push({t:'Tangentes interiores a dos circunferencias',h:'Rectas tangentes interiores a dos circunferencias',g:'Traza las dos rectas tangentes interiores, las que pasan entre las dos circunferencias.',tools:T5,
+   setup:()=>({pts:{O1,O2},objs:[],cir:[[O1,R1],[O2,R2]]}),chk:s=>uniq(tg(s,O1,R1).filter(L=>Math.abs(hdl(O2,L)-R2)<HT&&sd(L,O1)!==sd(L,O2)))>=2});}
+ {const T=P(260,330),Pp=P(400,190),C=P(260,190),R=140;
+  N.push({t:'Circunferencia tangente a r en T y que pasa por P',h:'Circunferencia tangente a una recta en un punto y que pasa por otro punto',g:'Traza la circunferencia tangente a la recta r en T y que pasa por P.',tools:['punto','regla','compas','perp'],
+   setup:()=>({pts:{T,P:Pp},objs:[[P(60,330),P(590,330)]],lab:[[70,322,'r']]}),chk:s=>hasC(s,C,R)});}
+ {const O=P(190,235),R=mm(25),T=G2.on(O,R,-20),u=hn(hv(O,T)),Pp=P(470,250),tp=hv(Pp,T),t=-(tp.x*tp.x+tp.y*tp.y)/(2*hdot(u,tp)),C=P(T.x+u.x*t,T.y+u.y*t);
+  N.push({t:'Circunferencia tangente a otra en T y que pasa por P',h:'Circunferencia tangente a otra en un punto y que pasa por otro punto',g:'Traza la circunferencia tangente a la de centro O en el punto T y que pasa por P.',tools:['punto','regla','compas','perp'],
+   setup:()=>({pts:{O,T,P:Pp},objs:[],cir:[[O,R]]}),chk:s=>hasC(s,C,t)});}
+ {const V=P(110,340),r=mm(20),E=G2.on(V,330,-55),C=G2.on(V,r/Math.sin(27.5*D2R),-27.5);
+  N.push({t:'Enlace de dos rectas (r = 20 mm)',h:'Enlace de dos rectas mediante un arco',g:'Enlaza las dos rectas con un arco de 20 mm de radio tangente a ambas.',tools:T5,
+   setup:()=>({pts:{V},objs:[['V',P(600,340)],['V',E]]}),chk:s=>hasC(s,C,r)});}
+ {const O=P(400,220),R=mm(22),r=mm(18),y=340-r,dx=Math.sqrt((R+r)**2-(y-220)**2),Cs=[P(400-dx,y),P(400+dx,y)];
+  N.push({t:'Enlace de recta y circunferencia (r = 18 mm)',h:'Enlace de una recta y una circunferencia',g:'Enlaza la recta con la circunferencia mediante un arco de 18 mm de radio tangente exterior a las dos.',tools:T5,
+   setup:()=>({pts:{O},objs:[[P(60,340),P(600,340)]],cir:[[O,R]]}),chk:s=>Cs.some(C=>hasC(s,C,r))});}
+ {const O1=P(190,280),R1=mm(20),O2=P(400,280),R2=mm(15),r=mm(30),Cs=G2.cc(O1,R1+r,O2,R2+r);
+  N.push({t:'Enlace exterior de dos circunferencias (r = 30 mm)',h:'Enlace exterior de dos circunferencias',g:'Enlaza las dos circunferencias con un arco de 30 mm de radio que las toque por fuera.',tools:T5,
+   setup:()=>({pts:{O1,O2},objs:[],cir:[[O1,R1],[O2,R2]]}),chk:s=>Cs.some(C=>hasC(s,C,r))});}
+ {const O1=P(220,230),R1=mm(18),O2=P(420,230),R2=mm(14),r=mm(70),Cs=G2.cc(O1,r-R1,O2,r-R2);
+  N.push({t:'Enlace interior de dos circunferencias (r = 70 mm)',h:'Enlace interior de dos circunferencias',g:'Enlaza las dos circunferencias con un arco de 70 mm de radio que las envuelva y las toque por dentro.',tools:T5,
+   setup:()=>({pts:{O1,O2},objs:[],cir:[[O1,R1],[O2,R2]]}),chk:s=>Cs.some(C=>hasC(s,C,r,HT*2))});}
+ {const A=P(212,210),B=P(428,210),r=72,[c1,c2]=G2.cc(P(284,210),r,P(356,210),r);
+  N.push({t:'Óvalo dado el eje mayor (90 mm)',h:'Óvalo dado el eje mayor',g:'Dibuja el óvalo de eje mayor AB (90 mm). Traza al menos los dos arcos grandes.',tools:T5,
+   setup:()=>({pts:{A,B},objs:[['A','B']]}),chk:s=>hasC(s,c1,2*r,HT*2)&&hasC(s,c2,2*r,HT*2)});}
+ HEX.splice(HEX.findIndex(e=>e.free),0,...N);})();
+
 
 /* ---- estado ---- */
 function hzReset(){const E=HEX[HZ.ex],S=E.setup();HZ.st={g:S.pts,pts:[],lns:[],circs:[],objs:[],hist:[],lab:S.lab||[]};HZ.pend=[];HZ.hint=0;HZ.ptn=0;HZ.rad=null;HZ.fix=false;Object.assign(HZV,{x:0,y:0,w:640,h:420});hzVB();
@@ -5297,7 +5429,7 @@ document.addEventListener('click',e=>{const a=e.target.closest('[data-inv]');if(
 window.addEventListener('hashchange',()=>{if(location.hash==='#referentes'&&RFT==='__inv'){RFT=null;setTimeout(()=>$('#ref-invest').scrollIntoView({behavior:'smooth'}),120);}});
 
 /* ===== Fichas de trabajo (PDF) por bloque, con el estilo de las fichas UD 1 ===== */
-const FICHAS=[{"sec": "trazados", "t": "Fichas · Polígonos regulares (modelo y ejercicio)", "d": "15 fichas en horizontal sobre polígonos inscritos y dado el lado. A la izquierda, el modelo resuelto con los pasos. A la derecha, el mismo ejercicio para hacerlo con regla y compás", "fn": "CreaPlastica_Fichas_Poligonos_regulares.pdf", "u": "fichas/Fichas_Poligonos_regulares.pdf"}, {"sec": "trazados", "t": "Fichas · Polígonos estrellados (métodos y ejercicios de examen)", "d": "1.º Bachillerato. Pentágono, heptágono, octógono, eneágono, decágono y dodecágono estrellados. Teoría de {n/k} y falsos estrellados y ocho métodos resueltos, cada uno con un ejercicio tipo examen para hacer en un folio A4 (solo los datos). 5 páginas", "fn": "Fichas_Poligonos_estrellados.pdf", "u": "fichas/Fichas_Poligonos_estrellados.pdf"}, {"sec": "cad", "t": "Fichas · Diseño asistido por ordenador (Dibujo Técnico)", "d": "4 fichas sobre coordenadas X, Y, Z, operaciones booleanas, extrusión y revolución, y proyecto de las vistas al modelo 3D", "fn": "CreaPlastica_Fichas_CAD.pdf", "u": "fichas/Fichas_CAD.pdf"}, {"sec": "producto", "t": "Fichas · Diseño de producto (4º ESO)", "d": "4 fichas sobre ergonomía y medidas del cuerpo, análisis de un objeto, del boceto a las vistas, y proyecto de taburete de cartón con plano de piezas", "fn": "CreaPlastica_Fichas_Diseno_de_producto.pdf", "u": "fichas/Fichas_Producto.pdf"}, {"sec": "moda", "t": "Fichas · Diseño de moda (4º ESO)", "d": "4 fichas sobre el figurín de 9 cabezas, patrón de camiseta para recortar, estampado y rapport, y proyecto con panel de tendencias y ficha técnica", "fn": "CreaPlastica_Fichas_Diseno_de_moda.pdf", "u": "fichas/Fichas_Moda.pdf"}, {"sec": "trazados", "t": "Fichas · Dibujo geométrico II (2º ESO)", "d": "6 fichas sobre polígonos regulares y estrellados, tangencias, curvas técnicas, transformaciones y la elipse", "fn": "CreaPlastica_Fichas_Dibujo_geometrico_II.pdf", "u": "fichas/Fichas_Trazados_II.pdf"}, {"sec": "modulares2d", "t": "Fichas · Estructuras modulares 2D (2º ESO)", "d": "4 fichas sobre redes y módulos, ritmos, mosaico tipo Escher y lacería", "fn": "CreaPlastica_Fichas_Estructuras_modulares_2D.pdf", "u": "fichas/Fichas_Modulares2D.pdf"}, {"sec": "modulares3d", "t": "Fichas · Estructuras modulares 3D (2º ESO)", "d": "3 fichas sobre sólidos platónicos, desarrollos y recortable de poliedros", "fn": "CreaPlastica_Fichas_Estructuras_modulares_3D.pdf", "u": "fichas/Fichas_Modulares3D.pdf"}, {"sec": "perspectivas", "t": "Fichas · Perspectivas", "d": "5 fichas sobre isométrica, caballera, cónica frontal, cónica oblicua y proyecto «Mi calle»", "fn": "CreaPlastica_Fichas_Perspectivas.pdf", "u": "fichas/Fichas_Perspectivas.pdf"}, {"sec": "diedrico", "t": "Fichas · Sistema diédrico (DT I)", "d": "4 fichas sobre fundamentos y punto, recta, plano y maqueta «La caja de los planos»", "fn": "CreaPlastica_Fichas_Sistema_diedrico.pdf", "u": "fichas/Fichas_Diedrico.pdf"}, {"sec": "normalizacion", "t": "Fichas · Normalización (2º ESO)", "d": "5 fichas sobre formatos, tipos de línea, escalas, acotación y proyecto de objeto útil", "fn": "CreaPlastica_Fichas_Normalizacion.pdf", "u": "fichas/Fichas_Normalizacion.pdf"}];
+const FICHAS=[{"sec": "trazados", "t": "Fichas · Tangencias, enlaces y curvas técnicas (DT I)", "d": "2.º ESO y 1.º Bachillerato. 4 fichas con 16 ejercicios sobre rectas tangentes, circunferencias tangentes, enlaces y curvas técnicas (óvalos, ovoide y espiral), y 4 hojas con las soluciones dibujadas", "fn": "CreaPlastica_Fichas_Tangencias.pdf", "u": "fichas/Fichas_Tangencias.pdf"}, {"sec": "trazados", "t": "Fichas · Polígonos regulares (modelo y ejercicio)", "d": "15 fichas en horizontal sobre polígonos inscritos y dado el lado. A la izquierda, el modelo resuelto con los pasos. A la derecha, el mismo ejercicio para hacerlo con regla y compás", "fn": "CreaPlastica_Fichas_Poligonos_regulares.pdf", "u": "fichas/Fichas_Poligonos_regulares.pdf"}, {"sec": "trazados", "t": "Fichas · Polígonos estrellados (métodos y ejercicios de examen)", "d": "1.º Bachillerato. Pentágono, heptágono, octógono, eneágono, decágono y dodecágono estrellados. Teoría de {n/k} y falsos estrellados y ocho métodos resueltos, cada uno con un ejercicio tipo examen para hacer en un folio A4 (solo los datos). 5 páginas", "fn": "Fichas_Poligonos_estrellados.pdf", "u": "fichas/Fichas_Poligonos_estrellados.pdf"}, {"sec": "cad", "t": "Fichas · Diseño asistido por ordenador (Dibujo Técnico)", "d": "4 fichas sobre coordenadas X, Y, Z, operaciones booleanas, extrusión y revolución, y proyecto de las vistas al modelo 3D", "fn": "CreaPlastica_Fichas_CAD.pdf", "u": "fichas/Fichas_CAD.pdf"}, {"sec": "producto", "t": "Fichas · Diseño de producto (4º ESO)", "d": "4 fichas sobre ergonomía y medidas del cuerpo, análisis de un objeto, del boceto a las vistas, y proyecto de taburete de cartón con plano de piezas", "fn": "CreaPlastica_Fichas_Diseno_de_producto.pdf", "u": "fichas/Fichas_Producto.pdf"}, {"sec": "moda", "t": "Fichas · Diseño de moda (4º ESO)", "d": "4 fichas sobre el figurín de 9 cabezas, patrón de camiseta para recortar, estampado y rapport, y proyecto con panel de tendencias y ficha técnica", "fn": "CreaPlastica_Fichas_Diseno_de_moda.pdf", "u": "fichas/Fichas_Moda.pdf"}, {"sec": "trazados", "t": "Fichas · Dibujo geométrico II (2º ESO)", "d": "6 fichas sobre polígonos regulares y estrellados, tangencias, curvas técnicas, transformaciones y la elipse", "fn": "CreaPlastica_Fichas_Dibujo_geometrico_II.pdf", "u": "fichas/Fichas_Trazados_II.pdf"}, {"sec": "modulares2d", "t": "Fichas · Estructuras modulares 2D (2º ESO)", "d": "4 fichas sobre redes y módulos, ritmos, mosaico tipo Escher y lacería", "fn": "CreaPlastica_Fichas_Estructuras_modulares_2D.pdf", "u": "fichas/Fichas_Modulares2D.pdf"}, {"sec": "modulares3d", "t": "Fichas · Estructuras modulares 3D (2º ESO)", "d": "3 fichas sobre sólidos platónicos, desarrollos y recortable de poliedros", "fn": "CreaPlastica_Fichas_Estructuras_modulares_3D.pdf", "u": "fichas/Fichas_Modulares3D.pdf"}, {"sec": "perspectivas", "t": "Fichas · Perspectivas", "d": "5 fichas sobre isométrica, caballera, cónica frontal, cónica oblicua y proyecto «Mi calle»", "fn": "CreaPlastica_Fichas_Perspectivas.pdf", "u": "fichas/Fichas_Perspectivas.pdf"}, {"sec": "diedrico", "t": "Fichas · Sistema diédrico (DT I)", "d": "4 fichas sobre fundamentos y punto, recta, plano y maqueta «La caja de los planos»", "fn": "CreaPlastica_Fichas_Sistema_diedrico.pdf", "u": "fichas/Fichas_Diedrico.pdf"}, {"sec": "normalizacion", "t": "Fichas · Normalización (2º ESO)", "d": "5 fichas sobre formatos, tipos de línea, escalas, acotación y proyecto de objeto útil", "fn": "CreaPlastica_Fichas_Normalizacion.pdf", "u": "fichas/Fichas_Normalizacion.pdf"}];
 
 (function(){
   const link=(x,cls)=>`<a class="btn${cls||''}" href="${x.u}" download="${x.fn}">${x.t} (PDF)</a>`;
@@ -5853,8 +5985,9 @@ $$('[data-share]').forEach(b=>b.addEventListener('click',()=>shareSite(b)));
 $$('[data-sugg]').forEach(b=>b.addEventListener('click',()=>$('#fbFoot').click()));
 
 /* ===== Versión, novedades, índice, buscador y avisos de error ===== */
-const CP_VER='2.0',CP_FECHA='5 de diciembre de 2026';
+const CP_VER='2.1',CP_FECHA='5 de diciembre de 2026';
 const NOVEDADES=[
+ ['2.1','10 de diciembre de 2026',['Tangencias mucho más completas. Diez construcciones nuevas paso a paso (tangentes a dos circunferencias, circunferencias tangentes, enlaces de rectas y circunferencias, óvalo dado el eje menor, ovoide y espiral de tres centros), once ejercicios nuevos en «Hazlo tú» y fichas en PDF con soluciones.','El botón «Hazlo tú» del paso a paso vuelve a abrir la mesa de trazado.']],
  ['2.0','5 de diciembre de 2026',['Aviso legal y privacidad completos, con una ficha para el centro y su delegado de protección de datos que se puede copiar o imprimir.','Modo ordenador compartido para las aulas de informática. Al entregar, los datos aparecen en blanco, cada alumno puede cerrar su sesión y el navegador empieza limpio tras diez minutos sin uso. El docente puede activarlo al crear su enlace de clase.','Las sugerencias y la solicitud de acceso se pueden enviar con Outlook (cuenta educa.aragon.es), con Gmail, con el programa de correo o copiando el mensaje.','Las vistas usan siempre el perfil izquierdo, dibujado a la derecha del alzado, igual que el laboratorio del triedro. Se han actualizado el simulador, el nivel experto, las láminas y las fichas de Perspectivas y CAD.','La guía de configuración pide usar siempre la cuenta del centro.']],
  ['1.9','5 de diciembre de 2026',['Más protección en la zona del profesorado. En un navegador conectado a una clase con el enlace del profesor se oculta el botón Profesorado y se muestra un aviso de zona reservada. Hay un acceso para docentes que usan un ordenador compartido. Tras cinco PIN fallidos hay que esperar quince minutos.']],
  ['1.8','5 de diciembre de 2026',['Laboratorio del triedro en Sistema diédrico. Un cuerpo en 3D semitransparente con sus proyecciones en el PV, el PH y el PP, el abatimiento de los planos paso a paso, nombres de puntos y aristas, tipos de recta, cortes con planos horizontales, frontales, de perfil, proyectantes y oblicuos con sus trazas, intersecciones y la sección en verdadera magnitud. Incluye un reto para reconocer tipos de recta.']],
