@@ -6496,6 +6496,14 @@ document.addEventListener('click',e=>{const a=e.target.closest('a[data-scroll],[
   const sec=el.closest('section.view');const v=sec&&sec.id.slice(2);if(v&&SX[v]&&el.closest('.sx-pane[hidden]'))sxIr(v,id);},true);
 sxSecciones().forEach(sxMontar);
 setTimeout(sxRuta,50);
+/* si algo desplaza la vista hacia un apartado que está en otra pestaña (o en «Más recursos»), se abre esa pestaña primero */
+(function(){const orig=Element.prototype.scrollIntoView;
+  Element.prototype.scrollIntoView=function(o){const p=this.closest&&this.closest('.sx-pane[hidden],.sx-mas[hidden]');
+    if(p){const sec=p.closest('section.view'),v=sec&&sec.id.slice(2),S=SX[v];
+      if(S){if(p.classList.contains('sx-pane'))sxTab(v,+p.dataset.pane,false);
+        else{p.hidden=false;const m=S.bar.querySelector('.sx-masbtn');if(m){m.setAttribute('aria-expanded','true');m.textContent='Más recursos ▴';}}
+        const el=this;setTimeout(()=>{window.dispatchEvent(new Event('resize'));orig.call(el,o);},90);return;}}
+    return orig.call(this,o);};})();
 
 </script>
 </body>
