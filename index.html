@@ -6646,7 +6646,7 @@ $('#rqSend').onclick=e=>{e.preventDefault();const n=$('#rqNom').value.trim(),c=$
  const Ai=tps(O4,R3+R1,O2).find(p=>p.x>O4.x&&p.y<O4.y+R3+R1),vi=u(O4,Ai),Ts4=at(O4,vi,R3),Ts2=at(O2,vi,-R1);
  // tangentes exteriores de la cabeza (lado derecho)
  const Ae=tps(O7,R7-R8,O8).find(p=>p.x>0),ve=u(O7,Ae),Tt7=at(O7,ve,R7),Tt8=at(O8,ve,R8);
- const arc=(c,r,a0,a1,n)=>{const out=[];n=n||Math.max(6,Math.ceil(Math.abs(a1-a0)/4));for(let i=0;i<=n;i++){const a=(a0+(a1-a0)*i/n)*Math.PI/180;out.push(P(c.x+r*Math.cos(a),c.y+r*Math.sin(a)));}return out;},
+ const arc=(c,r,a0,a1,n)=>{const out=[];n=n||Math.max(6,Math.ceil(Math.abs(a1-a0)/4));for(let i=0;i<=n;i++){const a=(a0+(a1-a0)*i/n)*Math.PI/180;out.push(P(c.x+r*Math.cos(a),c.y+r*Math.sin(a)));}out.c=c;out.r=r;out.a0=a0;out.a1=a1;return out;},
   cw=(a0,a1)=>{while(a1>a0)a1-=360;return[a0,a1];},ccw=(a0,a1)=>{while(a1<a0)a1+=360;return[a0,a1];};
  const seg={
   fondo:arc(Cb,Rb,...ccw(-90,ang(Cb,Tb4))),
@@ -6665,6 +6665,9 @@ $('#rqSend').onclick=e=>{e.preventDefault();const n=$('#rqNom').value.trim(),c=$
  const circ=(c,r,cl,dash,both=true)=>{const one=p=>`<circle cx="${sx(p)}" cy="${sy(p)}" r="${r}" fill="none" stroke="${cl}" stroke-width=".5" ${dash?'stroke-dasharray="2 1.5"':''}/>`;return one(c)+(both&&c.x?one(mir(c)):'');};
  const dot=(p,l,cl,both=true,dx=2,dy=-1.5)=>{const one=(q,s)=>`<circle cx="${sx(q)}" cy="${sy(q)}" r="1" fill="${cl}"/>${l?`<text x="${(+sx(q)+dx*s).toFixed(1)}" y="${(+sy(q)+dy).toFixed(1)}" fill="${cl}" text-anchor="${s<0?'end':'start'}">${l}</text>`:''}`;return one(p,1)+(both&&p.x?one(mir(p),-1):'');};
  const ln=(a,b,cl,both=true)=>{const one=(p,q)=>`<line x1="${sx(p)}" y1="${sy(p)}" x2="${sx(q)}" y2="${sy(q)}" stroke="${cl}" stroke-width=".45" stroke-dasharray="1.5 1.2"/>`;return one(a,b)+(both?one(mir(a),mir(b)):'');};
+ const segSvg=(k,cl,w)=>{const p=seg[k],one=(q,m)=>{const a=q[0],b=q[q.length-1];if(!p.c)return `<line x1="${sx(a)}" y1="${sy(a)}" x2="${sx(b)}" y2="${sy(b)}" stroke="${cl}" stroke-width="${w}" stroke-linecap="round"/>`;
+   const lg=Math.abs(p.a1-p.a0)>180?1:0;let sw=p.a1<p.a0?1:0;if(m)sw=1-sw;return `<path d="M${sx(a)} ${sy(a)} A${p.r} ${p.r} 0 ${lg} ${sw} ${sx(b)} ${sy(b)}" fill="none" stroke="${cl}" stroke-width="${w}" stroke-linecap="round"/>`;};
+   return one(p,0)+one(p.map(mir),1);};
  const G='#B08016',GR='#9aa3b5',NV='#343A56',RD='#B5584A';
  const ALL=['fondo','bajo','lado','cint','hombro','enl','mastil','enl2','cab','cabl','cabt'];
  const axis=`<line x1="0" y1="-4" x2="0" y2="226" stroke="${GR}" stroke-width=".4" stroke-dasharray="6 1.5 1 1.5"/>`;
@@ -6678,16 +6681,18 @@ $('#rqSend').onclick=e=>{e.preventDefault();const n=$('#rqNom').value.trim(),c=$
   {t:'<p><b>5 · El mástil.</b> Los hombros se unen al mástil con arcos de radio 5. Son <b>enlaces de recta y circunferencia</b>: el centro está en una paralela al mástil a 5 mm y a 15 + 5 del centro del hombro.</p>',go:'Enlace de una recta y una circunferencia',segs:['enl','mastil'],add:()=>dot(Cf6,'',G)+ln(Cf6,O6,G)+dot(Tf6,'T',RD)+dot(N1,'T',RD)},
   {t:'<p><b>6 · La cabeza.</b> Dos circunferencias, O7 y O8, unidas por sus <b>rectas tangentes exteriores</b>, y enlazadas con el mástil con arcos de radio 4.</p>',go:'Rectas tangentes exteriores a dos circunferencias',segs:['enl2','cab','cabl','cabt'],add:()=>circ(O7,R7,G)+circ(O8,R8,G)+dot(O7,'O7',G,false,-3,-11)+dot(O8,'O8',G,false,6,-7)+dot(Th7,'T',RD)+dot(N2,'T',RD)+dot(Tt7,'T',RD)+dot(Tt8,'T',RD)},
   {t:'<p><b>¡Terminada!</b> El contorno tiene <b>20 puntos de tangencia</b>. ¿Te has acercado? Con solo seis construcciones (tangentes, circunferencias tangentes y enlaces) se dibuja una pieza completa. Abajo tienes cada una explicada paso a paso.</p>',segs:ALL,fin:1}];
- let k=0;
- function draw(){const st=S[k];let h=axis;
+ let k=0,pkk=0;
+ function draw(){const st=S[k],fw=k===pkk+1&&!st.fin&&window.CPINSTR&&CPINSTR.on();pkk=k;if(window.CPINSTR)CPINSTR.stop();let h=axis;
   if(st.sol){h+=stroke(ALL,NV,1.6)+boca;}
   else{const done=[];for(let i=1;i<=k;i++)done.push(...S[i].segs);
    for(let i=1;i<k;i++)h+=`<g opacity=".35">${S[i].add?S[i].add():''}</g>`;
    if(st.fin){h+=stroke(ALL,NV,1.6)+boca;const pts=[Tb4,Ts4,Ts2,T26,Tf6,N1,Th7,N2,Tt7,Tt8];h+=pts.map(p=>dot(p,'',RD)).join('');}
+   else if(fw){h+=stroke(done.filter(x=>!st.segs.includes(x)),NV,1.4)+'<g id="ggNew">'+(st.add?st.add():'')+st.segs.map(x=>segSvg(x,G,1.8)).join('')+'</g>';}
    else{h+=stroke(done.filter(x=>!st.segs.includes(x)),NV,1.4)+stroke(st.segs,G,1.8)+(st.add?st.add():'');}}
   svg.innerHTML=h;
   document.getElementById('ggTxt').innerHTML=st.t;
   const nx=document.getElementById('ggNext');nx.textContent=k===0?'Ver cómo se construye':k===S.length-1?'Volver a empezar':'Siguiente →';
+  if(fw)CPINSTR.animate(svg,svg.querySelector('#ggNew'),'',.42,.6);
   document.getElementById('ggPrev').hidden=k===0;document.getElementById('ggGo').hidden=!st.go;document.getElementById('ggEnd').hidden=!st.fin;}
  document.getElementById('ggNext').onclick=()=>{k=k===S.length-1?0:k+1;draw();};
  document.getElementById('ggPrev').onclick=()=>{if(k>0){k--;draw();}};
@@ -6739,27 +6744,29 @@ $('#rqSend').onclick=e=>{e.preventDefault();const n=$('#rqNom').value.trim(),c=$
   const L=el.getTotalLength(),mid=el.getPointAtLength(L/2),e1=Math.abs(len(sub(mid,c1))-r),e2=Math.abs(len(sub(mid,c2))-r);return e1<=e2?c1:c2;}
  // ---- animación
  let raf=0,job=null;
- function stop(finish){if(raf)cancelAnimationFrame(raf);raf=0;if(job){job.items.forEach(it=>it.done());const g=svg.querySelector('#tzIns');if(g)g.remove();job=null;}}
- function animate(stepTxt){const g=svg.querySelector('#tzNew');if(!g)return;const ins=document.createElementNS('http://www.w3.org/2000/svg','g');ins.id='tzIns';ins.setAttribute('pointer-events','none');svg.appendChild(ins);
+ function stop(finish){if(raf)cancelAnimationFrame(raf);raf=0;if(job){job.items.forEach(it=>it.done());if(job.ins)job.ins.remove();job=null;}}
+ function animate(stepTxt,root,g,k,sp){sp=sp||1;root=root||svg;g=g||root.querySelector('#tzNew');k=k||1;if(!g)return;stop(true);const ins=document.createElementNS('http://www.w3.org/2000/svg','g');ins.id='tzIns';ins.setAttribute('pointer-events','none');root.appendChild(ins);
+  const S=p=>p&&V(p.x/k,p.y/k),wrap=h=>k===1?h:`<g transform="scale(${k})">${h}</g>`;
   const sq=/perpendicular|paralel/i.test(stepTxt||'');const items=[];
   [...g.children].forEach(el=>{const tag=el.tagName.toLowerCase();
-   if(tag==='line'||tag==='circle'&&el.getAttribute('class')||tag==='path'){let L=0;try{L=el.getTotalLength();}catch(e){}
+   if(tag==='line'||tag==='circle'&&(el.getAttribute('class')||el.getAttribute('fill')==='none')||tag==='path'){let L=0;try{L=el.getTotalLength();}catch(e){}
     if(tag==='circle'&&+el.getAttribute('r')<6)L=0;
     if(!L){el.style.opacity=0;items.push({dur:120,frame:t=>{el.style.opacity=t;},done:()=>{el.style.opacity='';}});return;}
     const base=getComputedStyle(el).strokeDasharray;el.style.strokeDasharray=dash(base,0,L);
     let C=null;if(tag==='circle')C=V(+el.getAttribute('cx'),+el.getAttribute('cy'));else if(tag==='path')C=arcCenter(el);
     let A=null,B=null;if(tag==='line'){A=V(+el.getAttribute('x1'),+el.getAttribute('y1'));B=V(+el.getAttribute('x2'),+el.getAttribute('y2'));}
-    const dur=Math.min(1600,Math.max(450,L*4.2));
-    items.push({dur,pre:240,frame:t=>{const d=L*t;el.style.strokeDasharray=dash(base,d,L);const p=el.getPointAtLength(d),P=V(p.x,p.y);
-      ins.innerHTML=C?compass(C,P):tag==='line'?(sq?squares(A,B):ruler(A,B))+pencil(P):pencil(P);},
+    const dur=Math.min(1600,Math.max(450,L/k*4.2))*sp;
+    items.push({dur,pre:240*sp,frame:t=>{const d=L*t;el.style.strokeDasharray=dash(base,d,L);const p=el.getPointAtLength(d),P=V(p.x,p.y);
+      ins.innerHTML=wrap(C?compass(S(C),S(P)):tag==='line'?(sq?squares(S(A),S(B)):ruler(S(A),S(B)))+pencil(S(P)):pencil(S(P)));},
      done:()=>{el.style.strokeDasharray='';}});}
    else{el.style.opacity=0;items.push({dur:160,frame:t=>{el.style.opacity=t;},done:()=>{el.style.opacity='';}});}});
-  job={items};let k=0,t0=null;
-  const tick=ts=>{if(!job)return;const it=items[k];if(!it){ins.remove();job=null;raf=0;return;}
+  items.sort((a,b)=>(a.pre?0:1)-(b.pre?0:1));job={items,ins};let n=0,t0=null;
+  const tick=ts=>{if(!job)return;const it=items[n];if(!it){ins.remove();job=null;raf=0;return;}
    if(t0===null)t0=ts;const pre=it.pre||0,t=Math.min(1,Math.max(0,(ts-t0-pre)/it.dur));
    const e=t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;it.frame(e);
-   if(t>=1){it.done();k++;t0=null;}raf=requestAnimationFrame(tick);};
+   if(t>=1){it.done();n++;t0=null;}raf=requestAnimationFrame(tick);};
   raf=requestAnimationFrame(tick);}
+ window.CPINSTR={animate:(root,g,txt,k,sp)=>{if(on)animate(txt,root,g,k,sp);},stop:()=>stop(true),on:()=>on};
  let pk=-1,pi=-1;const old=tzDraw;
  tzDraw=function(){stop(true);old();const c=TZ[TZS.k],fw=on&&TZS.k===pk&&TZS.i===pi+1&&TZS.i>0;pk=TZS.k;pi=TZS.i;
   if(!fw)return;const st=svg.querySelector('style'),prev=c.s.slice(0,TZS.i).map(s=>s[1]).join(''),now=c.s[TZS.i][1];
