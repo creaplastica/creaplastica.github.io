@@ -597,6 +597,9 @@ body.alumno #profeTop,body.alumno #profeBtn{display:none!important}
 #ggSvg{width:100%;max-width:340px;height:auto}#ggSvg text{font:600 5px Inter,sans-serif}
 
 html,body{overflow-x:clip;max-width:100%}img,canvas,video,svg{max-width:100%}@media(max-width:1100px){.topnav .hide-m{display:none}}
+.g-stage svg{width:100%;height:auto;display:block}.g-sl{display:flex;align-items:center;gap:10px;font-weight:600;width:100%}.g-sl input{flex:1}
+.g-zoom{width:100%;aspect-ratio:4/3;border-radius:16px;background-color:#E9E4DA;background-repeat:no-repeat;background-size:320%;background-position:24% 26%;transition:background-size 1.4s ease,background-position 1.4s ease}
+.g-zoom.out{background-size:100%;background-position:50% 50%}.g-cap{font-size:13px;color:#5b6274;margin:8px 0 0}@keyframes ggIn{from{opacity:0}to{opacity:1}}
 .home-new{max-width:1180px;margin:34px auto 6px;padding:26px 28px;border-radius:24px;background:linear-gradient(135deg,#fff 0%,#EEF2F8 70%,#E4EBF5 100%);box-shadow:0 0 0 1px #E3E7EE,0 18px 40px rgba(52,58,86,.08);display:grid;grid-template-columns:1.05fr 1fr;gap:28px;align-items:center}
 .hn-head{display:flex;gap:14px;align-items:center}.hn-head h2{margin:0;font-family:Lexend,Inter,sans-serif;font-size:30px;color:#343A56}.hn-head svg{flex:none}
 .hn-list{margin:10px 0 14px;padding:0;list-style:none;display:grid;gap:7px}.hn-list li{padding-left:18px;position:relative;line-height:1.45}.hn-list li::before{content:"";position:absolute;left:2px;top:.55em;width:7px;height:7px;border-radius:50%;background:#D8B04A}
@@ -6089,8 +6092,9 @@ $$('[data-share]').forEach(b=>b.addEventListener('click',()=>shareSite(b)));
 $$('[data-sugg]').forEach(b=>b.addEventListener('click',()=>$('#fbFoot').click()));
 
 /* ===== Versión, novedades, índice, buscador y avisos de error ===== */
-const CP_VER='2.5',CP_FECHA='11 de diciembre de 2026';
+const CP_VER='2.6',CP_FECHA='11 de diciembre de 2026';
 const NOVEDADES=[
+ ['2.6','11 de diciembre de 2026',['Diez secciones nuevas empiezan con un reto para despertar la curiosidad. Diédrico, Perspectivas, Normalización, Elementos del lenguaje visual, Percepción, Composición, Diseño gráfico, Imagen y audiovisual, Diseño de producto y Patrimonio.','CreaPlástica 3D aparece en los programas sugeridos de los apartados de dibujo técnico, modulares 3D y diseño de producto.']],
  ['2.5','11 de diciembre de 2026',['CreaPlástica 3D suma la galería de la clase, retos que crea el profesor con un enlace o un código QR, encargos de diseño que se comprueban solos, insignias, envío del progreso, hojas de perspectiva isométrica y caballera, corte normalizado con rayado, acotación de las medidas generales y realidad aumentada en el móvil.','Para usar la galería de la clase hay que copiar de nuevo el código de Apps Script en la zona docente y volver a implantarlo.']],
  ['2.4','11 de diciembre de 2026',['CreaPlástica 3D aparece como novedad en la página de inicio.','CreaPlástica 3D crece con retos que se corrigen solos, de pieza misteriosa y de dibujar las vistas, entrega directa al profesor, materiales, capas, Sígueme, desfase, vaciado con grosor, Mis modelos, vídeo 360° y exportación en OBJ y GLB. Hay seis lecciones nuevas, tres de ellas para 1.º de Bachillerato.']],
  ['2.3','11 de diciembre de 2026',['Nace CreaPlástica 3D, nuestro propio programa de modelado en 3D, gratis y en el navegador. Se abre desde los apartados CAD y Diseño de producto, y trae lecciones guiadas por curso.']],
@@ -7000,6 +7004,87 @@ $('#rqSend').onclick=e=>{e.preventDefault();const n=$('#rqNom').value.trim(),c=$
  [['tra-estrella','Ver la construcción de los polígonos con instrumentos','Hexágono regular inscrito'],['tra-conicas','Ver la elipse paso a paso con instrumentos','Elipse por puntos con radios vectores']].forEach(([id,txt,t])=>{
   const host=document.getElementById(id);if(!host)return;const b=D('button',{class:'btn',type:'button',style:'margin-top:10px'},'✏️ '+txt);b.onclick=()=>{tzGoto(t);if(window.tzPlayFrom0)tzPlayFrom0();};
   const p=D('div',{class:'controls'});p.appendChild(b);host.appendChild(p);});
+})();
+
+/* ===== Ganchos de entrada en el resto de secciones ===== */
+(function(){
+const N='#343A56',B='#4E6E9E',R='#B5584A',Y='#D8B04A',G='#4F6F65',SK='#8FA6C4';
+const iso=(x,y,z)=>[(x+y)*0.866,(x-y)*0.5-z];
+const poly=(pts,f,st,w)=>`<polygon points="${pts.map(p=>p.map(v=>v.toFixed(1)).join(',')).join(' ')}" fill="${f}" stroke="${st||N}" stroke-width="${w||1.6}" stroke-linejoin="round"/>`;
+const pl=(pts,st,w,da)=>`<polyline points="${pts.map(p=>p.join(',')).join(' ')}" fill="none" stroke="${st||N}" stroke-width="${w||1.6}"${da?` stroke-dasharray="${da}"`:''} stroke-linejoin="round"/>`;
+const tx=(x,y,t,o)=>`<text x="${x}" y="${y}" font-family="Inter,sans-serif" font-size="${(o&&o.s)||11}" font-weight="${(o&&o.w)||600}" fill="${(o&&o.c)||N}" text-anchor="${(o&&o.a)||'middle'}">${t}</text>`;
+
+/* pieza en L para el diédrico */
+function lPiece(ox,oy,k){const P=(x,y,z)=>{const q=iso(x,y,z);return [ox+q[0]*k,oy+q[1]*k];};
+ return poly([P(0,0,0),P(60,0,0),P(60,0,20),P(30,0,20),P(30,0,40),P(0,0,40)],'#DCE5F2')+poly([P(0,0,40),P(30,0,40),P(30,30,40),P(0,30,40)],'#fff')+poly([P(30,0,20),P(60,0,20),P(60,30,20),P(30,30,20)],'#fff')+
+  poly([P(30,0,20),P(30,0,40),P(30,30,40),P(30,30,20)],'#B9C9E2')+poly([P(60,0,0),P(60,30,0),P(60,30,20),P(60,0,20)],'#B9C9E2');}
+
+const GG={
+ diedrico:{t:'Dos dibujos, una pieza',q:'Una fábrica de muebles recibe solo estos dos dibujos planos. Sin fotos y sin maqueta. ¿Te imaginas cómo es la pieza que tiene que fabricar?',b:'Ver la pieza',
+  st:s=>`<svg viewBox="0 0 300 220">${tx(70,16,'ALZADO')}${pl([[20,90],[120,90],[120,57],[70,57],[70,24],[20,24],[20,90]],N,2)}
+   <line x1="8" y1="104" x2="${s?150:292}" y2="104" stroke="${N}" stroke-width="1"/>${tx(14,100,'LT',{s:9,a:'start',w:500})}
+   ${pl([[20,118],[120,118],[120,168],[20,168],[20,118]],N,2)}<line x1="70" y1="118" x2="70" y2="168" stroke="${N}" stroke-width="2"/>${tx(70,186,'PLANTA')}
+   <g stroke="${SK}" stroke-dasharray="3 3"><line x1="20" y1="90" x2="20" y2="118"/><line x1="70" y1="57" x2="70" y2="118"/><line x1="120" y1="90" x2="120" y2="118"/></g>
+   ${s?`<g style="animation:ggIn .6s ease">${lPiece(168,150,1.3)}${tx(225,212,'LA PIEZA EN 3D',{c:B})}</g>`:''}</svg>`,
+  a:'La fábrica no necesita una foto. Con el alzado y la planta colocados a uno y otro lado de la línea de tierra, cada punto de la pieza queda fijado por su altura y su alejamiento. Ese es el sistema diédrico, el idioma con el que se entienden quienes diseñan y quienes fabrican.'},
+ perspectivas:{t:'El agujero que no existe',q:'En el suelo de una plaza hay pintado este dibujo tan raro. Mueve el deslizador para caminar hasta el punto exacto desde el que hay que mirarlo.',slider:'Camina',
+  st:s=>{const k=1-0.6*s,e=3.2-2.2*s,cy=110;return `<svg viewBox="0 0 300 220"><rect width="300" height="220" fill="#E9E4DA"/><g stroke="#D6CFC2">${[...Array(9)].map((_,i)=>`<line x1="0" y1="${cy+(i-4)*40*k}" x2="300" y2="${cy+(i-4)*40*k}"/>`).join('')}</g>
+   <g transform="translate(150 ${cy}) scale(0.8 ${e*0.8})"><ellipse rx="62" ry="62" fill="#2A2522"/><path d="M-62 0 A62 62 0 0 1 62 0 A62 40 0 0 0 -62 0Z" fill="#6E5F54"/><path d="M-62 0 A62 40 0 0 0 62 0 A62 30 0 0 1 -62 0Z" fill="#14100E"/>
+   <ellipse rx="62" ry="62" fill="none" stroke="#9C8D7E" stroke-width="5"/></g>${s>.95?tx(150,206,'¡Ahora parece un agujero de verdad!',{c:R,s:12}):''}</svg>`;},
+  a:'Es una anamorfosis. El dibujo está estirado a propósito para que, visto desde un único punto, la perspectiva lo encoja y parezca tener profundidad. Artistas callejeros como Julian Beever, Tracy Lee Stum o Edgar Müller pintan así con tiza en el suelo. Detrás hay las mismas reglas de la perspectiva que vas a aprender aquí.'},
+ normalizacion:{t:'El tornillo que encaja en todas partes',q:'Este tornillo se ha fabricado en China y la tuerca en Zaragoza. Nunca se han visto antes y, sin embargo, encajan a la perfección. ¿Cómo es posible?',b:'Descubrir el secreto',
+  st:s=>`<svg viewBox="0 0 300 220"><rect x="40" y="70" width="40" height="60" rx="4" fill="#B9C9E2" stroke="${N}" stroke-width="2"/>
+   <rect x="80" y="86" width="130" height="28" fill="#DCE5F2" stroke="${N}" stroke-width="2"/>${[...Array(13)].map((_,i)=>`<line x1="${86+i*10}" y1="86" x2="${80+i*10}" y2="114" stroke="${N}" stroke-width="1.2"/>`).join('')}
+   <g transform="translate(${s?160:236} 0)" style="transition:transform .8s"><polygon points="0,72 26,72 34,100 26,128 0,128 -8,100" fill="${Y}" stroke="${N}" stroke-width="2"/>${tx(13,148,'Zaragoza',{s:10,w:500})}</g>${tx(60,148,'China',{s:10,w:500})}
+   ${s?`<g style="animation:ggIn .6s ease"><line x1="214" y1="86" x2="214" y2="114" stroke="${R}" stroke-width="1.2"/><line x1="208" y1="86" x2="222" y2="86" stroke="${R}"/><line x1="208" y1="114" x2="222" y2="114" stroke="${R}"/>${tx(240,104,'Ø 10',{c:R,s:11})}
+   <rect x="72" y="166" width="156" height="34" rx="8" fill="#fff" stroke="${R}" stroke-width="1.5"/>${tx(150,182,'M10 × 1,5',{c:R,s:13,w:700})}${tx(150,195,'Norma ISO de roscas métricas',{c:N,s:9,w:500})}</g>`:''}</svg>`,
+  a:'Las dos fábricas siguen la misma norma. La norma fija el diámetro, el paso de la rosca y la forma de cada filete, y el plano lo indica con un código corto, M10 × 1,5. Sin normas, cada pieza solo encajaría con las de su propia fábrica. Eso es la normalización.'},
+ lenguaje:{t:'¿Son del mismo color?',q:'Mira los dos cuadrados del centro. ¿Cuál es más oscuro?',b:'Comprobarlo',
+  st:s=>`<svg viewBox="0 0 300 220"><rect x="10" y="20" width="135" height="180" fill="#2B2F3F"/><rect x="155" y="20" width="135" height="180" fill="#F2F0EA"/>
+   <rect x="52" y="85" width="50" height="50" fill="#8A8A8A"/><rect x="198" y="85" width="50" height="50" fill="#8A8A8A"/>
+   ${s?`<rect x="77" y="102" width="146" height="16" fill="#8A8A8A" style="animation:ggIn .6s ease"/>`:''}</svg>`,
+  a:'Son exactamente el mismo gris. Al unirlos con una franja del mismo color, la ilusión desaparece. Es el contraste simultáneo, el color cambia según los colores que lo rodean. Por eso pintores y diseñadores eligen cada color pensando en sus vecinos.'},
+ percepcion:{t:'Dos líneas iguales',q:'¿Cuál de las dos líneas rojas es más larga, la de arriba o la de abajo?',b:'Medirlas',
+  st:s=>{const ar=(x,y,d)=>pl([[x+d*18,y-16],[x,y],[x+d*18,y+16]],N,2.4);return `<svg viewBox="0 0 300 220"><line x1="70" y1="70" x2="230" y2="70" stroke="${R}" stroke-width="3"/>${ar(70,70,1)}${ar(230,70,-1)}
+   <line x1="70" y1="150" x2="230" y2="150" stroke="${R}" stroke-width="3"/>${ar(70,150,-1)}${ar(230,150,1)}
+   ${s?`<g style="animation:ggIn .6s ease" stroke="${B}" stroke-width="1.5" stroke-dasharray="4 3"><line x1="70" y1="30" x2="70" y2="190"/><line x1="230" y1="30" x2="230" y2="190"/></g>${tx(150,108,'160 mm las dos',{c:B,s:12})}`:''}</svg>`;},
+  a:'Miden lo mismo. Es la ilusión de Müller-Lyer, de 1889. El cerebro interpreta las puntas como esquinas que se acercan o se alejan y corrige el tamaño sin que te des cuenta. Ver no es solo mirar, el cerebro también interpreta.'},
+ composicion:{t:'La misma escena, dos fotos',q:'Las dos fotos tienen el mismo árbol, el mismo horizonte y el mismo sol. ¿Cuál te resulta más interesante y por qué?',b:'Ver la clave',
+  st:s=>{const ph=(x,c)=>{const hz=c?60:100,tr=c?x+46:x+70,sun=c?x+104:x+110;return `<g><rect x="${x}" y="40" width="140" height="120" fill="#DCE5F2"/><rect x="${x}" y="${40+hz}" width="140" height="${120-hz}" fill="#C9D8C2"/>
+    <circle cx="${sun}" cy="${c?72:62}" r="9" fill="${Y}"/><rect x="${tr-3}" y="${40+hz-34}" width="6" height="34" fill="#6E5F54"/><circle cx="${tr}" cy="${40+hz-42}" r="16" fill="${G}"/>
+    ${s?`<g stroke="${R}" stroke-width="1" stroke-dasharray="3 3" style="animation:ggIn .6s ease"><line x1="${x+46.7}" y1="40" x2="${x+46.7}" y2="160"/><line x1="${x+93.3}" y1="40" x2="${x+93.3}" y2="160"/><line x1="${x}" y1="80" x2="${x+140}" y2="80"/><line x1="${x}" y1="120" x2="${x+140}" y2="120"/></g>`:''}
+    <rect x="${x}" y="40" width="140" height="120" fill="none" stroke="${N}" stroke-width="2"/></g>`;};
+   return `<svg viewBox="0 0 300 220">${ph(6,0)}${ph(154,1)}${tx(76,182,'FOTO A')}${tx(224,182,'FOTO B')}</svg>`;},
+  a:'En la foto A todo está en el centro y la imagen queda quieta y partida en dos. En la foto B el árbol y el horizonte siguen las líneas de los tercios, y el ojo recorre la imagen. Componer es decidir dónde va cada cosa para guiar la mirada.'},
+ diseno:{t:'Sin una sola letra',q:'Estas señales no tienen ni una palabra. ¿Sabrías qué significa cada una solo por su forma y su color?',b:'Ver la respuesta',
+  st:s=>{const oc=[...Array(8)].map((_,i)=>{const a=Math.PI/8+i*Math.PI/4;return [55+40*Math.cos(a),95+40*Math.sin(a)];});
+   return `<svg viewBox="0 0 300 220">${poly(oc,R,'#fff',3)}<polygon points="110,62 190,62 150,132" fill="#fff" stroke="${R}" stroke-width="9" stroke-linejoin="round"/>
+   <circle cx="245" cy="95" r="36" fill="#fff" stroke="${R}" stroke-width="9"/>
+   ${s?`<g style="animation:ggIn .6s ease">${tx(55,165,'Stop')}${tx(150,165,'Ceda el paso')}${tx(245,165,'Prohibido')}</g>`:''}</svg>`;},
+  a:'Seguro que las has reconocido. La forma y el color comunican antes que cualquier texto, y se leen a gran velocidad. Es la base del diseño gráfico y de la identidad visual, un buen símbolo se reconoce aunque le quites las letras.'},
+ audiovisual:{t:'¿Héroe o víctima?',q:'Es el mismo personaje, en el mismo sitio. Solo cambia dónde está la cámara. ¿Cómo te parece en cada imagen?',b:'Cambiar la cámara',
+  st:s=>{const fig=(cx,base,h,top)=>{const hd=h*(top?0.24:0.15),bw=h*(top?0.2:0.3);return `<circle cx="${cx}" cy="${base-h+hd}" r="${hd}" fill="#F0C9A8" stroke="${N}" stroke-width="1.5"/><path d="M${cx-bw/2} ${base-h+2*hd} L${cx+bw/2} ${base-h+2*hd} L${cx+bw*(top?0.35:0.75)} ${base} L${cx-bw*(top?0.35:0.75)} ${base}Z" fill="${B}" stroke="${N}" stroke-width="1.5"/>`;};
+   return `<svg viewBox="0 0 300 220"><rect x="60" y="10" width="180" height="200" fill="${s?'#C9D8C2':'#DCE5F2'}"/>${s?`<g style="animation:ggIn .6s ease">${fig(150,150,70,1)}${tx(150,200,'PICADO · desde arriba')}</g>`:`${fig(150,205,180,0)}${tx(150,30,'CONTRAPICADO · desde abajo')}`}<rect x="60" y="10" width="180" height="200" fill="none" stroke="${N}" stroke-width="2"/></svg>`;},
+  a:'Desde abajo, el contrapicado lo engrandece y parece poderoso. Desde arriba, el picado lo empequeñece y parece débil o solo. Orson Welles usó muchos contrapicados en «Ciudadano Kane» para mostrar el poder de su protagonista. El ángulo de cámara también cuenta la historia.'},
+ producto:{t:'¿Empujar o tirar?',q:'Llegas a esta puerta. ¿Qué haces, empujas o tiras?',b:'Ver el problema',
+  st:s=>{const door=(x,plate,lab)=>`<rect x="${x}" y="20" width="110" height="170" rx="4" fill="#E4D7C3" stroke="${N}" stroke-width="2"/>${plate?`<rect x="${x+76}" y="88" width="22" height="40" rx="3" fill="#B9C0CA" stroke="${N}" stroke-width="1.5"/>`:`<rect x="${x+82}" y="70" width="8" height="70" rx="4" fill="#B9C0CA" stroke="${N}" stroke-width="1.5"/><rect x="${x+78}" y="78" width="6" height="6" fill="#8F97A3"/><rect x="${x+78}" y="126" width="6" height="6" fill="#8F97A3"/>`}${lab?tx(x+55,208,lab,{s:10}):''}`;
+   return `<svg viewBox="0 0 300 220">${s?door(20,0,'Pide tirar… y hay que empujar')+`<rect x="40" y="40" width="70" height="18" fill="#fff" stroke="${R}"/>`+tx(75,53,'EMPUJAR',{c:R,s:10,w:700})+door(170,1,'Una placa pide empujar'):door(95,0,'')}</svg>`;},
+  a:'Un tirador te invita a tirar, y por eso esa puerta necesita un cartel. Si un objeto necesita instrucciones para algo tan simple, el problema es su diseño. Don Norman lo explica en «La psicología de los objetos cotidianos». Un buen diseño se entiende solo con verlo, y la placa lo consigue.'},
+ patrimonio:{t:'¿Dónde está este detalle?',q:'Ladrillo, cerámica vidriada y formas geométricas que se repiten. Este detalle está en una torre aragonesa que es Patrimonio Mundial. ¿Sabes cuál es?',b:'Alejar la imagen',img:true,
+  a:'Es la torre de El Salvador, en Teruel, del siglo XIV. Es arte mudéjar, que mezcla técnicas cristianas y musulmanas con materiales humildes como el ladrillo y la cerámica. El mudéjar aragonés es Patrimonio Mundial de la Unesco desde 1986.'}};
+
+function build(k,G){const sec=document.getElementById('v-'+k);if(!sec)return;const sub=sec.querySelector('.subnav');if(!sub)return;
+ const d=document.createElement('div');d.className='gancho';d.id='gch-'+k;
+ d.innerHTML=`<div class="g-txt"><span class="g-kick">Para empezar · un reto</span><h3>${G.t}</h3><p>${G.q}</p>
+  <div class="controls">${G.slider?`<label class="g-sl">${G.slider}<input type="range" min="0" max="100" value="0"></label>`:`<button class="btn primary">${G.b}</button>`}</div>
+  <p class="g-after" hidden>${G.a}</p></div><div class="g-stage"></div>`;
+ sub.before(d);const stg=d.querySelector('.g-stage'),aft=d.querySelector('.g-after');
+ if(G.img){const it=(typeof AR_IMG!=='undefined'?AR_IMG:[]).find(x=>/Torre_de_El_Salvador/.test(x.u));if(!it){d.remove();return;}
+  stg.innerHTML=`<div class="g-zoom" role="img" aria-label="Detalle de una torre de ladrillo y cerámica" style="background-image:url('${it.s}')"></div><p class="g-cap" hidden>${it.c} <a href="${it.u}" target="_blank" rel="noopener">Wikimedia Commons</a></p>`;
+  const z=stg.querySelector('.g-zoom'),btn=d.querySelector('button');btn.onclick=()=>{const on=!z.classList.contains('out');z.classList.toggle('out',on);aft.hidden=!on;stg.querySelector('.g-cap').hidden=!on;btn.textContent=on?'Volver al detalle':G.b;};return;}
+ if(G.slider){const r=d.querySelector('input');const up=()=>{const v=r.value/100;stg.innerHTML=G.st(v);aft.hidden=v<.95;};r.oninput=up;up();return;}
+ let s=0;stg.innerHTML=G.st(0);const btn=d.querySelector('button');btn.onclick=()=>{s=1-s;stg.innerHTML=G.st(s);aft.hidden=!s;btn.textContent=s?'Volver al principio':G.b;};}
+Object.keys(GG).forEach(k=>{try{build(k,GG[k]);}catch(e){console.error('gancho',k,e);}});
 })();
 
 /* ===== Secciones por capas: Aprende · Practica · Comprueba (dic. 2026) ===== */
