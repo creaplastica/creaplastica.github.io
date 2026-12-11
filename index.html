@@ -6030,7 +6030,7 @@ $$('[data-sugg]').forEach(b=>b.addEventListener('click',()=>$('#fbFoot').click()
 /* ===== Versión, novedades, índice, buscador y avisos de error ===== */
 const CP_VER='2.2',CP_FECHA='11 de diciembre de 2026';
 const NOVEDADES=[
- ['2.2','11 de diciembre de 2026',['Nuevo reto en Trazados, la guitarra de las tangencias. Se construye paso a paso desde el principio del apartado y cada paso enlaza con su construcción. En las fichas de tangencias hay una lámina nueva con la guitarra y su hoja de solución.']],
+ ['2.2','11 de diciembre de 2026',['Nuevo reto en Trazados, la guitarra de las tangencias. Se construye paso a paso desde el principio del apartado y cada paso enlaza con su construcción. En las fichas de tangencias hay una lámina nueva con la guitarra y su hoja de solución.','El paso a paso de Trazados enseña ahora los instrumentos. Al avanzar, el compás gira desde su centro, la regla se coloca sobre cada recta y la escuadra y el cartabón aparecen en las perpendiculares y paralelas. Se puede desactivar con la casilla «Ver los instrumentos».']],
  ['2.1','10 de diciembre de 2026',['Tangencias mucho más completas. Diez construcciones nuevas paso a paso (tangentes a dos circunferencias, circunferencias tangentes, enlaces de rectas y circunferencias, óvalo dado el eje menor, ovoide y espiral de tres centros), once ejercicios nuevos en «Hazlo tú» y fichas en PDF con soluciones.','El botón «Hazlo tú» del paso a paso vuelve a abrir la mesa de trazado.','Primer reto de entrada en Vistas, «La sombra imposible». Un objeto que de arriba es un círculo, de frente un cuadrado y de lado un triángulo.']],
  ['2.0','5 de diciembre de 2026',['Aviso legal y privacidad completos, con una ficha para el centro y su delegado de protección de datos que se puede copiar o imprimir.','Modo ordenador compartido para las aulas de informática. Al entregar, los datos aparecen en blanco, cada alumno puede cerrar su sesión y el navegador empieza limpio tras diez minutos sin uso. El docente puede activarlo al crear su enlace de clase.','Las sugerencias y la solicitud de acceso se pueden enviar con Outlook (cuenta educa.aragon.es), con Gmail, con el programa de correo o copiando el mensaje.','Las vistas usan siempre el perfil izquierdo, dibujado a la derecha del alzado, igual que el laboratorio del triedro. Se han actualizado el simulador, el nivel experto, las láminas y las fichas de Perspectivas y CAD.','La guía de configuración pide usar siempre la cuenta del centro.']],
  ['1.9','5 de diciembre de 2026',['Más protección en la zona del profesorado. En un navegador conectado a una clase con el enlace del profesor se oculta el botón Profesorado y se muestra un aviso de zona reservada. Hay un acceso para docentes que usan un ordenador compartido. Tras cinco PIN fallidos hay que esperar quince minutos.']],
@@ -6695,6 +6695,77 @@ $('#rqSend').onclick=e=>{e.preventDefault();const n=$('#rqNom').value.trim(),c=$
   const gb=document.querySelector(`#tzGroups [data-tg="${g}"]`);if(gb)gb.click();const cb=document.querySelector(`#tzPick [data-tz="${i}"]`);if(cb)cb.click();
   const el=document.getElementById('tra-basicos');if(el)el.scrollIntoView({behavior:'smooth',block:'start'});};
  draw();})();
+
+/* ===== Instrumentos de dibujo animados en el paso a paso de Trazados (dic. 2026) ===== */
+(function(){const svg=document.getElementById('tzSvg');if(!svg||typeof tzDraw!=='function')return;
+ const RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+ let on=!RM;try{const v=localStorage.getItem('cpInstr');if(v!==null)on=v==='1';}catch(e){}
+ // interruptor junto a los botones
+ const ctl=document.getElementById('tzStep');
+ if(ctl){const lab=document.createElement('label');lab.className='note';lab.style.cssText='display:inline-flex;align-items:center;gap:6px;cursor:pointer;margin-left:4px';
+  lab.innerHTML='<input type="checkbox" id="tzInstr"> Ver los instrumentos';ctl.parentNode.insertBefore(lab,ctl);
+  const cb=lab.querySelector('input');cb.checked=on;cb.onchange=()=>{on=cb.checked;try{localStorage.setItem('cpInstr',on?'1':'0');}catch(e){}if(!on)stop(true);};}
+ const V=(x,y)=>({x,y}),sub=(a,b)=>V(a.x-b.x,a.y-b.y),add=(a,b)=>V(a.x+b.x,a.y+b.y),mul=(a,k)=>V(a.x*k,a.y*k),len=a=>Math.hypot(a.x,a.y),nor=a=>{const l=len(a)||1;return V(a.x/l,a.y/l);},
+  f=n=>n.toFixed(1),pts=a=>a.map(p=>f(p.x)+','+f(p.y)).join(' ');
+ // ---- dibujos de los instrumentos
+ function compass(C,Pn){const r=len(sub(Pn,C));if(r<3)return pencil(Pn,V(0,-1));
+  const u=nor(sub(Pn,C)),n=V(u.y,-u.x),L=r/2+Math.max(34,r*.28),h=Math.sqrt(L*L-r*r/4),M=mul(add(C,Pn),.5),H=add(M,mul(n,h)),
+   dl=nor(sub(Pn,H)),Q=sub(Pn,mul(dl,13)),dn=nor(sub(C,H)),Qn=sub(C,mul(dn,6));
+  return `<g opacity=".92"><line x1="${f(H.x)}" y1="${f(H.y)}" x2="${f(Qn.x)}" y2="${f(Qn.y)}" stroke="#6b7385" stroke-width="4.2" stroke-linecap="round"/>`+
+   `<line x1="${f(Qn.x)}" y1="${f(Qn.y)}" x2="${f(C.x)}" y2="${f(C.y)}" stroke="#2b2f3a" stroke-width="1.6"/>`+
+   `<line x1="${f(H.x)}" y1="${f(H.y)}" x2="${f(Q.x)}" y2="${f(Q.y)}" stroke="#6b7385" stroke-width="4.2" stroke-linecap="round"/>`+
+   `<line x1="${f(Q.x)}" y1="${f(Q.y)}" x2="${f(Pn.x)}" y2="${f(Pn.y)}" stroke="#E2A72E" stroke-width="3.6"/><circle cx="${f(Pn.x)}" cy="${f(Pn.y)}" r="1.6" fill="#2b2f3a"/>`+
+   `<line x1="${f(H.x)}" y1="${f(H.y)}" x2="${f(H.x+n.x*16)}" y2="${f(H.y+n.y*16)}" stroke="#343A56" stroke-width="5" stroke-linecap="round"/>`+
+   `<circle cx="${f(H.x)}" cy="${f(H.y)}" r="5.5" fill="#343A56"/><circle cx="${f(H.x)}" cy="${f(H.y)}" r="2" fill="#E2A72E"/></g>`;}
+ function pencil(Pn,dir){const d=nor(dir||V(.45,-1)),T=add(Pn,mul(d,9)),E=add(Pn,mul(d,46)),n=V(-d.y,d.x),w=4.2;
+  return `<g opacity=".95"><polygon points="${pts([Pn,add(T,mul(n,w)),add(E,mul(n,w)),add(E,mul(n,-w)),add(T,mul(n,-w))])}" fill="#E2A72E" stroke="#a87414" stroke-width=".8"/>`+
+   `<polygon points="${pts([Pn,add(T,mul(n,w)),add(T,mul(n,-w))])}" fill="#f1d9a8"/><circle cx="${f(Pn.x)}" cy="${f(Pn.y)}" r="1.5" fill="#2b2f3a"/>`+
+   `<polygon points="${pts([add(E,mul(n,w)),add(E,mul(n,-w)),add(add(E,mul(d,6)),mul(n,-w)),add(add(E,mul(d,6)),mul(n,w))])}" fill="#e98b8b"/></g>`;}
+ function ruler(A,B){const u=nor(sub(B,A)),n0=V(-u.y,u.x),n=n0.y>0?n0:mul(n0,-1),l=len(sub(B,A)),a=sub(A,mul(u,16)),b=add(B,mul(u,16)),W=20;
+  let t='';for(let s=0;s<=l+32;s+=8){const p=add(a,mul(u,s)),k=s%40===0?8:4;t+=`<line x1="${f(p.x)}" y1="${f(p.y)}" x2="${f(p.x+n.x*k)}" y2="${f(p.y+n.y*k)}" stroke="#9c8650" stroke-width=".8"/>`;}
+  return `<g><polygon points="${pts([a,b,add(b,mul(n,W)),add(a,mul(n,W))])}" fill="rgba(244,225,160,.55)" stroke="#b39a5c" stroke-width="1"/>${t}</g>`;}
+ function squares(A,B){// escuadra con un cateto sobre la recta y el cartabón como guía en el otro cateto; se elige la colocación que más cabe en el dibujo
+  let best=null;const inb=p=>p.x>=-4&&p.x<=404&&p.y>=-4&&p.y<=324;
+  const M=mul(add(A,B),.5);for(const [o,q] of [[A,B],[B,A],[M,A],[M,B]])for(const sg of [1,-1]){const u=nor(sub(q,o)),n=mul(V(-u.y,u.x),sg),l=Math.min(Math.max(len(sub(q,o))+16,90),150),
+    e=[o,add(o,mul(u,l)),add(o,mul(n,l))],p0=sub(o,mul(n,l*.35)),c=[p0,add(o,mul(n,l*1.15)),add(p0,mul(u,-l*.62))],
+    sc=[...e,...c].filter(inb).length+(o===M?0:.3)+(o.y>=q.y?.2:0);if(!best||sc>best.sc)best={sc,e,c};}
+  return `<g><polygon points="${pts(best.c)}" fill="rgba(120,160,225,.32)" stroke="#3d6fb5" stroke-width="1.1" stroke-linejoin="round"/>`+
+   `<polygon points="${pts(best.e)}" fill="rgba(120,195,150,.36)" stroke="#3f8f68" stroke-width="1.1" stroke-linejoin="round"/></g>`;}
+ // ---- trazo parcial respetando el discontinuo
+ function dash(base,d,L){if(!base||base==='none')return `${d} ${L+10}`;const b=base.split(/[ ,]+/).map(parseFloat).filter(x=>x>0);if(!b.length)return `${d} ${L+10}`;
+  const out=[];let s=0,i=0;while(s<d&&out.length<4000){let x=b[i%b.length];if(i%2===0&&s+x>d)x=d-s;out.push(x);s+=x;i++;}if(out.length%2===1)out.push(L+10);else out.push(0,L+10);return out.join(' ');}
+ function arcCenter(el){const m=(el.getAttribute('d')||'').match(/^M\s*([-\d.]+)[ ,]([-\d.]+)\s*A\s*([-\d.]+)[ ,]([-\d.]+)\s+[-\d.]+\s+([01])[ ,]?([01])\s+([-\d.]+)[ ,]([-\d.]+)\s*$/);if(!m)return null;
+  const p0=V(+m[1],+m[2]),r=+m[3],p1=V(+m[7],+m[8]),M=mul(add(p0,p1),.5),hc=len(sub(p1,p0))/2,k=Math.sqrt(Math.max(0,r*r-hc*hc)),q=nor(V(-(p1.y-p0.y),p1.x-p0.x)),c1=add(M,mul(q,k)),c2=sub(M,mul(q,k));
+  const L=el.getTotalLength(),mid=el.getPointAtLength(L/2),e1=Math.abs(len(sub(mid,c1))-r),e2=Math.abs(len(sub(mid,c2))-r);return e1<=e2?c1:c2;}
+ // ---- animación
+ let raf=0,job=null;
+ function stop(finish){if(raf)cancelAnimationFrame(raf);raf=0;if(job){job.items.forEach(it=>it.done());const g=svg.querySelector('#tzIns');if(g)g.remove();job=null;}}
+ function animate(stepTxt){const g=svg.querySelector('#tzNew');if(!g)return;const ins=document.createElementNS('http://www.w3.org/2000/svg','g');ins.id='tzIns';ins.setAttribute('pointer-events','none');svg.appendChild(ins);
+  const sq=/perpendicular|paralel/i.test(stepTxt||'');const items=[];
+  [...g.children].forEach(el=>{const tag=el.tagName.toLowerCase();
+   if(tag==='line'||tag==='circle'&&el.getAttribute('class')||tag==='path'){let L=0;try{L=el.getTotalLength();}catch(e){}
+    if(tag==='circle'&&+el.getAttribute('r')<6)L=0;
+    if(!L){el.style.opacity=0;items.push({dur:120,frame:t=>{el.style.opacity=t;},done:()=>{el.style.opacity='';}});return;}
+    const base=getComputedStyle(el).strokeDasharray;el.style.strokeDasharray=dash(base,0,L);
+    let C=null;if(tag==='circle')C=V(+el.getAttribute('cx'),+el.getAttribute('cy'));else if(tag==='path')C=arcCenter(el);
+    let A=null,B=null;if(tag==='line'){A=V(+el.getAttribute('x1'),+el.getAttribute('y1'));B=V(+el.getAttribute('x2'),+el.getAttribute('y2'));}
+    const dur=Math.min(1600,Math.max(450,L*4.2));
+    items.push({dur,pre:240,frame:t=>{const d=L*t;el.style.strokeDasharray=dash(base,d,L);const p=el.getPointAtLength(d),P=V(p.x,p.y);
+      ins.innerHTML=C?compass(C,P):tag==='line'?(sq?squares(A,B):ruler(A,B))+pencil(P):pencil(P);},
+     done:()=>{el.style.strokeDasharray='';}});}
+   else{el.style.opacity=0;items.push({dur:160,frame:t=>{el.style.opacity=t;},done:()=>{el.style.opacity='';}});}});
+  job={items};let k=0,t0=null;
+  const tick=ts=>{if(!job)return;const it=items[k];if(!it){ins.remove();job=null;raf=0;return;}
+   if(t0===null)t0=ts;const pre=it.pre||0,t=Math.min(1,Math.max(0,(ts-t0-pre)/it.dur));
+   const e=t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;it.frame(e);
+   if(t>=1){it.done();k++;t0=null;}raf=requestAnimationFrame(tick);};
+  raf=requestAnimationFrame(tick);}
+ let pk=-1,pi=-1;const old=tzDraw;
+ tzDraw=function(){stop(true);old();const c=TZ[TZS.k],fw=on&&TZS.k===pk&&TZS.i===pi+1&&TZS.i>0;pk=TZS.k;pi=TZS.i;
+  if(!fw)return;const st=svg.querySelector('style'),prev=c.s.slice(0,TZS.i).map(s=>s[1]).join(''),now=c.s[TZS.i][1];
+  svg.innerHTML=(st?st.outerHTML:'')+prev+'<g id="tzNew">'+now+'</g>';animate(c.s[TZS.i][0]);};
+ // dejar listo el estado inicial sin animar
+ pk=TZS.k;pi=TZS.i;})();
 
 /* ===== Secciones por capas: Aprende · Practica · Comprueba (dic. 2026) ===== */
 const SX_TABS=[['Aprende','teoría e interactivos'],['Practica','Hazlo tú, proyectos y láminas'],['Comprueba','lectura fácil y test']];
