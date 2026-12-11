@@ -593,6 +593,8 @@ body.alumno #profeTop,body.alumno #profeBtn{display:none!important}
 .g-shadows button.on{border-color:var(--navy);background:#E6ECF4}
 .g-hint{font-size:13px;color:var(--muted);margin:0}
 @media(max-width:860px){.gancho{grid-template-columns:1fr;padding:20px}.gancho h3{font-size:24px}.g-shadows button{min-width:80px}.g-shadows svg{width:48px;height:48px}}
+
+#ggSvg{width:100%;max-width:340px;height:auto}#ggSvg text{font:600 5px Inter,sans-serif}
 </style>
 </head>
 <body><a class="skip" href="#main" onclick="document.getElementById('main').focus();return false;">Saltar al contenido</a>
@@ -1346,6 +1348,16 @@ body.alumno #profeTop,body.alumno #profeBtn{display:none!important}
   <p class="eyebrow">Geometría y forma</p>
   <h2 class="title">Trazados geométricos</h2>
   <p class="lead">Construcciones fundamentales con regla y compás, explicadas paso a paso, más curvas técnicas, cónicas, cíclicas y transformaciones en el plano.</p>
+  <div class="gancho" id="gGuit">
+    <div class="g-txt">
+      <span class="g-kick">Para empezar · un reto</span>
+      <h3>La guitarra de las tangencias</h3>
+      <div id="ggTxt"></div>
+      <div class="controls"><button class="btn" id="ggPrev" hidden>← Anterior</button><button class="btn primary" id="ggNext">Ver cómo se construye</button><button class="btn" id="ggGo" hidden>Ver esta construcción paso a paso</button></div>
+      <p class="g-after" id="ggEnd" hidden>¿Te atreves con la guitarra en papel? Descarga el reto con los datos y su solución en las <a href="fichas/Fichas_Tangencias.pdf" download="CreaPlastica_Fichas_Tangencias.pdf">fichas de tangencias</a>.</p>
+    </div>
+    <div class="g-stage"><svg id="ggSvg" viewBox="-80 -6 160 236" role="img" aria-label="Guitarra dibujada con tangencias"></svg></div>
+  </div>
   <div class="subnav"></div>
 
   <article class="topic" id="tra-basicos"><span class="num">01</span><h3>Construcciones paso a paso</h3>
@@ -6016,8 +6028,9 @@ $$('[data-share]').forEach(b=>b.addEventListener('click',()=>shareSite(b)));
 $$('[data-sugg]').forEach(b=>b.addEventListener('click',()=>$('#fbFoot').click()));
 
 /* ===== Versión, novedades, índice, buscador y avisos de error ===== */
-const CP_VER='2.1',CP_FECHA='5 de diciembre de 2026';
+const CP_VER='2.2',CP_FECHA='11 de diciembre de 2026';
 const NOVEDADES=[
+ ['2.2','11 de diciembre de 2026',['Nuevo reto en Trazados, la guitarra de las tangencias. Se construye paso a paso desde el principio del apartado y cada paso enlaza con su construcción. En las fichas de tangencias hay una lámina nueva con la guitarra y su hoja de solución.']],
  ['2.1','10 de diciembre de 2026',['Tangencias mucho más completas. Diez construcciones nuevas paso a paso (tangentes a dos circunferencias, circunferencias tangentes, enlaces de rectas y circunferencias, óvalo dado el eje menor, ovoide y espiral de tres centros), once ejercicios nuevos en «Hazlo tú» y fichas en PDF con soluciones.','El botón «Hazlo tú» del paso a paso vuelve a abrir la mesa de trazado.','Primer reto de entrada en Vistas, «La sombra imposible». Un objeto que de arriba es un círculo, de frente un cuadrado y de lado un triángulo.']],
  ['2.0','5 de diciembre de 2026',['Aviso legal y privacidad completos, con una ficha para el centro y su delegado de protección de datos que se puede copiar o imprimir.','Modo ordenador compartido para las aulas de informática. Al entregar, los datos aparecen en blanco, cada alumno puede cerrar su sesión y el navegador empieza limpio tras diez minutos sin uso. El docente puede activarlo al crear su enlace de clase.','Las sugerencias y la solicitud de acceso se pueden enviar con Outlook (cuenta educa.aragon.es), con Gmail, con el programa de correo o copiando el mensaje.','Las vistas usan siempre el perfil izquierdo, dibujado a la derecha del alzado, igual que el laboratorio del triedro. Se han actualizado el simulador, el nivel experto, las láminas y las fichas de Perspectivas y CAD.','La guía de configuración pide usar siempre la cuenta del centro.']],
  ['1.9','5 de diciembre de 2026',['Más protección en la zona del profesorado. En un navegador conectado a una clase con el enlace del profesor se oculta el botón Profesorado y se muestra un aviso de zona reservada. Hay un acceso para docentes que usan un ordenador compartido. Tras cinco PIN fallidos hay que esperar quince minutos.']],
@@ -6618,6 +6631,70 @@ $('#rqSend').onclick=e=>{e.preventDefault();const n=$('#rqNom').value.trim(),c=$
  cv.addEventListener('pointermove',e=>{if(!dr)return;V.yaw+=(e.clientX-dr.x)*.5;V.pitch=Math.max(-10,Math.min(89.5,V.pitch+(e.clientY-dr.y)*.4));T.yaw=V.yaw;T.pitch=V.pitch;dr={x:e.clientX,y:e.clientY};draw();});
  ['pointerup','pointercancel'].forEach(t=>cv.addEventListener(t,()=>dr=null));
 })();
+
+/* ===== Gancho de Trazados · la guitarra de las tangencias (dic. 2026) ===== */
+(function(){const svg=document.getElementById('ggSvg');if(!svg)return;
+ const P=(x,y)=>({x,y}),d=(a,b)=>Math.hypot(b.x-a.x,b.y-a.y),u=(a,b)=>{const l=d(a,b);return P((b.x-a.x)/l,(b.y-a.y)/l);},at=(p,v,k)=>P(p.x+v.x*k,p.y+v.y*k),ang=(c,p)=>Math.atan2(p.y-c.y,p.x-c.x)*180/Math.PI,
+  cc=(c1,r1,c2,r2)=>{const D=d(c1,c2),a=(r1*r1-r2*r2+D*D)/(2*D),h=Math.sqrt(Math.max(0,r1*r1-a*a)),xm=c1.x+a*(c2.x-c1.x)/D,ym=c1.y+a*(c2.y-c1.y)/D;return[P(xm+h*(c2.y-c1.y)/D,ym-h*(c2.x-c1.x)/D),P(xm-h*(c2.y-c1.y)/D,ym+h*(c2.x-c1.x)/D)];},
+  tps=(O,R,Q)=>{const M=P((O.x+Q.x)/2,(O.y+Q.y)/2);return cc(O,R,M,d(M,O));},mir=p=>P(-p.x,p.y);
+ // geometría (mm, y hacia arriba, origen en la base del eje)
+ const O3=P(-18,25),O4=P(18,25),R3=18,Cb=P(0,25+Math.sqrt(52*52-18*18)),Rb=70,B=P(0,Cb.y-Rb),Tb4=at(Cb,u(Cb,O4),Rb),
+  O1=P(-45,70),O2=P(45,70),R1=20,y5=70+Math.sqrt(35*35-22*22),O5=P(-23,y5),O6=P(23,y5),R5=15,
+  T26=at(O2,u(O2,O6),R1),Cf6=P(10,y5+Math.sqrt(400-169)),Tf6=at(O6,u(O6,Cf6),R5),N1=P(5,Cf6.y),
+  O7=P(0,190),R7=8,O8=P(0,212),R8=5,Ch=P(9,190-Math.sqrt(144-81)),N2=P(5,Ch.y),Th7=at(O7,u(O7,Ch),R7);
+ // tangente interior O4-O2 (lado derecho)
+ const Ai=tps(O4,R3+R1,O2).find(p=>p.x>O4.x&&p.y<O4.y+R3+R1),vi=u(O4,Ai),Ts4=at(O4,vi,R3),Ts2=at(O2,vi,-R1);
+ // tangentes exteriores de la cabeza (lado derecho)
+ const Ae=tps(O7,R7-R8,O8).find(p=>p.x>0),ve=u(O7,Ae),Tt7=at(O7,ve,R7),Tt8=at(O8,ve,R8);
+ const arc=(c,r,a0,a1,n)=>{const out=[];n=n||Math.max(6,Math.ceil(Math.abs(a1-a0)/4));for(let i=0;i<=n;i++){const a=(a0+(a1-a0)*i/n)*Math.PI/180;out.push(P(c.x+r*Math.cos(a),c.y+r*Math.sin(a)));}return out;},
+  cw=(a0,a1)=>{while(a1>a0)a1-=360;return[a0,a1];},ccw=(a0,a1)=>{while(a1<a0)a1+=360;return[a0,a1];};
+ const seg={
+  fondo:arc(Cb,Rb,...ccw(-90,ang(Cb,Tb4))),
+  bajo:arc(O4,R3,...ccw(ang(O4,Tb4),ang(O4,Ts4))),
+  lado:[Ts4,Ts2],
+  cint:arc(O2,R1,...cw(ang(O2,Ts2),ang(O2,T26))),
+  hombro:arc(O6,R5,...ccw(ang(O6,T26),ang(O6,Tf6))),
+  enl:arc(Cf6,5,...cw(ang(Cf6,Tf6),180)),
+  mastil:[N1,N2],
+  enl2:arc(Ch,4,...cw(180,ang(Ch,Th7))),
+  cab:arc(O7,R7,...ccw(ang(O7,Th7),ang(O7,Tt7))),
+  cabl:[Tt7,Tt8],
+  cabt:arc(O8,R8,...ccw(ang(O8,Tt8),90))};
+ const sx=p=>p.x.toFixed(2),sy=p=>(222-p.y).toFixed(2),pth=(pts,both=true)=>{const a=pts.map(p=>sx(p)+' '+sy(p));let h='M'+a.join(' L');if(both)h+=' M'+pts.map(p=>sx(mir(p))+' '+sy(mir(p))).join(' L');return h;};
+ const stroke=(keys,cl,w)=>`<path d="${keys.map(k=>pth(seg[k])).join(' ')}" fill="none" stroke="${cl}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+ const circ=(c,r,cl,dash,both=true)=>{const one=p=>`<circle cx="${sx(p)}" cy="${sy(p)}" r="${r}" fill="none" stroke="${cl}" stroke-width=".5" ${dash?'stroke-dasharray="2 1.5"':''}/>`;return one(c)+(both&&c.x?one(mir(c)):'');};
+ const dot=(p,l,cl,both=true,dx=2,dy=-1.5)=>{const one=(q,s)=>`<circle cx="${sx(q)}" cy="${sy(q)}" r="1" fill="${cl}"/>${l?`<text x="${(+sx(q)+dx*s).toFixed(1)}" y="${(+sy(q)+dy).toFixed(1)}" fill="${cl}" text-anchor="${s<0?'end':'start'}">${l}</text>`:''}`;return one(p,1)+(both&&p.x?one(mir(p),-1):'');};
+ const ln=(a,b,cl,both=true)=>{const one=(p,q)=>`<line x1="${sx(p)}" y1="${sy(p)}" x2="${sx(q)}" y2="${sy(q)}" stroke="${cl}" stroke-width=".45" stroke-dasharray="1.5 1.2"/>`;return one(a,b)+(both?one(mir(a),mir(b)):'');};
+ const G='#B08016',GR='#9aa3b5',NV='#343A56',RD='#B5584A';
+ const ALL=['fondo','bajo','lado','cint','hombro','enl','mastil','enl2','cab','cabl','cabt'];
+ const axis=`<line x1="0" y1="-4" x2="0" y2="226" stroke="${GR}" stroke-width=".4" stroke-dasharray="6 1.5 1 1.5"/>`;
+ const boca=`<circle cx="0" cy="${222-70}" r="10" fill="none" stroke="${NV}" stroke-width="1.2"/>`;
+ const S=[
+  {t:'<p>Esta guitarra está dibujada <b>solo con regla y compás</b>. Todas sus curvas se unen sin esquinas porque cada unión es una <b>tangencia</b>.</p><p>¿Cuántos <b>puntos de tangencia</b> crees que tiene? Haz tu apuesta y pulsa para descubrirlo.</p>',segs:ALL,sol:1},
+  {t:'<p><b>1 · La parte baja.</b> Dos circunferencias iguales, de centros O3 y O4, <b>tangentes entre sí</b> en el eje. El punto de tangencia está alineado con los dos centros.</p>',segs:[],add:()=>circ(O3,R3,G)+dot(O3,'O3',G,false,-9,-1.5)+dot(O4,'O4',G,false)+dot(P(0,25),'T',RD,false,1.5,4)},
+  {t:'<p><b>2 · El fondo.</b> Un arco de radio 70 que envuelve las dos circunferencias. Es un <b>enlace interior</b>. Su centro está a 70 − 18 de O3 y de O4, y los puntos de tangencia en las rectas que unen los centros.</p>',go:'Enlace interior de dos circunferencias',segs:['fondo'],add:()=>ln(Cb,Tb4,G)+dot(Cb,'C',G,false)+dot(Tb4,'T',RD)},
+  {t:'<p><b>3 · Los lados.</b> Las circunferencias O1 y O2 quedan fuera de la guitarra y forman la cintura. Cada lado es una <b>recta tangente interior</b> a O3 y O1 (y a O4 y O2): toca a las dos por lados opuestos.</p>',go:'Rectas tangentes interiores a dos circunferencias',segs:['bajo','lado','cint'],add:()=>circ(O2,R1,G)+dot(O2,'O2',G)+ln(O4,Ts4,G)+ln(O2,Ts2,G)+dot(Ts4,'T',RD)+dot(Ts2,'T',RD)},
+  {t:'<p><b>4 · Los hombros.</b> Circunferencias de radio 15 <b>tangentes exteriores</b> a la cintura. El centro está a 20 + 15 de O1 y el punto de tangencia, en la recta que une los centros.</p>',segs:['hombro'],add:()=>circ(O6,R5,G)+dot(O6,'O6',G)+ln(O2,O6,G)+dot(T26,'T',RD)},
+  {t:'<p><b>5 · El mástil.</b> Los hombros se unen al mástil con arcos de radio 5. Son <b>enlaces de recta y circunferencia</b>: el centro está en una paralela al mástil a 5 mm y a 15 + 5 del centro del hombro.</p>',go:'Enlace de una recta y una circunferencia',segs:['enl','mastil'],add:()=>dot(Cf6,'',G)+ln(Cf6,O6,G)+dot(Tf6,'T',RD)+dot(N1,'T',RD)},
+  {t:'<p><b>6 · La cabeza.</b> Dos circunferencias, O7 y O8, unidas por sus <b>rectas tangentes exteriores</b>, y enlazadas con el mástil con arcos de radio 4.</p>',go:'Rectas tangentes exteriores a dos circunferencias',segs:['enl2','cab','cabl','cabt'],add:()=>circ(O7,R7,G)+circ(O8,R8,G)+dot(O7,'O7',G,false,-3,-11)+dot(O8,'O8',G,false,6,-7)+dot(Th7,'T',RD)+dot(N2,'T',RD)+dot(Tt7,'T',RD)+dot(Tt8,'T',RD)},
+  {t:'<p><b>¡Terminada!</b> El contorno tiene <b>20 puntos de tangencia</b>. ¿Te has acercado? Con solo seis construcciones (tangentes, circunferencias tangentes y enlaces) se dibuja una pieza completa. Abajo tienes cada una explicada paso a paso.</p>',segs:ALL,fin:1}];
+ let k=0;
+ function draw(){const st=S[k];let h=axis;
+  if(st.sol){h+=stroke(ALL,NV,1.6)+boca;}
+  else{const done=[];for(let i=1;i<=k;i++)done.push(...S[i].segs);
+   for(let i=1;i<k;i++)h+=`<g opacity=".35">${S[i].add?S[i].add():''}</g>`;
+   if(st.fin){h+=stroke(ALL,NV,1.6)+boca;const pts=[Tb4,Ts4,Ts2,T26,Tf6,N1,Th7,N2,Tt7,Tt8];h+=pts.map(p=>dot(p,'',RD)).join('');}
+   else{h+=stroke(done.filter(x=>!st.segs.includes(x)),NV,1.4)+stroke(st.segs,G,1.8)+(st.add?st.add():'');}}
+  svg.innerHTML=h;
+  document.getElementById('ggTxt').innerHTML=st.t;
+  const nx=document.getElementById('ggNext');nx.textContent=k===0?'Ver cómo se construye':k===S.length-1?'Volver a empezar':'Siguiente →';
+  document.getElementById('ggPrev').hidden=k===0;document.getElementById('ggGo').hidden=!st.go;document.getElementById('ggEnd').hidden=!st.fin;}
+ document.getElementById('ggNext').onclick=()=>{k=k===S.length-1?0:k+1;draw();};
+ document.getElementById('ggPrev').onclick=()=>{if(k>0){k--;draw();}};
+ document.getElementById('ggGo').onclick=()=>{const t=S[k].go,i=TZ.findIndex(c=>c.t===t);if(i<0)return;const g=TZ[i].g;
+  const gb=document.querySelector(`#tzGroups [data-tg="${g}"]`);if(gb)gb.click();const cb=document.querySelector(`#tzPick [data-tz="${i}"]`);if(cb)cb.click();
+  const el=document.getElementById('tra-basicos');if(el)el.scrollIntoView({behavior:'smooth',block:'start'});};
+ draw();})();
 
 /* ===== Secciones por capas: Aprende · Practica · Comprueba (dic. 2026) ===== */
 const SX_TABS=[['Aprende','teoría e interactivos'],['Practica','Hazlo tú, proyectos y láminas'],['Comprueba','lectura fácil y test']];
