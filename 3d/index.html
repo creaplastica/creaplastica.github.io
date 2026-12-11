@@ -81,7 +81,7 @@ h3{font:600 11.5px Lexend,Inter,sans-serif;letter-spacing:.08em;text-transform:u
 .seg2 button{display:flex;align-items:center;gap:5px;border:0;background:none;border-radius:8px;padding:6px 9px;font:600 12.5px Inter;color:var(--muted)}
 .seg2 button svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linejoin:round}
 .seg2 button.on{background:#fff;color:var(--blue);box-shadow:0 1px 3px rgba(0,0,0,.12)}
-header>*{flex-shrink:0}@media (max-width:1360px){#bPlan .t,#bSec .t{display:none}}@media (max-width:1560px){header [data-view] .t,#bProj .t,#bStl .t{display:none}.brand .v{display:none}}header .grow{flex:1 1 0}#coord{margin-left:auto;font:600 12px "Space Mono",ui-monospace,monospace;font-style:normal;color:var(--muted);white-space:nowrap}
+header>*{flex-shrink:0}@media (max-width:1360px){#bPlan .t,#bSec .t,#bLib .t,#bExp .t,#bEnt .t{display:none}}@media (max-width:1560px){header [data-view] .t,#bProj .t,#bStl .t{display:none}.brand .v{display:none}}header .grow{flex:1 1 0}#coord{margin-left:auto;font:600 12px "Space Mono",ui-monospace,monospace;font-style:normal;color:var(--muted);white-space:nowrap}
 #app{grid-template-columns:60px 1fr 300px}#app.nopanel{grid-template-columns:60px 1fr 0}
 #tools{background:#fff;border-right:1px solid var(--line);display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 0;overflow-y:auto;overflow-x:hidden}
 #tools .ib{width:46px;height:42px;min-width:0;padding:0;border-radius:10px;border:0;position:relative;color:var(--navy);flex:none}
@@ -106,6 +106,25 @@ nav#tools .tgl{display:block;font:600 9.5px Lexend,Inter,sans-serif;letter-spaci
 nav#tools .tgb{display:grid;grid-template-columns:repeat(2,42px);gap:2px 4px}
 nav#tools .ib{width:42px;height:36px}
 nav#tools .ib svg{width:25px;height:25px}
+.mats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.mats button{display:flex;flex-direction:column;align-items:center;gap:4px;border:1px solid var(--line);background:#fff;border-radius:10px;padding:6px 2px;font:600 11px Inter;color:var(--body)}.mats button i{width:28px;height:28px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}.mats button.on{border-color:var(--blue);box-shadow:0 0 0 1.5px var(--blue)}
+.lays,.pcs{display:flex;flex-direction:column;gap:3px;margin:4px 0}.lay,.pc{display:flex;align-items:center;gap:8px;padding:4px 6px;border-radius:8px}.lay input{flex:1;border:1px solid transparent;border-radius:6px;padding:4px 6px;font:600 13px Inter;background:transparent}.lay input:focus{border-color:var(--line);background:#fff}
+.pc{cursor:pointer}.pc:hover{background:#EDF0F5}.pc.on{background:#E6ECF5}.pc span{flex:1;font:500 13px Inter}.pc em{font:500 11px Inter;font-style:normal;color:var(--muted)}.pcs{max-height:240px;overflow:auto;border:1px solid var(--line);border-radius:10px;padding:4px}
+.eye{border:0;background:none;width:26px;height:24px;border-radius:6px;font-size:14px;color:var(--muted)}.eye.on{color:var(--navy)}.eye:hover{background:#E3E7EE}
+#layTo{border:1px solid var(--line);border-radius:10px;padding:7px;font:600 12.5px Inter;background:#fff}
+.mbox{position:fixed;inset:0;background:rgba(20,22,32,.55);z-index:50;display:flex;align-items:center;justify-content:center;padding:20px}.mbox[hidden]{display:none}
+.mIn{background:#fff;border-radius:16px;max-width:620px;width:100%;max-height:96vh;overflow:auto;box-shadow:0 30px 60px rgba(0,0,0,.25)}.mBody{padding:14px 18px 18px;display:flex;flex-direction:column;gap:10px}
+.mBody label{display:flex;flex-direction:column;gap:4px;font:600 12.5px Inter;color:var(--navy)}.mBody input,.mBody select{border:1px solid var(--line);border-radius:10px;padding:8px 10px;font:500 14px Inter;color:var(--ink)}.row3{display:grid;grid-template-columns:2fr 1fr 1fr;gap:8px}.row3 label{min-width:0}.row3 input{min-width:0;width:100%;box-sizing:border-box}
+.vsIn{max-width:none;width:auto}.vsIn .planHead{flex-wrap:wrap;gap:6px}.vsMsg{margin:0;padding:8px 16px;font:500 13.5px Inter;color:var(--ink);background:#F5F6F8;border-bottom:1px solid var(--line)}
+.vsGrid{display:grid;grid-template-columns:auto auto;gap:6px 30px;padding:16px 20px;justify-content:start;align-items:start}.vsGrid figure{margin:0}.vsGrid canvas{display:block;border:1px solid var(--line);cursor:crosshair;touch-action:none}.vsGrid figcaption{font:600 12px Inter;color:var(--navy);letter-spacing:.06em;text-transform:uppercase;margin-top:4px}
+.retL{display:flex;flex-direction:column;gap:6px;margin-bottom:10px}.retI{display:grid;grid-template-columns:1fr auto;text-align:left;border:1px solid var(--line);background:#fff;border-radius:10px;padding:7px 10px;cursor:pointer}.retI.on{border-color:var(--blue);background:#EEF2F8}.retI b{grid-column:1;font:600 13px Inter;color:var(--ink)}
+.rk{grid-column:1;font:600 10.5px Inter;letter-spacing:.04em;text-transform:uppercase;color:var(--blue)}.rk.vistas{color:#B08A2E}.rok{grid-column:2;grid-row:1/3;align-self:center;color:#2f7d5b;font-weight:700}
+.retBox{border-top:1px solid var(--line);padding-top:10px}.retBox h4{margin:0 0 4px}.retBox p{font-size:13px;line-height:1.45;margin:4px 0 8px}.retImg{width:100%;border:1px solid var(--line);border-radius:8px;background:#fff;cursor:zoom-in}.retOut .ko{color:#9a4337}.retOut .okm{color:#2f7d5b;font-weight:700}
+.dd{position:relative;flex:none}.ddm{position:absolute;top:44px;left:0;z-index:40;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 14px 30px rgba(31,36,51,.16);padding:6px;width:270px}.ddm[hidden]{display:none}
+.ddm button{display:flex;flex-direction:column;align-items:flex-start;gap:1px;width:100%;border:0;background:none;border-radius:8px;padding:8px 10px;text-align:left}.ddm button:hover{background:#EDF0F5}.ddm b{font:600 13px Inter;color:var(--navy)}.ddm span{font:400 12px Inter;color:var(--muted)}
+#libBox{position:fixed;inset:0;background:rgba(20,22,32,.55);z-index:50;display:flex;align-items:center;justify-content:center;padding:24px}#libBox[hidden]{display:none}.libIn{max-width:860px}
+.libSave{display:flex;gap:8px;padding:12px 16px;border-bottom:1px solid var(--line)}.libSave input{flex:1;border:1px solid var(--line);border-radius:10px;padding:8px 10px;font:600 14px Inter}
+.libList{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px;padding:16px;overflow:auto}.libC{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}.libC img{width:100%;aspect-ratio:16/10;object-fit:cover;background:#E3E9F1;display:block}.libC div{padding:8px 10px}.libC b{display:block;font:600 13px Inter;color:var(--navy)}.libC span{font:400 11.5px Inter;color:var(--muted)}.libC .btns{margin-top:6px}.libC .btn{padding:5px 9px;font-size:12px}
+.rec{position:absolute;top:12px;left:50%;transform:translateX(-50%);background:#B5584A;color:#fff;font:600 13px Inter;padding:7px 14px;border-radius:20px;z-index:20}
 @media (max-width:900px){#app{grid-template-columns:56px 1fr 0}#app.showpanel{grid-template-columns:56px 1fr 280px}nav#tools .tgb{grid-template-columns:42px}nav#tools .tg{padding:5px 6px}nav#tools .tgl{font-size:7.5px;margin-left:0}}
 @media (max-width:900px){#app{grid-template-columns:52px 1fr 0}#app.showpanel{grid-template-columns:52px 1fr 280px}#tools .ib{width:42px}#palette{width:calc(100% - 20px)}.palGrid{grid-template-columns:repeat(4,1fr)}}
 @media (max-width:900px){#app{grid-template-columns:52px 1fr 0}#app.showpanel{grid-template-columns:52px 1fr 280px}.tgb{grid-template-columns:40px}.tg{padding:5px 6px}.tgl{font-size:8px;margin-left:0}.seg2 button{padding:6px}.seg2 button{font-size:0}.seg2 button svg{margin:0}#coord{display:none}}
@@ -116,13 +135,16 @@ nav#tools .ib svg{width:25px;height:25px}
 <body>
 <div id="app">
 <header>
- <div class="brand"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 34" width="40" height="40" class="cplogo" aria-hidden="true"><defs><linearGradient id="cpG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7393C2"/><stop offset="1" stop-color="#4E6E9E"/></linearGradient><path id="cpC" d="M26.43 13.00 L26.43 9.40 L15.00 2.80 L3.57 9.40 L3.57 22.60 L15.00 29.20 L26.43 22.60 L26.43 19.00 L20.54 17.65 L20.54 19.20 L15.00 22.40 L9.46 19.20 L9.46 12.80 L15.00 9.60 L20.54 12.80 L20.54 14.35Z"/></defs><use href="#cpC" x="3.60" y="2.88" fill="#23283b"/><use href="#cpC" x="3.40" y="2.72" fill="#23283b"/><use href="#cpC" x="3.20" y="2.56" fill="#23283b"/><use href="#cpC" x="3.00" y="2.40" fill="#23283b"/><use href="#cpC" x="2.80" y="2.24" fill="#343A56"/><use href="#cpC" x="2.60" y="2.08" fill="#343A56"/><use href="#cpC" x="2.40" y="1.92" fill="#343A56"/><use href="#cpC" x="2.20" y="1.76" fill="#343A56"/><use href="#cpC" x="2.00" y="1.60" fill="#343A56"/><use href="#cpC" x="1.80" y="1.44" fill="#343A56"/><use href="#cpC" x="1.60" y="1.28" fill="#343A56"/><use href="#cpC" x="1.40" y="1.12" fill="#343A56"/><use href="#cpC" x="1.20" y="0.96" fill="#343A56"/><use href="#cpC" x="1.00" y="0.80" fill="#343A56"/><use href="#cpC" x="0.80" y="0.64" fill="#343A56"/><use href="#cpC" x="0.60" y="0.48" fill="#343A56"/><use href="#cpC" x="0.40" y="0.32" fill="#343A56"/><use href="#cpC" x="0.20" y="0.16" fill="#343A56"/><use href="#cpC" fill="url(#cpG)"/><path d="M26.43 13.00 L26.43 9.40 L15.00 2.80 L3.57 9.40 L3.57 22.60 L15.00 29.20 L26.43 22.60 L26.43 19.00 L20.54 17.65 L20.54 19.20 L15.00 22.40 L9.46 19.20 L9.46 12.80 L15.00 9.60 L20.54 12.80 L20.54 14.35Z" fill="none" stroke="#9fb4d6" stroke-width=".5" stroke-opacity=".6"/></svg><span class="bt"><span class="b1">crea</span><span class="b2">plástica</span></span><span class="b3">3D</span><span class="v">beta 0.7</span></div>
+ <div class="brand"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 34" width="40" height="40" class="cplogo" aria-hidden="true"><defs><linearGradient id="cpG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7393C2"/><stop offset="1" stop-color="#4E6E9E"/></linearGradient><path id="cpC" d="M26.43 13.00 L26.43 9.40 L15.00 2.80 L3.57 9.40 L3.57 22.60 L15.00 29.20 L26.43 22.60 L26.43 19.00 L20.54 17.65 L20.54 19.20 L15.00 22.40 L9.46 19.20 L9.46 12.80 L15.00 9.60 L20.54 12.80 L20.54 14.35Z"/></defs><use href="#cpC" x="3.60" y="2.88" fill="#23283b"/><use href="#cpC" x="3.40" y="2.72" fill="#23283b"/><use href="#cpC" x="3.20" y="2.56" fill="#23283b"/><use href="#cpC" x="3.00" y="2.40" fill="#23283b"/><use href="#cpC" x="2.80" y="2.24" fill="#343A56"/><use href="#cpC" x="2.60" y="2.08" fill="#343A56"/><use href="#cpC" x="2.40" y="1.92" fill="#343A56"/><use href="#cpC" x="2.20" y="1.76" fill="#343A56"/><use href="#cpC" x="2.00" y="1.60" fill="#343A56"/><use href="#cpC" x="1.80" y="1.44" fill="#343A56"/><use href="#cpC" x="1.60" y="1.28" fill="#343A56"/><use href="#cpC" x="1.40" y="1.12" fill="#343A56"/><use href="#cpC" x="1.20" y="0.96" fill="#343A56"/><use href="#cpC" x="1.00" y="0.80" fill="#343A56"/><use href="#cpC" x="0.80" y="0.64" fill="#343A56"/><use href="#cpC" x="0.60" y="0.48" fill="#343A56"/><use href="#cpC" x="0.40" y="0.32" fill="#343A56"/><use href="#cpC" x="0.20" y="0.16" fill="#343A56"/><use href="#cpC" fill="url(#cpG)"/><path d="M26.43 13.00 L26.43 9.40 L15.00 2.80 L3.57 9.40 L3.57 22.60 L15.00 29.20 L26.43 22.60 L26.43 19.00 L20.54 17.65 L20.54 19.20 L15.00 22.40 L9.46 19.20 L9.46 12.80 L15.00 9.60 L20.54 12.80 L20.54 14.35Z" fill="none" stroke="#9fb4d6" stroke-width=".5" stroke-opacity=".6"/></svg><span class="bt"><span class="b1">crea</span><span class="b2">plástica</span></span><span class="b3">3D</span><span class="v">beta 0.8</span></div>
  <button class="ib" id="bNew" title="Nuevo"><svg viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/></svg></button>
  <button class="ib" id="bOpen" title="Abrir un modelo"><svg viewBox="0 0 24 24"><path d="M3 7h6l2 2h10v10H3z"/></svg></button>
  <button class="ib" id="bSave" title="Guardar el modelo en el ordenador"><svg viewBox="0 0 24 24"><path d="M5 3h12l2 2v16H5z"/><path d="M8 3v6h8V3M8 21v-7h8v7"/></svg></button>
  <button class="ib" id="bPng" title="Captura en PNG"><svg viewBox="0 0 24 24"><path d="M4 7h4l2-3h4l2 3h4v13H4z"/><circle cx="12" cy="13" r="4"/></svg></button>
  <button class="ib" id="bImp" title="Importar un modelo STL"><svg viewBox="0 0 24 24"><path d="M12 15V3M7 8l5-5 5 5M4 20h16"/></svg></button>
- <button class="ib" id="bStl" title="Exportar en STL para imprimir en 3D"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg><span class="t">STL</span></button>
+ <div class="dd"><button class="ib" id="bExp" title="Exportar" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg><span class="t">Exportar</span></button>
+  <div class="ddm" id="expMenu" hidden><button id="bStl"><b>STL</b><span>Para la impresora 3D o Tinkercad</span></button><button id="bObj"><b>OBJ</b><span>Para Blender y otros programas</span></button><button id="bGlb"><b>GLB</b><span>Con colores, para visores y realidad aumentada</span></button><button id="bVid"><b>Vídeo 360°</b><span>La pieza girando, en vídeo</span></button></div></div>
+ <button class="ib" id="bEnt" title="Entregar al profesor"><svg viewBox="0 0 24 24"><path d="M3 11l18-7-7 18-2.5-7.5z"/><path d="M11.5 14.5L21 4"/></svg><span class="t">Entregar</span></button>
+ <button class="ib" id="bLib" title="Mis modelos"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="8" height="7" rx="1"/><rect x="13" y="4" width="8" height="7" rx="1"/><rect x="3" y="13" width="8" height="7" rx="1"/><rect x="13" y="13" width="8" height="7" rx="1"/></svg><span class="t">Mis modelos</span></button>
  <div class="sep"></div>
  <button class="ib" id="bUndo" title="Deshacer (Ctrl+Z)"><svg viewBox="0 0 24 24"><path d="M9 7 4 12l5 5"/><path d="M4 12h10a6 6 0 0 1 0 12"/></svg></button>
  <button class="ib" id="bRedo" title="Rehacer (Ctrl+Y)"><svg viewBox="0 0 24 24"><path d="m15 7 5 5-5 5"/><path d="M20 12H10a6 6 0 0 0 0 12"/></svg></button>
@@ -163,7 +185,7 @@ nav#tools .ib svg{width:25px;height:25px}
  <div class="snap" id="snapM" hidden></div>
 </main>
 <aside>
- <div class="tabs"><button class="on" data-tab="obj">Pieza</button><button data-tab="luz">Escena</button><button data-tab="les">Lecciones</button></div>
+ <div class="tabs"><button class="on" data-tab="obj">Pieza</button><button data-tab="luz">Escena</button><button data-tab="les">Lecciones</button><button data-tab="ret">Retos</button></div>
  <div class="pane" id="p-obj"></div>
  <div class="pane" id="p-luz" hidden>
   <h3>Sol</h3>
@@ -174,6 +196,8 @@ nav#tools .ib svg{width:25px;height:25px}
   <p class="muted">El azimut gira el sol alrededor de la pieza. El norte está al fondo, en el eje verde. La altitud sube o baja el sol. Cuanto más bajo, más larga es la sombra.</p>
   <h3>Momento del día</h3>
   <div class="seg" id="sDay"><button data-d="m">Mañana</button><button data-d="d" class="on">Mediodía</button><button data-d="t">Tarde</button><button data-d="o">Ocaso</button></div>
+  <h3>Piezas y capas</h3>
+  <div id="outl"></div>
   <h3>Corte por un plano</h3>
   <div class="row"><label><input type="checkbox" id="cSec"> Ver la sección</label></div>
   <div class="row"><label>Plano perpendicular a</label><div class="seg" id="secA" style="flex:1.2"><button data-a="0" class="on">X</button><button data-a="1">Y</button><button data-a="2">Z</button></div></div>
@@ -187,11 +211,24 @@ nav#tools .ib svg{width:25px;height:25px}
   <div class="row"><label><input type="checkbox" id="cEdge" checked> Aristas negras</label></div>
  </div>
  <div class="pane" id="p-les" hidden></div>
+ <div class="pane" id="p-ret" hidden></div>
 </aside>
 </div>
 <div id="planBox" hidden><div class="planIn"><div class="planHead"><b>Plano de vistas · sistema europeo</b><span class="muted">Las aristas ocultas salen discontinuas. La escala se elige sola para que quepa en un A4.</span><span class="grow"></span><button class="btn p" id="planDl">Descargar PNG</button><button class="btn" id="planClose">Cerrar</button></div><img id="planImg" alt="Plano de vistas de la pieza"></div></div>
 <div id="tip" hidden></div>
 <button id="bFit" hidden></button>
+<div id="entBox" class="mbox" hidden><div class="mIn"><div class="planHead"><b>Entregar al profesor</b><span class="grow"></span><button class="btn" id="entClose">Cerrar</button></div>
+ <div class="mBody"><p id="entClase" class="muted"></p>
+ <label>Actividad<input id="entAct" maxlength="60"></label>
+ <label>Qué entregas<select id="entWhat"><option value="img">Una captura de la vista 3D</option><option value="plan">El plano de vistas</option><option value="cp3d">El modelo, para abrirlo en CreaPlástica 3D</option><option value="vistas">Mis vistas dibujadas</option></select></label>
+ <div class="row3"><label>Nombre<input id="entN" maxlength="50" autocomplete="off"></label><label>Grupo<input id="entG" maxlength="20" placeholder="2.º B" autocomplete="off"></label><label>Código<input id="entC" maxlength="12" autocomplete="off"></label></div>
+ <label>Comentario, si quieres<input id="entCom" maxlength="200"></label>
+ <div class="btns"><button class="btn p" id="entSend">Enviar</button><button class="btn" id="entDl">Descargar el archivo</button></div><p id="entMsg" class="muted"></p></div></div></div>
+<div id="vsBox" class="mbox" hidden><div class="mIn vsIn"><div class="planHead"><b>Dibuja las vistas · <span id="vsTitle"></span></b><span class="grow"></span>
+ <div class="seg"><button id="vsLine" class="on">Línea</button><button id="vsDash">Oculta</button><button id="vsErase">Borrar</button></div><button class="btn" id="vsUndo">Deshacer</button><button class="btn" id="vsClear">Limpiar</button><button class="btn" id="vsSol">Ver la solución</button><button class="btn p" id="vsChk">Comprobar</button><button class="btn" id="vsClose">Cerrar</button></div>
+ <p id="vsMsg" class="vsMsg"></p><div class="vsGrid"><figure><canvas id="vs_a"></canvas><figcaption>Alzado</figcaption></figure><figure><canvas id="vs_l"></canvas><figcaption>Perfil izquierdo</figcaption></figure><figure><canvas id="vs_p"></canvas><figcaption>Planta</figcaption></figure></div></div></div>
+<div id="libBox" hidden><div class="planIn libIn"><div class="planHead"><b>Mis modelos</b><span class="muted">Se guardan en este navegador. Para llevarlos a otro ordenador usa Guardar archivo.</span><span class="grow"></span><button class="btn" id="libClose">Cerrar</button></div>
+ <div class="libSave"><input id="libName" placeholder="Nombre del modelo" maxlength="40"><button class="btn p" id="libAdd">Guardar el modelo actual</button></div><div id="libList" class="libList"></div></div></div>
 <input type="file" id="stlIn" accept=".stl" hidden>
 <input type="file" id="fileIn" accept=".cp3d,.json" hidden>
 <script>document.addEventListener('mouseover',e=>{const b=e.target.closest&&e.target.closest('#tools [data-tip]'),t=document.getElementById('tip');if(!t)return;if(!b){t.hidden=true;return;}const r=b.getBoundingClientRect();t.innerHTML=b.dataset.tip+(b.dataset.k?'<kbd>'+b.dataset.k+'</kbd>':'');t.hidden=false;t.style.left=(r.right+8)+'px';t.style.top=(r.top+r.height/2-14)+'px';});</script>
