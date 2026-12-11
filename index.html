@@ -4292,6 +4292,9 @@ function doPost(e) {
   // Resultados del videojuego: van a su propia pestaña «Videojuego»
   if (d.tipo === 'juego') return guardarJuego(libro, d, codigo, valido);
 
+  // Modelos publicados en la galería de clase de CreaPlástica 3D
+  if (d.tipo === 'galeria') return guardarGaleria(libro, d, codigo, valido);
+
   var hoja = libro.getSheetByName(valido ? 'Entregas' : 'Sin código') ||
              libro.insertSheet(valido ? 'Entregas' : 'Sin código');
   if (hoja.getLastRow() === 0) {
@@ -4329,9 +4332,46 @@ function guardarJuego(libro, d, codigo, valido) {
   return ContentService.createTextOutput('ok');
 }
 
+// Galería de clase de CreaPlástica 3D. Cada modelo se guarda en tu carpeta de Drive
+// y en la pestaña «Galería». Escribe «no» en la columna Visible para ocultar uno.
+function guardarGaleria(libro, d, codigo, valido) {
+  if (!valido) return ContentService.createTextOutput('codigo');
+  var hoja = libro.getSheetByName('Galería') || libro.insertSheet('Galería');
+  if (hoja.getLastRow() === 0) {
+    hoja.appendRow(['Fecha', 'Nombre', 'Grupo', 'Código', 'Título', 'Miniatura', 'Modelo', 'Visible']);
+    hoja.setFrozenRows(1);
+  }
+  var grupo = CODIGOS[codigo], nombre = String(d.nombre || '').slice(0, 30), titulo = String(d.titulo || 'Modelo').slice(0, 40);
+  var carpetas = DriveApp.getFoldersByName(CARPETA);
+  var carpeta = carpetas.hasNext() ? carpetas.next() : DriveApp.createFolder(CARPETA);
+  var archivo = carpeta.createFile(Utilities.newBlob(String(d.modelo || '').slice(0, 400000), 'application/json',
+                'Galería - ' + grupo + ' - ' + nombre + ' - ' + titulo + '.cp3d'));
+  var mini = String(d.miniatura || '');
+  if (mini.indexOf('data:image/jpeg;base64,') !== 0 || mini.length > 45000) mini = '';
+  hoja.appendRow([d.fecha, nombre, grupo, codigo, titulo, mini, archivo.getId(), 'sí']);
+  return ContentService.createTextOutput('ok');
+}
+
+// El alumnado solo ve los modelos de su propio grupo, con su código de clase.
+function galeria(p) {
+  var codigo = String(p.codigo || '').trim().toUpperCase();
+  if (!CODIGOS.hasOwnProperty(codigo)) return { ok: false, error: 'codigo' };
+  var h = SpreadsheetApp.getActiveSpreadsheet().getSheetByName('Galería');
+  if (!h || h.getLastRow() < 2) return { ok: true, items: [] };
+  var grupo = CODIGOS[codigo], filas = h.getRange(2, 1, h.getLastRow() - 1, 8).getValues(), items = [];
+  for (var i = filas.length - 1; i >= 0 && items.length < 60; i--) {
+    var r = filas[i];
+    if (r[2] !== grupo || String(r[7]).toLowerCase() === 'no') continue;
+    if (p.galeria === 'lista') items.push({ id: r[6], fecha: String(r[0]), nombre: r[1], titulo: r[4], mini: r[5] });
+    else if (r[6] === p.galeria) return { ok: true, modelo: DriveApp.getFileById(r[6]).getBlob().getDataAsString() };
+  }
+  return p.galeria === 'lista' ? { ok: true, items: items } : { ok: false };
+}
+
 // Panel de seguimiento: devuelve tus datos solo si la clave coincide.
 function doGet(e) {
   var p = (e && e.parameter) || {};
+  if (p.galeria) return salida(galeria(p), p);
   var res;
   if (CLAVE_PANEL === 'cambia-esta-clave' || String(p.clave || '') !== CLAVE_PANEL) {
     res = { ok: false, error: CLAVE_PANEL === 'cambia-esta-clave' ? 'sin-clave' : 'clave' };
@@ -4342,6 +4382,10 @@ function doGet(e) {
             videojuego: filas(libro, 'Videojuego').concat(filas(libro, 'Juego')),
             videojuegoSinCodigo: filas(libro, 'Videojuego sin código') };
   }
+  return salida(res, p);
+}
+
+function salida(res, p) {
   var txt = JSON.stringify(res);
   var cb = String(p.callback || '');
   if (/^[A-Za-z_][A-Za-z0-9_]{0,60}$/.test(cb)) {
@@ -6043,8 +6087,9 @@ $$('[data-share]').forEach(b=>b.addEventListener('click',()=>shareSite(b)));
 $$('[data-sugg]').forEach(b=>b.addEventListener('click',()=>$('#fbFoot').click()));
 
 /* ===== Versión, novedades, índice, buscador y avisos de error ===== */
-const CP_VER='2.4',CP_FECHA='11 de diciembre de 2026';
+const CP_VER='2.5',CP_FECHA='11 de diciembre de 2026';
 const NOVEDADES=[
+ ['2.5','11 de diciembre de 2026',['CreaPlástica 3D suma la galería de la clase, retos que crea el profesor con un enlace o un código QR, encargos de diseño que se comprueban solos, insignias, envío del progreso, hojas de perspectiva isométrica y caballera, corte normalizado con rayado, acotación de las medidas generales y realidad aumentada en el móvil.','Para usar la galería de la clase hay que copiar de nuevo el código de Apps Script en la zona docente y volver a implantarlo.']],
  ['2.4','11 de diciembre de 2026',['CreaPlástica 3D aparece como novedad en la página de inicio.','CreaPlástica 3D crece con retos que se corrigen solos, de pieza misteriosa y de dibujar las vistas, entrega directa al profesor, materiales, capas, Sígueme, desfase, vaciado con grosor, Mis modelos, vídeo 360° y exportación en OBJ y GLB. Hay seis lecciones nuevas, tres de ellas para 1.º de Bachillerato.']],
  ['2.3','11 de diciembre de 2026',['Nace CreaPlástica 3D, nuestro propio programa de modelado en 3D, gratis y en el navegador. Se abre desde los apartados CAD y Diseño de producto, y trae lecciones guiadas por curso.']],
  ['2.2','11 de diciembre de 2026',['Nuevo reto en Trazados, la guitarra de las tangencias. Se construye paso a paso desde el principio del apartado y cada paso enlaza con su construcción. En las fichas de tangencias hay una lámina nueva con la guitarra y su hoja de solución.','El paso a paso de Trazados enseña ahora los instrumentos. Al avanzar, el compás gira desde su centro, la regla se coloca sobre cada recta y la escuadra y el cartabón aparecen en las perpendiculares y paralelas. Se puede desactivar con la casilla «Ver los instrumentos».','Botón «Reproducir» para ver una construcción entera sin pulsar. En «Hazlo tú», la solución se dibuja sola con los instrumentos.','Paso a paso con instrumentos nuevos en Perspectivas (cubo en isométrica y prisma en caballera), Vistas (las tres vistas de una pieza en L), Diédrico (proyecciones del punto y tercera proyección) y Normalización (acotar una pieza y dibujar a escala con el escalímetro). En Trazados hay un grupo nuevo de cónicas con la elipse por radios vectores y por el método del jardinero.']],
