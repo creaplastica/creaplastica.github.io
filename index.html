@@ -6030,7 +6030,7 @@ $$('[data-sugg]').forEach(b=>b.addEventListener('click',()=>$('#fbFoot').click()
 /* ===== Versión, novedades, índice, buscador y avisos de error ===== */
 const CP_VER='2.2',CP_FECHA='11 de diciembre de 2026';
 const NOVEDADES=[
- ['2.2','11 de diciembre de 2026',['Nuevo reto en Trazados, la guitarra de las tangencias. Se construye paso a paso desde el principio del apartado y cada paso enlaza con su construcción. En las fichas de tangencias hay una lámina nueva con la guitarra y su hoja de solución.','El paso a paso de Trazados enseña ahora los instrumentos. Al avanzar, el compás gira desde su centro, la regla se coloca sobre cada recta y la escuadra y el cartabón aparecen en las perpendiculares y paralelas. Se puede desactivar con la casilla «Ver los instrumentos».']],
+ ['2.2','11 de diciembre de 2026',['Nuevo reto en Trazados, la guitarra de las tangencias. Se construye paso a paso desde el principio del apartado y cada paso enlaza con su construcción. En las fichas de tangencias hay una lámina nueva con la guitarra y su hoja de solución.','El paso a paso de Trazados enseña ahora los instrumentos. Al avanzar, el compás gira desde su centro, la regla se coloca sobre cada recta y la escuadra y el cartabón aparecen en las perpendiculares y paralelas. Se puede desactivar con la casilla «Ver los instrumentos».','Botón «Reproducir» para ver una construcción entera sin pulsar. En «Hazlo tú», la solución se dibuja sola con los instrumentos.','Paso a paso con instrumentos nuevos en Perspectivas (cubo en isométrica y prisma en caballera), Vistas (las tres vistas de una pieza en L), Diédrico (proyecciones del punto y tercera proyección) y Normalización (acotar una pieza y dibujar a escala con el escalímetro). En Trazados hay un grupo nuevo de cónicas con la elipse por radios vectores y por el método del jardinero.']],
  ['2.1','10 de diciembre de 2026',['Tangencias mucho más completas. Diez construcciones nuevas paso a paso (tangentes a dos circunferencias, circunferencias tangentes, enlaces de rectas y circunferencias, óvalo dado el eje menor, ovoide y espiral de tres centros), once ejercicios nuevos en «Hazlo tú» y fichas en PDF con soluciones.','El botón «Hazlo tú» del paso a paso vuelve a abrir la mesa de trazado.','Primer reto de entrada en Vistas, «La sombra imposible». Un objeto que de arriba es un círculo, de frente un cuadrado y de lado un triángulo.']],
  ['2.0','5 de diciembre de 2026',['Aviso legal y privacidad completos, con una ficha para el centro y su delegado de protección de datos que se puede copiar o imprimir.','Modo ordenador compartido para las aulas de informática. Al entregar, los datos aparecen en blanco, cada alumno puede cerrar su sesión y el navegador empieza limpio tras diez minutos sin uso. El docente puede activarlo al crear su enlace de clase.','Las sugerencias y la solicitud de acceso se pueden enviar con Outlook (cuenta educa.aragon.es), con Gmail, con el programa de correo o copiando el mensaje.','Las vistas usan siempre el perfil izquierdo, dibujado a la derecha del alzado, igual que el laboratorio del triedro. Se han actualizado el simulador, el nivel experto, las láminas y las fichas de Perspectivas y CAD.','La guía de configuración pide usar siempre la cuenta del centro.']],
  ['1.9','5 de diciembre de 2026',['Más protección en la zona del profesorado. En un navegador conectado a una clase con el enlace del profesor se oculta el botón Profesorado y se muestra un aviso de zona reservada. Hay un acceso para docentes que usan un ordenador compartido. Tras cinco PIN fallidos hay que esperar quince minutos.']],
@@ -6736,6 +6736,19 @@ $('#rqSend').onclick=e=>{e.preventDefault();const n=$('#rqNom').value.trim(),c=$
     sc=[...e,...c].filter(inb).length+(o===M?0:.3)+(o.y>=q.y?.2:0);if(!best||sc>best.sc)best={sc,e,c};}
   return `<g><polygon points="${pts(best.c)}" fill="rgba(120,160,225,.32)" stroke="#3d6fb5" stroke-width="1.1" stroke-linejoin="round"/>`+
    `<polygon points="${pts(best.e)}" fill="rgba(120,195,150,.36)" stroke="#3f8f68" stroke-width="1.1" stroke-linejoin="round"/></g>`;}
+ function setr(A,B){// escuadra o cartabón apoyados en una regla horizontal; el canto del triángulo coincide con la recta
+  const o=A.y>=B.y?A:B,q=o===A?B:A,u=nor(sub(q,o)),l=Math.min(len(sub(q,o))+18,160),T=add(o,mul(u,l)),th=Math.abs(Math.atan2(-u.y,u.x)*180/Math.PI),
+   d90=Math.abs(th-90),c30=Math.min(Math.abs(th-30),Math.abs(th-150))<4,c60=Math.min(Math.abs(th-60),Math.abs(th-120))<4,esc=!(c30||c60);
+  let tri;if(d90<2){const sx=o.x<200?1:-1;tri=[o,T,V(o.x+sx*l*(esc?1:.577),o.y)];}else tri=[o,T,V(T.x,o.y)];
+  const xs=tri.map(p=>p.x),x0=Math.min(...xs)-34,x1=Math.max(...xs)+34,y=o.y+1;
+  return ruler(V(x0,y),V(x1,y))+`<polygon points="${pts(tri)}" fill="${esc?'rgba(120,195,150,.36)':'rgba(120,160,225,.34)'}" stroke="${esc?'#3f8f68':'#3d6fb5'}" stroke-width="1.1" stroke-linejoin="round"/>`;}
+ function escal(A,B,lab){// escalímetro, con números cada 10 unidades de la escala
+  const u=nor(sub(B,A)),n0=V(-u.y,u.x),n=n0.y>0?n0:mul(n0,-1),l=len(sub(B,A)),a=sub(A,mul(u,12)),b=add(B,mul(u,40)),W=22,st=+(lab||10);
+  let t='';for(let s=0,i=0;s<=l+30;s+=st/2,i++){const p=add(A,mul(u,s)),k=i%2===0?9:5;t+=`<line x1="${f(p.x)}" y1="${f(p.y)}" x2="${f(p.x+n.x*k)}" y2="${f(p.y+n.y*k)}" stroke="#555" stroke-width=".8"/>`;
+   if(i%2===0&&!(st<8&&(i/2)%2===1)){const q=add(p,mul(n,16));t+=`<text x="${f(q.x)}" y="${f(q.y+3)}" font-size="7.5" font-weight="700" fill="#444" text-anchor="middle" style="font:700 7.5px Inter,sans-serif">${i/2*10}</text>`;}}
+  return `<g><polygon points="${pts([a,b,add(b,mul(n,W)),add(a,mul(n,W))])}" fill="rgba(250,250,250,.9)" stroke="#9aa0aa" stroke-width="1"/>${t}</g>`;}
+ function pins(F1,F2,Pn){const pin=F=>`<circle cx="${f(F.x)}" cy="${f(F.y)}" r="4.5" fill="#d6402b" stroke="#7a1f14" stroke-width="1"/>`;
+  return `<g><polyline points="${pts([F1,Pn,F2])}" fill="none" stroke="#8a5a2b" stroke-width="1.3"/><line x1="${f(F1.x)}" y1="${f(F1.y)}" x2="${f(F2.x)}" y2="${f(F2.y)}" stroke="#8a5a2b" stroke-width="1.3"/>${pin(F1)}${pin(F2)}</g>`;}
  // ---- trazo parcial respetando el discontinuo
  function dash(base,d,L){if(!base||base==='none')return `${d} ${L+10}`;const b=base.split(/[ ,]+/).map(parseFloat).filter(x=>x>0);if(!b.length)return `${d} ${L+10}`;
   const out=[];let s=0,i=0;while(s<d&&out.length<4000){let x=b[i%b.length];if(i%2===0&&s+x>d)x=d-s;out.push(x);s+=x;i++;}if(out.length%2===1)out.push(L+10);else out.push(0,L+10);return out.join(' ');}
@@ -6751,13 +6764,14 @@ $('#rqSend').onclick=e=>{e.preventDefault();const n=$('#rqNom').value.trim(),c=$
   [...g.children].forEach(el=>{const tag=el.tagName.toLowerCase();
    if(tag==='line'||tag==='circle'&&(el.getAttribute('class')||el.getAttribute('fill')==='none')||tag==='path'){let L=0;try{L=el.getTotalLength();}catch(e){}
     if(tag==='circle'&&+el.getAttribute('r')<6)L=0;
+    const tool=el.getAttribute('data-tool')||'';if(tool==='none')L=0;const FF=tool==='pins'?['data-f1','data-f2'].map(a=>{const v=(el.getAttribute(a)||'0,0').split(',').map(Number);return V(v[0],v[1]);}):null;
     if(!L){el.style.opacity=0;items.push({dur:120,frame:t=>{el.style.opacity=t;},done:()=>{el.style.opacity='';}});return;}
     const base=getComputedStyle(el).strokeDasharray;el.style.strokeDasharray=dash(base,0,L);
-    let C=null;if(tag==='circle')C=V(+el.getAttribute('cx'),+el.getAttribute('cy'));else if(tag==='path')C=arcCenter(el);
+    let C=null;if(tool==='pins'||tool==='free'){}else if(tag==='circle')C=V(+el.getAttribute('cx'),+el.getAttribute('cy'));else if(tag==='path')C=arcCenter(el);
     let A=null,B=null;if(tag==='line'){A=V(+el.getAttribute('x1'),+el.getAttribute('y1'));B=V(+el.getAttribute('x2'),+el.getAttribute('y2'));}
     const dur=Math.min(1600,Math.max(450,L/k*4.2))*sp;
     items.push({dur,pre:240*sp,frame:t=>{const d=L*t;el.style.strokeDasharray=dash(base,d,L);const p=el.getPointAtLength(d),P=V(p.x,p.y);
-      ins.innerHTML=wrap(C?compass(S(C),S(P)):tag==='line'?(sq?squares(S(A),S(B)):ruler(S(A),S(B)))+pencil(S(P)):pencil(S(P)));},
+      ins.innerHTML=wrap(tool==='pins'?pins(S(FF[0]),S(FF[1]),S(P))+pencil(S(P)):C?compass(S(C),S(P)):tag==='line'?(tool==='set'?setr(S(A),S(B)):tool==='esc'?escal(S(A),S(B),el.getAttribute('data-step')):(tool==='sq'||sq&&!tool)?squares(S(A),S(B)):ruler(S(A),S(B)))+pencil(S(P)):pencil(S(P)));},
      done:()=>{el.style.strokeDasharray='';}});}
    else{el.style.opacity=0;items.push({dur:160,frame:t=>{el.style.opacity=t;},done:()=>{el.style.opacity='';}});}});
   items.sort((a,b)=>(a.pre?0:1)-(b.pre?0:1));job={items,ins};let n=0,t0=null;
@@ -6766,13 +6780,163 @@ $('#rqSend').onclick=e=>{e.preventDefault();const n=$('#rqNom').value.trim(),c=$
    const e=t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;it.frame(e);
    if(t>=1){it.done();n++;t0=null;}raf=requestAnimationFrame(tick);};
   raf=requestAnimationFrame(tick);}
- window.CPINSTR={animate:(root,g,txt,k,sp)=>{if(on)animate(txt,root,g,k,sp);},stop:()=>stop(true),on:()=>on};
+ window.CPINSTR={busy:()=>!!job,animate:(root,g,txt,k,sp)=>{if(on)animate(txt,root,g,k,sp);},stop:()=>stop(true),on:()=>on};
  let pk=-1,pi=-1;const old=tzDraw;
  tzDraw=function(){stop(true);old();const c=TZ[TZS.k],fw=on&&TZS.k===pk&&TZS.i===pi+1&&TZS.i>0;pk=TZS.k;pi=TZS.i;
   if(!fw)return;const st=svg.querySelector('style'),prev=c.s.slice(0,TZS.i).map(s=>s[1]).join(''),now=c.s[TZS.i][1];
   svg.innerHTML=(st?st.outerHTML:'')+prev+'<g id="tzNew">'+now+'</g>';animate(c.s[TZS.i][0]);};
  // dejar listo el estado inicial sin animar
  pk=TZS.k;pi=TZS.i;})();
+
+/* ===== Paso a paso con instrumentos en más apartados (dic. 2026) ===== */
+(function(){
+ const $q=s=>document.querySelector(s),D=(n,a={},h='')=>{const e=document.createElement(n);for(const k in a)e.setAttribute(k,a[k]);e.innerHTML=h;return e;};
+ const T=(m,tool,extra='')=>m.replace(/^<(\w+)/,`<$1 data-tool="${tool}" ${extra}`);// herramienta para un trazo
+ const L=(a,b,cl='k',tool='',ex='')=>`<line x1="${a.x.toFixed(1)}" y1="${a.y.toFixed(1)}" x2="${b.x.toFixed(1)}" y2="${b.y.toFixed(1)}" class="${cl}" ${tool?`data-tool="${tool}"`:''} ${ex}/>`;
+ const TX=(p,t,o='')=>`<text x="${p.x}" y="${p.y}" ${o}>${t}</text>`;
+ const ARW=(p,dir)=>{const d=Math.hypot(dir.x,dir.y),u={x:dir.x/d,y:dir.y/d},n={x:-u.y,y:u.x},b={x:p.x-u.x*9,y:p.y-u.y*9};return `<polygon points="${p.x},${p.y} ${(b.x+n.x*2.6).toFixed(1)},${(b.y+n.y*2.6).toFixed(1)} ${(b.x-n.x*2.6).toFixed(1)},${(b.y-n.y*2.6).toFixed(1)}" fill="#1d1b18"/>`;};
+ const ELL=(c,a,b,cl,tool,ex='')=>`<path d="M${c.x+a} ${c.y} A${a} ${b} 0 1 1 ${c.x-a} ${c.y} A${a} ${b} 0 1 1 ${c.x+a} ${c.y}" class="${cl}" data-tool="${tool}" ${ex}/>`;
+ const busy=()=>window.CPINSTR&&CPINSTR.busy();
+
+ /* ---------- 1 · Reproducir en el paso a paso de Trazados ---------- */
+ let playing=null;
+ function stopPlay(){if(playing){clearTimeout(playing.t);playing.btn.textContent='▶ Reproducir';playing=null;}}
+ function play(btn,atEnd,next,reset){if(playing){stopPlay();return;}if(atEnd())reset();playing={btn,t:0};btn.textContent='⏸ Pausa';
+  const loop=()=>{if(!playing)return;if(busy()){playing.t=setTimeout(loop,150);return;}if(atEnd()){stopPlay();return;}next();playing.t=setTimeout(wait,200);},
+   wait=()=>{if(!playing)return;if(busy()){playing.t=setTimeout(wait,150);return;}playing.t=setTimeout(loop,1300);};
+  playing.t=setTimeout(loop,300);}
+ const tzN=$q('#tzNext');
+ if(tzN){const b=D('button',{class:'btn',id:'tzPlay',type:'button'},'▶ Reproducir');tzN.after(b);
+  const atEnd=()=>TZS.i>=TZ[TZS.k].s.length-1;
+  b.onclick=()=>play(b,atEnd,()=>{const c=$q('#tzInstr');if(c&&!c.checked){c.checked=true;c.dispatchEvent(new Event('change'));}tzN.click();},()=>{TZS.i=0;tzDraw();});
+  ['#tzPrev','#tzGroups','#tzPick'].forEach(s=>{const e=$q(s);if(e)e.addEventListener('click',ev=>{if(ev.isTrusted)stopPlay();});});
+  tzN.addEventListener('click',ev=>{if(ev.isTrusted)stopPlay();});
+  window.tzPlayFrom0=()=>{stopPlay();TZS.i=0;tzDraw();setTimeout(()=>b.click(),900);};}
+ /* ---------- 2 · Hazlo tú · la solución se dibuja sola ---------- */
+ const hs=$q('#hzSolB');
+ if(hs){hs.textContent='Ver la solución con instrumentos';hs.onclick=()=>{tzGoto(HEX[HZ.ex].h);if(window.tzPlayFrom0)tzPlayFrom0();};}
+
+ /* ---------- 3 · Cónicas en el paso a paso de Trazados ---------- */
+ (function(){const C=P(200,160),a=140,c=90,b=Math.sqrt(a*a-c*c),A=P(C.x-a,C.y),B=P(C.x+a,C.y),Cc=P(C.x,C.y-b),Dd=P(C.x,C.y+b),F1=P(C.x-c,C.y),F2=P(C.x+c,C.y);
+  const ejes=L(P(A.x-14,C.y),P(B.x+14,C.y),'k')+L(P(C.x,Cc.y-14),P(C.x,Dd.y+14),'k','set')+Z.pt(A,'A',-16,-8)+Z.pt(B,'B',6,-8)+Z.pt(Cc,'C',8,-6)+Z.pt(Dd,'D',8,16);
+  const n1=P(C.x-40,C.y),r1=G2.d(A,n1),r2=G2.d(B,n1),[i1,i2]=G2.cc(F1,r1,F2,r2),[j1,j2]=G2.cc(F1,r2,F2,r1);
+  let more='';[-110,-75,10,55,100].forEach(t=>{const x=C.x+t,q1=G2.d(A,P(x,C.y)),q2=G2.d(B,P(x,C.y));if(x<=F1.x||x>=F2.x)return;[G2.cc(F1,q1,F2,q2),G2.cc(F1,q2,F2,q1)].forEach(pp=>pp.forEach(p=>more+=Z.pt(p,'',0,0,'#d6402b')));});
+  tzAdd('con',1,'Elipse por puntos con radios vectores',[
+   ['Dados los ejes de la elipse, el mayor <b>AB</b> (2a) y el menor <b>CD</b> (2b), se cruzan en su punto medio. Vamos a buscar puntos de la curva con el compás.',ejes],
+   ['Con centro en <b>C</b> y radio igual al semieje mayor <b>a</b>, corta al eje mayor. Los dos cortes son los <b>focos</b> F1 y F2.',Z.mark(Cc,a,F1)+Z.mark(Cc,a,F2)+Z.pt(F1,'F1',-8,20,'#2453a6')+Z.pt(F2,'F2',-8,20,'#2453a6')],
+   ['Marca un punto <b>1</b> cualquiera entre F1 y el centro. Las distancias <b>A1</b> y <b>B1</b> son los <b>radios vectores</b>, y siempre suman 2a.',Z.pt(n1,'1',-4,18)],
+   ['Con centro en <b>F1</b> y radio A1, y con centro en <b>F2</b> y radio B1, traza arcos. Repite cambiando los radios de foco. Los cuatro cortes son puntos de la elipse.',Z.mark(F1,r1,i1)+Z.mark(F1,r1,i2)+Z.mark(F2,r2,i1,'a2')+Z.mark(F2,r2,i2,'a2')+Z.mark(F1,r2,j1)+Z.mark(F1,r2,j2)+Z.mark(F2,r1,j1,'a2')+Z.mark(F2,r1,j2,'a2')+[i1,i2,j1,j2].map(p=>Z.pt(p,'',0,0,'#d6402b')).join('')],
+   ['Repite con otros puntos del eje mayor, siempre entre los focos. Cuantos más puntos, más exacta será la curva.',more],
+   ['Une los puntos con una curva suave, a mano alzada o con plantilla de curvas. Ya tienes la <b>elipse</b>.',ELL(C,a,b,'r','free')]]);
+  tzAdd('con',2,'Elipse por el método del jardinero',[
+   ['Dados el eje mayor <b>AB</b> y los focos <b>F1</b> y <b>F2</b>. La elipse es el lugar de los puntos cuya suma de distancias a los focos es igual a AB.',ejes+Z.pt(F1,'F1',-8,20,'#2453a6')+Z.pt(F2,'F2',-8,20,'#2453a6')],
+   ['Clava una chincheta en cada foco y pon alrededor una cuerda cerrada que mida <b>2a + 2c</b>, el eje mayor más la distancia entre focos.',''],
+   ['Tensa la cuerda con la punta del lápiz y recorre la lámina sin que se afloje. El lápiz dibuja la <b>elipse</b>. Así marcan los jardineros los parterres ovalados.',ELL(C,a,b,'r','pins',`data-f1="${F1.x},${F1.y}" data-f2="${F2.x},${F2.y}"`)]]);
+  TZ_G.push(['con','Cónicas','']);if(typeof tzUI==='function')tzUI();})();
+
+ /* ---------- 4 · Paso a paso reutilizable para otras secciones ---------- */
+ const css=document.createElement('style');css.textContent=`.cps{margin:22px 0 6px;padding:18px 18px 14px;border:1px solid var(--line,#e2dccf);border-radius:16px;background:var(--card,#fff)}.cps .cps-k{font:700 .78rem Lexend,Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#B08016}
+ .cps svg .k{stroke:#1d1b18;stroke-width:2;fill:none}.cps svg .t{stroke:#6b645a;stroke-width:1.1;fill:none;stroke-dasharray:3 3}.cps svg .h{stroke:#1d1b18;stroke-width:1.8;fill:none;stroke-dasharray:7 4}.cps svg .n{stroke:#1d1b18;stroke-width:.9;fill:none}.cps svg .ax{stroke:#6b645a;stroke-width:1;fill:none;stroke-dasharray:12 3 2 3}
+ .cps svg .a{stroke:#2453a6;stroke-width:1.6;fill:none}.cps svg .a2{stroke:#2f7d5b;stroke-width:1.6;fill:none}.cps svg .r{stroke:#d6402b;stroke-width:3;fill:none;stroke-linecap:round}.cps svg .rf{stroke:#d6402b;stroke-width:2.6;fill:rgba(242,181,29,.22);stroke-linejoin:round}
+ .cps svg .f1{fill:#f4e6c3;stroke:#1d1b18;stroke-width:1.2}.cps svg .f2{fill:#e2cfa1;stroke:#1d1b18;stroke-width:1.2}.cps svg .f3{fill:#c9b07a;stroke:#1d1b18;stroke-width:1.2}.cps svg text{font:700 13px Inter,sans-serif;fill:#1d1b18}`;document.head.appendChild(css);
+ window.cpStepper=function(hostId,kick,list,where){const host=document.getElementById(hostId);if(!host)return;
+  const box=D('div',{class:'cps'});box.innerHTML=`<span class="cps-k">${kick}</span><div class="controls cps-pick" style="margin:10px 0 12px"></div>
+   <div class="cols wide" style="margin-top:0"><div><h4 class="cps-t" style="margin:4px 0 6px;font-size:1.15rem"></h4><p class="cps-i" style="min-height:4.5em"></p>
+   <div class="controls"><button class="btn cps-p" type="button">← Anterior</button><button class="btn primary cps-n" type="button">Siguiente →</button><button class="btn cps-play" type="button">▶ Reproducir</button><span class="note cps-s"></span></div>
+   <p class="note" style="margin-top:14px">Material, regla, escuadra, cartabón, compás y escalímetro. Pulsa «Siguiente» para ver cómo se usa cada instrumento.</p></div>
+   <div class="stage"><svg viewBox="0 0 400 320"></svg></div></div>`;
+  if(where==='start'){const h3=host.querySelector('h3');(h3&&h3.nextSibling)?host.insertBefore(box,h3.nextSibling):host.prepend(box);}else host.appendChild(box);
+  const svg=box.querySelector('svg'),S={k:0,i:0},pick=box.querySelector('.cps-pick'),nx=box.querySelector('.cps-n'),pv=box.querySelector('.cps-p'),pl=box.querySelector('.cps-play');
+  pick.innerHTML=list.map((c,i)=>`<button class="chip ${i?'':'on'}" type="button" data-i="${i}">${c.t}</button>`).join('');
+  function draw(anim){const c=list[S.k],st=c.s[S.i];if(window.CPINSTR)CPINSTR.stop();
+   const prev=c.s.slice(0,S.i).map(s=>s[1]).join('');svg.innerHTML=anim?prev+'<g class="cps-new">'+st[1]+'</g>':prev+st[1];
+   box.querySelector('.cps-t').textContent=c.t;box.querySelector('.cps-i').innerHTML=st[0];box.querySelector('.cps-s').textContent=`Paso ${S.i+1} de ${c.s.length}`;
+   pv.disabled=S.i===0;nx.textContent=S.i===c.s.length-1?'Repetir ↺':'Siguiente →';
+   if(anim&&window.CPINSTR)CPINSTR.animate(svg,svg.querySelector('.cps-new'),st[2]||'',1);}
+  const next=()=>{const c=list[S.k];if(S.i===c.s.length-1){S.i=0;draw(false);}else{S.i++;draw(true);}};
+  nx.onclick=ev=>{if(ev.isTrusted&&playing&&playing.btn===pl)stopPlay();next();};
+  pv.onclick=()=>{if(playing&&playing.btn===pl)stopPlay();if(S.i>0){S.i--;draw(false);}};
+  pick.onclick=e=>{const b=e.target.closest('[data-i]');if(!b)return;if(playing&&playing.btn===pl)stopPlay();pick.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===b));S.k=+b.dataset.i;S.i=0;draw(false);};
+  pl.onclick=()=>play(pl,()=>S.i>=list[S.k].s.length-1,next,()=>{S.i=0;draw(false);});
+  draw(false);return box;};
+
+ /* ---------- 5 · Perspectivas · isométrica y caballera ---------- */
+ (function(){const s30=.5,c30=Math.sqrt(3)/2,a=95,O=P(200,272),r=P(c30,-s30),l=P(-c30,-s30),up=P(0,-1),at=(p,v,k)=>P(p.x+v.x*k,p.y+v.y*k);
+  const A=at(O,r,a),B=at(O,l,a),Cu=at(O,up,a),Dd=at(A,up,a),E=at(B,up,a),F=at(Dd,l,a);
+  const iso={t:'Cubo en perspectiva isométrica',s:[
+   ['En la isométrica los tres ejes forman 120° entre sí. Dos van a <b>30°</b> de la horizontal y el tercero es vertical. Empezamos con una recta horizontal de apoyo y el vértice <b>O</b>.',L(P(60,O.y),P(340,O.y),'t')+Z.pt(O,'O',-6,22)],
+   ['Apoya el <b>cartabón</b> sobre la regla y traza desde O el eje que sube a 30° hacia la derecha.',L(O,at(O,r,a+25),'t','set')],
+   ['Da la vuelta al cartabón y traza el eje a 30° hacia la izquierda.',L(O,at(O,l,a+25),'t','set')],
+   ['Con la <b>escuadra</b> apoyada en la regla levanta la vertical por O. Es el tercer eje.',L(O,at(O,up,a+25),'t','set')],
+   ['Con el compás, lleva la arista del cubo (a) sobre cada eje desde O. Obtienes <b>A</b>, <b>B</b> y <b>C</b>. En el dibujo isométrico las medidas van sin reducir.',Z.mark(O,a,A)+Z.mark(O,a,B)+Z.mark(O,a,Cu)+Z.pt(A,'A',8,10)+Z.pt(B,'B',-20,10)+Z.pt(Cu,'C',-18,0)],
+   ['Por A y por B levanta verticales con la escuadra. Son paralelas al eje vertical.',L(A,Dd,'k','set')+L(B,E,'k','set')],
+   ['Por C traza con el cartabón paralelas a los ejes de 30°. Cortan a las verticales en <b>D</b> y <b>E</b>.',L(Cu,Dd,'k','set')+L(Cu,E,'k','set')+Z.pt(Dd,'D',8,0)+Z.pt(E,'E',-20,0)],
+   ['Cierra la cara de arriba con dos paralelas más y repasa las aristas vistas. Ya tienes el <b>cubo</b> en isométrica.',L(Dd,F,'k','set')+L(E,F,'k','set')+`<polygon points="${[Cu,Dd,F,E].map(p=>p.x.toFixed(1)+','+p.y.toFixed(1)).join(' ')}" class="f1" data-tool="none"/><polygon points="${[O,A,Dd,Cu].map(p=>p.x.toFixed(1)+','+p.y.toFixed(1)).join(' ')}" class="f2" data-tool="none"/><polygon points="${[O,B,E,Cu].map(p=>p.x.toFixed(1)+','+p.y.toFixed(1)).join(' ')}" class="f3" data-tool="none"/>`]]};
+  const W=150,H=95,Dp=110,k=.5,g=P(85,250),q=P(Math.SQRT1_2,-Math.SQRT1_2),f0=g,f1=P(g.x+W,g.y),f2=P(g.x+W,g.y-H),f3=P(g.x,g.y-H),b1=at(f1,q,Dp*k),b2=at(f2,q,Dp*k),b3=at(f3,q,Dp*k);
+  const cab={t:'Prisma en perspectiva caballera',s:[
+   ['En la caballera la cara de delante se dibuja en <b>verdadera magnitud</b>. La profundidad va en un eje a 45° y se reduce, aquí a la mitad (coeficiente 0,5). La pieza mide 150 × 95 y tiene 110 de fondo.',L(P(40,g.y),P(360,g.y),'t')],
+   ['Dibuja la cara frontal. La base con la regla y los lados verticales con la escuadra apoyada en ella.',L(f0,f1,'k')+L(f0,f3,'k','set')+L(f1,f2,'k','set')+L(f3,f2,'k')],
+   ['Con la escuadra apoyada en la regla traza las fugantes a 45° desde los vértices vistos. Mide en ellas la mitad del fondo, 55.',L(f1,b1,'k','set')+L(f2,b2,'k','set')+L(f3,b3,'k','set')],
+   ['Une los extremos con paralelas a las aristas de la cara frontal y repasa. Ya tienes el <b>prisma</b> en caballera.',L(b3,b2,'k')+L(b1,b2,'k','set')+`<polygon points="${[f0,f1,f2,f3].map(p=>p.x.toFixed(1)+','+p.y.toFixed(1)).join(' ')}" class="f2" data-tool="none"/><polygon points="${[f3,f2,b2,b3].map(p=>p.x.toFixed(1)+','+p.y.toFixed(1)).join(' ')}" class="f1" data-tool="none"/><polygon points="${[f1,b1,b2,f2].map(p=>p.x.toFixed(1)+','+p.y.toFixed(1)).join(' ')}" class="f3" data-tool="none"/>`]]};
+  cpStepper('per-iso','Paso a paso con instrumentos',[iso,cab],'start');})();
+
+ /* ---------- 6 · Vistas de una pieza en L ---------- */
+ (function(){const pg=(a,cl)=>`<polygon points="${a.map(p=>p.join(',')).join(' ')}" class="${cl}" data-tool="none"/>`;
+  const s=.42,O=[342,306],ex=[.866*s,-.5*s],ey=[-.866*s,-.5*s],ez=[0,-s],pr=(x,y,z)=>[+(O[0]+x*ex[0]+y*ey[0]+z*ez[0]).toFixed(1),+(O[1]+x*ex[1]+y*ey[1]+z*ez[1]).toFixed(1)];
+  const iso=pg([pr(50,0,40),pr(120,0,40),pr(120,60,40),pr(50,60,40)],'f1')+pg([pr(0,0,80),pr(50,0,80),pr(50,60,80),pr(0,60,80)],'f1')+pg([pr(0,0,0),pr(0,60,0),pr(0,60,80),pr(0,0,80)],'f3')+
+   pg([pr(0,0,0),pr(120,0,0),pr(120,0,40),pr(50,0,40),pr(50,0,80),pr(0,0,80)],'f2')+TX({x:268,y:312},'Pieza','style="font:700 11px Inter,sans-serif"');
+  const al=[[40,120],[160,120],[160,80],[90,80],[90,40],[40,40]],seg=(p,q,cl='r',tool='')=>L(P(p[0],p[1]),P(q[0],q[1]),cl,tool);
+  const vis={t:'Las tres vistas de una pieza en L',s:[
+   ['Esta es la pieza. Vamos a dibujar sus vistas en el <b>sistema europeo</b>. El alzado arriba, la planta debajo y el perfil izquierdo a la derecha del alzado.',iso],
+   ['Dibuja el <b>alzado</b>, lo que se ve mirando la pieza de frente. Horizontales con la regla y verticales con la escuadra.',al.map((p,i)=>seg(p,al[(i+1)%6],'r',al[(i+1)%6][0]===p[0]?'set':'')).join('')],
+   ['Baja con la escuadra apoyada en la regla las <b>líneas de referencia</b> desde cada arista vertical del alzado.',[40,90,160].map(x=>seg([x,124],[x,244],'t','set')).join('')],
+   ['Dibuja la <b>planta</b>, la vista desde arriba, debajo del alzado. El fondo de la pieza es 60.',seg([40,170],[160,170])+seg([160,170],[160,230],'r','set')+seg([160,230],[40,230])+seg([40,230],[40,170],'r','set')+seg([90,170],[90,230],'r','set')],
+   ['Lleva hacia la derecha las alturas del alzado con líneas de referencia horizontales.',[40,80,120].map(y=>seg([164,y],[304,y],'t')).join('')],
+   ['Con la <b>escuadra</b> apoyada en la regla traza la recta a <b>45°</b>. Sirve para girar las medidas del fondo de la planta al perfil.',seg([305,245],[215,155],'t','set')],
+   ['Desde la planta lleva las horizontales hasta la recta de 45° y súbelas en vertical con la escuadra. Así el fondo pasa al perfil.',seg([164,170],[230,170],'t')+seg([164,230],[290,230],'t')+seg([230,170],[230,36],'t','set')+seg([290,230],[290,36],'t','set')],
+   ['Dibuja el <b>perfil izquierdo</b>. La arista que queda tapada por la parte alta de la pieza se dibuja con línea <b>discontinua</b>, porque está oculta.',seg([230,40],[290,40])+seg([290,40],[290,120],'r','set')+seg([290,120],[230,120])+seg([230,120],[230,40],'r','set')+L(P(230,80),P(290,80),'h')]]};
+  cpStepper('vis-teoria','Paso a paso con instrumentos',[vis]);})();
+
+ /* ---------- 7 · Diédrico · el punto y su tercera proyección ---------- */
+ (function(){const y0=160,LT=L(P(30,y0),P(370,y0),'k')+L(P(30,y0+6),P(56,y0+6),'n')+L(P(344,y0+6),P(370,y0+6),'n')+TX({x:36,y:y0-8},'LT','style="font:700 12px Inter,sans-serif"');
+  const x=160,P2=P(x,y0-70),P1=P(x,y0+50);
+  const ref=L(P(x,60),P(x,240),'t','set');
+  const pt={t:'Proyecciones de un punto',s:[
+   ['La <b>línea de tierra</b> (LT) es el corte del plano vertical con el horizontal. Arriba dibujamos lo que se ve en el plano vertical y abajo lo del horizontal, ya abatido.',LT],
+   ['Traza con la escuadra apoyada en la regla una perpendicular a LT. Es la <b>línea de referencia</b> del punto.',ref],
+   ['Con el <b>escalímetro</b> mide hacia arriba la <b>cota</b>, la distancia del punto al plano horizontal. Aquí 70. Ahí está la proyección vertical <b>P″</b>.',T(L(P(x,y0),P2,'n'),'esc','data-step="10"')+Z.pt(P2,'P″',10,-6,'#d6402b')],
+   ['Mide hacia abajo el <b>alejamiento</b>, la distancia al plano vertical. Aquí 50. Ahí está la proyección horizontal <b>P′</b>. El punto queda definido por sus dos proyecciones.',T(L(P(x,y0),P1,'n'),'esc','data-step="10"')+Z.pt(P1,"P′",10,16,'#d6402b')]]};
+  const xp=280,O=P(xp,y0),Q=P(xp+50,y0),P3=P(xp+50,P2.y);
+  const tp={t:'Tercera proyección, el perfil',s:[
+   ['Partimos del punto P con cota 70 y alejamiento 50. Para ver su <b>perfil</b> añadimos la traza del plano de perfil, perpendicular a LT.',LT+ref+Z.pt(P2,'P″',-26,-6)+Z.pt(P1,"P′",-24,16)+L(P(xp,50),P(xp,270),'k','set')],
+   ['Desde <b>P′</b> traza con la regla una horizontal hasta la traza del perfil.',L(P1,P(xp,P1.y),'t')],
+   ['Con centro en el corte de LT y el perfil, gira esa medida con el <b>compás</b> hasta LT. Así el alejamiento pasa a la horizontal.',Z.arc(O,50,0,90,'a')],
+   ['Levanta una vertical con la escuadra y lleva desde <b>P″</b> una horizontal. Donde se cortan está la tercera proyección <b>P‴</b>.',L(Q,P(Q.x,P3.y-20),'t','set')+L(P2,P(P3.x+20,P3.y),'t')+Z.pt(P3,'P‴',10,-6,'#d6402b')]]};
+  cpStepper('die-punto','Paso a paso con instrumentos',[pt,tp]);})();
+
+ /* ---------- 8 · Normalización · acotar y medir a escala ---------- */
+ (function(){const x0=100,x1=260,y0=130,y1=210,c=P(180,170),r=17;
+  const pieza=L(P(x0,y0),P(x1,y0),'k')+L(P(x1,y0),P(x1,y1),'k')+L(P(x1,y1),P(x0,y1),'k')+L(P(x0,y1),P(x0,y0),'k')+Z.circ(c,r,'k')+L(P(c.x-30,c.y),P(c.x+30,c.y),'ax')+L(P(c.x,c.y-30),P(c.x,c.y+30),'ax');
+  const d=Math.SQRT1_2,h1=P(c.x-r*d,c.y+r*d),h2=P(c.x+r*d,c.y-r*d),h3=P(c.x+52,c.y-52);
+  const ac={t:'Acotar una pieza',s:[
+   ['Esta placa mide 160 × 80 mm y tiene un agujero de 34 mm de diámetro. Los <b>ejes</b> del agujero se dibujan con línea fina de trazo y punto.',pieza],
+   ['Traza las <b>líneas auxiliares de cota</b>, finas y perpendiculares a la medida. Salen de la pieza y sobrepasan la línea de cota unos 2 mm.',L(P(x0,y1+4),P(x0,y1+42),'n','set')+L(P(x1,y1+4),P(x1,y1+42),'n','set')+L(P(x1+4,y0),P(x1+42,y0),'n')+L(P(x1+4,y1),P(x1+42,y1),'n')],
+   ['Traza las <b>líneas de cota</b>, finas y paralelas a la arista que se mide, a unos 8 mm de la pieza.',L(P(x0,y1+36),P(x1,y1+36),'n')+L(P(x1+36,y0),P(x1+36,y1),'n','set')],
+   ['Dibuja las <b>flechas</b>, cerradas y rellenas, tocando las líneas auxiliares.',ARW(P(x0,y1+36),P(-1,0))+ARW(P(x1,y1+36),P(1,0))+ARW(P(x1+36,y0),P(0,-1))+ARW(P(x1+36,y1),P(0,1))],
+   ['Escribe las <b>cifras de cota</b> encima de la línea y sin unidades, porque se entiende que son milímetros. Las verticales se leen desde la derecha.',TX({x:(x0+x1)/2-12,y:y1+31},'160')+`<text x="${x1+31}" y="${(y0+y1)/2+8}" transform="rotate(-90 ${x1+31} ${(y0+y1)/2})">80</text>`],
+   ['Acota el agujero con una línea que pasa por el centro y el símbolo <b>⌀</b> delante de la cifra. Pieza acotada.',L(h1,h3,'n')+ARW(h1,P(-d,d))+ARW(h2,P(d,-d))+TX({x:h3.x+4,y:h3.y-2},'⌀34')]]};
+  const A=P(60,120),B1=P(60+80,120),A2=P(60,230),B2=P(60+160,230);
+  const es={t:'Dibujar a escala con el escalímetro',s:[
+   ['Una arista real de <b>160 mm</b>. Con la escala 1:2 se dibuja a la mitad, y con la escala 1:1 a su tamaño. El escalímetro trae cada escala ya calculada, así que se lee directamente la medida real.',''],
+   ['Coloca el escalímetro por la cara de <b>1:2</b> y dibuja la arista hasta la marca 160. En el papel mide 80 mm.',T(L(A,B1,'r'),'esc','data-step="5"')+TX({x:A.x,y:A.y-36},'E 1:2')],
+   ['Con la cara de <b>1:1</b> la misma arista ocupa el doble. Las cifras de cota no cambian, porque siempre se escribe la medida real.',T(L(A2,B2,'r'),'esc','data-step="10"')+TX({x:A2.x,y:A2.y-36},'E 1:1')]]};
+  cpStepper('nor-acot','Paso a paso con instrumentos',[ac,es]);})();
+
+ /* ---------- 9 · Accesos desde polígonos y cónicas ---------- */
+ [['tra-estrella','Ver la construcción de los polígonos con instrumentos','Hexágono regular inscrito'],['tra-conicas','Ver la elipse paso a paso con instrumentos','Elipse por puntos con radios vectores']].forEach(([id,txt,t])=>{
+  const host=document.getElementById(id);if(!host)return;const b=D('button',{class:'btn',type:'button',style:'margin-top:10px'},'✏️ '+txt);b.onclick=()=>{tzGoto(t);if(window.tzPlayFrom0)tzPlayFrom0();};
+  const p=D('div',{class:'controls'});p.appendChild(b);host.appendChild(p);});
+})();
 
 /* ===== Secciones por capas: Aprende · Practica · Comprueba (dic. 2026) ===== */
 const SX_TABS=[['Aprende','teoría e interactivos'],['Practica','Hazlo tú, proyectos y láminas'],['Comprueba','lectura fácil y test']];
