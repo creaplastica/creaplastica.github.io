@@ -133,6 +133,7 @@ dialog h3{font:600 18px Lexend;color:var(--navy);margin:0 0 8px}dialog li{margin
   <div class="row"><label>Opacidad</label><input type="range" id="opa" min="10" max="100" value="100" title="Transparencia del trazo, para cristal, agua o niebla"></div>
   <div class="row"><label>Grosor</label><input type="range" id="size" min="2" max="80" value="18"></div>
   <div class="row"><label>Profundidad del lienzo</label><input type="range" id="depth" min="-150" max="150" value="0" title="Acerca o aleja el plano invisible donde pintas"></div>
+  <div class="row"><label title="Con una tableta gráfica (Huion, Wacom, XP-Pen) o un lápiz, el trazo es más grueso cuanto más aprietas">Presión del lápiz</label><input type="checkbox" id="press" checked></div>
   <div class="row"><label>Simetría</label><select id="sym"><option value="0">Sin simetría</option><option value="1">Espejo izquierda / derecha</option></select></div>
   <div class="sw" id="sw"></div>
   <div class="row"><label>Otro color</label><input type="color" id="col" value="#B5584A"></div>
@@ -227,6 +228,7 @@ dialog h3{font:600 18px Lexend;color:var(--navy);margin:0 0 8px}dialog li{margin
 <dialog id="help"><h3>Pinta y anima en 3D</h3>
 <ul>
 <li><b>Pintar.</b> Arrastra sobre la escena. Pintas en un lienzo invisible que mira hacia ti; gira la vista y sigue pintando para dar volumen.</li>
+<li><b>Tableta gráfica.</b> Con una Huion, Wacom o XP-Pen el grosor depende de la presión del lápiz. El botón lateral del lápiz suele hacer de botón derecho, para girar la vista, y la punta de borrar borra trazos.</li>
 <li><b>Girar y acercar.</b> Botón derecho o dos dedos para girar, rueda o pellizco para acercar. La profundidad del lienzo lo acerca o lo aleja.</li>
 <li><b>Animar.</b> Pinta el fotograma 1, pulsa «+ Copia» y cambia un poco el dibujo. Con el papel cebolla ves el anterior en rojo y el siguiente en verde.</li>
 <li><b>Capas.</b> Pon el fondo en una capa «Fija» y anima los personajes en otra.</li>
@@ -238,6 +240,6 @@ dialog h3{font:600 18px Lexend;color:var(--navy);margin:0 0 8px}dialog li{margin
 </ul>
 <p class="note">CreaPlástica · Rubén López Fernández · CC BY-NC-SA 4.0</p>
 <button class="btn pri" onclick="this.closest('dialog').close()">Entendido</button></dialog>
-<script type="module" src="app.js?v=2"></script>
+<script type="module" src="app.js?v=3"></script>
 </body>
 </html>

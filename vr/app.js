@@ -94,7 +94,7 @@ function buildGeom(s) {
   for (let i = 0; i < n; i++) {
     const p = pt(i), t = pt(Math.min(n - 1, i + 1)).sub(pt(Math.max(0, i - 1))).normalize();
     let nn = dv(i); nn.sub(t.clone().multiplyScalar(nn.dot(t))); if (nn.lengthSq() < 1e-8) nn = new THREE.Vector3(0, 1, 0).cross(t); if (nn.lengthSq() < 1e-8) nn.set(1, 0, 0); nn.normalize();
-    const b = new THREE.Vector3().crossVectors(t, nn), r = r0 * (s.b === 'linea' ? 1 : taper(i));
+    const b = new THREE.Vector3().crossVectors(t, nn), r = r0 * (s.b === 'linea' ? 1 : taper(i)) * kk(i);
     for (let k = 0; k < RS; k++) { const a = k / RS * Math.PI * 2; v.copy(p).addScaledVector(nn, Math.cos(a) * r).addScaledVector(b, Math.sin(a) * r); pos.push(v.x, v.y, v.z); }
     if (i) for (let k = 0; k < RS; k++) { const a = (i - 1) * RS + k, b2 = (i - 1) * RS + (k + 1) % RS; idx.push(a, b2, a + RS, b2, b2 + RS, a + RS); }
   }
@@ -252,7 +252,8 @@ $('#bTop').onclick = () => { shot = false; controls.enabled = true; camera.posit
 
 /* ---------- pintar, seleccionar y mover ---------- */
 const ray = new THREE.Raycaster(), ndc = new THREE.Vector2(), plane = new THREE.Plane();
-let stroke = null, liveMesh = null, pid = null, pointers = new Set(), mv = null, lastT = 0;
+const prs = e => Math.max(.12, Math.min(1.5, (e.pressure || .5) * 1.5));
+let penErase = false, stroke = null, liveMesh = null, pid = null, pointers = new Set(), mv = null, lastT = 0;
 function setNDC(e) { const r = renderer.domElement.getBoundingClientRect(); ndc.set((e.clientX - r.left) / r.width * 2 - 1, -(e.clientY - r.top) / r.height * 2 + 1); ray.setFromCamera(ndc, camera); }
 function viewN() { return camera.position.clone().sub(controls.target).normalize(); }
 function canvasPlane(through) { const nrm = viewN(); const o = through ? through.clone() : controls.target.clone().addScaledVector(nrm, +$('#depth').value / 100); plane.setFromNormalAndCoplanarPoint(nrm, o); return nrm; }
@@ -266,7 +267,7 @@ function invLayer(p) { const g = LG[curL]; if (!g) return p; g.updateMatrix(); r
 function toLayer(s) { const L = doc.layers[curL], g = LG[curL]; if (!g || !xf(L, cur)) return; g.updateMatrix(); const M = g.matrix.clone().invert(), R3 = new THREE.Matrix3().setFromMatrix4(M);
   for (let i = 0; i < s.p.length; i += 3) { const v = new THREE.Vector3(s.p[i], s.p[i + 1], s.p[i + 2]).applyMatrix4(M), d = new THREE.Vector3(s.d[i], s.d[i + 1], s.d[i + 2]).applyMatrix3(R3).normalize(); s.p.splice(i, 3, +v.x.toFixed(4), +v.y.toFixed(4), +v.z.toFixed(4)); s.d.splice(i, 3, +d.x.toFixed(3), +d.y.toFixed(3), +d.z.toFixed(3)); } }
 function end(vr) { if (!stroke) return; live.remove(liveMesh); liveMesh.geometry.dispose(); liveMesh = null; const s = stroke; stroke = null;
-  if (s.p.length < 3 && s.b !== 'spray') return; push(); const L = doc.layers[curL]; L.vis = true; if (!vr) toLayer(s);
+  delete s.pen; if (s.p.length < 3 && s.b !== 'spray') return; push(); const L = doc.layers[curL]; L.vis = true; if (!vr) toLayer(s);
   fr(L, cur).push(s);
   if ($('#sym').value === '1') { const m = clone(s); for (let i = 0; i < m.p.length; i += 3) { m.p[i] = -m.p[i]; m.d[i] = -m.d[i]; } if (m.n) m.n[0] = -m.n[0]; fr(L, cur).push(m); }
   show(); autosave(); }
@@ -277,13 +278,15 @@ const selCenter = () => { const b = new THREE.Box3(); SEL.forEach(s => { for (le
 cv.addEventListener('pointerdown', e => {
   pointers.add(e.pointerId); if (pointers.size > 1) { if (stroke) { live.remove(liveMesh); stroke = null; } mv = null; return; }
   if (e.button !== 0 || shot || playing) return;
-  if (tool === 'paint') { const h = hitPlane(e); if (!h) return; pid = e.pointerId; cv.setPointerCapture(e.pointerId); lastT = performance.now();
-    begin({b: brush, c: color, w: +$('#size').value, ...(+$('#opa').value < 100 ? {o: +$('#opa').value / 100} : {}), p: [], d: [], ...(brush === 'pluma' ? {k: []} : {}), ...(brush === 'relleno' ? {n: h.nrm.toArray().map(v => +v.toFixed(3))} : {})});
-    addPt(h.p, new THREE.Vector3(0, 1, 0), 1); }
+  const pen = e.pointerType === 'pen' && $('#press').checked;
+  if (e.pointerType === 'pen' && (e.buttons & 32)) { pid = e.pointerId; penErase = true; eraseAt(e); return; }
+  if (tool === 'paint') { const h = hitPlane(e); if (!h) return; pid = e.pointerId; try { cv.setPointerCapture(e.pointerId); } catch (_) {} lastT = performance.now();
+    begin({b: brush, c: color, w: +$('#size').value, ...(+$('#opa').value < 100 ? {o: +$('#opa').value / 100} : {}), p: [], d: [], ...(brush === 'pluma' || (pen && brush !== 'spray' && brush !== 'relleno') ? {k: []} : {}), ...(pen ? {pen: 1} : {}), ...(brush === 'relleno' ? {n: h.nrm.toArray().map(v => +v.toFixed(3))} : {})});
+    addPt(h.p, new THREE.Vector3(0, 1, 0), pen ? prs(e) : 1); }
   if (tool === 'erase') { pid = e.pointerId; eraseAt(e); }
   if (tool === 'pick') { const u = pickAt(e); if (u) { color = u.s.c; brush = u.s.b; $('#size').value = u.s.w; $('#opa').value = Math.round((u.s.o ?? 1) * 100); setTool('paint'); } }
   if (tool === 'sel') { const u = pickAt(e); if (!u) { SEL.clear(); } else { if (u.li !== curL) { curL = u.li; SEL.clear(); } if (e.shiftKey) { SEL.has(u.s) ? SEL.delete(u.s) : SEL.add(u.s); } else { SEL.clear(); SEL.add(u.s); } } show(); }
-  if (tool === 'move') { const L = doc.layers[curL]; if (!L) return; pid = e.pointerId; cv.setPointerCapture(e.pointerId);
+  if (tool === 'move') { const L = doc.layers[curL]; if (!L) return; pid = e.pointerId; try { cv.setPointerCapture(e.pointerId); } catch (_) {}
     const g = LG[curL]; g.updateMatrixWorld(); const c = SEL.size ? g.localToWorld(selCenter()) : root.localToWorld(new THREE.Vector3(...(L.piv || [0, 1, 0])).add(new THREE.Vector3(...((xf(L, cur) || {t: [0, 0, 0]}).t))));
     const h = hitPlane(e, c); if (!h) return; push(); mv = {last: h.p, c, sel: SEL.size > 0};
     if (!mv.sel) { L.kf ||= {}; L.kf[cur] = clone(xf(L, cur) || {t: [0, 0, 0], r: 0, s: 1}); } }
@@ -294,15 +297,15 @@ cv.addEventListener('pointermove', e => {
   if (e.pointerId !== pid) return;
   if (stroke) { const h = hitPlane(e); if (!h) return; const P0 = stroke.p, n = P0.length / 3, q = new THREE.Vector3(P0[n * 3 - 3], P0[n * 3 - 2], P0[n * 3 - 1]);
     const t = h.p.clone().sub(q); if (t.lengthSq() < 1e-10) return; const d = new THREE.Vector3().crossVectors(h.nrm, t).normalize();
-    const now = performance.now(), sp = t.length() / Math.max(1, now - lastT) * 1000; lastT = now; addPt(h.p, d, Math.max(.25, Math.min(1.4, 1.4 - sp * .9))); cursor.position.copy(root.localToWorld(h.p.clone())); }
+    const now = performance.now(), sp = t.length() / Math.max(1, now - lastT) * 1000; lastT = now; addPt(h.p, d, stroke.pen ? prs(e) * (stroke.b === 'pluma' ? Math.max(.4, Math.min(1, 1.3 - sp * .6)) : 1) : Math.max(.25, Math.min(1.4, 1.4 - sp * .9))); cursor.position.copy(root.localToWorld(h.p.clone())); }
   else if (mv) { const h = hitPlane(e, mv.c); if (!h) return; const dlt = h.p.clone().sub(mv.last); mv.last = h.p; mv.c.add(dlt);
     if (mv.sel) { const g = LG[curL]; g.updateMatrix(); const R3 = new THREE.Matrix3().setFromMatrix4(g.matrix.clone().invert()), dl = dlt.clone().applyMatrix3(R3);
       SEL.forEach(s => { for (let i = 0; i < s.p.length; i += 3) { s.p[i] = +(s.p[i] + dl.x).toFixed(4); s.p[i + 1] = +(s.p[i + 1] + dl.y).toFixed(4); s.p[i + 2] = +(s.p[i + 2] + dl.z).toFixed(4); } GC.delete(s); GG.delete(s); }); }
     else { const k = doc.layers[curL].kf[cur]; k.t = k.t.map((v, i) => +(v + dlt.getComponent(i)).toFixed(4)); }
     show(); }
-  else if (tool === 'erase' && e.buttons) eraseAt(e);
+  else if ((tool === 'erase' || penErase) && e.buttons) eraseAt(e);
 });
-const up = e => { pointers.delete(e.pointerId); if (e.pointerId === pid) { pid = null; if (mv) { const was = mv.sel; mv = null; autosave(); if (!was) say('Clave guardada en el fotograma ' + (cur + 1) + '. Pon otra en otro fotograma y el programa hará el movimiento intermedio.'); } end(); } };
+const up = e => { pointers.delete(e.pointerId); if (e.pointerId === pid) { pid = null; penErase = false; if (mv) { const was = mv.sel; mv = null; autosave(); if (!was) say('Clave guardada en el fotograma ' + (cur + 1) + '. Pon otra en otro fotograma y el programa hará el movimiento intermedio.'); } end(); } };
 cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up); cv.addEventListener('pointerleave', () => { cursor.visible = false; canvasGrid.visible = false; });
 function eraseAt(e) { const u = pickAt(e); if (!u || u.li !== curL) return; const arr = fr(doc.layers[u.li], cur), i = arr.indexOf(u.s); if (i < 0) return; push(); arr.splice(i, 1); SEL.delete(u.s); show(); autosave(); }
 
