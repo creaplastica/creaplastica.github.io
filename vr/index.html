@@ -69,6 +69,8 @@ footer#tl{grid-column:2;grid-row:3;border-top:1px solid var(--line);background:#
 dialog{border:0;border-radius:16px;padding:22px 24px;max-width:520px;box-shadow:0 20px 60px rgba(0,0,0,.25)}
 dialog h3{font:600 18px Lexend;color:var(--navy);margin:0 0 8px}dialog li{margin:4px 0}
 #sideTog{display:none}
+#hist img{width:100%;border-radius:6px;border:1px solid var(--line)}.reto{display:flex;gap:8px;align-items:flex-start;border:1px solid var(--line);border-radius:10px;padding:7px 9px;margin:6px 0;font-size:13px}.reto b{color:var(--navy)}.reto .ok{flex:0 0 22px;height:22px;border-radius:50%;display:grid;place-items:center;background:var(--paper);color:var(--gray);font-weight:700}.reto.done .ok{background:#2e8b57;color:#fff}
+.gal{display:flex;gap:8px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:6px;margin:6px 0}.gal img{width:80px;border-radius:6px}.gal div{flex:1;font-size:12.5px}
 #tut{position:fixed;left:84px;bottom:84px;width:min(360px,calc(100vw - 100px));background:#fff;border:2px solid var(--must);border-radius:16px;padding:12px 14px;box-shadow:0 14px 40px rgba(0,0,0,.18);z-index:20}
 #tut p{margin:6px 0;font-size:14px}.tutH{display:flex;align-items:center;gap:8px;color:var(--navy)}.tutH b{flex:1}.tutH button{border:0;background:none;font-size:16px;color:var(--gray)}
 #app.proj header,#app.proj #tools,#app.proj #side,#app.proj footer#tl,#app.proj #tip,#app.proj #hud{display:none}
@@ -109,9 +111,12 @@ dialog h3{font:600 18px Lexend;color:var(--navy);margin:0 0 8px}dialog li{margin
  <button class="tb on" data-t="paint" title="Pincel (P)"><svg viewBox="0 0 24 24"><path d="M14 4l6 6-9 9H5v-6z"/><path d="M12 6l6 6"/></svg></button>
  <button class="tb" data-t="erase" title="Borrar trazos (E)"><svg viewBox="0 0 24 24"><path d="M4 16l8-8 6 6-6 6H8z"/><path d="M10 20h10"/></svg></button>
  <button class="tb" data-t="pick" title="Cuentagotas, coger un color (I)"><svg viewBox="0 0 24 24"><path d="M18 3l3 3-3 3-1-1-7 7-3 1 1-3 7-7-1-1z"/><path d="M4 20l2-2"/></svg></button>
+ <button class="tb" data-t="shape" title="Formas: esfera, cubo, cilindro, cono (F)"><svg viewBox="0 0 24 24"><circle cx="8" cy="9" r="4"/><rect x="12" y="12" width="8" height="8" rx="1"/></svg></button>
  <span class="lab">EDITAR</span>
  <button class="tb" data-t="sel" title="Seleccionar trazos (S). Mayúsculas para añadir"><svg viewBox="0 0 24 24"><path d="M5 3l12 8-5 1 3 6-2 1-3-6-4 3z"/></svg></button>
  <button class="tb" data-t="move" title="Mover (M). Mueve lo seleccionado o, si no hay nada, la capa entera con clave de animación"><svg viewBox="0 0 24 24"><path d="M12 3v18M3 12h18M12 3l-3 3M12 3l3 3M12 21l-3-3M12 21l3-3M3 12l3-3M3 12l3 3M21 12l-3-3M21 12l-3 3"/></svg></button>
+ <button class="tb" data-t="pivot" title="Articulación: pon el punto de giro, como un hombro o una rodilla (J)"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3v4M12 17v4M3 12h4M17 12h4"/></svg></button>
+ <button class="tb" data-t="rot" title="Girar lo seleccionado alrededor de la articulación, arrastrando (R)"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-3-6.2"/><path d="M20 4v5h-5"/></svg></button>
  <span class="lab">VISTA</span>
  <button class="tb" data-t="nav" title="Girar alrededor (V). También con el botón derecho"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M3 12a9 4 0 0 0 18 0a9 4 0 0 0-18 0"/></svg></button>
  <button class="tb" id="bFront" title="Vista de frente"><svg viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="1"/></svg></button>
@@ -138,6 +143,16 @@ dialog h3{font:600 18px Lexend;color:var(--navy);margin:0 0 8px}dialog li{margin
   <div class="sw" id="sw"></div>
   <div class="row"><label>Otro color</label><input type="color" id="col" value="#B5584A"></div>
  </details>
+ <details id="shapeBox"><summary>Formas</summary>
+  <div class="brushes" id="shapes"></div>
+  <p class="note">Con la herramienta Formas, haz clic donde quieras ponerla. El tamaño sale del grosor. Luego puedes moverla, girarla y escalarla como cualquier trazo.</p>
+ </details>
+ <details><summary>Biblioteca y plantillas</summary>
+  <p class="note" style="margin-top:2px">Piezas listas para tu decorado. Se añaden a la capa elegida, en el fotograma actual, delante de la vista.</p>
+  <div class="brushes" id="lib"></div>
+  <p class="note" style="margin-top:10px"><b>Plantillas de escena</b>, con suelo, fondo y luz. Crean una escena nueva.</p>
+  <div class="brushes" id="tpl" style="grid-template-columns:repeat(2,1fr)"></div>
+ </details>
  <details id="selBox"><summary>Selección</summary>
   <p class="note" id="selInfo">Nada seleccionado. Con la flecha haz clic en un trazo; con Mayúsculas añades más.</p>
   <div class="row"><button class="btn" id="selAll">Toda la capa</button><button class="btn" id="selNone">Nada</button></div>
@@ -154,6 +169,7 @@ dialog h3{font:600 18px Lexend;color:var(--navy);margin:0 0 8px}dialog li{margin
   <div class="row"><label>Giro</label><input type="range" id="kfR" min="-180" max="180" value="0"></div>
   <div class="row"><label>Tamaño</label><input type="range" id="kfS" min="20" max="300" value="100"></div>
   <div class="row"><label>Suavizar</label><input type="checkbox" id="kfEase" checked title="Arranca y frena despacio"></div>
+  <div class="row"><label>Camino curvo</label><input type="checkbox" id="kfCurve" title="Con tres claves o más, el movimiento sigue una curva suave"></div>
   <p class="note" id="kfInfo"></p>
   <div class="row"><button class="btn" id="kfDel">Quitar la clave de este fotograma</button></div></div>
  </details>
@@ -190,9 +206,19 @@ dialog h3{font:600 18px Lexend;color:var(--navy);margin:0 0 8px}dialog li{margin
   <button class="btn full pri" id="bRec">Grabar el corto en vídeo</button>
   <p class="note">El vídeo se descarga al terminar. La música y las voces se añaden después en un editor como Kdenlive o Shotcut.</p>
  </details>
+ <details><summary>Retos que se corrigen solos</summary><div id="retos"></div></details>
+ <details><summary>Proceso</summary><p class="note">Cada pocos minutos se guarda una miniatura de tu trabajo. Así se ve cómo ha avanzado el corto. Puedes entregarla como tira del proceso.</p><div id="hist" style="display:grid;grid-template-columns:repeat(3,1fr);gap:4px"></div><button class="btn full" id="histNow">Guardar una miniatura ahora</button></details>
+ <details><summary>Galería de la clase</summary><button class="btn full pri" id="galPub">Publicar mi corto en la galería</button><div id="galList" style="margin-top:8px"></div><button class="btn full" id="galLoad">Ver la galería</button></details>
+ <details><summary>Realidad virtual</summary>
+  <div class="row"><label>Estoy sentado</label><input type="checkbox" id="vSit"></div>
+  <div class="row"><label>Soy zurdo (pinto con la izquierda)</label><input type="checkbox" id="vLeft"></div>
+  <div class="row"><label>Girar a saltos (marea menos)</label><input type="checkbox" id="vSnap" checked></div>
+  <p class="note">La palanca derecha gira la escena hacia los lados y la izquierda te acerca o te aleja. Si alguien se marea, que pare y descanse.</p>
+ </details>
  <details><summary>Exportar</summary>
   <button class="btn full" id="bGLB">Fotograma actual en 3D (.glb)</button>
   <button class="btn full" id="bPNG">Imagen del fotograma (.png)</button>
+  <button class="btn full" id="bGIF">Animación GIF de la escena</button>
   <p class="note">Las escenas se guardan solas en este navegador. Para llevarlas a otro ordenador usa «Guardar».</p>
  </details>
 </aside>
@@ -212,12 +238,13 @@ dialog h3{font:600 18px Lexend;color:var(--navy);margin:0 0 8px}dialog li{margin
 <input type="file" id="fileIn" accept=".cpvr,.json" hidden>
 <input type="file" id="impIn" accept=".png,.jpg,.jpeg,.webp,.stl,.glb" hidden>
 <input type="file" id="audIn" accept="audio/*" hidden>
-<div id="tut" hidden><div class="tutH"><b>Tutorial · haz que la pelota bote</b><button id="tutX" title="Cerrar">✕</button></div><p id="tutT"></p><div class="row" style="margin:6px 0 0"><span class="note" id="tutN"></span><span class="sp"></span><button class="btn" id="tutSkip">Siguiente</button></div></div>
+<dialog id="tutDlg"><h3>Tutoriales guiados</h3><p class="note">Cada tutorial empieza un corto nuevo y avanza solo al hacer cada paso.</p><div id="tutList" style="display:flex;flex-direction:column;gap:6px;margin:10px 0"></div><button class="btn" onclick="this.closest('dialog').close()">Cerrar</button></dialog>
+<div id="tut" hidden><div class="tutH"><b id="tutTitle">Tutorial</b><button id="tutX" title="Cerrar">✕</button></div><p id="tutT"></p><div class="row" style="margin:6px 0 0"><span class="note" id="tutN"></span><span class="sp"></span><button class="btn" id="tutSkip">Siguiente</button></div></div>
 <div id="proj" hidden><div id="projInfo"></div><button class="btn" id="projX">Salir del modo proyector</button></div>
 <dialog id="entDlg"><h3>Entregar al profesor</h3>
  <p class="note" id="entClase"></p>
  <div class="row"><label>Actividad</label><input type="text" id="entAct" maxlength="60" value="Corto en 3D"></div>
- <div class="row"><label>Qué entregas</label><select id="entWhat"><option value="img">Una imagen del fotograma</option><option value="cpvr">La escena completa, para abrirla en Pinta y anima</option></select></div>
+ <div class="row"><label>Qué entregas</label><select id="entWhat"><option value="img">Una imagen del fotograma</option><option value="cpvr">La escena completa, para abrirla en Pinta y anima</option><option value="tira">La tira del proceso</option></select></div>
  <div class="row"><label>Nombre</label><input type="text" id="entN" maxlength="50"></div>
  <div class="row"><label>Grupo</label><input type="text" id="entG" maxlength="20" placeholder="2.º B"></div>
  <div class="row"><label>Código</label><input type="text" id="entC" maxlength="12"></div>
@@ -234,12 +261,15 @@ dialog h3{font:600 18px Lexend;color:var(--navy);margin:0 0 8px}dialog li{margin
 <li><b>Capas.</b> Pon el fondo en una capa «Fija» y anima los personajes en otra.</li>
 <li><b>Rodar.</b> En «Cámara de rodaje» elige el plano y graba el vídeo.</li>
 <li><b>Mover y girar.</b> Con la flecha seleccionas trazos y con Mover los arrastras. Si no hay nada seleccionado, mueves la capa entera y se crea una clave; con dos claves el programa calcula el movimiento intermedio.</li>
+<li><b>Formas, biblioteca y plantillas.</b> Coloca esferas, cubos o conos, añade árboles, casas, nubes o a Niko desde la biblioteca, o empieza con una plantilla de plaza, bosque, habitación o noche.</li>
+<li><b>Articulación.</b> Marca el punto de giro (un hombro, una rodilla), selecciona la parte y gírala con la herramienta Girar. Así no hay que repintar brazos ni piernas.</li>
+<li><b>Retos, proceso y galería.</b> Los retos se marcan solos al conseguirlos, el proceso guarda miniaturas de tu avance y puedes publicar tu corto en la galería de la clase o exportarlo en GIF.</li>
 <li><b>Escenas, sonido y decorados.</b> Crea varias escenas, añade música o voz e importa imágenes o piezas de CreaPlástica CAD.</li>
 <li><b>Que la clase lo vea.</b> En el ordenador usa «Proyector». Desde el visor Meta Quest se puede enviar la imagen a la pantalla con la función de transmitir del propio visor (a la app Meta Horizon del móvil o a un ordenador).</li>
 <li><b>Con visor VR.</b> Gatillo para pintar, botón lateral para coger y mover la escena, palanca izquierda para cambiar de fotograma y la derecha para el grosor. A deshace, B cambia de color, X reproduce, Y copia el fotograma. En la mano izquierda llevas una paleta: apunta con la derecha y pulsa el gatillo para elegir. Con los dos botones laterales a la vez escalas la escena, y la palanca izquierda hacia delante o atrás te acerca o te aleja.</li>
 </ul>
 <p class="note">CreaPlástica · Rubén López Fernández · CC BY-NC-SA 4.0</p>
 <button class="btn pri" onclick="this.closest('dialog').close()">Entendido</button></dialog>
-<script type="module" src="app.js?v=4"></script>
+<script type="module" src="app.js?v=5"></script>
 </body>
 </html>
