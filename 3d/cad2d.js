@@ -10,6 +10,7 @@ const css=`#m2d{display:flex;gap:2px;background:#EEF1F6;border-radius:10px;paddi
 #c2tools{background:#fff;border-right:1px solid #E3E7EE;padding:6px 6px 14px;overflow:auto}#c2tools h5{font:700 9px Inter;letter-spacing:.08em;color:#8FA6C4;margin:9px 3px 3px;text-transform:uppercase}
 #c2tools .c2g{display:grid;grid-template-columns:1fr 1fr;gap:3px}#c2tools button{display:flex;align-items:center;justify-content:center;height:38px;border:1px solid transparent;background:none;border-radius:9px;color:#343A56;cursor:pointer}#c2tools svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}#c2tools svg [fill]:not([fill=none]){stroke-width:1.1}#c2tools button:hover{background:#EEF1F6}#c2tools button.on{background:#DCE5F2;border-color:#4E6E9E}
 #c2wrap{position:relative;overflow:hidden}#c2svg{width:100%;height:100%;display:block;background:#D9DEE6;cursor:crosshair;touch-action:none}
+#c2comp{position:absolute;left:12px;top:12px;display:flex;align-items:center;gap:6px;flex-wrap:wrap;background:#fff;border:1px solid #E3E7EE;border-radius:12px;padding:6px 8px;font:500 13px Inter;color:#343A56;box-shadow:0 4px 14px rgba(0,0,0,.08);z-index:4}#c2comp[hidden]{display:none}#c2comp button{border:1px solid #DCE3EE;background:#F5F6F8;border-radius:8px;padding:5px 9px;font:600 12.5px Inter;color:#343A56;cursor:pointer}#c2comp button.on{background:#D8B04A;border-color:#C9961F;color:#1F2433}#c2comp button:disabled{opacity:.45;cursor:default}
 #c2hint{position:absolute;left:12px;bottom:12px;max-width:70%;background:#fff;border:1px solid #E3E7EE;border-radius:10px;padding:8px 12px;font:500 13px Inter;color:#343A56;box-shadow:0 4px 14px rgba(0,0,0,.06)}
 #c2side{background:#fff;border-left:1px solid #E3E7EE;padding:12px 14px 30px;overflow:auto;font:400 13px/1.45 Inter}#c2side details{border-bottom:1px solid #E3E7EE;padding:7px 0}#c2side summary{font:600 13.5px Lexend,Inter;color:#343A56;cursor:pointer;list-style:none}#c2side summary::before{content:'▸ ';color:#8FA6C4}#c2side details[open] summary::before{content:'▾ '}
 #c2side .row{display:flex;gap:5px;flex-wrap:wrap;margin:7px 0}#c2side .sw{border:2px solid transparent;border-radius:8px;padding:4px 7px;font:600 12px Inter;cursor:pointer;background:#F5F6F8}#c2side .sw.on{border-color:#343A56}#c2side label{display:flex;align-items:center;gap:6px;margin:5px 0}
@@ -101,13 +102,13 @@ document.body.insertAdjacentHTML('beforeend',`<div id="cad2d" hidden><div id="c2
 <div class="two"><button class="b" id="c2png">Descargar</button><button class="b" id="c2ent">Entregar</button></div>
 <button class="b y" id="c2to3">Pasar a 3D</button></div></div>`);
 const svg=$('#c2svg'),hint=$('#c2hint');
-const HINT={pt:'Haz clic para marcar un punto.',seg:'Clic en el primer punto y clic en el segundo.',line:'Dos puntos por los que pasa la recta.',circ:'Clic en el centro y clic en un punto de la circunferencia. Con abertura fija, basta el centro.',arc:'Centro, punto de inicio y punto final. El arco sigue al ratón hacia cualquier lado.',
+const HINT={pt:'Haz clic para marcar un punto.',seg:'Clic en el primer punto y clic en el segundo.',line:'Dos puntos por los que pasa la recta.',circ:'Clic en el centro y clic en un punto de la circunferencia. Arriba puedes mantener la abertura para seguir con la misma, como con el compás sin cerrar (tecla M).',arc:'Centro, punto de inicio y punto final, hacia cualquier lado. Con «Mantener la abertura» (tecla M) todos los arcos salen con la misma, ideal para mediatrices.',
  par:'Clic en una recta o segmento y luego en el punto por el que pasa la paralela.',perp:'Clic en una recta o segmento y luego en el punto por el que pasa la perpendicular.',meas:'Clic en dos puntos para medir la distancia real, según la escala.',del:'Clic en un trazo para borrarlo.',pl:'Clic en cada vértice. Doble clic o Intro para terminar. Clic en el primer punto para cerrarla.',rect:'Clic en una esquina y clic en la esquina opuesta.',poly:'Clic en el centro y clic en un vértice. El número de lados está en el panel.',bez:'Clic para poner un nodo. Arrastra al hacer clic para curvar. Doble clic o Intro para terminar. Clic en el primer nodo para cerrarla.',
  dimL:'Clic en el primer punto, en el segundo y en el sitio de la línea de cota.',dimR:'Clic en una circunferencia o arco para poner su radio.',dimD:'Clic en una circunferencia para poner su diámetro.',pan:'Arrastra para mover la lámina. La rueda acerca y aleja.',img:'Arrastra la imagen para colocarla.',
  sel:'Clic en los trazos para seleccionarlos o quitarlos de la selección. Esc vacía la selección.',trim:'Clic en el trozo de trazo que quieres quitar. Se corta en las intersecciones.',extend:'Clic cerca del extremo de un segmento para alargarlo hasta el siguiente trazo.',fil:'Clic en dos segmentos que se cortan. Se redondea la esquina con el radio del panel.',cha:'Clic en dos segmentos que se cortan. Se corta la esquina con la distancia del panel.',
  mov:'Con trazos seleccionados, clic en el punto base y clic en el destino.',cop:'Con trazos seleccionados, clic en el punto base y clic en el destino de la copia.',rot:'Con trazos seleccionados, clic en el centro de giro. Usa el ángulo del panel.',sca:'Con trazos seleccionados, clic en el centro. Usa el factor del panel.',mir:'Con trazos seleccionados, clic en dos puntos del eje de simetría.',arr:'Con trazos seleccionados, clic en el centro de la matriz. Usa las copias del panel.',
  hat:'Clic dentro de un contorno cerrado de trazos rojos para rayarlo.',txt:'Escribe el texto en el panel y haz clic donde quieras ponerlo.'};
-function setTool(t){tool=t;D=null;document.querySelectorAll('#c2tools button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));hint.textContent=HINT[t]||'';draw();}
+function setTool(t){tool=t;D=null;if(typeof compUI==='function'){TAKE=null;compUI();}document.querySelectorAll('#c2tools button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));hint.textContent=HINT[t]||'';draw();}
 function setRole(r){role=r;document.querySelectorAll('[data-r]').forEach(b=>b.classList.toggle('on',b.dataset.r===r));}
 document.querySelectorAll('#c2tools button').forEach(b=>b.onclick=()=>setTool(b.dataset.t));document.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>setRole(b.dataset.r));
 document.querySelectorAll('[data-lt]').forEach(b=>b.onclick=()=>{LT=b.dataset.lt;document.querySelectorAll('[data-lt]').forEach(x=>x.classList.toggle('on',x===b));});
@@ -201,6 +202,7 @@ function draw(){const W=svg.clientWidth||800,H=svg.clientHeight||600;vb.h=vb.w*H
  if(PKIND==='tec')o+=`<rect x="10" y="${-PH+10}" width="${PW-20}" height="${PH-20}" fill="none" stroke="#343A56" stroke-width="1.6" vector-effect="non-scaling-stroke"/><rect x="0" y="${-PH}" width="${PW}" height="${PH}" fill="none" stroke="#B9C2D0" vector-effect="non-scaling-stroke"/>`+cajetin();
  else o+=`<rect x="0" y="${-PH}" width="${PW}" height="${PH}" fill="none" stroke="#B9C2D0" vector-effect="non-scaling-stroke"/>`;
  if(D&&mouse&&!RP)o+=preview(mouse.p);
+ else if(mouse&&!RP&&(tool==='circ'||tool==='arc')&&typeof radFix==='function'&&radFix()>0&&!TAKE)o+=pv({t:'circ',c:mouse.p,rad:radFix()},'3 4');
  if(mouse&&mouse.G&&!RP)mouse.G.forEach(g=>{o+=`<line x1="${g.q[0]-g.u[0]*1200}" y1="${Y(g.q[1]-g.u[1]*1200)}" x2="${g.q[0]+g.u[0]*1200}" y2="${Y(g.q[1]+g.u[1]*1200)}" stroke="#C9961F" stroke-width="1" stroke-dasharray="5 4" vector-effect="non-scaling-stroke" opacity=".85"/><circle cx="${g.q[0]}" cy="${Y(g.q[1])}" r="${3*pxmm()}" fill="#C9961F"/>`;});
  if(mouse&&mouse.s&&!RP){const k=pxmm(),x=mouse.p[0],y=Y(mouse.p[1]),sym=mouse.k==='Punto medio'?`<polygon points="${x},${y-7*k} ${x+6*k},${y+4*k} ${x-6*k},${y+4*k}"`:mouse.k==='Centro'?`<circle cx="${x}" cy="${y}" r="${6*k}"`:mouse.k==='Intersección'?`<path d="M${x-6*k} ${y-6*k}L${x+6*k} ${y+6*k}M${x+6*k} ${y-6*k}L${x-6*k} ${y+6*k}"`:mouse.k==='Sobre el trazo'?`<path d="M${x-6*k} ${y+5*k}L${x+6*k} ${y+5*k}M${x} ${y-6*k}L${x} ${y+5*k}"`:`<rect x="${x-5.5*k}" y="${y-5.5*k}" width="${11*k}" height="${11*k}"`;
   o+=sym+` fill="rgba(216,176,74,.18)" stroke="#C9961F" stroke-width="2.2" vector-effect="non-scaling-stroke"/><text x="${x+9*k}" y="${y-9*k}" font-size="${11*k}" font-family="Inter" font-weight="700" fill="#8a6512" paint-order="stroke" stroke="#fff" stroke-width="${3*k}">${mouse.k||''}</text>`;}
@@ -210,7 +212,7 @@ const pv=(e,da)=>shape(e,'#8FA6C4',1.2,da||'5 4');
 function preview(p){let o='';
  if(tool==='seg'||tool==='line'||tool==='meas')o+=pv({t:tool==='line'?'line':'seg',a:D.a,b:p});
  if(tool==='meas')o+=`<text x="${(D.a[0]+p[0])/2}" y="${Y((D.a[1]+p[1])/2)-3*pxmm()}" font-size="${13*pxmm()}" font-family="Inter" font-weight="700" fill="#343A56" text-anchor="middle">${fm(real(dist(D.a,p)))} mm</text>`;
- if(tool==='circ')o+=pv({t:'circ',c:D.c,rad:dist(D.c,p)});if(tool==='arc'&&!D.p0)o+=pv({t:'circ',c:D.c,rad:dist(D.c,p)},'3 4');
+ if(tool==='circ')o+=pv({t:'circ',c:D.c,rad:dist(D.c,p)});if(tool==='arc'&&!D.p0)o+=pv({t:'circ',c:D.c,rad:radFix()>0?radFix():dist(D.c,p)},'3 4');
  if(tool==='arc'&&D.p0&&Math.abs(D.sw)>1e-3)o+=pv(D.sw>0?{t:'arc',c:D.c,rad:D.rad,a0:D.a0,a1:D.a0+D.sw}:{t:'arc',c:D.c,rad:D.rad,a0:D.a0+D.sw,a1:D.a0});
  if(tool==='pl'&&D.pts){o+=pv({t:'seg',a:D.pts[D.pts.length-1],b:p});for(let i=1;i<D.pts.length;i++)o+=shape({t:'seg',a:D.pts[i-1],b:D.pts[i]},COL[role],2);}
  if(tool==='rect'&&D.a)[[D.a,[p[0],D.a[1]]],[[p[0],D.a[1]],p],[p,[D.a[0],p[1]]],[[D.a[0],p[1]],D.a]].forEach(([a,b])=>o+=pv({t:'seg',a,b}));
@@ -287,13 +289,22 @@ function drawIns(){const g=document.getElementById('c2ins');if(!g)return;
  if(RP){const e=E[RP.i];if(!e){g.innerHTML='';return;}const P=scr(penAt(e,RP.t));let o='';
   if(e.t==='circ'||e.t==='arc')o=iCompass(scr(e.c),P);else if(e.t==='seg'||e.t==='line'){const q=partial(e,RP.t),A=scr(e.t==='line'?q.a:e.a);o=(e.tool==='par'||e.tool==='perp'?iSquares(A,P):iRuler(A,P))+iPencil(P);}else o=iPencil(P);g.innerHTML=o;return;}
  if(!mouse||['pan','del','img','sel','trim','extend','fil','cha','hat','txt','dimR','dimD'].includes(tool)){g.innerHTML='';return;}const P=scr(mouse.p);let o='';
- if(tool==='circ'||tool==='arc'){const fr=(+$('#c2r').value||0)*K;if(D&&D.c){const ref=tool==='arc'&&D.p0?onC(D.c,D.rad,ang(D.c,mouse.p)):mouse.p;o=iCompass(scr(D.c),scr(ref));}else o=fr>0?iCompass(P,scr([mouse.p[0]+fr,mouse.p[1]])):iCompass(P,va(P,V(40,0)));}
+ if(tool==='circ'||tool==='arc'){const fr=radFix();if(D&&D.c){const ref=tool==='arc'&&D.p0?onC(D.c,D.rad,ang(D.c,mouse.p)):mouse.p;o=iCompass(scr(D.c),scr(ref));}else o=fr>0?iCompass(P,scr([mouse.p[0]+fr,mouse.p[1]])):iCompass(P,va(P,V(40,0)));}
  else if((tool==='seg'||tool==='line')&&D)o=iRuler(scr(D.a),P)+iPencil(P);
  else if(tool==='meas'&&D)o=iEscal(scr(D.a),P);
  else if((tool==='pl'&&D&&D.pts)||(tool==='rect'&&D&&D.a)||(tool==='dimL'&&D&&D.a&&!D.b))o=iRuler(scr(tool==='pl'?D.pts[D.pts.length-1]:D.a),P)+iPencil(P);
  else if((tool==='par'||tool==='perp')&&D&&D.ref){const d=sub(D.ref.b,D.ref.a),v=tool==='par'?d:[-d[1],d[0]];o=iSquares(P,scr([mouse.p[0]+v[0],mouse.p[1]+v[1]]))+iPencil(P);}
  else if(['mov','cop','rot','sca','mir','arr'].includes(tool))o='';else o=iPencil(P);
  g.innerHTML=o;}
+
+/* abertura del compás: recordar, bloquear y tomar de dos puntos */
+let lastR=0,LOCK=false,TAKE=null;
+function radFix(){if(LOCK&&lastR>0)return lastR;const f=(+$('#c2r').value||0)*K;return f>0?f:0;}
+function compUI(){const c=$('#c2comp');if(!c)return;const on=tool==='circ'||tool==='arc';c.hidden=!on;if(!on)return;
+ $('#c2cR').textContent=lastR>0?fm(real(lastR))+' mm':'sin abrir';const b=$('#c2cLock');b.classList.toggle('on',LOCK);b.textContent=LOCK?'🔒 Abertura fija':'Mantener la abertura';b.disabled=!(lastR>0)&&!LOCK;$('#c2cTake').classList.toggle('on',!!TAKE);}
+document.getElementById('c2wrap').insertAdjacentHTML('beforeend','<div id="c2comp" hidden><span>Abertura del compás <b id="c2cR">sin abrir</b></span><button id="c2cLock">Mantener la abertura</button><button id="c2cTake">Tomar de dos puntos</button></div>');
+$('#c2cLock').onclick=()=>{if(!LOCK&&!(lastR>0))return;LOCK=!LOCK;compUI();hint.textContent=LOCK?'Abertura fija de '+fm(real(lastR))+' mm. Cada clic es un centro, como con el compás sin cerrar.':HINT[tool];draw();};
+$('#c2cTake').onclick=()=>{TAKE=TAKE?null:{};D=null;compUI();hint.textContent=TAKE?'Haz clic en dos puntos para tomar su distancia con el compás.':HINT[tool];};
 /* ratón */
 let panS=null,lastDn=null;
 svg.addEventListener('pointerdown',ev=>{if(RP){stopReplay();return;}
@@ -322,8 +333,9 @@ svg.addEventListener('pointerdown',ev=>{if(RP){stopReplay();return;}
  if(tool==='dimL'){if(!D){D={a:p};return;}if(!D.b){if(dist(D.a,p)>1e-6)D.b=p;return;}add({t:'dim',k:'L',a:D.a,b:D.b,o:raw});D=null;return;}
  if(tool==='dimR'||tool==='dimD'){const e=pick(raw,isC);if(e)add({t:'dim',k:tool==='dimR'?'R':'D',c:e.c,rad:e.rad,tp:raw});return;}
  if(tool==='seg'||tool==='line'||tool==='meas'){if(!D){D={a:p};return;}if(dist(D.a,p)<1e-6)return;if(tool==='meas'){hint.textContent='Distancia real '+fm(real(dist(D.a,p)))+' mm';D=null;draw();return;}add({t:tool,a:D.a,b:p});D=null;return;}
- if(tool==='circ'){const fr=(+$('#c2r').value||0)*K;if(fr>0){add({t:'circ',c:p,rad:fr});return;}if(!D){D={c:p};return;}const r=dist(D.c,p);if(r>1e-6)add({t:'circ',c:D.c,rad:r});D=null;return;}
- if(tool==='arc'){if(!D){D={c:p};return;}if(!D.p0){const fr=(+$('#c2r').value||0)*K;D.rad=fr>0?fr:dist(D.c,p);D.p0=p;D.a0=ang(D.c,p);D.last=D.a0;D.sw=0;return;}if(Math.abs(D.sw)<1e-3)return;const sw=Math.max(-2*Math.PI+1e-4,Math.min(2*Math.PI-1e-4,D.sw));add(sw>0?{t:'arc',c:D.c,rad:D.rad,a0:D.a0,a1:D.a0+sw}:{t:'arc',c:D.c,rad:D.rad,a0:D.a0+sw,a1:D.a0});D=null;return;}
+ if((tool==='circ'||tool==='arc')&&TAKE){if(!TAKE.a){TAKE.a=p;hint.textContent='Ahora el segundo punto de la medida.';return;}const r=dist(TAKE.a,p);TAKE=null;if(r>1e-6){lastR=r;LOCK=true;}compUI();hint.textContent='Abertura tomada y bloqueada, '+fm(real(lastR))+' mm. Haz clic en el centro.';return;}
+ if(tool==='circ'){const fr=radFix();if(fr>0){add({t:'circ',c:p,rad:fr});lastR=fr;compUI();return;}if(!D){D={c:p};return;}const r=dist(D.c,p);if(r>1e-6){add({t:'circ',c:D.c,rad:r});lastR=r;}D=null;compUI();return;}
+ if(tool==='arc'){if(!D){D={c:p};return;}if(!D.p0){const fr=radFix();D.rad=fr>0?fr:dist(D.c,p);lastR=D.rad;compUI();D.p0=p;D.a0=ang(D.c,p);D.last=D.a0;D.sw=0;return;}if(Math.abs(D.sw)<1e-3)return;const sw=Math.max(-2*Math.PI+1e-4,Math.min(2*Math.PI-1e-4,D.sw));add(sw>0?{t:'arc',c:D.c,rad:D.rad,a0:D.a0,a1:D.a0+sw}:{t:'arc',c:D.c,rad:D.rad,a0:D.a0+sw,a1:D.a0});D=null;return;}
  if(tool==='par'||tool==='perp'){if(!D){const e=pick(raw,isL);if(e){D={ref:e};hint.textContent='Ahora haz clic en el punto por el que pasa.';}return;}const d=sub(D.ref.b,D.ref.a),v=tool==='par'?d:[-d[1],d[0]];add({t:'line',a:p,b:[p[0]+v[0],p[1]+v[1]]});D=null;hint.textContent=HINT[tool];}});
 svg.addEventListener('pointermove',ev=>{if(RP)return;if(imgDrag){const p=toMM(ev);IMG.x=imgDrag.x+p[0]-imgDrag.p[0];IMG.y=imgDrag.y+p[1]-imgDrag.p[1];draw();return;}if(panS){const k=vb.w/svg.clientWidth;vb.x=panS.vx-(ev.clientX-panS.x)*k;vb.y=panS.vy-(ev.clientY-panS.y)*k;draw();return;}
  const s=snap(toMM(ev));mouse=s;if(D&&tool==='arc'&&D.p0){const a=ang(D.c,s.p);let d=a-D.last;while(d>Math.PI)d-=2*Math.PI;while(d<-Math.PI)d+=2*Math.PI;D.sw+=d;D.last=a;}if(D&&tool==='bez'&&D.drag){const q=D.P[D.P.length-1];q.h=[s.p[0]-q.p[0],s.p[1]-q.p[1]];if(len(q.h)<.8)q.h=[0,0];}draw();});
@@ -332,6 +344,7 @@ svg.addEventListener('wheel',ev=>{ev.preventDefault();const k=ev.deltaY>0?1.12:1
 addEventListener('keydown',ev=>{if($('#cad2d').hidden||/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName))return;
  if(D&&KBT.includes(tool)&&!ev.ctrlKey&&!ev.metaKey){if(/^[0-9.,;]$/.test(ev.key)){KB+=ev.key;kbShow();ev.preventDefault();return;}if(KB&&ev.key==='Backspace'){KB=KB.slice(0,-1);kbShow();ev.preventDefault();return;}if(KB&&ev.key==='Enter'){ev.preventDefault();kbApply();return;}if(KB&&ev.key==='Escape'){KB='';kbShow();return;}}
  if(ev.key==='Escape'||ev.key==='Enter'){if(tool==='pl'&&D&&D.pts)finishPl(false);else if(tool==='bez'&&D&&D.P)finishBez(false);else{if(!D&&ev.key==='Escape')SEL.clear();D=null;draw();}}
+ if((ev.key==='m'||ev.key==='M')&&(tool==='circ'||tool==='arc')){$('#c2cLock').click();return;}
  if(ev.key==='Delete'||ev.key==='Backspace'){if(SEL.size){push();E=E.filter(e=>!SEL.has(e));SEL.clear();draw();}}
  if((ev.ctrlKey||ev.metaKey)&&ev.key==='z'){ev.preventDefault();$('#c2undo').click();}});
 $('#c2undo').onclick=()=>{const h=hist.pop();if(h){E=JSON.parse(h);SEL.clear();draw();}};$('#c2clear').onclick=()=>{if(E.length){push();E=[];SEL.clear();RET=null;draw();}};
@@ -366,8 +379,8 @@ function kbShow(){hint.textContent=KB?('Medida '+KB.replace('.',',')+(tool==='re
 function kbApply(){const v=KB.split(';').map(x=>parseFloat(x.replace(',','.'))).filter(x=>!isNaN(x));KB='';if(!v.length){kbShow();return;}const L=v[0]*K,mp=mouse?mouse.p:null,dirTo=(a)=>{const d=mp?sub(mp,a):[1,0];return len(d)>1e-6?dirU(d):[1,0];};
  if((tool==='seg'||tool==='line')&&D&&D.a){const u=dirTo(D.a),b=[D.a[0]+u[0]*L,D.a[1]+u[1]*L];add({t:tool,a:D.a,b});D=null;}
  else if(tool==='pl'&&D&&D.pts){const a=D.pts[D.pts.length-1],u=dirTo(a);D.pts.push([a[0]+u[0]*L,a[1]+u[1]*L]);}
- else if(tool==='circ'&&D&&D.c){add({t:'circ',c:D.c,rad:L});D=null;}
- else if(tool==='arc'&&D&&D.c&&!D.p0){const u=dirTo(D.c);D.rad=L;D.a0=Math.atan2(u[1],u[0]);D.p0=onC(D.c,L,D.a0);D.last=D.a0;D.sw=0;}
+ else if(tool==='circ'&&D&&D.c){add({t:'circ',c:D.c,rad:L});lastR=L;D=null;compUI();}
+ else if(tool==='arc'&&D&&D.c&&!D.p0){const u=dirTo(D.c);D.rad=L;lastR=L;compUI();D.a0=Math.atan2(u[1],u[0]);D.p0=onC(D.c,L,D.a0);D.last=D.a0;D.sw=0;}
  else if(tool==='arc'&&D&&D.p0){const sw=(D.sw<0?-1:1)*v[0]*Math.PI/180;add(sw>0?{t:'arc',c:D.c,rad:D.rad,a0:D.a0,a1:D.a0+sw}:{t:'arc',c:D.c,rad:D.rad,a0:D.a0+sw,a1:D.a0});D=null;}
  else if(tool==='rect'&&D&&D.a){const w2=v[0]*K,h2=(v[1]!==undefined?v[1]:v[0])*K,sx=mp&&mp[0]<D.a[0]?-1:1,sy=mp&&mp[1]<D.a[1]?-1:1,a=D.a,p=[a[0]+sx*w2,a[1]+sy*h2],c2=[p[0],a[1]],c4=[a[0],p[1]];D=null;addMany([{t:'seg',a,b:c2},{t:'seg',a:c2,b:p},{t:'seg',a:p,b:c4},{t:'seg',a:c4,b:a}]);}
  else if(tool==='poly'&&D&&D.c){const u=dirTo(D.c),A=polyPts(D.c,[D.c[0]+u[0]*L,D.c[1]+u[1]*L]);D=null;addMany(A.map((q,i)=>({t:'seg',a:q,b:A[(i+1)%A.length]})));}
