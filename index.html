@@ -2754,6 +2754,12 @@ const NIKO_AR={"frente": 0.35, "perfil": 0.3406, "andando": 0.4172, "sorpresa": 
 const NIKO_N={frente:"De frente",andando:"Andando",sorpresa:"Sorprendido",contento:"Contento",enfadado:"Enfadado"};
 function nikoImg(k,cx,bottom,h,extra=''){k=NIKO[k]?k:'frente';const w=h*NIKO_AR[k];return `<image href="${NIKO[k]}" x="${cx-w/2}" y="${bottom-h}" width="${w}" height="${h}" ${extra}/>`;}
 
+/* Niko en 3D (12/12/2026) */
+Object.assign(NIKO,{"corre": "media/aeae62aa05dc.webp", "jarras": "media/3b5c14048763.webp", "frente3": "media/83e39dcbe801.webp", "salta": "media/62163369de8b.webp", "cenital": "media/84d115a7ab26.webp"});
+Object.assign(NIKO_AR,{"corre": 0.5408, "jarras": 0.4382, "frente3": 0.4303, "salta": 0.6816, "cenital": 0.6658});
+Object.assign(NIKO_N,{frente3:"Mirando a cámara",corre:"Corriendo",salta:"Saltando",jarras:"Con los brazos en jarras"});
+const N3=new Set(["frente3","jarras","corre","salta","cenital"]);
+
 /* Imágenes del patrimonio aragonés (Wikimedia Commons) */
 const AR_IMG=[{"s": "media/65555be015d6.jpg", "c": "Torre de El Salvador, Teruel (siglo XIV), una de las torres mudéjares declaradas Patrimonio Mundial.", "u": "https://commons.wikimedia.org/wiki/File:Torre_de_El_Salvador_10.jpg", "l": ""}, {"s": "media/cb9a9c439af2.jpg", "c": "Pinturas del abrigo de Val del Charco del Agua Amarga, Alcañiz (Teruel).", "u": "https://commons.wikimedia.org/wiki/File:Val_del_Charco_del_Agua_Amarga_01.jpg", "l": ""}, {"s": "media/fce5181d2327.jpg", "c": "Goya, «El sueño de la razón produce monstruos», Caprichos n.º 43 (1799).", "u": "https://commons.wikimedia.org/wiki/File:Capricho1detalle1_Goya.jpg", "l": "Obra en dominio público"}, {"s": "media/82eea2eba8db.jpg", "c": "Pablo Gargallo, «El Profeta» (1933), detalle. Museo Pablo Gargallo, Zaragoza.", "u": "https://commons.wikimedia.org/wiki/File:Detalle_de_El_profeta_de_Pablo_Gargallo.jpg", "l": ""}, {"s": "media/2882065c09b6.jpg", "c": "Iñaki, «Cabeza de Luis Buñuel», frente al Centro Buñuel Calanda, realizada en el centenario de su nacimiento.", "u": "https://commons.wikimedia.org/wiki/File:Cabeza_de_Luis_Buñuel.JPG", "l": ""}, {"s": "media/4c6fbe8ce820.jpg", "c": "IAACC Pablo Serrano, Zaragoza, el museo que guarda buena parte de la obra del escultor.", "u": "https://commons.wikimedia.org/wiki/File:Museo_Pablo_Serrano_8148966671.jpg", "l": ""}];
 /* ================== FASE 2 · IMAGEN Y AUDIOVISUAL ================== */
@@ -2794,13 +2800,15 @@ const PLANOS={gpg:['Gran plano general',[0,0,1600,1000],'Muestra el lugar; la pe
  pp:['Primer plano',[708,572,184,115],'Rostro y hombros. Transmite emoción e intimidad, y nos acerca a lo que siente el personaje.'],
  ppp:['Primerísimo primer plano',[752,600,96,60],'Solo el rostro, muy cerca. Máxima intensidad dramática.'],
  pd:['Plano detalle',[765,614,44,27],'Un objeto o una parte del cuerpo. Llama la atención sobre algo concreto que es importante para la historia.']};
+const PLN3={gpg:[0,0,1600,1000],pg:[496,530,608,380],pa:[564,540,472,295],pm:[620,543,360,225],pp:[656,548,288,180],ppp:[720,598,160,100],pd:[768,631,64,40]};
+const plVB=(p,k)=>(N3.has(k)?PLN3[p]:PLANOS[p][1]);
 const ANG={normal:['Normal','La cámara a la altura de los ojos. Es la visión más objetiva y neutral.',0],picado:['Picado','La cámara mira desde arriba y el personaje parece más pequeño, débil o vulnerable.',16],contra:['Contrapicado','La cámara mira desde abajo y el personaje parece grande, poderoso o amenazante.',-16],cenital:['Cenital','La cámara mira verticalmente desde arriba. Da una visión de conjunto, de control o de extrañeza.',0]};
-const CAM={p:'pg',a:'normal',vb:[496,540,608,380],anim:null};
+const CAM={p:'pg',a:'normal',vb:[496,530,608,380],anim:null};
 $('#planoChips').innerHTML=Object.entries(PLANOS).map(([k,v])=>`<button class="chip ${k==='pg'?'on':''}" data-pl="${k}">${v[0]}</button>`).join('');
 $('#anguloChips').innerHTML=Object.entries(ANG).map(([k,v])=>`<button class="chip ${k==='normal'?'on':''}" data-an="${k}">${v[0]}</button>`).join('');
-function cenitalSVG(){return `<rect width="1600" height="1000" fill="#c9b98f"/><g opacity=".25">${Array.from({length:14},(_,i)=>`<line x1="${i*120}" y1="0" x2="${i*120}" y2="1000" stroke="#a99a70" stroke-width="3"/>`).join('')}</g><ellipse cx="830" cy="530" rx="120" ry="60" fill="#000" opacity=".18"/><ellipse cx="800" cy="500" rx="105" ry="50" fill="#d6402b"/><circle cx="800" cy="500" r="36" fill="#3a2a1e"/><ellipse cx="690" cy="505" rx="18" ry="14" fill="#f1c7a5"/><ellipse cx="910" cy="505" rx="18" ry="14" fill="#f1c7a5"/>`;}
+function cenitalSVG(){return `<rect width="1600" height="1000" fill="#c9b98f"/><g opacity=".25">${Array.from({length:14},(_,i)=>`<line x1="${i*120}" y1="0" x2="${i*120}" y2="1000" stroke="#a99a70" stroke-width="3"/>`).join('')}</g><ellipse cx="815" cy="740" rx="190" ry="55" fill="#000" opacity=".16"/>${nikoImg('cenital',800,800,560)}`;}
 function camDraw(){const v=$('#camView');const cen=CAM.a==='cenital';
-  v.innerHTML=(cen?cenitalSVG():sceneSVG('frente'))+($('#tercios').checked?`<g stroke="#fff" stroke-width="${CAM.vb[2]/400}" stroke-dasharray="${CAM.vb[2]/80} ${CAM.vb[2]/120}" opacity=".9">${[1,2].map(i=>`<line x1="${CAM.vb[0]+CAM.vb[2]*i/3}" y1="${CAM.vb[1]}" x2="${CAM.vb[0]+CAM.vb[2]*i/3}" y2="${CAM.vb[1]+CAM.vb[3]}"/><line x1="${CAM.vb[0]}" y1="${CAM.vb[1]+CAM.vb[3]*i/3}" x2="${CAM.vb[0]+CAM.vb[2]}" y2="${CAM.vb[1]+CAM.vb[3]*i/3}"/>`).join('')}</g>`:'');
+  v.innerHTML=(cen?cenitalSVG():sceneSVG(CAM.a==='contra'?'jarras':'frente3'))+($('#tercios').checked?`<g stroke="#fff" stroke-width="${CAM.vb[2]/400}" stroke-dasharray="${CAM.vb[2]/80} ${CAM.vb[2]/120}" opacity=".9">${[1,2].map(i=>`<line x1="${CAM.vb[0]+CAM.vb[2]*i/3}" y1="${CAM.vb[1]}" x2="${CAM.vb[0]+CAM.vb[2]*i/3}" y2="${CAM.vb[1]+CAM.vb[3]}"/><line x1="${CAM.vb[0]}" y1="${CAM.vb[1]+CAM.vb[3]*i/3}" x2="${CAM.vb[0]+CAM.vb[2]}" y2="${CAM.vb[1]+CAM.vb[3]*i/3}"/>`).join('')}</g>`:'');
   v.setAttribute('viewBox',cen?'300 190 1000 625':CAM.vb.join(' '));
   v.style.transform=`rotateX(${ANG[CAM.a][2]}deg) scale(${ANG[CAM.a][2]?1.08:1})`;
   $('#planoTxt').innerHTML=cen?`<b>Cenital.</b> ${ANG.cenital[1]}`:`<b>${PLANOS[CAM.p][0]}.</b> ${PLANOS[CAM.p][2]}${CAM.a!=='normal'?`<br><b>${ANG[CAM.a][0]}.</b> ${ANG[CAM.a][1]}`:''}`;
@@ -2810,7 +2818,7 @@ function camDraw(){const v=$('#camView');const cen=CAM.a==='cenital';
   <line x1="${cp[0]}" y1="${cp[1]}" x2="205" y2="${CAM.a==='cenital'?60:85}" stroke="#007aff" stroke-width="1.5" stroke-dasharray="4 4"/><text x="10" y="18" font-family="Inter" font-size="12" font-weight="600" fill="#636363">Posición de la cámara · ${ANG[CAM.a][0]}</text>`;}
 function camGo(to){cancelAnimationFrame(CAM.anim);const from=CAM.vb.slice(),t0=performance.now();
   const step=t=>{const k=Math.min(1,(t-t0)/600),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;CAM.vb=from.map((v,i)=>v+(to[i]-v)*e);camDraw();if(k<1)CAM.anim=requestAnimationFrame(step);};CAM.anim=requestAnimationFrame(step);}
-chipGroup('[data-pl]','pl',k=>{CAM.p=k;if(CAM.a==='cenital'){CAM.a='normal';$$('[data-an]').forEach(b=>b.classList.toggle('on',b.dataset.an==='normal'));}camGo(PLANOS[k][1]);});
+chipGroup('[data-pl]','pl',k=>{CAM.p=k;if(CAM.a==='cenital'){CAM.a='normal';$$('[data-an]').forEach(b=>b.classList.toggle('on',b.dataset.an==='normal'));}camGo(PLN3[k]);});
 chipGroup('[data-an]','an',k=>{CAM.a=k;camDraw();});$('#tercios').onchange=camDraw;camDraw();
 
 /* cámara oscura */
@@ -2839,10 +2847,10 @@ function movLoop(){if($('#v-audiovisual').classList.contains('show')){MOV.t+=1;c
 movLoop();
 
 /* storyboard */
-const SB=store('ap.sb')||Array.from({length:6},(_,i)=>({p:['gpg','pg','pm','pp','pd','pg'][i],a:'normal',k:['frente','andando','sorpresa','sorpresa','frente','andando'][i],t:['Amanece en el pueblo.','Niko sale de casa con la carpeta.','Se para. ¡Ha olvidado algo!','Cara de sorpresa.','Detalle de su mirada de preocupación.','Vuelve corriendo a casa.'][i]}));
+const SB=store('ap.sb')||Array.from({length:6},(_,i)=>({p:['gpg','pg','pm','pp','pd','pg'][i],a:'normal',k:['frente3','andando','sorpresa','sorpresa','frente3','corre'][i],t:['Amanece en el pueblo.','Niko sale de casa con la carpeta.','Se para. ¡Ha olvidado algo!','Cara de sorpresa.','Detalle de su mirada de preocupación.','Vuelve corriendo a casa.'][i]}));
 
 function sbDraw(){$('#sbGrid').innerHTML=SB.map((c,i)=>`<div class="mini" style="text-align:left;font-weight:500"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px"><b>Plano ${i+1}</b><span class="note">${ANG[c.a][0]}</span></div>
-  <svg viewBox="${c.a==='cenital'?'300 190 1000 625':PLANOS[c.p][1].join(' ')}" style="border-radius:10px;transform:rotateX(${ANG[c.a][2]/2}deg)">${c.a==='cenital'?cenitalSVG():sceneSVG(c.k||'frente')}</svg>
+  <svg viewBox="${c.a==='cenital'?'300 190 1000 625':plVB(c.p,c.k||'frente').join(' ')}" style="border-radius:10px;transform:rotateX(${ANG[c.a][2]/2}deg)">${c.a==='cenital'?cenitalSVG():sceneSVG(c.k||'frente')}</svg>
   <select data-sk="${i}" style="width:100%;padding:6px 8px;font-size:13px;margin-top:6px">${Object.entries(NIKO_N).map(([k,v])=>`<option value="${k}" ${k===(c.k||'frente')?'selected':''}>Niko, ${v.toLowerCase()}</option>`).join('')}</select>
   <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:6px 0"><select data-sp="${i}" style="min-width:0;width:100%;padding:6px 8px;font-size:13px">${Object.entries(PLANOS).map(([k,v])=>`<option value="${k}" ${k===c.p?'selected':''}>${v[0]}</option>`).join('')}</select><select data-sa="${i}" style="min-width:0;width:100%;padding:6px 8px;font-size:13px">${Object.entries(ANG).map(([k,v])=>`<option value="${k}" ${k===c.a?'selected':''}>${v[0]}</option>`).join('')}</select></div>
   <textarea data-st="${i}" rows="2" style="width:100%;font:inherit;font-size:13px;padding:8px;border:1px solid #d9d9d9;border-radius:10px;resize:vertical" placeholder="Acción o diálogo">${c.t.replace(/</g,'&lt;')}</textarea></div>`).join('');}
@@ -2940,6 +2948,10 @@ $('#anSteps').innerHTML=AN.map((a,i)=>`<div style="display:grid;grid-template-co
 $('#anSteps').addEventListener('input',e=>{const i=e.target.dataset.ana;if(i!==undefined){ANS[i]=e.target.value;store('ap.an',ANS);}});
 $('#anCopy').onclick=()=>{const t=AN.map((a,i)=>`${i+1}. ${a[0]}: ${ANS[i]}`).join('\n');try{navigator.clipboard.writeText(t).then(()=>msg($('#anMsg'),'ok','Análisis copiado.'),()=>msg($('#anMsg'),'info','<pre style="white-space:pre-wrap;margin:0;font:inherit">'+t+'</pre>'));}catch(e){msg($('#anMsg'),'info',t);}};
 $('#anClear').onclick=()=>{ANS.fill('');store('ap.an',ANS);$$('#anSteps textarea').forEach(t=>t.value='');};
+
+/* Niko saltando en «La imagen fija y en movimiento» */
+(function(){const col=document.querySelector('#av-imagen .cols > div');if(!col)return;
+ col.insertAdjacentHTML('beforeend',`<figure style="margin:16px 0 0;display:flex;gap:14px;align-items:center"><svg viewBox="0 0 260 260" style="width:150px;flex:0 0 150px;background:#eef2f8;border-radius:16px"><ellipse cx="130" cy="244" rx="60" ry="8" fill="#000" opacity=".12"/>${nikoImg('salta',130,222,210)}</svg><figcaption class="note" style="margin:0">Una <b>imagen fija</b> congela un instante. Niko está en el aire y no se mueve, pero la pose, los brazos abiertos y la sombra en el suelo nos hacen <b>imaginar el salto</b>. En la animación, muchas imágenes como esta seguidas crean el movimiento.</figcaption></figure>`);})();
 
 /* ================== VISIÓN Y PERCEPCIÓN ================== */
 $('#eyeSvg').innerHTML=`
@@ -7075,7 +7087,7 @@ const GG={
   a:'Seguro que las has reconocido. La forma y el color comunican antes que cualquier texto, y se leen a gran velocidad. Es la base del diseño gráfico y de la identidad visual, un buen símbolo se reconoce aunque le quites las letras.'},
  audiovisual:{t:'¿Héroe o víctima?',q:'Es el mismo personaje, en el mismo sitio. Solo cambia dónde está la cámara. ¿Cómo te parece en cada imagen?',b:'Cambiar la cámara',
   st:s=>{const fig=(cx,base,h,top)=>{const hd=h*(top?0.24:0.15),bw=h*(top?0.2:0.3);return `<circle cx="${cx}" cy="${base-h+hd}" r="${hd}" fill="#F0C9A8" stroke="${N}" stroke-width="1.5"/><path d="M${cx-bw/2} ${base-h+2*hd} L${cx+bw/2} ${base-h+2*hd} L${cx+bw*(top?0.35:0.75)} ${base} L${cx-bw*(top?0.35:0.75)} ${base}Z" fill="${B}" stroke="${N}" stroke-width="1.5"/>`;};
-   return `<svg viewBox="0 0 300 220"><rect x="60" y="10" width="180" height="200" fill="${s?'#C9D8C2':'#DCE5F2'}"/>${s?`<g style="animation:ggIn .6s ease">${fig(150,150,70,1)}${tx(150,200,'PICADO · desde arriba')}</g>`:`${fig(150,205,180,0)}${tx(150,30,'CONTRAPICADO · desde abajo')}`}<rect x="60" y="10" width="180" height="200" fill="none" stroke="${N}" stroke-width="2"/></svg>`;},
+   return `<svg viewBox="0 0 300 220"><rect x="60" y="10" width="180" height="200" fill="${s?'#C9D8C2':'#DCE5F2'}"/>${s?`<g style="animation:ggIn .6s ease"><ellipse cx="152" cy="150" rx="38" ry="9" fill="#000" opacity=".14"/>${nikoImg('cenital',150,156,118)}${tx(150,200,'PICADO · desde arriba')}</g>`:`<defs><clipPath id="ggCp"><rect x="61" y="11" width="178" height="198"/></clipPath></defs><g clip-path="url(#ggCp)">${nikoImg('jarras',150,222,178)}</g>${tx(150,30,'CONTRAPICADO · desde abajo')}`}<rect x="60" y="10" width="180" height="200" fill="none" stroke="${N}" stroke-width="2"/></svg>`;},
   a:'Desde abajo, el contrapicado lo engrandece y parece poderoso. Desde arriba, el picado lo empequeñece y parece débil o solo. Orson Welles usó muchos contrapicados en «Ciudadano Kane» para mostrar el poder de su protagonista. El ángulo de cámara también cuenta la historia.'},
  producto:{t:'¿Empujar o tirar?',q:'Llegas a esta puerta. ¿Qué haces, empujas o tiras?',b:'Ver el problema',
   st:s=>{const door=(x,plate,lab)=>`<rect x="${x}" y="20" width="110" height="170" rx="4" fill="#E4D7C3" stroke="${N}" stroke-width="2"/>${plate?`<rect x="${x+76}" y="88" width="22" height="40" rx="3" fill="#B9C0CA" stroke="${N}" stroke-width="1.5"/>`:`<rect x="${x+82}" y="70" width="8" height="70" rx="4" fill="#B9C0CA" stroke="${N}" stroke-width="1.5"/><rect x="${x+78}" y="78" width="6" height="6" fill="#8F97A3"/><rect x="${x+78}" y="126" width="6" height="6" fill="#8F97A3"/>`}${lab?tx(x+55,208,lab,{s:10}):''}`;
