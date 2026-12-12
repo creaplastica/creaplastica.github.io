@@ -2,7 +2,7 @@
 const $=s=>document.querySelector(s);
 const COL={aux1:'#2453a6',aux2:'#2f7d5b',res:'#d6402b',dat:'#1F2433'};
 const LTW={cg:2.6,cf:1.2,dis:1.2,eje:1.1},LTD={cg:'',cf:'',dis:'8 5',eje:'16 4 2 4'};
-let PAPER={w:297,h:210},PSZ='A4',POR='h',K=1,IMG=null,imgDrag=null,E=[],hist=[],tool='seg',role='res',LT='auto',D=null,grid=true,vb={x:-25,y:-225,w:347,h:260},mouse=null,SEL=new Set(),RP=null,RET=null;
+let PKIND='tec',PAPER={w:297,h:210},PSZ='A4',POR='h',K=1,IMG=null,imgDrag=null,E=[],hist=[],tool='seg',role='res',LT='auto',D=null,grid=true,vb={x:-25,y:-225,w:347,h:260},mouse=null,SEL=new Set(),RP=null,RET=null;
 const LAY={aux:true,res:true,dat:true,dim:true,txt:true,hatch:true,img:true};
 let CJ={tit:'',nom:'',gru:'',num:'1'};try{const p=JSON.parse(localStorage.getItem('ap.perfil')||'{}');CJ.nom=p.n||'';CJ.gru=p.g||'';}catch(e){}
 const css=`#m2d{display:flex;gap:2px;background:#EEF1F6;border-radius:10px;padding:3px;margin:0 6px;flex:none}#m2d button{border:0;background:none;padding:6px 12px;border-radius:8px;font:600 13px Inter;color:#5b6274;cursor:pointer}#m2d button.on{background:#fff;color:#343A56;box-shadow:0 1px 3px rgba(0,0,0,.12)}
@@ -56,7 +56,7 @@ document.body.insertAdjacentHTML('beforeend',`<div id="cad2d" hidden><div id="c2
 <details open><summary>Medidas de las herramientas</summary><label>Lados del polígono <input type="number" id="c2n" min="3" max="24" value="6"></label><label>Abertura fija del compás <input type="number" id="c2r" min="0" value="0"> mm</label>
 <label>Radio o distancia de empalme y chaflán <input type="number" id="c2f" min="0" value="10"> mm</label><label>Ángulo para girar <input type="number" id="c2a" value="90"> °</label><label>Factor para escalar <input type="number" id="c2s" step="0.1" value="2"></label><label>Copias de la matriz <input type="number" id="c2c" min="2" max="36" value="6"></label>
 <label>Texto <input type="text" id="c2t" placeholder="A, B, O1…"></label><label>Altura del texto <input type="number" id="c2th" min="2" value="5"> mm</label></details>
-<details><summary>Lámina y cajetín</summary><div class="row"><span class="sw on" data-pp="A4">A4</span><span class="sw" data-pp="A3">A3</span><span class="sw on" data-po="h">Horizontal</span><span class="sw" data-po="v">Vertical</span></div>
+<details><summary>Lámina y cajetín</summary><div class="row"><span class="sw on" data-pk="tec">Técnica, con cajetín</span><span class="sw" data-pk="lib">Libre, sin margen ni cajetín</span></div><div class="row"><span class="sw on" data-pp="A4">A4</span><span class="sw" data-pp="A3">A3</span><span class="sw on" data-po="h">Horizontal</span><span class="sw" data-po="v">Vertical</span></div>
 <label>Escala <select id="c2k"><option value="1">1:1</option><option value="0.5">1:2</option><option value="0.2">1:5</option><option value="2">2:1</option><option value="5">5:1</option></select></label>
 <label>Título <input type="text" id="cjT"></label><label>Nombre <input type="text" id="cjN"></label><label>Curso y grupo <input type="text" id="cjG"></label><label>Lámina n.º <input type="number" id="cjL" min="1" value="1"></label>
 <label><input type="checkbox" id="c2grid" checked> Cuadrícula</label></details>
@@ -98,8 +98,10 @@ function inter(e1,e2){let P=[];
 const bzSeg=(P,i,j)=>[P[i].p,[P[i].p[0]+P[i].h[0],P[i].p[1]+P[i].h[1]],[P[j].p[0]-P[j].h[0],P[j].p[1]-P[j].h[1]],P[j].p];
 const bzPt=(c,t)=>{const u=1-t;return [u*u*u*c[0][0]+3*u*u*t*c[1][0]+3*u*t*t*c[2][0]+t*t*t*c[3][0],u*u*u*c[0][1]+3*u*u*t*c[1][1]+3*u*t*t*c[2][1]+t*t*t*c[3][1]];};
 function bzSamples(e){const P=e.P,o=[P[0].p],n=P.length,m=e.closed?n:n-1;for(let i=0;i<m;i++){const c=bzSeg(P,i,(i+1)%n);for(let k=1;k<=24;k++)o.push(bzPt(c,k/24));}return o;}
-function keyPts(){const K2=[];E.forEach(e=>{if(e.t==='bez')e.P.forEach(q=>K2.push(q.p));if(e.t==='pt')K2.push(e.p);if(e.t==='seg')K2.push(e.a,e.b,[(e.a[0]+e.b[0])/2,(e.a[1]+e.b[1])/2]);if(e.t==='circ')K2.push(e.c);if(e.t==='arc')K2.push(e.c,onC(e.c,e.rad,e.a0),onC(e.c,e.rad,e.a1));});
- const C=E.filter(geo);for(let i=0;i<C.length;i++)for(let j=i+1;j<C.length;j++)K2.push(...inter(C[i],C[j]));return K2;}
+function keyPts(){const K2=[],A=(p,k)=>{const q=[p[0],p[1]];q.k=k;K2.push(q);};E.forEach(e=>{if(!visE(e))return;if(e.t==='bez')e.P.forEach(q=>A(q.p,'Nodo'));if(e.t==='pt')A(e.p,'Punto');if(e.t==='seg'){A(e.a,'Extremo');A(e.b,'Extremo');A([(e.a[0]+e.b[0])/2,(e.a[1]+e.b[1])/2],'Punto medio');}if(e.t==='line')A(e.a,'Punto');if(e.t==='circ'){A(e.c,'Centro');[0,1,2,3].forEach(i=>A(onC(e.c,e.rad,i*Math.PI/2),'Cuadrante'));}if(e.t==='arc'){A(e.c,'Centro');A(onC(e.c,e.rad,e.a0),'Extremo');A(onC(e.c,e.rad,e.a1),'Extremo');}});
+ if(D){const lp=D.a||D.c||(D.pts&&D.pts[0])||(D.P&&D.P[0]&&D.P[0].p);if(lp)A(lp,'Inicio');}
+ const C=E.filter(e=>geo(e)&&visE(e));for(let i=0;i<C.length;i++)for(let j=i+1;j<C.length;j++)inter(C[i],C[j]).forEach(q=>A(q,'Intersección'));return K2;}
+function nearOn(e,p){if(e.t==='circ'){const u=dirU(sub(p,e.c));return [e.c[0]+u[0]*e.rad,e.c[1]+u[1]*e.rad];}if(e.t==='arc'){if(!angOk(e,p))return null;const u=dirU(sub(p,e.c));return [e.c[0]+u[0]*e.rad,e.c[1]+u[1]*e.rad];}if(isL(e)){const d=sub(e.b,e.a),L=dot(d,d);let t=dot(sub(p,e.a),d)/L;if(e.t==='seg')t=Math.max(0,Math.min(1,t));return [e.a[0]+t*d[0],e.a[1]+t*d[1]];}return null;}
 const inPoly=(p,P)=>{let c=false;for(let i=0,j=P.length-1;i<P.length;j=i++){if((P[i][1]>p[1])!==(P[j][1]>p[1])&&p[0]<(P[j][0]-P[i][0])*(p[1]-P[i][1])/(P[j][1]-P[i][1])+P[i][0])c=!c;}return c;};
 function eDist(e,p){if(e.t==='pt')return dist(e.p,p);if(e.t==='txt')return dist(e.p,p)<e.s*1.2?0:1e9;if(e.t==='hatch')return inPoly(p,e.poly)?0.5:1e9;
  if(e.t==='bez'){const S=bzSamples(e);let m=1e9;for(let i=1;i<S.length;i++)m=Math.min(m,eDist({t:'seg',a:S[i-1],b:S[i]},p));return m;}if(e.t==='dim')return Math.min(dist(e.tp||e.o||e.a,p),e.k==='L'?dist([(e.a[0]+e.b[0])/2,(e.a[1]+e.b[1])/2],p):1e9);
@@ -111,7 +113,8 @@ function polyChk(c,r,n){const side=2*r*Math.sin(Math.PI/n),S=E.filter(e=>e.r==='
 /* vista */
 const pxmm=()=>vb.w/(svg.clientWidth||800);
 function toMM(ev){const r=svg.getBoundingClientRect();return [vb.x+(ev.clientX-r.left)/r.width*vb.w,-(vb.y+(ev.clientY-r.top)/r.height*vb.h)];}
-function snap(p){const tol=10*pxmm();let best=null,bd=tol;keyPts().forEach(k=>{const d=dist(k,p);if(d<bd){bd=d;best=k;}});if(best)return {p:best,s:true};
+function snap(p){const px=pxmm(),tol=20*px;let best=null,bd=tol;keyPts().forEach(k=>{const d=dist(k,p)*(k.k==='Punto medio'||k.k==='Cuadrante'?1.35:1);if(d<bd){bd=d;best=k;}});if(best)return {p:[best[0],best[1]],s:true,k:best.k};
+ let on=null,od=9*px;E.forEach(e=>{if(!geo(e)||!visE(e))return;const q=nearOn(e,p);if(q){const d=dist(q,p);if(d<od){od=d;on=q;}}});if(on)return {p:on,s:true,k:'Sobre el trazo'};
  if(grid){const g=[Math.round(p[0]/5)*5,Math.round(p[1]/5)*5];if(dist(g,p)<tol*.6)return {p:g,s:false};}return {p,s:false};}
 const Y=v=>-v,fm=v=>String(Math.round(v*10)/10).replace('.',','),real=v=>v/K;
 const layOf=e=>e.t==='dim'?'dim':e.t==='txt'?'txt':e.t==='hatch'?'hatch':e.r==='dat'?'dat':e.r==='res'?'res':'aux',visE=e=>LAY[layOf(e)];
@@ -156,11 +159,13 @@ function draw(){const W=svg.clientWidth||800,H=svg.clientHeight||600;vb.h=vb.w*H
  list.forEach(e=>{if(!visE(e))return;if(SEL.has(e))o+=shape(e,'#F2C94C',(LTW[e.lt]||1.2)+5,'');o+=eShape(e);});
  if(RP&&E[RP.i]){const e=E[RP.i],q=partial(e,RP.t);(Array.isArray(q)?q:[q]).forEach(x=>o+=eShape(x));}
  o+='</g>';
- o+=`<rect x="10" y="${-PH+10}" width="${PW-20}" height="${PH-20}" fill="none" stroke="#343A56" stroke-width="1.6" vector-effect="non-scaling-stroke"/><rect x="0" y="${-PH}" width="${PW}" height="${PH}" fill="none" stroke="#B9C2D0" vector-effect="non-scaling-stroke"/>`+cajetin();
+ if(PKIND==='tec')o+=`<rect x="10" y="${-PH+10}" width="${PW-20}" height="${PH-20}" fill="none" stroke="#343A56" stroke-width="1.6" vector-effect="non-scaling-stroke"/><rect x="0" y="${-PH}" width="${PW}" height="${PH}" fill="none" stroke="#B9C2D0" vector-effect="non-scaling-stroke"/>`+cajetin();
+ else o+=`<rect x="0" y="${-PH}" width="${PW}" height="${PH}" fill="none" stroke="#B9C2D0" vector-effect="non-scaling-stroke"/>`;
  if(D&&mouse&&!RP)o+=preview(mouse.p);
- if(mouse&&mouse.s&&!RP)o+=`<circle cx="${mouse.p[0]}" cy="${Y(mouse.p[1])}" r="${6*pxmm()}" fill="none" stroke="#D8B04A" stroke-width="2" vector-effect="non-scaling-stroke"/>`;
+ if(mouse&&mouse.s&&!RP){const k=pxmm(),x=mouse.p[0],y=Y(mouse.p[1]),sym=mouse.k==='Punto medio'?`<polygon points="${x},${y-7*k} ${x+6*k},${y+4*k} ${x-6*k},${y+4*k}"`:mouse.k==='Centro'?`<circle cx="${x}" cy="${y}" r="${6*k}"`:mouse.k==='Intersección'?`<path d="M${x-6*k} ${y-6*k}L${x+6*k} ${y+6*k}M${x+6*k} ${y-6*k}L${x-6*k} ${y+6*k}"`:mouse.k==='Sobre el trazo'?`<path d="M${x-6*k} ${y+5*k}L${x+6*k} ${y+5*k}M${x} ${y-6*k}L${x} ${y+5*k}"`:`<rect x="${x-5.5*k}" y="${y-5.5*k}" width="${11*k}" height="${11*k}"`;
+  o+=sym+` fill="rgba(216,176,74,.18)" stroke="#C9961F" stroke-width="2.2" vector-effect="non-scaling-stroke"/><text x="${x+9*k}" y="${y-9*k}" font-size="${11*k}" font-family="Inter" font-weight="700" fill="#8a6512" paint-order="stroke" stroke="#fff" stroke-width="${3*k}">${mouse.k||''}</text>`;}
  svg.innerHTML=o;drawIns();
- if(!RP){clearTimeout(saveT);saveT=setTimeout(()=>{try{localStorage.setItem('cp2d',JSON.stringify({E,CJ,PSZ,POR,K}));}catch(e){}},700);}}
+ if(!RP){clearTimeout(saveT);saveT=setTimeout(()=>{try{localStorage.setItem('cp2d',JSON.stringify({E,CJ,PSZ,POR,K,PKIND}));}catch(e){}},700);}}
 const pv=(e,da)=>shape(e,'#8FA6C4',1.2,da||'5 4');
 function preview(p){let o='';
  if(tool==='seg'||tool==='line'||tool==='meas')o+=pv({t:tool==='line'?'line':'seg',a:D.a,b:p});
@@ -293,7 +298,9 @@ $('#c2grid').onchange=e=>{grid=e.target.checked;draw();};
 /* lámina, escala y cajetín */
 function fitPaper(){const W=svg.clientWidth||900,H=svg.clientHeight||600,m=16,k=Math.max((PAPER.w+2*m)/W,(PAPER.h+2*m)/H);vb.w=W*k;vb.h=H*k;vb.x=PAPER.w/2-vb.w/2;vb.y=-PAPER.h/2-vb.h/2;draw();}
 function setPaper(fit){const a=PSZ==='A3'?[420,297]:[297,210];PAPER=POR==='h'?{w:a[0],h:a[1]}:{w:a[1],h:a[0]};document.querySelectorAll('[data-pp]').forEach(x=>x.classList.toggle('on',x.dataset.pp===PSZ));document.querySelectorAll('[data-po]').forEach(x=>x.classList.toggle('on',x.dataset.po===POR));if(fit!==false)fitPaper();}
-document.querySelectorAll('[data-pp]').forEach(b=>b.onclick=()=>{PSZ=b.dataset.pp;setPaper();});document.querySelectorAll('[data-po]').forEach(b=>b.onclick=()=>{POR=b.dataset.po;setPaper();});
+document.querySelectorAll('[data-pp]').forEach(b=>b.onclick=()=>{PSZ=b.dataset.pp;setPaper();});
+function setKind(k){PKIND=k;document.querySelectorAll('[data-pk]').forEach(x=>x.classList.toggle('on',x.dataset.pk===k));document.querySelectorAll('#cjT,#cjN,#cjG,#cjL').forEach(i=>i.closest('label').style.display=k==='tec'?'':'none');draw();}
+document.querySelectorAll('[data-pk]').forEach(b=>b.onclick=()=>setKind(b.dataset.pk));document.querySelectorAll('[data-po]').forEach(b=>b.onclick=()=>{POR=b.dataset.po;setPaper();});
 $('#c2k').onchange=e=>{K=+e.target.value;draw();};
 [['cjT','tit'],['cjN','nom'],['cjG','gru'],['cjL','num']].forEach(([id,k])=>{const el=$('#'+id);el.value=CJ[k];el.oninput=()=>{CJ[k]=el.value;draw();};});
 /* imagen de referencia */
@@ -303,7 +310,7 @@ $('#c2op').oninput=e=>{if(IMG){IMG.op=e.target.value/100;draw();}};
 $('#c2iw').onchange=e=>{if(!IMG)return;const w=Math.max(10,+e.target.value||IMG.w),cx=IMG.x+IMG.w/2,cy=IMG.y+IMG.h/2;IMG.w=w;IMG.h=w*IMG.ar;IMG.x=cx-w/2;IMG.y=cy-IMG.h/2;draw();};
 $('#c2imv').onclick=()=>setTool('img');$('#c2irm').onclick=()=>{IMG=null;$('#c2imgOpt').hidden=true;if(tool==='img')setTool('seg');else draw();};
 /* retos */
-$('#c2retGo').onclick=()=>{const i=+$('#c2ret').value,R=RET2[i];push();E=R.set().map(e=>Object.assign(e,{r:'dat',lt:e.t==='pt'?'cg':'cg',tool:'dat'}));SEL.clear();RET=i;CJ.tit=R.t;$('#cjT').value=R.t;$('#c2retMsg').className='';$('#c2retMsg').textContent='Reto «'+R.t+'». Construye con los auxiliares en azul o verde y marca el resultado en rojo.';setRole('aux1');fitPaper();};
+$('#c2retGo').onclick=()=>{const i=+$('#c2ret').value,R=RET2[i];push();setKind('tec');E=R.set().map(e=>Object.assign(e,{r:'dat',lt:e.t==='pt'?'cg':'cg',tool:'dat'}));SEL.clear();RET=i;CJ.tit=R.t;$('#cjT').value=R.t;$('#c2retMsg').className='';$('#c2retMsg').textContent='Reto «'+R.t+'». Construye con los auxiliares en azul o verde y marca el resultado en rojo.';setRole('aux1');fitPaper();};
 $('#c2retChk').onclick=()=>{const m=$('#c2retMsg');if(RET===null){m.className='ko';m.textContent='Primero pulsa Empezar.';return;}const R=RET2[RET],ok=R.chk(),aux=E.filter(e=>e.r==='aux1'||e.r==='aux2').length;
  if(ok&&aux>=2){m.className='ok';m.textContent='¡Correcto! El resultado es exacto y se ve la construcción. Puedes entregarlo.';}else if(ok){m.className='ko';m.textContent='El resultado rojo es correcto, pero falta la construcción. Deja visibles los trazos auxiliares en azul o verde.';}
  else{m.className='ko';m.textContent='Todavía no. Revisa que el resultado esté en rojo y pase exactamente por los puntos de la construcción. Usa el imán.';}};
@@ -333,5 +340,5 @@ let fitted=false;
 function setMode(m){document.querySelectorAll('#m2d button').forEach(b=>b.classList.toggle('on',b.dataset.m===m));$('#cad2d').hidden=m!=='2d';if(m==='2d'){if(!fitted){fitted=true;requestAnimationFrame(fitPaper);}else draw();}else if(RP)stopReplay();}
 document.querySelectorAll('#m2d button').forEach(b=>b.onclick=()=>setMode(b.dataset.m));
 addEventListener('resize',()=>{if(!$('#cad2d').hidden)draw();});
-try{const s=JSON.parse(localStorage.getItem('cp2d')||'null');if(s&&Array.isArray(s.E)){E=s.E;CJ=Object.assign(CJ,s.CJ||{});PSZ=s.PSZ||'A4';POR=s.POR||'h';K=+s.K||1;$('#c2k').value=String(K);[['cjT','tit'],['cjN','nom'],['cjG','gru'],['cjL','num']].forEach(([id,k])=>$('#'+id).value=CJ[k]||'');}}catch(e){}
-setPaper(false);setTool('seg');setRole('res');window.CP2D={setMode,E:()=>E,SEL:()=>SEL,state:()=>({RET,K,PAPER})};
+try{const s=JSON.parse(localStorage.getItem('cp2d')||'null');if(s&&Array.isArray(s.E)){E=s.E;CJ=Object.assign(CJ,s.CJ||{});PSZ=s.PSZ||'A4';PKIND=s.PKIND||'tec';POR=s.POR||'h';K=+s.K||1;$('#c2k').value=String(K);[['cjT','tit'],['cjN','nom'],['cjG','gru'],['cjL','num']].forEach(([id,k])=>$('#'+id).value=CJ[k]||'');}}catch(e){}
+setPaper(false);setKind(PKIND);setTool('seg');setRole('res');window.CP2D={setMode,E:()=>E,SEL:()=>SEL,state:()=>({RET,K,PAPER})};
