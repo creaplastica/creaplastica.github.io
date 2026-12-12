@@ -1,4 +1,4 @@
-// CreaPlástica 3D · beta 0.9 · Rubén López Fernández · CC BY-NC-SA 4.0
+// CreaPlástica 3D · beta 1.0 · Rubén López Fernández · CC BY-NC-SA 4.0
 import * as THREE from 'three';
 import {OrbitControls} from './lib/OrbitControls.js';
 import {TransformControls} from './lib/TransformControls.js';
@@ -464,7 +464,7 @@ $('#entSend').onclick=()=>{const n=$('#entN').value.trim(),g=$('#entG').value.tr
  if(!n){$('#entN').focus();return;}if(!g){$('#entG').focus();return;}if(!c){$('#entC').focus();return;}if(!cl||!cl.u)return;
  const f=entFile();if(!f){$('#entMsg').textContent='No hay piezas para dibujar el plano.';return;}
  if(localStorage.getItem('ap.compartido')!=='1')lsSet('ap.perfil',{...(lsGet('ap.perfil')||{}),n,g,c});
- const S=solids(),act='CreaPlástica 3D · '+($('#entAct').value.trim()||'Modelo 3D'),ex=ENT_EXTRA||{};
+ const S=solids(),act='CreaPlástica CAD · '+($('#entAct').value.trim()||'Modelo 3D'),ex=ENT_EXTRA||{};
  const d={fecha:new Date().toLocaleString('es-ES'),nombre:n,grupo:g,codigo:c,actividad:act,resultado:ex.resultado||'Entregado',
   detalle:(ex.detalle?ex.detalle+'. ':'')+S.length+' piezas, '+bbSize().join(' × ')+' mm'+($('#entCom').value.trim()?'. Comentario '+$('#entCom').value.trim():''),enlace:'',archivo:f.data,mime:f.mime};
  const log=lsGet('ap.entregas')||[];log.unshift({fecha:d.fecha,actividad:act,resultado:d.resultado,enviada:true});lsSet('ap.entregas',log.slice(0,100));
@@ -1119,6 +1119,6 @@ if(start){try{load(start);}catch(e){start=null;}}
 if(!start||!objs.length){const a=add('box',[-40,0,0],{w:80,d:60,h:50});a.c='#F2F4F7';build(a);const b=add('cyl',[70,10,0]);b.c='#B5584A';build(b);const c=add('pyr',[0,-90,0]);c.c='#D8B04A';build(c);}
 commit();sunUpdate();setTool('select');resize();goView(V3(-1,-1.45,.55));
 renderer.setAnimationLoop(t=>{if(spin){spin(t);renderer.render(scene,cam);return;}if(anim)anim(t);orbit.update();renderer.render(scene,cam);});
-window.CP3D={vs:()=>VS,st:()=>({D:D&&{pts:D.pts,cur:D.cur,first:D.first},tool}),objs:()=>objs,add,select,setTool,doBool,toRev,makePlan,THREE,mf:()=>MF,cam:()=>cam,build,commit};
+window.CP3D={vs:()=>VS,ent:(x,png)=>{ENT_PNG=png;entOpen(Object.assign({what:'vistas'},x));},st:()=>({D:D&&{pts:D.pts,cur:D.cur,first:D.first},tool}),objs:()=>objs,add,select,setTool,doBool,toRev,makePlan,THREE,mf:()=>MF,cam:()=>cam,build,commit};
 
 (function waitMF(){if(!MF){setTimeout(waitMF,200);return;}retoFromHash();})();addEventListener('hashchange',()=>{if(MF)retoFromHash();});
