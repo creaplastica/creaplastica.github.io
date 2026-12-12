@@ -148,7 +148,7 @@ dialog h3{font:600 18px Lexend;color:var(--navy);margin:0 0 8px}dialog li{margin
  <details open><summary>Capas</summary>
   <div id="layers"></div>
   <button class="btn full" id="addLayer">+ Nueva capa</button>
-  <p class="note">«Fija» hace que la capa sea igual en todos los fotogramas. Úsala para el fondo y el decorado, y anima solo lo que se mueve.</p>
+  <p class="note">Las capas de abajo de la lista se ven <b>delante</b> de las de arriba cuando están a la misma profundidad, como en un programa de dibujo. «Fija» hace que la capa sea igual en todos los fotogramas. Úsala para el fondo y el decorado, y anima solo lo que se mueve.</p>
   <div style="border-top:1px solid var(--line);margin-top:8px;padding-top:6px"><b style="color:var(--navy);font-size:13px">Mover la capa con interpolación</b>
   <p class="note">Con Mover y nada seleccionado arrastras la capa entera y se guarda una clave en este fotograma. Pon claves en dos fotogramas y el programa calcula los de en medio. Funciona muy bien con capas fijas, por ejemplo una nube o un coche.</p>
   <div class="row"><label>Giro</label><input type="range" id="kfR" min="-180" max="180" value="0"></div>
@@ -240,6 +240,6 @@ dialog h3{font:600 18px Lexend;color:var(--navy);margin:0 0 8px}dialog li{margin
 </ul>
 <p class="note">CreaPlástica · Rubén López Fernández · CC BY-NC-SA 4.0</p>
 <button class="btn pri" onclick="this.closest('dialog').close()">Entendido</button></dialog>
-<script type="module" src="app.js?v=3"></script>
+<script type="module" src="app.js?v=4"></script>
 </body>
 </html>

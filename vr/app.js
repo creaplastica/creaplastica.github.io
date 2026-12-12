@@ -104,8 +104,8 @@ function buildGeom(s) {
 }
 const GC = new WeakMap(), MC = new Map();
 const geomOf = s => { let g = GC.get(s); if (!g) { g = buildGeom(s); GC.set(s, g); } return g; };
-function matOf(s, ghost) {
-  const o = s.o ?? 1, lit = doc.lit && (s.b === 'tubo' || s.b === 'linea') && !ghost, k = [s.c, s.b, lit, o, ghost || ''].join('|');
+function matOf(s, ghost, ord = 0) {
+  const o = s.o ?? 1, lit = doc.lit && (s.b === 'tubo' || s.b === 'linea') && !ghost, k = [s.c, s.b, lit, o, ghost || '', ord].join('|');
   let m = MC.get(k); if (m) return m;
   const col = ghost === 'prev' ? '#e05a5a' : ghost === 'next' ? '#3aa36b' : ghost === 'sel' ? '#F2C94C' : s.c;
   m = lit ? new THREE.MeshStandardMaterial({color: col, roughness: .75, metalness: 0}) : new THREE.MeshBasicMaterial({color: col, side: THREE.DoubleSide});
@@ -113,13 +113,14 @@ function matOf(s, ghost) {
   else if (o < 1 && !ghost) { m.transparent = true; m.opacity = o; m.depthWrite = false; }
   if (ghost === 'sel') { m.wireframe = true; m.depthTest = false; m.transparent = true; m.opacity = .9; }
   else if (ghost) { m.transparent = true; m.opacity = .28; m.depthWrite = false; }
+  if (ord) { m.polygonOffset = true; m.polygonOffsetFactor = -1; m.polygonOffsetUnits = -ord * 4; }
   MC.set(k, m); return m;
 }
 const glowM = new Map();
 function glowOf(s) { let m = glowM.get(s.c); if (!m) { m = new THREE.MeshBasicMaterial({color: s.c, transparent: true, opacity: .25, blending: THREE.AdditiveBlending, depthWrite: false}); glowM.set(s.c, m); } return m; }
 const GG = new WeakMap();
 function glowGeom(s) { let g = GG.get(s); if (!g) { g = buildGeom({...s, b: 'tubo', w: s.w * 2.2}); GG.set(s, g); } return g; }
-function strokeMesh(s) { const m = new THREE.Mesh(geomOf(s), matOf(s)); if (s.b === 'brillo') m.add(new THREE.Mesh(glowGeom(s), glowOf(s))); return m; }
+function strokeMesh(s, ord = 0) { const m = new THREE.Mesh(geomOf(s), matOf(s, null, ord)); m.renderOrder = ord; if (s.b === 'brillo') m.add(new THREE.Mesh(glowGeom(s), glowOf(s))); return m; }
 
 /* ---------- animación de capas (claves) ---------- */
 const ease = t => t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
@@ -142,7 +143,7 @@ function show() {
   art.clear(); LG.length = 0;
   doc.layers.forEach((L, li) => {
     const g = new THREE.Group(); LG[li] = g; art.add(g); if (!L.vis) return; applyXf(g, L, cur);
-    fr(L, cur).forEach(s => { const m = strokeMesh(s); m.userData = {s, li}; g.add(m); if (SEL.has(s)) g.add(new THREE.Mesh(geomOf(s), matOf(s, 'sel'))); });
+    fr(L, cur).forEach((s, si) => { const m = strokeMesh(s, li * 40 + Math.min(si, 39)); m.userData = {s, li}; g.add(m); if (SEL.has(s)) g.add(new THREE.Mesh(geomOf(s), matOf(s, 'sel'))); });
     if (onion && !playing && !recording && !proj && !L.hold && li === curL) {
       [['prev', cur - 1], ['next', cur + 1]].forEach(([gh, i]) => { if (i < 0 || i >= doc.n) return; const og = new THREE.Group(); applyXf(og, L, i); art.add(og); (L.frames[i] || []).forEach(s => og.add(new THREE.Mesh(geomOf(s), matOf(s, gh)))); });
     }
@@ -258,7 +259,7 @@ function setNDC(e) { const r = renderer.domElement.getBoundingClientRect(); ndc.
 function viewN() { return camera.position.clone().sub(controls.target).normalize(); }
 function canvasPlane(through) { const nrm = viewN(); const o = through ? through.clone() : controls.target.clone().addScaledVector(nrm, +$('#depth').value / 100); plane.setFromNormalAndCoplanarPoint(nrm, o); return nrm; }
 function hitPlane(e, through) { setNDC(e); const nrm = canvasPlane(through), p = new THREE.Vector3(); if (!ray.ray.intersectPlane(plane, p)) return null; return {p: root.worldToLocal(p), nrm}; }
-function begin(s) { stroke = s; liveMesh = new THREE.Mesh(new THREE.BufferGeometry(), matOf(s)); live.add(liveMesh); }
+function begin(s) { stroke = s; const o = curL * 40 + 39; liveMesh = new THREE.Mesh(new THREE.BufferGeometry(), matOf(s, null, o)); liveMesh.renderOrder = o; live.add(liveMesh); }
 function addPt(p, d, k) { const P0 = stroke.p, n = P0.length / 3; if (n) { const q = new THREE.Vector3(P0[n * 3 - 3], P0[n * 3 - 2], P0[n * 3 - 1]); if (q.distanceTo(p) < Math.max(.0025, wOf(stroke) / (stroke.b === 'spray' ? 2 : 5))) return; }
   P0.push(+p.x.toFixed(4), +p.y.toFixed(4), +p.z.toFixed(4)); stroke.d.push(+d.x.toFixed(3), +d.y.toFixed(3), +d.z.toFixed(3)); if (stroke.k) stroke.k.push(+(k ?? 1).toFixed(2));
   if (n === 1) { stroke.d[0] = stroke.d[3]; stroke.d[1] = stroke.d[4]; stroke.d[2] = stroke.d[5]; if (stroke.k) stroke.k[0] = stroke.k[1]; }
