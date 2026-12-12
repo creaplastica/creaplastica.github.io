@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>CreaPlástica VR · Pinta y anima en 3D</title>
+<meta name="description" content="Pinta en el espacio y anima fotograma a fotograma, en el ordenador, en el móvil o con un visor de realidad virtual. CreaPlástica · CC BY-NC-SA 4.0">
+<style>
+@font-face{font-family:Inter;font-weight:400;src:url(fonts/inter400.woff2) format('woff2')}
+@font-face{font-family:Inter;font-weight:600;src:url(fonts/inter600.woff2) format('woff2')}
+@font-face{font-family:Inter;font-weight:700;src:url(fonts/inter700.woff2) format('woff2')}
+@font-face{font-family:Lexend;font-weight:600;src:url(fonts/lexend600.woff2) format('woff2')}
+:root{--navy:#343A56;--blue:#4E6E9E;--sky:#8FA6C4;--teja:#B5584A;--must:#D8B04A;--line:#E3E7EE;--paper:#F5F6F8;--ink:#1F2433;--gray:#6B7385}
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;font:14px/1.4 Inter,system-ui,sans-serif;color:var(--ink);background:#fff}
+button{font:inherit;color:inherit;cursor:pointer}
+#app{display:grid;grid-template-rows:56px 1fr auto;grid-template-columns:64px 1fr 290px;height:100%;height:100dvh}
+header{grid-column:1/4;display:flex;align-items:center;gap:6px;padding:0 12px;border-bottom:1px solid var(--line);background:#fff;z-index:5}
+.brand{display:flex;align-items:center;gap:8px;margin-right:10px;font:600 19px Lexend;color:var(--navy);text-decoration:none}
+.brand .b1{color:var(--navy)}.brand .b2{color:var(--blue)}
+.brand .tag{font:700 11px Inter;background:var(--must);color:var(--navy);border-radius:6px;padding:2px 7px;letter-spacing:.04em}
+.brand .v{font:600 11px Inter;color:var(--gray)}
+.hb{display:flex;align-items:center;gap:6px;height:36px;padding:0 11px;border:1px solid transparent;border-radius:9px;background:none;font-weight:600;color:var(--navy);white-space:nowrap}
+.hb:hover{background:var(--paper)}.hb svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.hb.vr{background:var(--navy);color:#fff}.hb.vr:hover{background:#262b42}.hb.vr[disabled]{background:#C9D2E0;color:#fff;cursor:not-allowed}
+.sp{flex:1}
+#tools{grid-row:2/4;border-right:1px solid var(--line);display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 0;background:#fff;overflow:auto;z-index:4}
+#tools .lab{font:700 9.5px Inter;letter-spacing:.08em;color:var(--gray);margin:8px 0 2px}
+.tb{width:46px;height:46px;border-radius:11px;border:1px solid transparent;background:none;display:grid;place-items:center}
+.tb svg{width:24px;height:24px;fill:none;stroke:var(--navy);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.tb:hover{background:var(--paper)}.tb.on{background:#EEF2F8;border-color:var(--blue)}
+#view{position:relative;grid-row:2;grid-column:2;min-width:0;min-height:0;background:#e9edf3}
+#view canvas{display:block;width:100%;height:100%;touch-action:none}
+#hud{position:absolute;left:12px;top:12px;display:flex;gap:6px;flex-wrap:wrap;align-items:center;pointer-events:none}
+.chip{pointer-events:auto;background:#fffffff0;border:1px solid var(--line);border-radius:999px;padding:5px 11px;font:600 12.5px Inter;color:var(--navy);box-shadow:0 3px 10px rgba(0,0,0,.06)}
+#tip{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);background:#fff;border:1px solid var(--line);border-radius:12px;padding:7px 13px;font-size:13px;color:var(--ink);box-shadow:0 4px 14px rgba(0,0,0,.08);max-width:calc(100% - 24px);text-align:center}
+#rec{position:absolute;right:12px;top:12px;display:none;background:var(--teja);color:#fff;border-radius:999px;padding:5px 12px;font-weight:700}
+#side{grid-row:2/4;grid-column:3;border-left:1px solid var(--line);overflow:auto;background:#fff;padding:6px 14px 20px;z-index:4}
+details{border-bottom:1px solid var(--line);padding:8px 0}
+summary{font:600 14.5px Inter;color:var(--navy);cursor:pointer;list-style:none;padding:4px 0}
+summary::before{content:'▸ ';color:var(--sky)}details[open]>summary::before{content:'▾ '}
+.row{display:flex;align-items:center;gap:8px;margin:8px 0;flex-wrap:wrap}
+.row label{flex:1;min-width:110px;color:var(--gray);font-size:13px}
+input[type=range]{width:120px;accent-color:var(--blue)}
+select,input[type=number],input[type=text]{font:inherit;border:1px solid var(--line);border-radius:8px;padding:5px 8px;background:#fff}
+.btn{border:1px solid var(--line);border-radius:9px;background:#fff;padding:7px 12px;font-weight:600;color:var(--navy)}
+.btn:hover{border-color:var(--navy)}.btn.pri{background:var(--navy);color:#fff;border-color:var(--navy)}.btn.full{width:100%;margin-top:6px}
+.sw{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:8px 0}
+.sw button{aspect-ratio:1;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px #C9D2E0;padding:0}
+.sw button.on{box-shadow:0 0 0 2.5px var(--navy)}
+.brushes{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.brushes button{border:1px solid var(--line);border-radius:10px;background:#fff;padding:7px 2px;font-size:12px;font-weight:600;color:var(--navy);display:flex;flex-direction:column;align-items:center;gap:3px}
+.brushes button svg{width:34px;height:18px}
+.brushes button.on{border-color:var(--blue);background:#EEF2F8}
+#layers{display:flex;flex-direction:column;gap:4px;margin:6px 0}
+.ly{display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:9px;padding:5px 7px;cursor:pointer}
+.ly.on{border-color:var(--blue);background:#EEF2F8}.ly input{flex:1;border:0;background:none;padding:2px;min-width:0;font-weight:600;color:var(--navy)}
+.ly button{border:0;background:none;padding:2px 4px;font-size:15px;color:var(--gray)}
+.ly .hold{font-size:10.5px;font-weight:700;border-radius:6px;padding:2px 5px;background:var(--paper);color:var(--gray)}.ly .hold.on{background:var(--must);color:var(--navy)}
+.note{font-size:12.5px;color:var(--gray);margin:6px 0}
+footer#tl{grid-column:2;grid-row:3;border-top:1px solid var(--line);background:#fff;padding:8px 10px;display:flex;align-items:center;gap:8px;min-width:0}
+#frames{display:flex;gap:4px;overflow-x:auto;flex:1;padding:2px;scrollbar-width:thin}
+.fr{flex:0 0 34px;height:40px;border:1px solid var(--line);border-radius:7px;background:#fff;font:600 12px Inter;color:var(--gray);display:flex;align-items:flex-end;justify-content:center;padding-bottom:3px;position:relative}
+.fr.has::before{content:'';position:absolute;top:6px;left:50%;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:var(--sky)}
+.fr.on{border-color:var(--navy);background:var(--navy);color:#fff}.fr.on.has::before{background:var(--must)}
+.tlb{height:40px;min-width:40px;border:1px solid var(--line);border-radius:9px;background:#fff;display:grid;place-items:center;padding:0 8px;font-weight:600;color:var(--navy)}
+.tlb svg{width:20px;height:20px;fill:none;stroke:var(--navy);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tlb.on{background:#EEF2F8;border-color:var(--blue)}
+#fps{width:56px}
+dialog{border:0;border-radius:16px;padding:22px 24px;max-width:520px;box-shadow:0 20px 60px rgba(0,0,0,.25)}
+dialog h3{font:600 18px Lexend;color:var(--navy);margin:0 0 8px}dialog li{margin:4px 0}
+#sideTog{display:none}
+@media (max-width:820px){
+ #app{grid-template-columns:56px 1fr;grid-template-rows:52px 1fr auto}
+ header{grid-column:1/3;overflow-x:auto}.brand .v,.hb span{display:none}
+ #side{position:fixed;right:0;top:52px;bottom:0;width:min(320px,88vw);transform:translateX(100%);transition:transform .2s;box-shadow:-10px 0 30px rgba(0,0,0,.12)}
+ #side.open{transform:none}#sideTog{display:flex}
+ .tb{width:42px;height:42px}
+}
+</style>
+<script type="importmap">{"imports":{"three":"./lib/three.module.min.js"}}</script>
+</head>
+<body>
+<div id="app">
+<header>
+ <a class="brand" href="../" title="Volver a CreaPlástica"><svg viewBox="0 0 34 34" width="36" height="36" aria-hidden="true"><path d="M26.43 13 L26.43 9.4 L15 2.8 L3.57 9.4 L3.57 22.6 L15 29.2 L26.43 22.6 L26.43 19 L20.54 17.65 L20.54 19.2 L15 22.4 L9.46 19.2 L9.46 12.8 L15 9.6 L20.54 12.8 L20.54 14.35Z" transform="translate(2 1.6)" fill="#343A56"/><path d="M26.43 13 L26.43 9.4 L15 2.8 L3.57 9.4 L3.57 22.6 L15 29.2 L26.43 22.6 L26.43 19 L20.54 17.65 L20.54 19.2 L15 22.4 L9.46 19.2 L9.46 12.8 L15 9.6 L20.54 12.8 L20.54 14.35Z" fill="#4E6E9E"/></svg><span><span class="b1">crea</span><span class="b2">plástica</span></span><span class="tag">VR</span><span class="v">Pinta y anima · beta</span></a>
+ <button class="hb" id="bNew" title="Empezar de cero"><svg viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/></svg><span>Nuevo</span></button>
+ <button class="hb" id="bOpen" title="Abrir una escena guardada"><svg viewBox="0 0 24 24"><path d="M3 7h6l2 2h10v10H3z"/></svg><span>Abrir</span></button>
+ <button class="hb" id="bSave" title="Guardar la escena en el ordenador"><svg viewBox="0 0 24 24"><path d="M5 3h12l2 2v16H5z"/><path d="M8 3v6h8V3M8 21v-7h8v7"/></svg><span>Guardar</span></button>
+ <button class="hb" id="bUndo" title="Deshacer (Ctrl+Z)"><svg viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/></svg></button>
+ <button class="hb" id="bRedo" title="Rehacer (Ctrl+Y)"><svg viewBox="0 0 24 24"><path d="m15 14 5-5-5-5"/><path d="M20 9H9a5 5 0 0 0 0 10h3"/></svg></button>
+ <div class="sp"></div>
+ <button class="hb" id="bHelp" title="Cómo funciona"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17.5v.01"/></svg><span>Ayuda</span></button>
+ <button class="hb vr" id="bVR" disabled title="Necesitas un visor de realidad virtual con su navegador"><svg viewBox="0 0 24 24"><path d="M3 8h18v8h-6l-3-3-3 3H3z"/></svg><span id="vrTxt">Sin visor VR</span></button>
+ <button class="hb" id="sideTog" title="Panel"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+</header>
+<nav id="tools">
+ <span class="lab">PINTAR</span>
+ <button class="tb on" data-t="paint" title="Pincel (P)"><svg viewBox="0 0 24 24"><path d="M14 4l6 6-9 9H5v-6z"/><path d="M12 6l6 6"/></svg></button>
+ <button class="tb" data-t="erase" title="Borrar trazos (E)"><svg viewBox="0 0 24 24"><path d="M4 16l8-8 6 6-6 6H8z"/><path d="M10 20h10"/></svg></button>
+ <button class="tb" data-t="pick" title="Cuentagotas, coger un color (I)"><svg viewBox="0 0 24 24"><path d="M18 3l3 3-3 3-1-1-7 7-3 1 1-3 7-7-1-1z"/><path d="M4 20l2-2"/></svg></button>
+ <span class="lab">VISTA</span>
+ <button class="tb" data-t="nav" title="Girar alrededor (V). También con el botón derecho"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M3 12a9 4 0 0 0 18 0a9 4 0 0 0-18 0"/></svg></button>
+ <button class="tb" id="bFront" title="Vista de frente"><svg viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="1"/></svg></button>
+ <button class="tb" id="bTop" title="Vista desde arriba"><svg viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 8v8l9 5 9-5V8"/></svg></button>
+ <button class="tb" id="bShot" title="Ver por la cámara de rodaje (C)"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="13" height="10" rx="2"/><path d="m16 11 5-3v8l-5-3"/></svg></button>
+</nav>
+<main id="view"><div id="hud"><span class="chip" id="hFrame">Fotograma 1 de 1</span><span class="chip" id="hLayer">Capa</span></div><div id="rec">● Grabando</div><div id="tip">Arrastra para pintar. Botón derecho o dos dedos para girar, rueda o pellizco para acercar.</div></main>
+<aside id="side">
+ <details open><summary>Pincel</summary>
+  <div class="brushes">
+   <button data-b="cinta" class="on" title="Cinta plana, como en Quill"><svg viewBox="0 0 34 18"><path d="M3 12c6-9 12 4 17-3s9-2 11-4" stroke="#4E6E9E" stroke-width="5" fill="none" stroke-linecap="round"/></svg>Cinta</button>
+   <button data-b="tubo" title="Tubo con volumen"><svg viewBox="0 0 34 18"><path d="M3 12c6-9 12 4 17-3s9-2 11-4" stroke="#4E6E9E" stroke-width="7" fill="none" stroke-linecap="round" opacity=".9"/><path d="M3 11c6-9 12 4 17-3s9-2 11-4" stroke="#fff" stroke-width="1.5" fill="none" opacity=".6"/></svg>Tubo</button>
+   <button data-b="linea" title="Línea fina para contornos"><svg viewBox="0 0 34 18"><path d="M3 12c6-9 12 4 17-3s9-2 11-4" stroke="#4E6E9E" stroke-width="1.6" fill="none"/></svg>Línea</button>
+  </div>
+  <div class="row"><label>Grosor</label><input type="range" id="size" min="2" max="80" value="18"></div>
+  <div class="row"><label>Profundidad del lienzo</label><input type="range" id="depth" min="-150" max="150" value="0" title="Acerca o aleja el plano invisible donde pintas"></div>
+  <div class="row"><label>Simetría</label><select id="sym"><option value="0">Sin simetría</option><option value="1">Espejo izquierda / derecha</option></select></div>
+  <div class="sw" id="sw"></div>
+  <div class="row"><label>Otro color</label><input type="color" id="col" value="#B5584A"></div>
+ </details>
+ <details open><summary>Capas</summary>
+  <div id="layers"></div>
+  <button class="btn full" id="addLayer">+ Nueva capa</button>
+  <p class="note">«Fija» hace que la capa sea igual en todos los fotogramas. Úsala para el fondo y el decorado, y anima solo lo que se mueve.</p>
+ </details>
+ <details><summary>Escena</summary>
+  <div class="row"><label>Fondo</label><input type="color" id="bg" value="#e9edf3"></div>
+  <div class="row"><label>Suelo con cuadrícula</label><input type="checkbox" id="floor" checked></div>
+  <div class="row"><label>Luz en los tubos</label><input type="checkbox" id="lit" checked></div>
+  <button class="btn full" id="bDemo">Ver un ejemplo animado</button>
+ </details>
+ <details><summary>Cámara de rodaje y vídeo</summary>
+  <div class="row"><label>Movimiento</label><select id="camMode"><option value="fija">Fija</option><option value="giro">Giro alrededor</option><option value="trav">Travelling (de A a B)</option></select></div>
+  <button class="btn full" id="camA">Usar la vista actual como plano A</button>
+  <button class="btn full" id="camB">Usar la vista actual como plano B</button>
+  <div class="row"><label>Repeticiones al grabar</label><input type="number" id="loops" min="1" max="20" value="3"></div>
+  <div class="row"><label>Formato</label><select id="fmt"><option value="1280x720">Horizontal 16:9</option><option value="720x1280">Vertical 9:16</option><option value="1080x1080">Cuadrado</option></select></div>
+  <button class="btn full pri" id="bRec">Grabar el corto en vídeo</button>
+  <p class="note">El vídeo se descarga al terminar. La música y las voces se añaden después en un editor como Kdenlive o Shotcut.</p>
+ </details>
+ <details><summary>Exportar</summary>
+  <button class="btn full" id="bGLB">Fotograma actual en 3D (.glb)</button>
+  <button class="btn full" id="bPNG">Imagen del fotograma (.png)</button>
+  <p class="note">Las escenas se guardan solas en este navegador. Para llevarlas a otro ordenador usa «Guardar».</p>
+ </details>
+</aside>
+<footer id="tl">
+ <button class="tlb" id="bPlay" title="Reproducir (barra espaciadora)"><svg viewBox="0 0 24 24"><path d="M7 5v14l11-7z"/></svg></button>
+ <button class="tlb" id="bPrev" title="Fotograma anterior (←)"><svg viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg></button>
+ <div id="frames"></div>
+ <button class="tlb" id="bNext" title="Fotograma siguiente (→)"><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>
+ <button class="tlb" id="bDup" title="Nuevo fotograma copiando este (D)">+ Copia</button>
+ <button class="tlb" id="bAddF" title="Nuevo fotograma vacío (N)">+ Vacío</button>
+ <button class="tlb" id="bDelF" title="Borrar este fotograma"><svg viewBox="0 0 24 24"><path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"/></svg></button>
+ <button class="tlb on" id="bOnion" title="Papel cebolla (O)">Cebolla</button>
+ <label class="tlb" title="Fotogramas por segundo">fps <input type="number" id="fps" min="1" max="24" value="8"></label>
+</footer>
+</div>
+<input type="file" id="fileIn" accept=".cpvr,.json" hidden>
+<dialog id="help"><h3>Pinta y anima en 3D</h3>
+<ul>
+<li><b>Pintar.</b> Arrastra sobre la escena. Pintas en un lienzo invisible que mira hacia ti; gira la vista y sigue pintando para dar volumen.</li>
+<li><b>Girar y acercar.</b> Botón derecho o dos dedos para girar, rueda o pellizco para acercar. La profundidad del lienzo lo acerca o lo aleja.</li>
+<li><b>Animar.</b> Pinta el fotograma 1, pulsa «+ Copia» y cambia un poco el dibujo. Con el papel cebolla ves el anterior en rojo y el siguiente en verde.</li>
+<li><b>Capas.</b> Pon el fondo en una capa «Fija» y anima los personajes en otra.</li>
+<li><b>Rodar.</b> En «Cámara de rodaje» elige el plano y graba el vídeo.</li>
+<li><b>Con visor VR.</b> Gatillo para pintar, botón lateral para coger y mover la escena, palanca izquierda para cambiar de fotograma y la derecha para el grosor. A deshace, B cambia de color, X reproduce, Y copia el fotograma.</li>
+</ul>
+<p class="note">CreaPlástica · Rubén López Fernández · CC BY-NC-SA 4.0</p>
+<button class="btn pri" onclick="this.closest('dialog').close()">Entendido</button></dialog>
+<script type="module" src="app.js?v=1"></script>
+</body>
+</html>
