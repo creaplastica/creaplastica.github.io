@@ -69,7 +69,15 @@ const RET2=[
  {t:'Perpendicular por un punto',c:'1.º y 2.º ESO',set:()=>[{t:'line',a:[60,80],b:[230,110]},{t:'pt',p:[140,150]}],chk:()=>{const u=dirU([170,30]);return redL().some(e=>Math.abs(dot(dirU(sub(e.b,e.a)),u))<.01&&lineD(e,[140,150])<.6);}},
  {t:'Triángulo equilátero dado el lado',c:'2.º ESO',set:()=>[{t:'seg',a:[110,70],b:[190,70]}],chk:()=>{const A=[110,70],B=[190,70],C=[150,70+80*Math.sqrt(3)/2],ok=(p,q)=>redL().some(e=>e.t==='seg'&&(dist(e.a,p)<.6&&dist(e.b,q)<.6||dist(e.a,q)<.6&&dist(e.b,p)<.6));return ok(A,C)&&ok(B,C);}},
  {t:'Hexágono inscrito en una circunferencia',c:'2.º ESO',set:()=>[{t:'circ',c:[148,105],rad:50},{t:'pt',p:[148,105]}],chk:()=>polyChk([148,105],50,6)},
- {t:'Pentágono inscrito en una circunferencia',c:'2.º ESO y 1.º Bach.',set:()=>[{t:'circ',c:[148,105],rad:50},{t:'pt',p:[148,105]}],chk:()=>polyChk([148,105],50,5)}];
+ {t:'Pentágono inscrito en una circunferencia',c:'2.º ESO y 1.º Bach.',set:()=>[{t:'circ',c:[148,105],rad:50},{t:'pt',p:[148,105]}],chk:()=>polyChk([148,105],50,5)},
+ {t:'Tangente a una circunferencia desde un punto',c:'3.º ESO y 1.º Bach.',set:()=>[{t:'circ',c:[120,105],rad:35},{t:'pt',p:[120,105]},{t:'pt',p:[215,105]}],chk:()=>redL().some(e=>lineD(e,[215,105])<.6&&Math.abs(lineD(e,[120,105])-35)<.6)},
+ {t:'Enlace de dos rectas con un arco de radio 25',c:'3.º ESO y 1.º Bach.',set:()=>[{t:'seg',a:[60,60],b:[200,60]},{t:'seg',a:[60,60],b:[60,170]}],chk:()=>arcChk([[[85,85],25]])},
+ {t:'Circunferencia tangente exterior con centro dado',c:'3.º ESO y 1.º Bach.',set:()=>[{t:'circ',c:[110,105],rad:30},{t:'pt',p:[110,105]},{t:'pt',p:[200,105]}],chk:()=>arcChk([[[200,105],60]])},
+ {t:'Pentágono dado el lado',c:'1.º Bach.',set:()=>[{t:'seg',a:[125,60],b:[175,60]}],chk:()=>polyChk([150,60+25/Math.tan(Math.PI/5)],25/Math.sin(Math.PI/5),5)},
+ {t:'Hexágono dado el lado',c:'2.º ESO',set:()=>[{t:'seg',a:[125,60],b:[175,60]}],chk:()=>polyChk([150,60+25*Math.sqrt(3)],50,6)},
+ {t:'Óvalo dado el eje mayor',c:'3.º ESO y 1.º Bach.',set:()=>[{t:'seg',a:[60,100],b:[180,100]}],chk:()=>arcChk([[[100,100],40],[[140,100],40],[[120,100+20*Math.sqrt(3)],80],[[120,100-20*Math.sqrt(3)],80]])},
+ {t:'Ovoide dado el eje menor',c:'1.º Bach.',set:()=>[{t:'seg',a:[110,80],b:[190,80]}],chk:()=>arcChk([[[150,80],40],[[110,80],80],[[190,80],80],[[150,120],40*(2-Math.SQRT2)]])},
+ {t:'Elipse, los focos dados los ejes',c:'1.º Bach.',set:()=>[{t:'seg',a:[90,105],b:[210,105]},{t:'seg',a:[150,69],b:[150,141]}],chk:()=>[[102,105],[198,105]].every(f=>E.some(e=>e.r==='res'&&e.t==='pt'&&dist(e.p,f)<.6))}];
 const HELP_LT='<span class="lt"></span>';
 document.body.insertAdjacentHTML('beforeend',`<div id="cad2d" hidden><div id="c2tools">${T.map(([g,L])=>`<h5>${g}</h5><div class="c2g">`+L.map(([k,n])=>`<button data-t="${k}" title="${n}" aria-label="${n}"><svg viewBox="0 0 24 24">${IC[k]}</svg></button>`).join('')+'</div>').join('')}</div>
 <div id="c2wrap"><svg id="c2svg"></svg><svg id="c2ins" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none"></svg><div id="c2hint"></div></div>
@@ -80,10 +88,10 @@ document.body.insertAdjacentHTML('beforeend',`<div id="cad2d" hidden><div id="c2
 <details open><summary>Medidas de las herramientas</summary><label>Lados del polígono <input type="number" id="c2n" min="3" max="24" value="6"></label><label>Abertura fija del compás <input type="number" id="c2r" min="0" value="0"> mm</label>
 <label>Radio o distancia de empalme y chaflán <input type="number" id="c2f" min="0" value="10"> mm</label><label>Ángulo para girar <input type="number" id="c2a" value="90"> °</label><label>Factor para escalar <input type="number" id="c2s" step="0.1" value="2"></label><label>Copias de la matriz <input type="number" id="c2c" min="2" max="36" value="6"></label>
 <label>Texto <input type="text" id="c2t" placeholder="A, B, O1…"></label><label>Altura del texto <input type="number" id="c2th" min="2" value="5"> mm</label></details>
-<details><summary>Lámina y cajetín</summary><div class="row"><span class="sw on" data-pk="tec">Técnica, con cajetín</span><span class="sw" data-pk="lib">Libre, sin margen ni cajetín</span></div><div class="row"><span class="sw on" data-pp="A4">A4</span><span class="sw" data-pp="A3">A3</span><span class="sw on" data-po="h">Horizontal</span><span class="sw" data-po="v">Vertical</span></div>
+<details><summary>Lámina y cajetín</summary><div class="two"><select id="c2tpl" style="flex:1"><option value="">Plantilla…</option><option value="blanco">Lámina en blanco</option><option value="diedrico">Diédrico, con línea de tierra</option><option value="vistas">Hoja de vistas, sistema europeo</option><option value="cartel">Cartel A3 con márgenes y tercios</option></select><button class="b" id="c2tplGo" style="width:auto;margin:0">Aplicar</button></div><div class="row"><span class="sw on" data-pk="tec">Técnica, con cajetín</span><span class="sw" data-pk="lib">Libre, sin margen ni cajetín</span></div><div class="row"><span class="sw on" data-pp="A4">A4</span><span class="sw" data-pp="A3">A3</span><span class="sw on" data-po="h">Horizontal</span><span class="sw" data-po="v">Vertical</span></div>
 <label>Escala <select id="c2k"><option value="1">1:1</option><option value="0.5">1:2</option><option value="0.2">1:5</option><option value="2">2:1</option><option value="5">5:1</option></select></label>
 <label>Título <input type="text" id="cjT"></label><label>Nombre <input type="text" id="cjN"></label><label>Curso y grupo <input type="text" id="cjG"></label><label>Lámina n.º <input type="number" id="cjL" min="1" value="1"></label>
-<label><input type="checkbox" id="c2grid" checked> Cuadrícula</label></details>
+<label><input type="checkbox" id="c2grid" checked> Cuadrícula</label><label><input type="checkbox" id="c2gd" checked> Guías de alineación a 0°, 30°, 45°, 60° y 90°</label></details>
 <details><summary>Capas</summary>${[['aux','Auxiliares'],['res','Resultado'],['dat','Datos del ejercicio'],['dim','Cotas'],['txt','Texto'],['hatch','Rayados'],['img','Imagen de referencia']].map(([k,n])=>`<label><input type="checkbox" data-lay="${k}" checked> ${n}</label>`).join('')}</details>
 <details><summary>Imagen de referencia</summary><button class="b" id="c2img">Insertar una imagen</button><input type="file" id="c2imgIn" accept="image/*" hidden>
 <div id="c2imgOpt" hidden><label>Transparencia <input type="range" id="c2op" min="10" max="100" value="45" style="flex:1"></label><label>Ancho <input type="number" id="c2iw" min="10" step="5"> mm</label><div class="two"><button class="b" id="c2imv">Mover la imagen</button><button class="b" id="c2irm">Quitar</button></div></div></details>
@@ -133,14 +141,21 @@ function eDist(e,p){if(e.t==='pt')return dist(e.p,p);if(e.t==='txt')return dist(
  const d=sub(e.b,e.a),L=dot(d,d);let t=dot(sub(p,e.a),d)/L;if(e.t==='seg')t=Math.max(0,Math.min(1,t));return dist(p,[e.a[0]+t*d[0],e.a[1]+t*d[1]]);}
 function pick(p,filt){let best=null,bd=8*pxmm();E.forEach(e=>{if(filt&&!filt(e))return;if(!visE(e))return;const d=eDist(e,p);if(d<bd){bd=d;best=e;}});return best;}
 const redL=()=>E.filter(e=>e.r==='res'&&isL(e)),lineD=(e,p)=>{const u=dirU(sub(e.b,e.a)),q=sub(p,e.a);return Math.abs(q[0]*u[1]-q[1]*u[0]);};
+function arcChk(L){return L.every(([c,r])=>E.some(e=>e.r==='res'&&(e.t==='arc'||e.t==='circ')&&dist(e.c,c)<.6&&Math.abs(e.rad-r)<.6));}
 function polyChk(c,r,n){const side=2*r*Math.sin(Math.PI/n),S=E.filter(e=>e.r==='res'&&e.t==='seg'&&Math.abs(dist(e.a,c)-r)<.6&&Math.abs(dist(e.b,c)-r)<.6&&Math.abs(dist(e.a,e.b)-side)<.6);return S.length>=n;}
 /* vista */
 const pxmm=()=>vb.w/(svg.clientWidth||800);
 function toMM(ev){const r=svg.getBoundingClientRect();return [vb.x+(ev.clientX-r.left)/r.width*vb.w,-(vb.y+(ev.clientY-r.top)/r.height*vb.h)];}
-function snap(p){const px=pxmm(),tol=20*px;let best=null,bd=tol;keyPts().forEach(k=>{const d=dist(k,p)*(k.k==='Punto medio'||k.k==='Cuadrante'?1.35:1);if(d<bd){bd=d;best=k;}});if(best)return {p:[best[0],best[1]],s:true,k:best.k};
- let on=null,od=9*px;E.forEach(e=>{if(!geo(e)||!visE(e))return;const q=nearOn(e,p);if(q){const d=dist(q,p);if(d<od){od=d;on=q;}}});if(on)return {p:on,s:true,k:'Sobre el trazo'};
+function snap(p){const px=pxmm(),tol=20*px;let best=null,bd=tol;const KP=keyPts();KP.forEach(k=>{const d=dist(k,p)*(k.k==='Punto medio'||k.k==='Cuadrante'?1.35:1);if(d<bd){bd=d;best=k;}});if(best)return {p:[best[0],best[1]],s:true,k:best.k};
+ let on=null,od=9*px;E.forEach(e=>{if(!geo(e)||!visE(e))return;const q=nearOn(e,p);if(q){const d=dist(q,p);if(d<od){od=d;on=q;}}});if(on&&od<4*px)return {p:on,s:true,k:'Sobre el trazo'};
+ if(GUIDES){const C=[];KP.filter(k=>k.k!=='Cuadrante'&&dist(k,p)<400).forEach(q=>GA.forEach(a=>{const u=[Math.cos(a*Math.PI/180),Math.sin(a*Math.PI/180)],v=sub(p,q),t=dot(v,u),pd=Math.abs(v[0]*u[1]-v[1]*u[0]);if(pd<7*px&&Math.abs(t)>6*px)C.push({q,u,a,pd,P:[q[0]+u[0]*t,q[1]+u[1]*t],pri:q.k==='Inicio'?0:1});}));
+  if(C.length){C.sort((x,y)=>(x.pri-y.pri)||(x.pd-y.pd));const g=C[0];const h=C.find(c=>dist(c.q,g.q)>1e-6&&Math.abs(c.u[0]*g.u[1]-c.u[1]*g.u[0])>.2);
+   if(h){const r=g.u,s=h.u,den=r[0]*s[1]-r[1]*s[0],qq=sub(h.q,g.q),t=(qq[0]*s[1]-qq[1]*s[0])/den,X=[g.q[0]+t*r[0],g.q[1]+t*r[1]];if(dist(X,p)<10*px)return {p:X,s:true,k:'Cruce de guías',G:[g,h]};}
+   return {p:g.P,s:true,k:(g.q.k==='Inicio'?'Desde el inicio ':'Alineado ')+(g.a%180)+'°',G:[g]};}}
+ if(on)return {p:on,s:true,k:'Sobre el trazo'};
  if(grid){const g=[Math.round(p[0]/5)*5,Math.round(p[1]/5)*5];if(dist(g,p)<tol*.6)return {p:g,s:false};}return {p,s:false};}
 const Y=v=>-v,fm=v=>String(Math.round(v*10)/10).replace('.',','),real=v=>v/K;
+let GUIDES=true;const GA=[0,30,45,60,90,120,135,150];
 const layOf=e=>e.t==='dim'?'dim':e.t==='txt'?'txt':e.t==='hatch'?'hatch':e.r==='dat'?'dat':e.r==='res'?'res':'aux',visE=e=>LAY[layOf(e)];
 /* dibujo de los elementos */
 function dimShape(e,col){const w=`stroke="${col}" stroke-width="1" vector-effect="non-scaling-stroke" fill="none"`,fs=3.5,ar=(p,u)=>{const n=[-u[1],u[0]],L=3,W=.9;return `<polygon points="${p[0]},${Y(p[1])} ${p[0]-u[0]*L+n[0]*W},${Y(p[1]-u[1]*L+n[1]*W)} ${p[0]-u[0]*L-n[0]*W},${Y(p[1]-u[1]*L-n[1]*W)}" fill="${col}"/>`;},tx=(p,a,t)=>`<text x="${p[0]}" y="${Y(p[1])}" font-size="${fs}" font-family="Inter" font-weight="600" fill="${col}" text-anchor="middle" transform="rotate(${-a} ${p[0]} ${Y(p[1])})">${t}</text>`;
@@ -186,6 +201,7 @@ function draw(){const W=svg.clientWidth||800,H=svg.clientHeight||600;vb.h=vb.w*H
  if(PKIND==='tec')o+=`<rect x="10" y="${-PH+10}" width="${PW-20}" height="${PH-20}" fill="none" stroke="#343A56" stroke-width="1.6" vector-effect="non-scaling-stroke"/><rect x="0" y="${-PH}" width="${PW}" height="${PH}" fill="none" stroke="#B9C2D0" vector-effect="non-scaling-stroke"/>`+cajetin();
  else o+=`<rect x="0" y="${-PH}" width="${PW}" height="${PH}" fill="none" stroke="#B9C2D0" vector-effect="non-scaling-stroke"/>`;
  if(D&&mouse&&!RP)o+=preview(mouse.p);
+ if(mouse&&mouse.G&&!RP)mouse.G.forEach(g=>{o+=`<line x1="${g.q[0]-g.u[0]*1200}" y1="${Y(g.q[1]-g.u[1]*1200)}" x2="${g.q[0]+g.u[0]*1200}" y2="${Y(g.q[1]+g.u[1]*1200)}" stroke="#C9961F" stroke-width="1" stroke-dasharray="5 4" vector-effect="non-scaling-stroke" opacity=".85"/><circle cx="${g.q[0]}" cy="${Y(g.q[1])}" r="${3*pxmm()}" fill="#C9961F"/>`;});
  if(mouse&&mouse.s&&!RP){const k=pxmm(),x=mouse.p[0],y=Y(mouse.p[1]),sym=mouse.k==='Punto medio'?`<polygon points="${x},${y-7*k} ${x+6*k},${y+4*k} ${x-6*k},${y+4*k}"`:mouse.k==='Centro'?`<circle cx="${x}" cy="${y}" r="${6*k}"`:mouse.k==='Intersección'?`<path d="M${x-6*k} ${y-6*k}L${x+6*k} ${y+6*k}M${x+6*k} ${y-6*k}L${x-6*k} ${y+6*k}"`:mouse.k==='Sobre el trazo'?`<path d="M${x-6*k} ${y+5*k}L${x+6*k} ${y+5*k}M${x} ${y-6*k}L${x} ${y+5*k}"`:`<rect x="${x-5.5*k}" y="${y-5.5*k}" width="${11*k}" height="${11*k}"`;
   o+=sym+` fill="rgba(216,176,74,.18)" stroke="#C9961F" stroke-width="2.2" vector-effect="non-scaling-stroke"/><text x="${x+9*k}" y="${y-9*k}" font-size="${11*k}" font-family="Inter" font-weight="700" fill="#8a6512" paint-order="stroke" stroke="#fff" stroke-width="${3*k}">${mouse.k||''}</text>`;}
  svg.innerHTML=o;drawIns();
@@ -314,11 +330,12 @@ svg.addEventListener('pointermove',ev=>{if(RP)return;if(imgDrag){const p=toMM(ev
 svg.addEventListener('pointerup',()=>{panS=null;imgDrag=null;if(D&&D.drag){D.drag=false;draw();}});svg.addEventListener('pointerleave',()=>{mouse=null;drawIns();});svg.addEventListener('contextmenu',e=>e.preventDefault());
 svg.addEventListener('wheel',ev=>{ev.preventDefault();const k=ev.deltaY>0?1.12:1/1.12,r=svg.getBoundingClientRect(),fx=(ev.clientX-r.left)/r.width,fy=(ev.clientY-r.top)/r.height,nw=Math.min(3000,Math.max(20,vb.w*k));vb.x+=(vb.w-nw)*fx;vb.y+=(vb.w-nw)*(vb.h/vb.w)*fy;vb.w=nw;draw();},{passive:false});
 addEventListener('keydown',ev=>{if($('#cad2d').hidden||/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName))return;
+ if(D&&KBT.includes(tool)&&!ev.ctrlKey&&!ev.metaKey){if(/^[0-9.,;]$/.test(ev.key)){KB+=ev.key;kbShow();ev.preventDefault();return;}if(KB&&ev.key==='Backspace'){KB=KB.slice(0,-1);kbShow();ev.preventDefault();return;}if(KB&&ev.key==='Enter'){ev.preventDefault();kbApply();return;}if(KB&&ev.key==='Escape'){KB='';kbShow();return;}}
  if(ev.key==='Escape'||ev.key==='Enter'){if(tool==='pl'&&D&&D.pts)finishPl(false);else if(tool==='bez'&&D&&D.P)finishBez(false);else{if(!D&&ev.key==='Escape')SEL.clear();D=null;draw();}}
  if(ev.key==='Delete'||ev.key==='Backspace'){if(SEL.size){push();E=E.filter(e=>!SEL.has(e));SEL.clear();draw();}}
  if((ev.ctrlKey||ev.metaKey)&&ev.key==='z'){ev.preventDefault();$('#c2undo').click();}});
 $('#c2undo').onclick=()=>{const h=hist.pop();if(h){E=JSON.parse(h);SEL.clear();draw();}};$('#c2clear').onclick=()=>{if(E.length){push();E=[];SEL.clear();RET=null;draw();}};
-$('#c2grid').onchange=e=>{grid=e.target.checked;draw();};
+$('#c2grid').onchange=e=>{grid=e.target.checked;draw();};$('#c2gd').onchange=e=>{GUIDES=e.target.checked;draw();};
 /* lámina, escala y cajetín */
 function fitPaper(){const W=svg.clientWidth||900,H=svg.clientHeight||600,m=16,k=Math.max((PAPER.w+2*m)/W,(PAPER.h+2*m)/H);vb.w=W*k;vb.h=H*k;vb.x=PAPER.w/2-vb.w/2;vb.y=-PAPER.h/2-vb.h/2;draw();}
 function setPaper(fit){const a=PSZ==='A3'?[420,297]:[297,210];PAPER=POR==='h'?{w:a[0],h:a[1]}:{w:a[1],h:a[0]};document.querySelectorAll('[data-pp]').forEach(x=>x.classList.toggle('on',x.dataset.pp===PSZ));document.querySelectorAll('[data-po]').forEach(x=>x.classList.toggle('on',x.dataset.po===POR));if(fit!==false)fitPaper();}
@@ -333,6 +350,29 @@ $('#c2imgIn').onchange=e=>{const f=e.target.files[0];if(!f)return;const rd=new F
 $('#c2op').oninput=e=>{if(IMG){IMG.op=e.target.value/100;draw();}};
 $('#c2iw').onchange=e=>{if(!IMG)return;const w=Math.max(10,+e.target.value||IMG.w),cx=IMG.x+IMG.w/2,cy=IMG.y+IMG.h/2;IMG.w=w;IMG.h=w*IMG.ar;IMG.x=cx-w/2;IMG.y=cy-IMG.h/2;draw();};
 $('#c2imv').onclick=()=>setTool('img');$('#c2irm').onclick=()=>{IMG=null;$('#c2imgOpt').hidden=true;if(tool==='img')setTool('seg');else draw();};
+
+/* plantillas */
+function tplEls(k){const W=PAPER.w,H=PAPER.h,d=(e,lt)=>Object.assign(e,{r:'dat',lt:lt||'cf',tool:'dat'}),a=(e,lt)=>Object.assign(e,{r:'aux2',lt:lt||'dis',tool:'dat'});
+ if(k==='diedrico'){const y=H/2+12;return [d({t:'seg',a:[20,y],b:[W-20,y]},'cg'),d({t:'seg',a:[20,y-3],b:[34,y-3]},'cg'),d({t:'seg',a:[W-34,y-3],b:[W-20,y-3]},'cg'),d({t:'txt',p:[22,y+2],txt:'LT',s:4})];}
+ if(k==='vistas'){const xm=W/2,ym=H/2+12;return [d({t:'seg',a:[xm,15],b:[xm,H-15]},'eje'),d({t:'seg',a:[15,ym],b:[W-15,ym]},'eje'),d({t:'txt',p:[16,H-17],txt:'ALZADO',s:4}),d({t:'txt',p:[xm+4,H-17],txt:'PERFIL IZQUIERDO',s:4}),d({t:'txt',p:[16,ym-6],txt:'PLANTA',s:4})];}
+ if(k==='cartel'){const m=15,L=[[[m,m],[W-m,m]],[[W-m,m],[W-m,H-m]],[[W-m,H-m],[m,H-m]],[[m,H-m],[m,m]]].map(([p,q])=>a({t:'seg',a:p,b:q}));
+  [1,2].forEach(i=>{L.push(a({t:'seg',a:[W*i/3,m],b:[W*i/3,H-m]}),a({t:'seg',a:[m,H*i/3],b:[W-m,H*i/3]}));});L.push(a({t:'seg',a:[W/2,m],b:[W/2,H-m]},'eje'));return L;}
+ return [];}
+$('#c2tplGo').onclick=()=>{const k=$('#c2tpl').value;if(!k)return;if(E.length&&!confirm('La plantilla sustituye la lámina actual. ¿Seguir? Puedes deshacerlo.'))return;push();
+ if(k==='cartel'){PSZ='A3';POR='v';setKind('lib');}else{PSZ='A4';POR='h';setKind('tec');}setPaper(false);E=tplEls(k);SEL.clear();RET=null;if(k==='vistas'||k==='diedrico'){CJ.tit=k==='vistas'?'Vistas':'Sistema diédrico';$('#cjT').value=CJ.tit;}fitPaper();hint.textContent='Plantilla aplicada. Los trazos de la plantilla son datos y se pueden ocultar en Capas.';};
+/* medidas con el teclado */
+let KB='';const KBT=['seg','line','pl','circ','arc','rect','poly','mov','cop'];
+function kbShow(){hint.textContent=KB?('Medida '+KB.replace('.',',')+(tool==='rect'?' (ancho;alto)':tool==='arc'&&D&&D.p0?' °':' mm')+' · Intro para aplicar · Esc para borrar'):(HINT[tool]||'');}
+function kbApply(){const v=KB.split(';').map(x=>parseFloat(x.replace(',','.'))).filter(x=>!isNaN(x));KB='';if(!v.length){kbShow();return;}const L=v[0]*K,mp=mouse?mouse.p:null,dirTo=(a)=>{const d=mp?sub(mp,a):[1,0];return len(d)>1e-6?dirU(d):[1,0];};
+ if((tool==='seg'||tool==='line')&&D&&D.a){const u=dirTo(D.a),b=[D.a[0]+u[0]*L,D.a[1]+u[1]*L];add({t:tool,a:D.a,b});D=null;}
+ else if(tool==='pl'&&D&&D.pts){const a=D.pts[D.pts.length-1],u=dirTo(a);D.pts.push([a[0]+u[0]*L,a[1]+u[1]*L]);}
+ else if(tool==='circ'&&D&&D.c){add({t:'circ',c:D.c,rad:L});D=null;}
+ else if(tool==='arc'&&D&&D.c&&!D.p0){const u=dirTo(D.c);D.rad=L;D.a0=Math.atan2(u[1],u[0]);D.p0=onC(D.c,L,D.a0);D.last=D.a0;D.sw=0;}
+ else if(tool==='arc'&&D&&D.p0){const sw=(D.sw<0?-1:1)*v[0]*Math.PI/180;add(sw>0?{t:'arc',c:D.c,rad:D.rad,a0:D.a0,a1:D.a0+sw}:{t:'arc',c:D.c,rad:D.rad,a0:D.a0+sw,a1:D.a0});D=null;}
+ else if(tool==='rect'&&D&&D.a){const w2=v[0]*K,h2=(v[1]!==undefined?v[1]:v[0])*K,sx=mp&&mp[0]<D.a[0]?-1:1,sy=mp&&mp[1]<D.a[1]?-1:1,a=D.a,p=[a[0]+sx*w2,a[1]+sy*h2],c2=[p[0],a[1]],c4=[a[0],p[1]];D=null;addMany([{t:'seg',a,b:c2},{t:'seg',a:c2,b:p},{t:'seg',a:p,b:c4},{t:'seg',a:c4,b:a}]);}
+ else if(tool==='poly'&&D&&D.c){const u=dirTo(D.c),A=polyPts(D.c,[D.c[0]+u[0]*L,D.c[1]+u[1]*L]);D=null;addMany(A.map((q,i)=>({t:'seg',a:q,b:A[(i+1)%A.length]})));}
+ else if((tool==='mov'||tool==='cop')&&D&&D.base){const u=dirTo(D.base);applySel([1,0,0,1,u[0]*L,u[1]*L],tool==='cop');D=null;}
+ kbShow();draw();}
 /* retos */
 $('#c2retGo').onclick=()=>{const i=+$('#c2ret').value,R=RET2[i];push();setKind('tec');E=R.set().map(e=>Object.assign(e,{r:'dat',lt:e.t==='pt'?'cg':'cg',tool:'dat'}));SEL.clear();RET=i;CJ.tit=R.t;$('#cjT').value=R.t;$('#c2retMsg').className='';$('#c2retMsg').textContent='Reto «'+R.t+'». Construye con los auxiliares en azul o verde y marca el resultado en rojo.';setRole('aux1');fitPaper();};
 $('#c2retChk').onclick=()=>{const m=$('#c2retMsg');if(RET===null){m.className='ko';m.textContent='Primero pulsa Empezar.';return;}const R=RET2[RET],ok=R.chk(),aux=E.filter(e=>e.r==='aux1'||e.r==='aux2').length;
@@ -356,13 +396,14 @@ $('#c2png').onclick=()=>lamPNG().then(u=>{const a=document.createElement('a');a.
 $('#c2ent').onclick=()=>{const C=window.CP3D;if(!C||!C.ent){hint.textContent='La entrega todavía está cargando.';return;}const ok=$('#c2retMsg').className==='ok';lamPNG().then(u=>C.ent({actividad:'Lámina 2D · '+(CJ.tit||'Sin título'),resultado:RET!==null?(ok?'Reto superado':'Reto sin comprobar'):'Entregada',detalle:E.length+' trazos, escala '+(K>=1?K+':1':'1:'+Math.round(1/K))},u));};
 /* pasar a 3D */
 $('#c2to3').onclick=()=>{const L=loops();if(!L.length){hint.textContent='Los trazos rojos no forman un contorno cerrado. Revisa que cada trazo empiece donde acaba el anterior.';return;}
- const loop=L.sort((a,b)=>area(b)-area(a))[0].map(p=>[p[0]/K,p[1]/K]),C=window.CP3D;if(!C){hint.textContent='El modo 3D todavía está cargando.';return;}
+ L.sort((a,b)=>area(b)-area(a));const outer=L[0],holes=L.slice(1).filter(h=>inPoly(h[0],outer)),loop=outer.map(p=>[p[0]/K,p[1]/K]),C=window.CP3D;if(!C){hint.textContent='El modo 3D todavía está cargando.';return;}
  const xs=loop.map(p=>p[0]),ys=loop.map(p=>p[1]),cx=(Math.min(...xs)+Math.max(...xs))/2,cy=(Math.min(...ys)+Math.max(...ys))/2;
- const o=C.add('ext',[0,0,0],{pts:loop.map(p=>[+(p[0]-cx).toFixed(2),+(p[1]-cy).toFixed(2)]),h:20});C.commit();C.select&&C.select(o);setMode('3d');setTimeout(()=>{const f=document.getElementById('bFit');if(f)f.click();},80);};
+ let o;const MF=C.mf&&C.mf();if(holes.length&&MF&&C.meshFromMF){const cs=new MF.CrossSection([outer,...holes].map(P=>P.map(p=>[p[0]/K-cx,p[1]/K-cy])),'EvenOdd');o=C.meshFromMF(cs.extrude(20),'add','#8FA6C4');}
+ else o=C.add('ext',[0,0,0],{pts:loop.map(p=>[+(p[0]-cx).toFixed(2),+(p[1]-cy).toFixed(2)]),h:20});C.commit();C.select&&C.select(o);setMode('3d');setTimeout(()=>{const f=document.getElementById('bFit');if(f)f.click();},80);};
 /* modos y arranque */
 let fitted=false;
 function setMode(m){document.querySelectorAll('#m2d button').forEach(b=>b.classList.toggle('on',b.dataset.m===m));$('#cad2d').hidden=m!=='2d';if(m==='2d'){if(!fitted){fitted=true;requestAnimationFrame(fitPaper);}else draw();}else if(RP)stopReplay();}
 document.querySelectorAll('#m2d button').forEach(b=>b.onclick=()=>setMode(b.dataset.m));
 addEventListener('resize',()=>{if(!$('#cad2d').hidden)draw();});
 try{const s=JSON.parse(localStorage.getItem('cp2d')||'null');if(s&&Array.isArray(s.E)){E=s.E;CJ=Object.assign(CJ,s.CJ||{});PSZ=s.PSZ||'A4';PKIND=s.PKIND||'tec';POR=s.POR||'h';K=+s.K||1;$('#c2k').value=String(K);[['cjT','tit'],['cjN','nom'],['cjG','gru'],['cjL','num']].forEach(([id,k])=>$('#'+id).value=CJ[k]||'');}}catch(e){}
-setPaper(false);setKind(PKIND);setTool('seg');setRole('res');window.CP2D={setMode,E:()=>E,SEL:()=>SEL,state:()=>({RET,K,PAPER})};
+setPaper(false);setKind(PKIND);setTool('seg');setRole('res');window.CP2D={setMode,E:()=>E,SEL:()=>SEL,state:()=>({RET,K,PAPER}),dump:()=>JSON.parse(JSON.stringify({E,CJ,PSZ,POR,K,PKIND})),restore:o=>{if(!o||!Array.isArray(o.E))return;push();E=o.E;CJ=Object.assign({tit:'',nom:'',gru:'',num:'1'},o.CJ||{});PSZ=o.PSZ||'A4';POR=o.POR||'h';K=+o.K||1;$('#c2k').value=String(K);[['cjT','tit'],['cjN','nom'],['cjG','gru'],['cjL','num']].forEach(([id,k])=>$('#'+id).value=CJ[k]||'');setPaper(false);setKind(o.PKIND||'tec');SEL.clear();RET=null;draw();}};
