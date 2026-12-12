@@ -2792,7 +2792,7 @@ function sceneSVG(pose){return `<defs><linearGradient id="skyG" x1="0" y1="0" x2
 <rect y="880" width="1600" height="120" fill="#c9b98f"/><rect y="878" width="1600" height="6" fill="#a99a70"/>
 <g><rect x="250" y="700" width="170" height="180" fill="#f2ede2" stroke="#6b5a3e" stroke-width="4"/><polygon points="236,704 335,620 434,704" fill="#b8492f"/><rect x="315" y="790" width="40" height="90" fill="#6b4a2b"/><rect x="270" y="730" width="34" height="34" fill="#a9cbff" stroke="#6b5a3e" stroke-width="3"/></g>
 <g><rect x="1210" y="720" width="22" height="160" fill="#6b4a2b"/><circle cx="1221" cy="690" r="70" fill="#4f8a55"/><circle cx="1180" cy="720" r="45" fill="#5d9a62"/><circle cx="1262" cy="725" r="45" fill="#5d9a62"/></g>
-${nikoImg(pose,800,889,338)}`;}
+${N3.has(pose)?`<ellipse cx="800" cy="932" rx="95" ry="14" fill="#000" opacity=".16"/>${nikoImg(pose,800,936,338)}`:nikoImg(pose,800,889,338)}`;}
 const PLANOS={gpg:['Gran plano general',[0,0,1600,1000],'Muestra el lugar; la persona casi se pierde en el paisaje. Sitúa al espectador y puede transmitir soledad o inmensidad.'],
  pg:['Plano general',[496,540,608,380],'La figura completa con su entorno cercano. Sirve para presentar al personaje y situar la acción.'],
  pa:['Plano americano',[584,560,432,270],'Corta por las rodillas. Nació en el cine del oeste para mostrar las pistolas; combina acción y diálogo.'],
@@ -2800,10 +2800,10 @@ const PLANOS={gpg:['Gran plano general',[0,0,1600,1000],'Muestra el lugar; la pe
  pp:['Primer plano',[708,572,184,115],'Rostro y hombros. Transmite emoción e intimidad, y nos acerca a lo que siente el personaje.'],
  ppp:['Primerísimo primer plano',[752,600,96,60],'Solo el rostro, muy cerca. Máxima intensidad dramática.'],
  pd:['Plano detalle',[765,614,44,27],'Un objeto o una parte del cuerpo. Llama la atención sobre algo concreto que es importante para la historia.']};
-const PLN3={gpg:[0,0,1600,1000],pg:[496,530,608,380],pa:[564,540,472,295],pm:[620,543,360,225],pp:[656,548,288,180],ppp:[720,598,160,100],pd:[768,631,64,40]};
+const PLN3={gpg:[0,0,1600,1000],pg:[496,577,608,380],pa:[588,596,424,265],pm:[620,590,360,225],pp:[656,595,288,180],ppp:[720,645,160,100],pd:[768,678,64,40]};
 const plVB=(p,k)=>(N3.has(k)?PLN3[p]:PLANOS[p][1]);
 const ANG={normal:['Normal','La cámara a la altura de los ojos. Es la visión más objetiva y neutral.',0],picado:['Picado','La cámara mira desde arriba y el personaje parece más pequeño, débil o vulnerable.',16],contra:['Contrapicado','La cámara mira desde abajo y el personaje parece grande, poderoso o amenazante.',-16],cenital:['Cenital','La cámara mira verticalmente desde arriba. Da una visión de conjunto, de control o de extrañeza.',0]};
-const CAM={p:'pg',a:'normal',vb:[496,530,608,380],anim:null};
+const CAM={p:'pg',a:'normal',vb:[496,577,608,380],anim:null};
 $('#planoChips').innerHTML=Object.entries(PLANOS).map(([k,v])=>`<button class="chip ${k==='pg'?'on':''}" data-pl="${k}">${v[0]}</button>`).join('');
 $('#anguloChips').innerHTML=Object.entries(ANG).map(([k,v])=>`<button class="chip ${k==='normal'?'on':''}" data-an="${k}">${v[0]}</button>`).join('');
 function cenitalSVG(){return `<rect width="1600" height="1000" fill="#c9b98f"/><g opacity=".25">${Array.from({length:14},(_,i)=>`<line x1="${i*120}" y1="0" x2="${i*120}" y2="1000" stroke="#a99a70" stroke-width="3"/>`).join('')}</g><ellipse cx="815" cy="740" rx="190" ry="55" fill="#000" opacity=".16"/>${nikoImg('cenital',800,800,560)}`;}
