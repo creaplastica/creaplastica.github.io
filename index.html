@@ -606,6 +606,18 @@ html,body{overflow-x:clip;max-width:100%}img,canvas,video,svg{max-width:100%}@me
 .hn-pic{display:block;border-radius:16px;overflow:hidden;box-shadow:0 0 0 1px #DCE3EE,0 10px 26px rgba(52,58,86,.14)}.hn-pic img{display:block;width:100%;height:auto}
 @media (max-width:860px){.home-new{grid-template-columns:1fr;margin:24px 14px 6px;padding:20px}}
 .cp3d-card{display:flex;gap:18px;align-items:center;margin:18px 0 8px;padding:18px 20px;border-radius:18px;background:linear-gradient(135deg,#fff 0%,#EEF2F8 100%);box-shadow:0 0 0 1px #E3E7EE}.cp3d-card h3{margin:2px 0 4px;font-family:Lexend,Inter,sans-serif}.cp3d-card p{margin:4px 0}.cp3d-card svg{flex:none}@media(max-width:600px){.cp3d-card{flex-direction:column;align-items:flex-start}}
+
+#prTrF{display:flex;gap:6px;flex-wrap:wrap;flex:1}#prTrF .chip{border:1px solid var(--line,#ddd);background:#fff;border-radius:40px;padding:7px 14px;font:inherit;font-size:14px;cursor:pointer;color:inherit}#prTrF .chip.on{background:var(--ink,#1F2433);color:#fff;border-color:transparent}
+.trgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;margin-top:12px}
+.trc{display:flex;gap:12px;border:1px solid var(--line,#e3e3e3);border-radius:16px;padding:12px;background:#fff;align-items:flex-start}
+.trimg{flex:0 0 76px;height:76px;border-radius:10px;background:#F1F3F7;display:flex;align-items:center;justify-content:center;overflow:hidden;font-size:30px}.trimg img{width:100%;height:100%;object-fit:cover}
+.trb{display:flex;flex-direction:column;gap:3px;min-width:0}.trb b{font-size:15px;line-height:1.3}.trb small{color:var(--muted,#666);font-size:12.5px}
+.trt{font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted,#666)}
+.trlink{font-size:13px}
+.trst{align-self:flex-start;margin-top:4px;font-size:12.5px;font-weight:600;border-radius:30px;padding:3px 10px;background:#EEF0F4;color:#3e4357}
+.trst.env{background:#E6EEF8;color:#2C4E7E}.trst.rev{background:#E3F2E8;color:#1d6b40}.trst.rep{background:#FBEFD8;color:#8A5A00}
+.trcom{margin:6px 0 0;font-size:13.5px;background:#F7F8FB;border-radius:10px;padding:8px 10px;line-height:1.4}.trcom b{display:block;font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted,#666)}
+
 </style>
 </head>
 <body><a class="skip" href="#main" onclick="document.getElementById('main').focus();return false;">Saltar al contenido</a>
@@ -2243,7 +2255,7 @@ html,body{overflow-x:clip;max-width:100%}img,canvas,video,svg{max-width:100%}@me
 <section class="view" id="v-progreso">
   <p class="eyebrow">Zona alumnado</p>
   <h2 class="title">Mi progreso</h2>
-  <p class="lead">Tus ejercicios completados, tus resultados en los tests y las insignias que has conseguido. Se guardan en este dispositivo.</p>
+  <p class="lead">Tus ejercicios completados, tus resultados en los tests, tus insignias y todos los trabajos que has entregado, con las correcciones de tu profesor. Se guardan en este dispositivo.</p>
   <div class="subnav"></div>
   <article class="topic" id="pr-perfil"><span class="num">01</span><h3>Mis datos</h3>
     <p>Escribe tu nombre y tu grupo una sola vez. Se usarán al entregar ejercicios a tu profesor.</p>
@@ -2255,11 +2267,16 @@ html,body{overflow-x:clip;max-width:100%}img,canvas,video,svg{max-width:100%}@me
   </article>
   <article class="topic" id="pr-stats"><span class="num">02</span><h3>Mis resultados</h3>
     <div id="prStats" class="mini-grid" style="grid-template-columns:repeat(auto-fill,minmax(200px,1fr))"></div>
+    <h4 style="margin:22px 0 8px">Trabajos por bloque</h4>
+    <div id="prBlq" class="mini-grid" style="grid-template-columns:repeat(auto-fill,minmax(200px,1fr))"></div>
   </article>
   <article class="topic" id="pr-ins"><span class="num">03</span><h3>Mis insignias</h3>
     <div id="prBadges" class="mini-grid" style="grid-template-columns:repeat(auto-fill,minmax(170px,1fr))"></div>
   </article>
-  <article class="topic" id="pr-ent"><span class="num">04</span><h3>Mis entregas</h3>
+  <article class="topic" id="pr-ent"><span class="num">04</span><h3>Mis trabajos</h3>
+    <p>Todo lo que has entregado desde la web, CreaPlástica CAD y CreaPlástica VR. Cuando tu profesor escriba una nota o un comentario en su hoja, lo verás aquí. Solo lo puedes ver tú, desde este dispositivo.</p>
+    <div class="controls" style="margin:6px 0 4px"><div id="prTrF" class="chips"></div><button class="btn" id="prCorrBtn">Ver correcciones</button></div>
+    <div class="msg" id="prCorrMsg" role="status" hidden></div>
     <div id="prEnt"></div>
     <div class="msg info" id="prClase" hidden></div>
     <div class="controls"><button class="btn" id="prReset">Borrar mi progreso de este dispositivo</button></div>
@@ -2384,6 +2401,8 @@ html,body{overflow-x:clip;max-width:100%}img,canvas,video,svg{max-width:100%}@me
     <li>Copia la URL que termina en <code>/exec</code> y pégala en «Tu enlace de clase», más abajo, para crear el enlace que darás a tus alumnos.</li>
     <li><b>Carpeta de Drive.</b> En <code>CARPETA</code> puedes poner el nombre de la carpeta donde quieres las láminas escaneadas (por ejemplo, la carpeta de Drive de tu clase de Classroom).</li>
     <li><b>Códigos de clase.</b> En la primera línea del código, en <code>CODIGOS</code>, inventa un código para cada grupo y dáselo a tus alumnos. Las entregas con código válido van a la hoja «Entregas» con el grupo correcto; las que no lo traen van a «Sin código» y sus archivos no se guardan. Si cambias un código, vuelve a implementar (<b>Implementar → Gestionar implementaciones → Editar → Nueva versión</b>).</li></ol>
+    <div class="msg info" style="margin:10px 0"><b>Nuevo · Corregir y que el alumno lo vea.</b> En la pestaña «Entregas» de tu hoja hay dos columnas, <b>Nota</b> y <b>Comentario</b>. Escribe ahí (por ejemplo «8», «Apto» o «Repetir») y cada alumno lo verá en su «Mi progreso», solo desde su dispositivo. Las columnas «ID» y «Clave» no se tocan. Si ya tenías el código de antes, pega este nuevo, guarda y publica una <b>nueva versión</b> (Implementar → Gestionar implementaciones → lápiz → Versión, Nueva versión). Así tu URL y tu enlace de clase siguen siendo los mismos.</div>
+    <div class="msg info" style="margin:10px 0"><b>Errores frecuentes.</b> Si al guardar sale «Error de sintaxis», casi siempre falta una coma al final de una línea de <code>CODIGOS</code> (todas llevan coma menos la última) o hay comillas curvas. Pulsar «Ejecutar» en Apps Script da un error de <code>postData</code>, y es normal. Las entregas no van a «Hoja 1» sino a la pestaña «Entregas» de abajo.</div>
     <pre id="gasCode" style="background:#1d1b18;color:#f2f2f2;border-radius:18px;padding:18px;overflow:auto;font-family:'Space Mono',monospace;font-size:13px;line-height:1.5"></pre>
     <div class="controls"><button class="btn" id="gasCopy">Copiar código</button></div>
     <div class="msg" id="gasMsg" role="status"></div>
@@ -4300,13 +4319,22 @@ const ENTREGAS_URL=''; // ← pega aquí la URL /exec de tu Apps Script cuando p
 function perfil(){return store('ap.perfil')||{n:'',g:'',c:''};}
 function setPerfil(n,g,c){store('ap.perfil',{n,g,c});}
 const MD={cb:null};
+/* --- Mis trabajos: identificador de entrega, clave privada del dispositivo y miniatura --- */
+function entTok(){let t=store('ap.tok');if(typeof t==='string'&&t.length>=24)return t;const a=new Uint8Array(16);(window.crypto||{getRandomValues:x=>x.map(()=>Math.random()*256|0)}).getRandomValues(a);t=Array.from(a,b=>('0'+b.toString(16)).slice(-2)).join('');store('ap.tok',t);return t;}
+function entId(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7);}
+function entSec(){const h=(location.hash||'').slice(1).split(/[\/?]/)[0];return (typeof VIEWS!=='undefined'&&VIEWS.includes(h))?h:'';}
+function entTipo(a){a=String(a||'');return /^Lámina/i.test(a)?'lamina':/^Test/i.test(a)?'test':/CreaPlástica CAD/i.test(a)?'cad':/CreaPlástica VR/i.test(a)?'vr':'ejercicio';}
+function entMini(src,cb){try{const im=new Image();im.onload=()=>{const k=Math.min(1,180/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(im.width*k));c.height=Math.max(1,Math.round(im.height*k));const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);cb(c.toDataURL('image/jpeg',.62));};im.onerror=()=>cb('');im.src=src;}catch(e){cb('');}}
+function entLog(it){const log=store('ap.entregas')||[];log.unshift(it);log.forEach((e,i)=>{if(i>=40&&e.mini)delete e.mini;});store('ap.entregas',log.slice(0,100));}
+function entSetMini(id,mini){if(!mini)return;const log=store('ap.entregas')||[],e=log.find(x=>x.id===id);if(e){e.mini=mini;store('ap.entregas',log);if($('#v-progreso').classList.contains('show'))progRender();}}
 function entregar(actividad,resultado,detalle,enlace,el,extra){
   const p=perfil(),shc=typeof cpShared==='function'&&cpShared();$('#mdAct').textContent=actividad+' · '+resultado;$('#mdName').value=shc?'':p.n;$('#mdGroup').value=shc?'':p.g;$('#mdCode').value=shc?'':(p.c||'');
   $('#modal').hidden=false;setTimeout(()=>$('#mdName').focus(),30);
   MD.cb=()=>{const n=$('#mdName').value.trim(),g=$('#mdGroup').value.trim(),c=$('#mdCode').value.trim().toUpperCase();if(!n){$('#mdName').focus();return;}if(!g){$('#mdGroup').focus();return;}if(!c){$('#mdCode').focus();return;}
     setPerfil(n,g,c);$('#modal').hidden=true;
-    const d={fecha:new Date().toLocaleString('es-ES'),nombre:n,grupo:g,codigo:c,actividad,resultado,detalle:detalle||'',enlace:enlace||'',...(extra||{})};
-    const log=store('ap.entregas')||[];log.unshift({fecha:d.fecha,actividad,resultado,enviada:!!((claseGet()||{}).u||ENTREGAS_URL)});store('ap.entregas',log.slice(0,100));
+    const eid=entId(),d={fecha:new Date().toLocaleString('es-ES'),nombre:n,grupo:g,codigo:c,actividad,resultado,detalle:detalle||'',enlace:enlace||'',...(extra||{}),eid,tok:entTok()};
+    entLog({id:eid,fecha:d.fecha,actividad,resultado,enviada:!!((claseGet()||{}).u||ENTREGAS_URL),sec:entSec(),tipo:entTipo(actividad)});
+    if(extra&&extra.archivo&&/^image\//.test(extra.mime||''))entMini('data:'+extra.mime+';base64,'+extra.archivo,m=>entSetMini(eid,m));
     const CL=claseGet(),URL_E=(CL&&CL.u)||ENTREGAS_URL,PROF=(CL&&CL.p)||'tu profesor';
     if(URL_E){try{fetch(URL_E,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify(d)}).then(()=>{msg(el,'ok','✓ Entregado a '+esc(PROF)+': '+esc(actividad)+'.');doneOpen(d,PROF);},()=>msg(el,'ko','No se ha podido enviar. Comprueba tu conexión e inténtalo de nuevo.'));}catch(e){msg(el,'ko','No se ha podido enviar.');}}
     else{msg(el,'info','Entrega guardada en «Mi progreso». Para enviarla a tu profesor, abre primero el enlace de clase que te haya dado.');doneOpen(d,'');}
@@ -4336,6 +4364,7 @@ $('#gasCode').textContent=`// Carpeta de tu Drive donde se guardan las láminas 
 var CARPETA = 'Entregas CreaPlástica';
 
 // Códigos de clase: 'CÓDIGO': 'Grupo'. Inventa uno por grupo y dáselo a tus alumnos.
+// Cada línea termina en coma, menos la última.
 var CODIGOS = {
   'AZUL-2B': '2º ESO B',
   'ROJO-1A': '1º ESO A'
@@ -4344,6 +4373,11 @@ var CODIGOS = {
 // Clave para ver tus datos en el panel de seguimiento de CreaPlástica.
 // Cámbiala por una tuya y no la compartas con el alumnado.
 var CLAVE_PANEL = 'cambia-esta-clave';
+
+// Columnas de la pestaña «Entregas». Escribe en «Nota» y «Comentario» y cada alumno
+// lo verá en «Mi progreso», solo desde su dispositivo. «ID» y «Clave» no se tocan.
+var CAB_ENT = ['Fecha', 'Nombre', 'Grupo', 'Actividad', 'Resultado', 'Detalle', 'Revisar', 'Archivo', 'Código',
+               'Nota', 'Comentario', 'ID', 'Clave'];
 
 function doPost(e) {
   var libro = SpreadsheetApp.getActiveSpreadsheet();
@@ -4357,11 +4391,7 @@ function doPost(e) {
   // Modelos publicados en la galería de clase de CreaPlástica CAD
   if (d.tipo === 'galeria') return guardarGaleria(libro, d, codigo, valido);
 
-  var hoja = libro.getSheetByName(valido ? 'Entregas' : 'Sin código') ||
-             libro.insertSheet(valido ? 'Entregas' : 'Sin código');
-  if (hoja.getLastRow() === 0) {
-    hoja.appendRow(['Fecha', 'Nombre', 'Grupo', 'Actividad', 'Resultado', 'Detalle', 'Revisar', 'Archivo', 'Código']);
-  }
+  var hoja = hojaEntregas(libro, valido ? 'Entregas' : 'Sin código');
   var grupo = valido ? CODIGOS[codigo] : String(d.grupo || '');
   var archivo = '';
   if (valido && d.archivo) {
@@ -4372,8 +4402,51 @@ function doPost(e) {
     archivo = carpeta.createFile(blob).getUrl();
   }
   hoja.appendRow([d.fecha, String(d.nombre).slice(0, 60), grupo, d.actividad, d.resultado,
-                  String(d.detalle).slice(0, 2000), d.enlace, archivo, codigo]);
+                  String(d.detalle).slice(0, 2000), d.enlace, archivo, codigo,
+                  '', '', String(d.eid || '').slice(0, 40), huella(d.tok)]);
   return ContentService.createTextOutput('ok');
+}
+
+// Crea la pestaña con sus columnas, o añade las que falten si viene de una versión anterior.
+function hojaEntregas(libro, nombre) {
+  var hoja = libro.getSheetByName(nombre) || libro.insertSheet(nombre);
+  if (hoja.getLastRow() === 0) {
+    hoja.appendRow(CAB_ENT);
+    hoja.setFrozenRows(1);
+    hoja.getRange(1, 1, 1, CAB_ENT.length).setFontWeight('bold');
+  } else if (hoja.getLastColumn() < CAB_ENT.length) {
+    var n = hoja.getLastColumn();
+    hoja.getRange(1, n + 1, 1, CAB_ENT.length - n).setValues([CAB_ENT.slice(n)]).setFontWeight('bold');
+  }
+  return hoja;
+}
+
+// Huella de la clave privada del dispositivo del alumno. En la hoja solo se guarda la huella.
+function huella(t) {
+  t = String(t || '');
+  if (t.length < 16) return '';
+  var b = Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, 'creaplastica|' + t);
+  return b.slice(0, 12).map(function (x) { return ('0' + ((x + 256) % 256).toString(16)).slice(-2); }).join('');
+}
+
+// Notas y comentarios de un alumno. Solo responde a quien tiene la clave de su dispositivo.
+function correcciones(p) {
+  var h = huella(p.corr);
+  if (!h) return { ok: false, error: 'clave' };
+  var hoja = SpreadsheetApp.getActiveSpreadsheet().getSheetByName('Entregas');
+  if (!hoja || hoja.getLastRow() < 2) return { ok: true, version: 3, items: [] };
+  var cab = hoja.getRange(1, 1, 1, hoja.getLastColumn()).getDisplayValues()[0];
+  var iN = cab.indexOf('Nota'), iC = cab.indexOf('Comentario'), iI = cab.indexOf('ID'), iK = cab.indexOf('Clave');
+  if (iN < 0 || iC < 0 || iI < 0 || iK < 0) return { ok: true, version: 3, items: [] };
+  var n = Math.min(hoja.getLastRow() - 1, 3000), items = [];
+  var filas = hoja.getRange(hoja.getLastRow() - n + 1, 1, n, cab.length).getDisplayValues();
+  for (var i = 0; i < filas.length; i++) {
+    var r = filas[i];
+    if (r[iK] === h && r[iI] && (r[iN] || r[iC])) {
+      items.push({ id: r[iI], nota: String(r[iN]).slice(0, 40), comentario: String(r[iC]).slice(0, 600) });
+    }
+  }
+  return { ok: true, version: 3, items: items };
 }
 
 // Una fila por fase superada en el videojuego. Solo los datos imprescindibles.
@@ -4434,6 +4507,7 @@ function galeria(p) {
 function doGet(e) {
   var p = (e && e.parameter) || {};
   if (p.galeria) return salida(galeria(p), p);
+  if (p.corr) return salida(correcciones(p), p);
   var res;
   if (CLAVE_PANEL === 'cambia-esta-clave' || String(p.clave || '') !== CLAVE_PANEL) {
     res = { ok: false, error: CLAVE_PANEL === 'cambia-esta-clave' ? 'sin-clave' : 'clave' };
@@ -4509,15 +4583,46 @@ function awardCheck(){const had=store('ap.badges')||[];const now=BADGES.filter(b
 function toast(t){let el=$('#toast');if(!el){el=document.createElement('div');el.id='toast';el.setAttribute('role','status');el.style.cssText='position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:#000;color:#fff;padding:14px 22px;border-radius:50px;font-weight:500;z-index:300;box-shadow:0 10px 30px rgba(0,0,0,.25);transition:opacity .3s';document.body.appendChild(el);}
   el.textContent=t;el.style.opacity=1;clearTimeout(el._t);el._t=setTimeout(()=>el.style.opacity=0,3200);}
 function progRender(){const p=perfil();$('#pfName').value=p.n;$('#pfGroup').value=p.g;
-  const st=[['Vistas · elemental',cnt('e')+' / '+LEVELS.e.list.length],['Vistas · medio',cnt('m')+' / '+LEVELS.m.list.length],['Vistas · alto',cnt('a')+' / '+LEVELS.a.list.length],['Modelado 3D',Object.keys(store('ap.moddone')||{}).length+' piezas'],['Tests superados',Object.values(QZS).filter(v=>v>=80).length+' / '+Object.keys(QZ).length],['Entregas',(store('ap.entregas')||[]).length+'']];
+  const st=[['Vistas · elemental',cnt('e')+' / '+LEVELS.e.list.length],['Vistas · medio',cnt('m')+' / '+LEVELS.m.list.length],['Vistas · alto',cnt('a')+' / '+LEVELS.a.list.length],['Modelado 3D',Object.keys(store('ap.moddone')||{}).length+' piezas'],['Tests superados',Object.values(QZS).filter(v=>v>=80).length+' / '+Object.keys(QZ).length],['Trabajos entregados',(store('ap.entregas')||[]).length+''],['Revisados por tu profesor',trRevisados()+'']];
   $('#prStats').innerHTML=st.map(s=>`<div class="mini" style="text-align:left"><small>${s[0]}</small><div style="font-family:var(--serif);font-size:34px;font-weight:400;margin-top:4px">${s[1]}</div></div>`).join('')+
     Object.keys(QZ).map(k=>`<a class="mini" href="#${k}" style="text-align:left;text-decoration:none"><small>Test · ${SECN[k]}</small><div style="font-size:18px;margin-top:4px;color:${(QZS[k]||0)>=80?'#1d6b40':'#3e3e3e'}">${QZS[k]!==undefined?QZS[k]+' %':'Sin hacer'}</div></a>`).join('');
   const got=store('ap.badges')||[];$('#prBadges').innerHTML=BADGES.map(b=>`<div class="mini badge ${got.includes(b[0])?'':'off'}"><div class="bi" aria-hidden="true">${b[1]}</div>${b[2]}<small>${b[3]}</small></div>`).join('');
-  const log=store('ap.entregas')||[];$('#prEnt').innerHTML=log.length?log.slice(0,20).map(e=>`<div class="dl"><div><b>${e.actividad}</b><span>${e.fecha} · ${e.resultado}</span></div><span class="ctag ${e.enviada?'ep':''}">${e.enviada?'Enviada':'Guardada'}</span></div>`).join(''):'<p class="note">Todavía no has entregado nada.</p>';}
+  trRender();}
+/* --- Mis trabajos --- */
+const BLQ=[['Lenguaje visual',['percepcion','lenguaje','composicion']],['Diseño y comunicación visual',['diseno','moda','producto','audiovisual','vr']],['Patrimonio y referentes',['patrimonio','referentes']],['Geometría y forma',['trazados','modulares2d','modulares3d']],['Dibujo técnico',['diedrico','vistas','laminas','perspectivas','normalizacion','cad']]];
+const TRF={f:'all'},TRT={lamina:['Lámina','📄'],cad:['CAD','📐'],vr:['VR','🎬'],test:['Test','✅'],ejercicio:['Ejercicio','✏️']};
+function trCorr(){const c=store('ap.corr');return c&&c.items?c.items:{};}
+function trEstado(e){const c=e.id?trCorr()[e.id]:null;if(c&&(c.nota||c.comentario)){return /repet|rehac|corrig|mejor/i.test(c.nota||'')?['rep','Para repetir',c]:['rev','Revisado',c];}return e.enviada?['env','Enviado',null]:['gua','Guardado',null];}
+function trRevisados(){return (store('ap.entregas')||[]).filter(e=>trEstado(e)[0]==='rev'||trEstado(e)[0]==='rep').length;}
+function trBloque(e){const k=e.sec||(e.tipo==='cad'?'cad':e.tipo==='vr'?'vr':'');const b=BLQ.find(x=>x[1].includes(k));return b?b[0]:'';}
+function trRender(){const log=store('ap.entregas')||[],el=$('#prEnt');if(!el)return;
+  const F=[['all','Todo'],['lamina','Láminas'],['cad','CAD'],['vr','VR'],['ejer','Test y ejercicios']];
+  $('#prTrF').innerHTML=F.map(f=>`<button class="chip${TRF.f===f[0]?' on':''}" data-f="${f[0]}">${f[1]}</button>`).join('');
+  $('#prTrF').querySelectorAll('button').forEach(b=>b.onclick=()=>{TRF.f=b.dataset.f;trRender();});
+  const L=log.filter(e=>{const t=e.tipo||entTipo(e.actividad);return TRF.f==='all'||(TRF.f==='ejer'?(t==='test'||t==='ejercicio'):t===TRF.f);});
+  el.innerHTML=L.length?'<div class="trgrid">'+L.slice(0,60).map(e=>{const t=e.tipo||entTipo(e.actividad),T=TRT[t]||TRT.ejercicio,[k,lab,c]=trEstado(e),bl=trBloque(e),sec=e.sec&&SECN[e.sec]?e.sec:'';
+    return `<div class="trc"><div class="trimg">${e.mini?`<img loading="lazy" decoding="async" src="${e.mini}" alt="">`:`<span aria-hidden="true">${T[1]}</span>`}</div><div class="trb"><span class="trt">${T[0]}${bl?' · '+esc(bl):''}</span><b>${esc(String(e.actividad).replace(/^CreaPlástica (CAD|VR) · /,''))}</b><small>${esc(e.fecha||'')}${e.resultado?' · '+esc(e.resultado):''}</small>${sec?`<a href="#${sec}" class="trlink">Ir a ${esc(SECN[sec])}</a>`:t==='vr'?'<a href="vr/" class="trlink">Abrir CreaPlástica VR</a>':''}<span class="trst ${k}">${lab}${c&&c.nota&&!/^\s*(repetir|rehacer)\s*$/i.test(c.nota)?' · '+esc(c.nota):''}</span>${c&&c.comentario?`<p class="trcom"><b>Tu profesor</b> ${esc(c.comentario)}</p>`:''}</div></div>`;}).join('')+'</div>'
+   :`<p class="note">${log.length?'No hay trabajos de este tipo.':'Todavía no has entregado nada. Cuando entregues una lámina, un test, un modelo del CAD o un corto del VR, aparecerá aquí.'}</p>`;
+  const by={};log.forEach(e=>{const b=trBloque(e);if(b)by[b]=(by[b]||0)+1;});
+  $('#prBlq').innerHTML=BLQ.map(b=>`<div class="mini" style="text-align:left"><small>${b[0]}</small><div style="font-size:22px;margin-top:4px">${by[b[0]]||0} <span style="font-size:14px;color:var(--muted)">${(by[b[0]]||0)===1?'trabajo':'trabajos'}</span></div></div>`).join('');}
+function trCorrLoad(force){const cl=claseGet(),tok=store('ap.tok'),log=store('ap.entregas')||[],m=$('#prCorrMsg');
+  if(!cl||!tok||!log.some(e=>e.id&&e.enviada)){if(m)m.hidden=true;return;}
+  const c=store('ap.corr');if(!force&&c&&Date.now()-c.t<60000)return;
+  if(m){m.hidden=false;m.className='msg info';m.textContent='Buscando las correcciones de '+(cl.p||'tu profesor')+'…';}
+  const cb='trCb'+Date.now()+Math.floor(Math.random()*1e4),sc=document.createElement('script');let done=false;
+  const fin=()=>{clearTimeout(to);try{delete window[cb];}catch(e){window[cb]=undefined;}sc.remove();};
+  const to=setTimeout(()=>{fin();if(m){m.className='msg ko';m.textContent='No se ha podido consultar las correcciones. Inténtalo más tarde.';}},20000);
+  window[cb]=d=>{done=true;fin();if(d&&d.ok&&d.version>=3){const it={};(d.items||[]).forEach(x=>{if(x.id)it[x.id]={nota:String(x.nota||'').slice(0,40),comentario:String(x.comentario||'').slice(0,600)};});store('ap.corr',{t:Date.now(),items:it});
+      const n=Object.keys(it).length;if(m){m.className='msg ok';m.textContent=n?(n===1?'Tienes 1 trabajo corregido por ':'Tienes '+n+' trabajos corregidos por ')+(cl.p||'tu profesor')+'.':'Todavía no hay correcciones de '+(cl.p||'tu profesor')+'.';}progRender();}
+    else if(m){m.className='msg info';m.textContent=(cl.p||'Tu profesor')+' todavía no ha activado la vuelta de correcciones. Cuando lo haga, verás aquí sus notas y comentarios.';}};
+  sc.onerror=()=>{if(!done){fin();if(m){m.className='msg ko';m.textContent='No se ha podido consultar las correcciones. Comprueba tu conexión.';}}};
+  sc.src=cl.u+(cl.u.includes('?')?'&':'?')+'corr='+encodeURIComponent(tok)+'&callback='+cb+'&t='+Date.now();document.head.appendChild(sc);}
+$('#prCorrBtn').onclick=()=>trCorrLoad(true);
 $('#pfSave').onclick=()=>{setPerfil($('#pfName').value.trim(),$('#pfGroup').value.trim());msg($('#pfMsg'),'ok','Datos guardados.');};
-$('#prReset').onclick=()=>{if($('#prReset').dataset.c){['ap.done','ap.moddone','ap.quiz','ap.badges','ap.entregas','ap.sbdone','ap.andone','ap.perfil','ap.sb','ap.an'].forEach(k=>{try{localStorage.removeItem(k);}catch(e){}});location.reload();}else{$('#prReset').dataset.c=1;$('#prReset').textContent='Pulsa otra vez para confirmar';}};
+$('#prReset').onclick=()=>{if($('#prReset').dataset.c){['ap.done','ap.moddone','ap.quiz','ap.badges','ap.entregas','ap.sbdone','ap.andone','ap.perfil','ap.sb','ap.an','ap.tok','ap.corr'].forEach(k=>{try{localStorage.removeItem(k);}catch(e){}});location.reload();}else{$('#prReset').dataset.c=1;$('#prReset').textContent='Pulsa otra vez para confirmar';}};
 const _simCheck=$('#simCheck').onclick;$('#simCheck').onclick=()=>{_simCheck();awardCheck();};
-window.addEventListener('hashchange',()=>{if(location.hash==='#progreso')progRender();});
+window.addEventListener('hashchange',()=>{if(location.hash==='#progreso'){progRender();trCorrLoad();}});
+if(location.hash==='#progreso')setTimeout(()=>trCorrLoad(),800);
 
 /* ================== FASE 6 · PIZARRA DIGITAL Y ACCESIBILIDAD ================== */
 $('#boardBtn').onclick=()=>{const on=!document.body.classList.contains('board');document.body.classList.toggle('board',on);$('#boardBtn').setAttribute('aria-pressed',on);try{store('ap.board',on);}catch(e){}
@@ -6151,8 +6256,9 @@ $$('[data-share]').forEach(b=>b.addEventListener('click',()=>shareSite(b)));
 $$('[data-sugg]').forEach(b=>b.addEventListener('click',()=>$('#fbFoot').click()));
 
 /* ===== Versión, novedades, índice, buscador y avisos de error ===== */
-const CP_VER='2.7',CP_FECHA='11 de diciembre de 2026';
+const CP_VER='2.8',CP_FECHA='13 de diciembre de 2026';
 const NOVEDADES=[
+ ['2.8','13 de diciembre de 2026',['«Mi progreso» suma «Mis trabajos», con todo lo entregado desde la web, CreaPlástica CAD y CreaPlástica VR, su miniatura, el bloque al que pertenece y su estado.','El profesorado puede corregir desde su hoja de cálculo. Escribe una nota y un comentario en las columnas «Nota» y «Comentario» y cada alumno lo ve en su «Mi progreso», solo desde su dispositivo. Hace falta pegar el código nuevo de Tu aula y publicar una nueva versión.','«Mis resultados» cuenta los trabajos entregados por bloque y los revisados por el profesor.','CreaPlástica CAD 2D suma medida en directo, recuadro de medida exacta, punto a una distancia y selección por recuadro.']],
  ['2.7','12 de diciembre de 2026',['El programa pasa a llamarse CreaPlástica CAD y suma un modo 2D. Se dibuja con regla, compás, escuadra y cartabón que se ven en pantalla, con imán a puntos e intersecciones, cotas, curvas Bézier, edición, rayados, texto, capas, escala y cajetín opcional.','El modo 2D trae retos que se corrigen solos, repite la construcción paso a paso, entrega la lámina al profesor y convierte el contorno rojo en una pieza 3D.','Nuevo PDF Teoría · Tangencias y enlaces para 1.º de Bachillerato, con propiedades, esquema de tipos, tres piezas para dibujar en la misma hoja y el mini proyecto Tu logotipo personal.','Nuevo proyecto en Imagen y audiovisual, Nuestro corto en 3D, con tres niveles, roles rotativos, ocho sesiones, turnos del visor para todo el grupo y rúbrica.','Nuevo programa CreaPlástica VR · Pinta y anima (beta). Pinta en el espacio con cinta, tubo o línea, anima fotograma a fotograma con capas y papel cebolla, mueve la cámara de rodaje y graba tu corto en vídeo. Funciona en el ordenador, en el móvil y con visor de realidad virtual. Está en Imagen y audiovisual, apartado de animación.','El modo 2D de CreaPlástica CAD suma la herramienta Relleno de color, que colorea cualquier zona cerrada por trazos rojos o de datos.']],
  ['2.6','11 de diciembre de 2026',['Todas las secciones empiezan ya con un reto para despertar la curiosidad, de Diédrico y Perspectivas a Moda, Referentes, Modulares, Láminas y CAD.','CreaPlástica 3D aparece en los programas sugeridos de los apartados de dibujo técnico, modulares 3D y diseño de producto.']],
  ['2.5','11 de diciembre de 2026',['CreaPlástica 3D suma la galería de la clase, retos que crea el profesor con un enlace o un código QR, encargos de diseño que se comprueban solos, insignias, envío del progreso, hojas de perspectiva isométrica y caballera, corte normalizado con rayado, acotación de las medidas generales y realidad aumentada en el móvil.','Para usar la galería de la clase hay que copiar de nuevo el código de Apps Script en la zona docente y volver a implantarlo.']],
@@ -6671,7 +6777,7 @@ syncChips();refresh();
 })();
 
 /* ===== Ordenadores compartidos, correo sin programa de correo y ficha DPD (dic. 2026) ===== */
-const CP_PERSONAL=['ap.done','ap.moddone','ap.quiz','ap.badges','ap.entregas','ap.sbdone','ap.andone','ap.sb','ap.an','ap.expdone','ap.inv','ap.auto','ap.hazlo','cp.ultimo'];
+const CP_PERSONAL=['ap.tok','ap.corr','ap.done','ap.moddone','ap.quiz','ap.badges','ap.entregas','ap.sbdone','ap.andone','ap.sb','ap.an','ap.expdone','ap.inv','ap.auto','ap.hazlo','cp.ultimo'];
 function cpShared(){try{return localStorage.getItem('ap.compartido')==='1';}catch(e){return false;}}
 function cpWipe(){try{CP_PERSONAL.forEach(k=>localStorage.removeItem(k));localStorage.removeItem('ap.perfil');}catch(e){}
   try{if(window.indexedDB)indexedDB.deleteDatabase('/idbfs');}catch(e){} /* progreso del videojuego (Unity) */}

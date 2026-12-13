@@ -471,14 +471,18 @@ function entFile(){const w=$('#entWhat').value,name=($('#entAct').value.trim()||
 function entDl(f){if(!f)return;const b=f.raw?new Blob([f.raw],{type:f.mime}):new Blob([Uint8Array.from(atob(f.data),c=>c.charCodeAt(0))],{type:f.mime});dl(f.name+'.'+f.ext,b);}
 $('#entDl').onclick=()=>{const f=entFile();if(!f){$('#entMsg').textContent='No hay piezas para dibujar el plano.';return;}entDl(f);};
 $('#entClose').onclick=()=>$('#entBox').hidden=true;$('#bEnt').onclick=()=>entOpen();
+function cpTok(){let t=null;try{t=JSON.parse(localStorage.getItem('ap.tok'));}catch(e){}if(typeof t==='string'&&t.length>=24)return t;const a=new Uint8Array(16);crypto.getRandomValues(a);t=Array.from(a,b=>('0'+b.toString(16)).slice(-2)).join('');try{localStorage.setItem('ap.tok',JSON.stringify(t));}catch(e){}return t;}
+function cpMini(src,cb){try{const im=new Image();im.onload=()=>{const k=Math.min(1,180/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(im.width*k));c.height=Math.max(1,Math.round(im.height*k));const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);cb(c.toDataURL('image/jpeg',.62));};im.onerror=()=>cb('');im.src=src;}catch(e){cb('');}}
+function cpLog(it,src){let log=[];try{log=JSON.parse(localStorage.getItem('ap.entregas'))||[];}catch(e){}log.unshift(it);log.forEach((e,i)=>{if(i>=40&&e.mini)delete e.mini;});try{localStorage.setItem('ap.entregas',JSON.stringify(log.slice(0,100)));}catch(e){}
+ if(src)cpMini(src,m=>{if(!m)return;try{const L=JSON.parse(localStorage.getItem('ap.entregas'))||[],e=L.find(x=>x.id===it.id);if(e){e.mini=m;localStorage.setItem('ap.entregas',JSON.stringify(L));}}catch(e){}});}
 $('#entSend').onclick=()=>{const n=$('#entN').value.trim(),g=$('#entG').value.trim(),c=$('#entC').value.trim().toUpperCase(),cl=lsGet('ap.clase');
  if(!n){$('#entN').focus();return;}if(!g){$('#entG').focus();return;}if(!c){$('#entC').focus();return;}if(!cl||!cl.u)return;
  const f=entFile();if(!f){$('#entMsg').textContent='No hay piezas para dibujar el plano.';return;}
  if(localStorage.getItem('ap.compartido')!=='1')lsSet('ap.perfil',{...(lsGet('ap.perfil')||{}),n,g,c});
  const S=solids(),act='CreaPlástica CAD · '+($('#entAct').value.trim()||'Modelo 3D'),ex=ENT_EXTRA||{};
  const d={fecha:new Date().toLocaleString('es-ES'),nombre:n,grupo:g,codigo:c,actividad:act,resultado:ex.resultado||'Entregado',
-  detalle:(ex.detalle?ex.detalle+'. ':'')+S.length+' piezas, '+bbSize().join(' × ')+' mm'+($('#entCom').value.trim()?'. Comentario '+$('#entCom').value.trim():''),enlace:'',archivo:f.data,mime:f.mime};
- const log=lsGet('ap.entregas')||[];log.unshift({fecha:d.fecha,actividad:act,resultado:d.resultado,enviada:true});lsSet('ap.entregas',log.slice(0,100));
+  detalle:(ex.detalle?ex.detalle+'. ':'')+S.length+' piezas, '+bbSize().join(' × ')+' mm'+($('#entCom').value.trim()?'. Comentario '+$('#entCom').value.trim():''),enlace:'',archivo:f.data,mime:f.mime,eid:Date.now().toString(36)+Math.random().toString(36).slice(2,7),tok:cpTok()};
+ cpLog({id:d.eid,fecha:d.fecha,actividad:act,resultado:d.resultado,enviada:true,sec:'cad',tipo:'cad'},/^image\//.test(f.mime)?'data:'+f.mime+';base64,'+f.data:snapPNG());
  $('#entSend').disabled=true;$('#entMsg').textContent='Enviando…';
  fetch(cl.u,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify(d)}).then(()=>{$('#entMsg').textContent='✓ Entregado a '+(cl.p||'tu profesor')+'.';entregado=true;lessonCheck();toast('Entregado');setTimeout(()=>{$('#entBox').hidden=true;$('#entSend').disabled=false;},1400);},
   ()=>{$('#entMsg').textContent='No se ha podido enviar. Comprueba la conexión o descarga el archivo.';$('#entSend').disabled=false;});};
