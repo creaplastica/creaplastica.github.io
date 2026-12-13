@@ -733,7 +733,26 @@ function extraUI() { pivMark(); pathUI(); retosUI(); const L = doc.layers[curL];
 histUI();
 
 /* ---------- arranque ---------- */
-try { const s = localStorage.getItem('cpvr'); if (s) loadAny(JSON.parse(s)); } catch (e) { fresh(); }
+/* Arranque protegido. Si la escena guardada impidió abrir el programa la última vez, o la dirección lleva ?nuevo,
+   se abre limpio y se ofrece descargar esa escena para no perderla. */
+(() => { let s = null; try { s = localStorage.getItem('cpvr'); } catch (e) {}
+  const safe = /[?&]nuevo\b/.test(location.search) || (() => { try { return localStorage.getItem('cpvr.cargando') === '1'; } catch (e) { return false; } })();
+  if (s && safe) {
+    try { localStorage.setItem('cpvr.rescate', s); } catch (e) {}
+    fresh();
+    const b = document.createElement('div'); b.id = 'rescue';
+    b.style.cssText = 'position:fixed;left:50%;top:70px;transform:translateX(-50%);z-index:50;background:#fff;border:2px solid #D8B04A;border-radius:14px;padding:12px 14px;box-shadow:0 8px 30px rgba(0,0,0,.18);max-width:520px;font:14px/1.4 Inter,system-ui,sans-serif;color:#343A56';
+    b.innerHTML = '<b>Tu escena guardada no se pudo abrir.</b><br>Para no perderla, descárgala. Después puedes abrirla con «Abrir» o empezar de cero.<div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"><button class="btn pri" id="rsDl">Descargar mi escena</button><button class="btn" id="rsTry">Intentar abrirla</button><button class="btn" id="rsX">Empezar de cero</button></div>';
+    document.body.appendChild(b);
+    $('#rsDl').onclick = () => { const r = localStorage.getItem('cpvr.rescate') || s; dl(new Blob([r], {type: 'application/json'}), 'mi-escena-rescatada.cpvr'); };
+    $('#rsTry').onclick = () => { try { localStorage.setItem('cpvr', localStorage.getItem('cpvr.rescate') || s); localStorage.removeItem('cpvr.cargando'); } catch (e) {} location.href = location.pathname; };
+    $('#rsX').onclick = () => b.remove();
+    try { localStorage.removeItem('cpvr.cargando'); } catch (e) {}
+  } else if (s) {
+    try { localStorage.setItem('cpvr.cargando', '1'); } catch (e) {}
+    try { loadAny(JSON.parse(s)); } catch (e) { fresh(); }
+    setTimeout(() => { try { localStorage.removeItem('cpvr.cargando'); } catch (e) {} }, 5000);
+  } })();
 setAudio();
 renderer.setAnimationLoop(() => {
   if (renderer.xr.isPresenting) vrFrame();
