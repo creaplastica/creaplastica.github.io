@@ -1294,7 +1294,7 @@ html,body{overflow-x:clip;max-width:100%}img,canvas,video,svg{max-width:100%}@me
       <li><b>Travelling.</b> La cámara se desplaza (sobre raíles, un coche, un dron). Lo cercano pasa más rápido que lo lejano, y es el efecto de <b>paralaje</b>, que da sensación de profundidad.</li>
       <li><b>Zoom.</b> La cámara no se mueve; el objetivo amplía la imagen. No hay paralaje.</li></ul>
       <div class="controls" id="movChips"></div>
-      <p class="note" style="margin-top:12px">Fíjate en el travelling. Los árboles cercanos pasan mucho más rápido que las montañas del fondo.</p>
+      <p class="note" style="margin-top:12px">Fíjate en el travelling. Niko y la hierba del primer plano pasan mucho más rápido que los árboles y las montañas del fondo. En la panorámica todo se desliza a la vez, y en el zoom la imagen solo se amplía, sin que nada cambie de sitio.</p>
     </div><div class="stage" style="padding:0;overflow:hidden"><svg id="movSvg" viewBox="0 0 400 225" style="width:100%;display:block"></svg></div></div>
     <div class="tools" data-tools="kdenlive,shotcut,audacity"></div>
   </article>
@@ -2892,13 +2892,19 @@ $('#phD').oninput=phDraw;$('#phO').oninput=phDraw;phDraw();
 const MOV={m:'trav',t:0};
 $('#movChips').innerHTML=[['trav','Travelling'],['pan','Panorámica'],['zoom','Zoom'],['fijo','Plano fijo']].map((x,i)=>`<button class="chip ${i?'':'on'}" data-mv="${x[0]}">${x[1]}</button>`).join('');
 chipGroup('[data-mv]','mv',m=>{MOV.m=m;MOV.t=0;});
-const MV_L=[0,1,2].map(L=>{let s='';for(let k=-1;k<4;k++){const o=k*400;
-  if(L===0)s+=`<path d="M${o} 140 L${o+70} 80 L${o+140} 130 L${o+230} 70 L${o+320} 125 L${o+400} 140 V225 H${o}Z" fill="#a7bcd6"/>`;
-  if(L===1)s+=`<g fill="#7d8fa8">${[0,60,110,170,240,300,350].map((x,i)=>`<rect x="${o+x}" y="${120-(i%3)*18}" width="${40+(i%2)*14}" height="${110+(i%3)*18}"/>`).join('')}</g>`;
-  if(L===2)s+=`<g>${[30,140,290,360].map(x=>`<rect x="${o+x}" y="150" width="8" height="60" fill="#6b4a2b"/><circle cx="${o+x+4}" cy="140" r="26" fill="#3f7a46"/>`).join('')}</g>`;}return s;});
-function movLoop(){if($('#v-audiovisual').classList.contains('show')){MOV.t+=1;const t=MOV.t;let o=[0,0,0],sc=1;
-  if(MOV.m==='trav'){o=[t*.15%400,t*.5%400,t*1.6%400];}if(MOV.m==='pan'){const x=t*.8%400;o=[x,x,x];}if(MOV.m==='zoom'){sc=1+0.6*(0.5-0.5*Math.cos(t/60));}
-  $('#movSvg').innerHTML=`<rect width="400" height="225" fill="#e6f0fb"/><g transform="translate(200 112) scale(${sc}) translate(-200 -112)">${MV_L.map((l,i)=>`<g transform="translate(${-o[i]} 0)">${l}</g>`).join('')}${(()=>{const m=MOV.m,cyc=m==='trav'?t*1.6:m==='pan'?t*0.8:null;const x=cyc===null?215:470-(cyc%620);return nikoImg('sorpresa',x,212,118);})()}<rect y="208" width="400" height="17" fill="#8b7d5a"/></g><rect x="6" y="6" width="388" height="213" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="10 6" opacity=".7"/><text x="14" y="24" font-family="Inter" font-size="12" font-weight="600" fill="#1d1b18">● REC</text>`;}
+const MV_BG='media/8d6bc6a3c1f5.webp',MV_NEAR='media/65f256339c98.webp',MV_NIKO='media/e4bb3591c830.webp';
+/* Capas de la escena en píxeles de la imagen (1280 × 720). El fondo va lejos, la hierba del primer plano y Niko van cerca. */
+const MV_W=1280,MV_H=720,MV_Z=1.2;
+function movLoop(){if($('#v-audiovisual').classList.contains('show')){MOV.t+=1;const t=MOV.t,m=MOV.m,c=Math.sin(t/110);
+  let Z=MV_Z,far=0,near=0,cx=MV_W/2,cy=364;
+  if(m==='trav'){far=c*22;near=c*106;}
+  if(m==='pan'){far=near=c*106;}
+  if(m==='zoom'){const f=0.5-0.5*Math.cos(t/80);Z=MV_Z*(1+1.4*f);cx=640+(430-640)*f;cy=364+(250-364)*f;}
+  const vw=MV_W/Z,vh=MV_H/Z,vx=Math.max(0,Math.min(MV_W-vw,cx-vw/2)),vy=Math.max(0,Math.min(MV_H-vh,cy-vh/2)),k=400/vw;
+  $('#movSvg').innerHTML=`<g transform="scale(${k.toFixed(4)}) translate(${(-vx).toFixed(1)} ${(-vy).toFixed(1)})">
+   <g transform="translate(${(-far).toFixed(1)} 0)"><image href="${MV_BG}" width="${MV_W}" height="${MV_H}"/></g>
+   <g transform="translate(${(-near).toFixed(1)} 0)"><image href="${MV_NEAR}" y="470" width="${MV_W}" height="250"/><image href="${MV_NIKO}" x="243.5" y="68" width="372" height="595"/></g></g>
+   <rect x="6" y="6" width="388" height="213" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="10 6" opacity=".8"/><circle cx="18" cy="20" r="5" fill="#d33"/><text x="28" y="24.5" font-family="Inter" font-size="12" font-weight="700" fill="#fff" stroke="#1d1b18" stroke-width="2.5" paint-order="stroke">REC</text>`;}
   requestAnimationFrame(movLoop);}
 movLoop();
 
