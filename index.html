@@ -2841,13 +2841,8 @@ const FUNC=[['Informativa','una noticia, un mapa','<rect x="40" y="14" width="10
 $('#funcGrid').innerHTML=FUNC.map(f=>`<div class="mini"><svg viewBox="0 0 180 105">${f[2]}</svg>${f[0]}<small>${f[1]}</small></div>`).join('');
 
 /* escena y planos */
-function sceneSVG(pose){return `<defs><linearGradient id="skyG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bcd6f5"/><stop offset="1" stop-color="#f1f6fd"/></linearGradient></defs>
-<rect width="1600" height="1000" fill="url(#skyG)"/><circle cx="1320" cy="190" r="70" fill="#f7d77e"/>
-<path d="M0 640 L220 430 L420 600 L640 380 L900 620 L1120 420 L1360 610 L1600 470 V900 H0Z" fill="#a7bcd6"/>
-<path d="M0 760 L300 610 L560 740 L860 600 L1180 760 L1420 650 L1600 720 V900 H0Z" fill="#7d9a7b"/>
-<rect y="880" width="1600" height="120" fill="#c9b98f"/><rect y="878" width="1600" height="6" fill="#a99a70"/>
-<g><rect x="250" y="700" width="170" height="180" fill="#f2ede2" stroke="#6b5a3e" stroke-width="4"/><polygon points="236,704 335,620 434,704" fill="#b8492f"/><rect x="315" y="790" width="40" height="90" fill="#6b4a2b"/><rect x="270" y="730" width="34" height="34" fill="#a9cbff" stroke="#6b5a3e" stroke-width="3"/></g>
-<g><rect x="1210" y="720" width="22" height="160" fill="#6b4a2b"/><circle cx="1221" cy="690" r="70" fill="#4f8a55"/><circle cx="1180" cy="720" r="45" fill="#5d9a62"/><circle cx="1262" cy="725" r="45" fill="#5d9a62"/></g>
+const AV_BG='media/8d6bc6a3c1f5.webp';
+function sceneSVG(pose){return `<rect width="1600" height="1000" fill="#cfe0f2"/><image href="${AV_BG}" x="-89" y="0" width="1778" height="1000" preserveAspectRatio="none"/>
 ${N3.has(pose)?`<ellipse cx="800" cy="932" rx="95" ry="14" fill="#000" opacity=".16"/>${nikoImg(pose,800,936,338)}`:nikoImg(pose,800,889,338)}`;}
 const PLANOS={gpg:['Gran plano general',[0,0,1600,1000],'Muestra el lugar; la persona casi se pierde en el paisaje. Sitúa al espectador y puede transmitir soledad o inmensidad.'],
  pg:['Plano general',[496,540,608,380],'La figura completa con su entorno cercano. Sirve para presentar al personaje y situar la acción.'],
@@ -2892,7 +2887,7 @@ $('#phD').oninput=phDraw;$('#phO').oninput=phDraw;phDraw();
 const MOV={m:'trav',t:0};
 $('#movChips').innerHTML=[['trav','Travelling'],['pan','Panorámica'],['zoom','Zoom'],['fijo','Plano fijo']].map((x,i)=>`<button class="chip ${i?'':'on'}" data-mv="${x[0]}">${x[1]}</button>`).join('');
 chipGroup('[data-mv]','mv',m=>{MOV.m=m;MOV.t=0;});
-const MV_BG='media/8d6bc6a3c1f5.webp',MV_NEAR='media/65f256339c98.webp',MV_NIKO='media/e4bb3591c830.webp';
+const MV_BG=AV_BG,MV_NEAR='media/65f256339c98.webp',MV_NIKO='media/e4bb3591c830.webp';
 /* Capas de la escena en píxeles de la imagen (1280 × 720). El fondo va lejos, la hierba del primer plano y Niko van cerca. */
 const MV_W=1280,MV_H=720,MV_Z=1.2;
 function movLoop(){if($('#v-audiovisual').classList.contains('show')){MOV.t+=1;const t=MOV.t,m=MOV.m,c=Math.sin(t/110);
@@ -2909,7 +2904,7 @@ function movLoop(){if($('#v-audiovisual').classList.contains('show')){MOV.t+=1;c
 movLoop();
 
 /* storyboard */
-const SB=store('ap.sb')||Array.from({length:6},(_,i)=>({p:['gpg','pg','pm','pp','pd','pg'][i],a:'normal',k:['frente3','andando','sorpresa','sorpresa','frente3','corre'][i],t:['Amanece en el pueblo.','Niko sale de casa con la carpeta.','Se para. ¡Ha olvidado algo!','Cara de sorpresa.','Detalle de su mirada de preocupación.','Vuelve corriendo a casa.'][i]}));
+const SB=store('ap.sb')||Array.from({length:6},(_,i)=>({p:['gpg','pg','pm','pp','pd','pg'][i],a:'normal',k:['frente3','andando','sorpresa','sorpresa','frente3','corre'][i],t:['Un día de sol en el campo.','Niko va por el camino con la carpeta.','Se para. ¡Ha olvidado algo!','Cara de sorpresa.','Detalle de su mirada de preocupación.','Vuelve corriendo por el camino.'][i]}));
 
 function sbDraw(){$('#sbGrid').innerHTML=SB.map((c,i)=>`<div class="mini" style="text-align:left;font-weight:500"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px"><b>Plano ${i+1}</b><span class="note">${ANG[c.a][0]}</span></div>
   <svg viewBox="${c.a==='cenital'?'300 190 1000 625':plVB(c.p,c.k||'frente').join(' ')}" style="border-radius:10px;transform:rotateX(${ANG[c.a][2]/2}deg)">${c.a==='cenital'?cenitalSVG():sceneSVG(c.k||'frente')}</svg>
