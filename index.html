@@ -2404,7 +2404,7 @@ html,body{overflow-x:clip;max-width:100%}img,canvas,video,svg{max-width:100%}@me
     <div class="msg info" style="margin:10px 0"><b>Nuevo · Corregir y que el alumno lo vea.</b> En la pestaña «Entregas» de tu hoja hay dos columnas, <b>Nota</b> y <b>Comentario</b>. Escribe ahí (por ejemplo «8», «Apto» o «Repetir») y cada alumno lo verá en su «Mi progreso», solo desde su dispositivo. Las columnas «ID» y «Clave» no se tocan. Si ya tenías el código de antes, pega este nuevo, guarda y publica una <b>nueva versión</b> (Implementar → Gestionar implementaciones → lápiz → Versión, Nueva versión). Así tu URL y tu enlace de clase siguen siendo los mismos.</div>
     <div class="msg info" style="margin:10px 0"><b>Errores frecuentes.</b> Si al guardar sale «Error de sintaxis», casi siempre falta una coma al final de una línea de <code>CODIGOS</code> (todas llevan coma menos la última) o hay comillas curvas. Pulsar «Ejecutar» en Apps Script da un error de <code>postData</code>, y es normal. Las entregas no van a «Hoja 1» sino a la pestaña «Entregas» de abajo.</div>
     <pre id="gasCode" style="background:#1d1b18;color:#f2f2f2;border-radius:18px;padding:18px;overflow:auto;font-family:'Space Mono',monospace;font-size:13px;line-height:1.5"></pre>
-    <div class="controls"><button class="btn" id="gasCopy">Copiar código</button></div>
+    <div class="controls"><button class="btn primary" id="gasCopy">Copiar código</button><button class="btn" id="gasSel">Seleccionar todo el código</button></div>
     <div class="msg" id="gasMsg" role="status"></div>
   </article>
 
@@ -4538,7 +4538,14 @@ function filas(libro, nombre) {
   var n = Math.min(h.getLastRow() - 1, 3000);
   return h.getRange(h.getLastRow() - n + 1, 1, n, h.getLastColumn()).getDisplayValues();
 }`;
-$('#gasCopy').onclick=()=>copyText($('#gasCode').textContent,$('#gasMsg'));
+/* Copiar el código largo del Apps Script. Sin repetirlo en el aviso y con plan B si el navegador no deja copiar. */
+function gasSelect(){const r=document.createRange();r.selectNodeContents($('#gasCode'));const sl=getSelection();sl.removeAllRanges();sl.addRange(r);}
+function gasFallback(t){try{const ta=document.createElement('textarea');ta.value=t;ta.setAttribute('readonly','');ta.style.cssText='position:fixed;top:0;left:0;opacity:0';document.body.appendChild(ta);ta.select();ta.setSelectionRange(0,t.length);const ok=document.execCommand('copy');ta.remove();return ok;}catch(e){return false;}}
+$('#gasCopy').onclick=()=>{const t=$('#gasCode').textContent,el=$('#gasMsg'),n=t.split('\n').length,
+  ok=()=>msg(el,'ok',`Código copiado (${n} líneas). En Apps Script borra todo lo que haya en Código.gs y pega con Cmd + V (Ctrl + V en Windows).`),
+  ko=()=>{gasSelect();msg(el,'info','Tu navegador no ha dejado copiar solo. El código ya está seleccionado, pulsa Cmd + C (Ctrl + C en Windows) para copiarlo.');};
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,()=>gasFallback(t)?ok():ko());}else{gasFallback(t)?ok():ko();}};
+$('#gasSel').onclick=()=>{gasSelect();msg($('#gasMsg'),'info','Código seleccionado. Pulsa Cmd + C (Ctrl + C en Windows) para copiarlo.');};
 
 /* ================== FASE 5 · MINITESTS ================== */
 const QZ={
