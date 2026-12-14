@@ -670,7 +670,7 @@ const b64u=u8=>{let s='';for(let i=0;i<u8.length;i+=8192)s+=String.fromCharCode(
  unb64u=s=>{s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';return Uint8Array.from(atob(s),c=>c.charCodeAt(0));};
 async function zip(str){const cs=new Blob([str]).stream().pipeThrough(new CompressionStream('deflate-raw'));return new Uint8Array(await new Response(cs).arrayBuffer());}
 async function unzip(u8){const ds=new Blob([u8]).stream().pipeThrough(new DecompressionStream('deflate-raw'));return await new Response(ds).text();}
-const RETO_URL='https://creaplastica.github.io/3d/';
+const RETO_URL='https://creaplastica.es/3d/';
 async function retoLink(){let A=null;solids().forEach(o=>{if(o.type==='ext'&&o.p.h<=.01)return;try{const m=toMF(o);A=A?A.add(m):m;}catch(e){}});if(!A||A.isEmpty())return null;
  const bb=A.boundingBox(),m=A.translate([-bb.min[0],-bb.min[1],-bb.min[2]]).getMesh(),np=m.numProp,v=[];for(let i=0;i<m.vertProperties.length;i+=np)v.push(Math.round(m.vertProperties[i]*10),Math.round(m.vertProperties[i+1]*10),Math.round(m.vertProperties[i+2]*10));
  const d={t:$('#mkT').value.trim().slice(0,40)||'Reto del profe',k:$('#mkK').value,v,f:Array.from(m.triVerts)};return RETO_URL+'#reto='+b64u(await zip(JSON.stringify(d)));}
