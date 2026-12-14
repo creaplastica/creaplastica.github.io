@@ -2904,7 +2904,8 @@ function movLoop(){if($('#v-audiovisual').classList.contains('show')){MOV.t+=1;c
 movLoop();
 
 /* storyboard */
-const SB=store('ap.sb')||Array.from({length:6},(_,i)=>({p:['gpg','pg','pm','pp','pd','pg'][i],a:'normal',k:['frente3','andando','sorpresa','sorpresa','frente3','corre'][i],t:['Un día de sol en el campo.','Niko va por el camino con la carpeta.','Se para. ¡Ha olvidado algo!','Cara de sorpresa.','Detalle de su mirada de preocupación.','Vuelve corriendo por el camino.'][i]}));
+const SB_DEF=[['gpg','normal','andando','Un día de sol. Niko pasea tranquilo por el camino del campo.'],['pm','normal','sorpresa','Se para en seco. ¡Acaba de acordarse de algo!'],['pp','normal','enfadado','Frunce el ceño. ¡Llega tarde al partido!'],['pg','normal','corre','Sale corriendo camino abajo.'],['pa','contra','salta','Salta por encima de una piedra, como un héroe.'],['pg','normal','jarras','Llega a tiempo y se planta con los brazos en jarras, orgulloso.']].map(x=>({p:x[0],a:x[1],k:x[2],t:x[3]}));
+const SB=(()=>{const s=store('ap.sb');return Array.isArray(s)&&!s.some(c=>/carpeta|Amanece en el pueblo|Un día de sol en el campo\./.test(c.t||''))?s:SB_DEF.map(c=>({...c}));})();
 
 function sbDraw(){$('#sbGrid').innerHTML=SB.map((c,i)=>`<div class="mini" style="text-align:left;font-weight:500"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px"><b>Plano ${i+1}</b><span class="note">${ANG[c.a][0]}</span></div>
   <svg viewBox="${c.a==='cenital'?'300 190 1000 625':plVB(c.p,c.k||'frente').join(' ')}" style="border-radius:10px;transform:rotateX(${ANG[c.a][2]/2}deg)">${c.a==='cenital'?cenitalSVG():sceneSVG(c.k||'frente')}</svg>
@@ -2930,8 +2931,7 @@ function comDraw(){const t=($('#comTxt').value||'…').replace(/[<&>]/g,''),L=wr
   const fs=b==='grito'?17:b==='susurro'?13:15,fw=b==='grito'?800:600;
   const txt=L.map((l,i)=>`<text x="${cx}" y="${cy-(L.length-1)*9+i*18+5}" text-anchor="middle" font-family="Inter" font-size="${fs}" font-weight="${fw}" ${b==='susurro'?'font-style="italic" fill="#636363"':''}>${b==='grito'?l.toUpperCase():l}</text>`).join('');
   $('#comSvg').innerHTML=`<defs><clipPath id="comClip"><rect x="6" y="6" width="408" height="288"/></clipPath></defs><rect x="6" y="6" width="408" height="288" fill="#fdf6e3"/>
-  <rect x="6" y="236" width="408" height="58" fill="#e9dcc0"/>
-  <g clip-path="url(#comClip)">${$('#comKin').checked?'<g stroke="#1d1b18" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="150" x2="50" y2="146"/><line x1="12" y1="178" x2="52" y2="176"/><line x1="18" y1="206" x2="48" y2="206"/></g>':''}
+  <g clip-path="url(#comClip)"><image href="${AV_BG}" x="-80" y="6" width="512" height="288" preserveAspectRatio="none"/>${$('#comKin').checked?'<g stroke="#1d1b18" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="150" x2="50" y2="146"/><line x1="12" y1="178" x2="52" y2="176"/><line x1="18" y1="206" x2="48" y2="206"/></g>':''}
   ${nikoImg(COM.k,108,286,226)}
   ${$('#comOno').checked?'<text x="214" y="270" style="font:800 46px Inter,sans-serif;fill:#f2b51d;stroke:#1d1b18;stroke-width:3px;paint-order:stroke" transform="rotate(-8 300 240)">¡GLUPS!</text>':''}
   ${bub}${txt}
