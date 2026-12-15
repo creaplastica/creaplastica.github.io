@@ -653,7 +653,7 @@ body.profe .udhint{display:none}.udprep{color:var(--muted,#777);font-style:itali
     <div><h4>Diseño y comunicación visual</h4><a href="#diseno">Diseño gráfico</a><a href="#moda">Diseño de moda</a><a href="#producto">Diseño de producto</a><a href="#audiovisual">Imagen y audiovisual</a></div>
     <div><h4>Patrimonio y referentes</h4><a href="#patrimonio">Patrimonio artístico</a><a href="#referentes">Referentes</a></div>
     <div><h4>Geometría y forma</h4><a href="#trazados">Trazados geométricos</a><a href="#modulares2d">Estructuras modulares 2D</a><a href="#modulares3d">Estructuras modulares 3D</a></div>
-    <div><h4>Dibujo técnico</h4><a href="#diedrico">Sistema diédrico</a><a href="#vistas">Vistas de piezas</a><a href="#laminas">Láminas de vistas</a><a href="#perspectivas">Perspectivas</a><a href="#normalizacion">Normalización</a><a href="#cad">CAD</a></div>
+    <div><h4>Dibujo técnico</h4><a href="#diedrico">Sistema diédrico</a><a href="#vistas">Vistas de piezas</a><a href="#laminas">Láminas de vistas</a><a href="#perspectivas">Perspectivas</a><a href="#normalizacion">Normalización</a><a href="#acotados">Planos acotados</a><a href="#cad">CAD</a></div>
     <div><h4>Más</h4><a href="#ud">Unidades didácticas</a><a href="#indice">Índice completo</a><a href="#novedades">Novedades</a><a href="#juego">El videojuego</a><a href="#progreso">Mi progreso</a><a href="#galeria">Galería</a><a href="#descargas">Descargas</a><a class="solo-profe" href="#aula">Tu aula</a><a class="solo-profe" href="#panel">Panel de seguimiento</a><a class="solo-profe" href="#profesorado">Información para el profesorado</a><a href="#legal">Aviso legal y privacidad</a></div>
   </div></div>
 </header>
@@ -686,7 +686,7 @@ body.profe .udhint{display:none}.udprep{color:var(--muted,#777);font-style:itali
    <p class="hn-btns"><a class="btn primary" href="https://creaplastica.es/3d/" target="_blank" rel="noopener">Abrir CreaPlástica CAD</a> <a class="btn" href="#cad">Ver el apartado CAD</a></p></div>
    <a class="hn-pic" href="https://creaplastica.es/3d/" target="_blank" rel="noopener" aria-label="Abrir CreaPlástica CAD"><img loading="lazy" decoding="async" src="media/39b5f3f6c9ec.webp" alt="Piezas modeladas en CreaPlástica CAD, una de madera con escalones, un cilindro con una esfera de metal y un prisma" width="720" height="488"></a></section>
 
-  <div class="home-sec" id="home-bloques"><p class="eyebrow">Contenidos</p><h2>Cinco bloques, dieciocho secciones</h2><p class="lead">Organizados como en el aula y como en el currículo, del lenguaje visual a la comunicación, el patrimonio, la geometría y el dibujo técnico.</p></div>
+  <div class="home-sec" id="home-bloques"><p class="eyebrow">Contenidos</p><h2>Cinco bloques, diecinueve secciones</h2><p class="lead">Organizados como en el aula y como en el currículo, del lenguaje visual a la comunicación, el patrimonio, la geometría y el dibujo técnico.</p></div>
   <div class="menu-table">
     <div class="menu-col">
       <h3><svg width="12" height="12"><circle cx="6" cy="6" r="6" fill="#000"/></svg>Lenguaje visual</h3>
@@ -719,6 +719,7 @@ body.profe .udhint{display:none}.udprep{color:var(--muted,#777);font-style:itali
       <a href="#laminas">Láminas de vistas <small>imprimir y entregar</small></a>
       <a href="#perspectivas">Perspectivas <small>isométrica · caballera · cónica</small></a>
       <a href="#normalizacion">Normalización <small>formatos · escalas · acotación</small></a>
+      <a href="#acotados">Sistema de planos acotados <small>cotas · pendiente · curvas de nivel</small></a>
       <a href="#cad">Diseño asistido por ordenador <small>CAD · 3D · impresión</small></a>
     </div>
   </div>
@@ -1760,6 +1761,84 @@ body.profe .udhint{display:none}.udprep{color:var(--muted,#777);font-style:itali
   <p class="note udhint">¿Eres docente? Entra en el <a href="#aula">modo profesorado</a> y verás también la ficha docente de cada unidad, con su situación de aprendizaje, criterios de evaluación y rúbrica.</p>
   <div id="udTabs" class="chips udtabs"></div>
   <div id="udBody"></div>
+</section>
+
+<!-- ================= PLANOS ACOTADOS ================= -->
+<section class="view" id="v-acotados">
+  <p class="eyebrow">Dibujo técnico</p>
+  <h2 class="title">Sistema de planos acotados</h2>
+  <p class="lead">Un sistema con un solo plano de proyección. Cada punto se dibuja desde arriba y se le añade un número, su cota, que dice a qué altura está. Es el sistema de los mapas topográficos, las cubiertas de los edificios y los proyectos de carreteras.</p>
+  <div class="subnav"></div>
+
+  <article class="topic" id="aco-fund"><span class="num">01</span><h3>Fundamentos</h3>
+    <div class="cols"><div>
+      <ul><li><b>Plano de comparación (PC).</b> Un plano horizontal de referencia, con cota cero. Todo se proyecta sobre él de forma ortogonal, es decir, mirando desde arriba.</li>
+      <li><b>Cota.</b> La altura del punto sobre el plano de comparación. Se escribe entre paréntesis junto a la proyección, por ejemplo <b>A(5)</b>.</li>
+      <li>Si el punto está por debajo del plano de comparación, la cota es <b>negativa</b>, por ejemplo B(−2).</li>
+      <li>Se elige una <b>unidad</b> (un metro, un centímetro…) y una <b>escala</b> para el dibujo. Con eso basta para saber la posición exacta del punto en el espacio.</li></ul>
+      <label class="rng">Cota de A <input type="range" id="afZ" min="-3" max="8" step="0.5" value="5"> <span id="afZv"></span></label>
+      <label class="rng">Posición <input type="range" id="afX" min="1" max="7" step="0.5" value="4"> <span id="afXv"></span></label>
+      <div id="afTxt" class="msg info" style="display:block"></div>
+    </div><div><div class="stage" style="gap:6px;flex-wrap:wrap"><svg id="af3d" viewBox="0 0 300 250" style="width:60%"></svg><svg id="af2d" viewBox="0 0 200 250" style="width:36%"></svg></div></div></div>
+  </article>
+
+  <article class="topic" id="aco-recta"><span class="num">02</span><h3>La recta. Pendiente, intervalo y graduación</h3>
+    <div class="cols"><div>
+      <p>Una recta queda definida por dos puntos acotados. Arrastra <b>A</b> y <b>B</b> en el plano y cambia sus cotas.</p>
+      <ul><li><b>Pendiente (p).</b> Lo que sube la recta por cada unidad que avanza. p = diferencia de cotas ÷ distancia en proyección. Se da en tanto por uno, en % o como ángulo.</li>
+      <li><b>Intervalo (i).</b> Lo que hay que avanzar en proyección para subir una unidad. Es el inverso de la pendiente, i = 1 ÷ p.</li>
+      <li><b>Graduar la recta</b> es marcar en su proyección los puntos de cota entera. Están separados exactamente un intervalo.</li>
+      <li>Abajo ves el <b>perfil</b> de la recta, que muestra su verdadera magnitud.</li></ul>
+      <label class="rng">Cota de A <input type="range" id="arA" min="0" max="10" step="0.5" value="2"> <span id="arAv"></span></label>
+      <label class="rng">Cota de B <input type="range" id="arB" min="0" max="10" step="0.5" value="7"> <span id="arBv"></span></label>
+      <div id="arTxt" class="msg info" style="display:block"></div>
+    </div><div><div class="stage" style="flex-direction:column;gap:8px"><svg id="arPlan" viewBox="0 0 320 220" style="width:100%;touch-action:none"></svg><svg id="arPerf" viewBox="0 0 320 130" style="width:100%"></svg></div></div></div>
+  </article>
+
+  <article class="topic" id="aco-plano"><span class="num">03</span><h3>El plano. Rectas de nivel y escala de pendiente</h3>
+    <div class="cols"><div>
+      <ul><li><b>Rectas de nivel</b> u horizontales. Las rectas del plano que tienen todos sus puntos a la misma cota. Son paralelas entre sí y, si sus cotas son enteras, están separadas un intervalo.</li>
+      <li><b>Recta de máxima pendiente.</b> La que baja más deprisa. Es perpendicular a las rectas de nivel, como el camino que sigue una gota de agua.</li>
+      <li><b>Escala de pendiente.</b> Esa recta graduada y dibujada con doble trazo. Basta para definir el plano.</li>
+      <li>Cuanta más pendiente, más juntas quedan las rectas de nivel.</li></ul>
+      <label class="rng">Pendiente <input type="range" id="apP" min="10" max="200" step="5" value="50"> <span id="apPv"></span></label>
+      <label class="rng">Dirección <input type="range" id="apD" min="0" max="355" step="5" value="30"> <span id="apDv"></span></label>
+      <div id="apTxt" class="msg info" style="display:block"></div>
+    </div><div><div class="stage" style="gap:6px;flex-wrap:wrap"><svg id="ap3d" viewBox="0 0 300 250" style="width:58%"></svg><svg id="ap2d" viewBox="0 0 220 220" style="width:38%"></svg></div></div></div>
+  </article>
+
+  <article class="topic" id="aco-terreno"><span class="num">04</span><h3>Terrenos, curvas de nivel y perfiles</h3>
+    <div class="cols"><div>
+      <ul><li>Un terreno se representa con <b>curvas de nivel</b>, las líneas que unen los puntos de la misma altitud.</li>
+      <li>La <b>equidistancia</b> es la diferencia de altura entre dos curvas seguidas. Aquí, 10 m. Las <b>curvas maestras</b>, cada 50 m, van más gruesas y con su número.</li>
+      <li>Curvas muy juntas, terreno empinado. Curvas separadas, terreno suave.</li>
+      <li>Un <b>perfil</b> es el corte del terreno por un plano vertical. Arrastra los extremos <b>P</b> y <b>Q</b> de la línea de corte y mira el perfil debajo.</li></ul>
+      <label class="rng">Exageración vertical <select id="atE" class="sel"><option value="1">× 1 (real)</option><option value="2" selected>× 2</option><option value="5">× 5</option></select></label>
+      <div id="atTxt" class="msg info" style="display:block"></div>
+    </div><div><div class="stage" style="flex-direction:column;gap:8px"><svg id="atMap" viewBox="0 0 400 280" style="width:100%;touch-action:none"></svg><svg id="atPerf" viewBox="0 0 400 150" style="width:100%"></svg></div></div></div>
+  </article>
+
+  <article class="topic" id="aco-practica"><span class="num">05</span><h3>Practica</h3>
+    <p>Problemas generados al azar sobre pendiente, intervalo y graduación. Resuélvelos en tu cuaderno, escribe el resultado y compruébalo. Usa la coma o el punto para los decimales.</p>
+    <div class="cols"><div>
+      <div id="aeQ" class="msg info" style="display:block;font-size:16px"></div>
+      <div class="controls"><input type="text" inputmode="decimal" id="aeIn" class="sel" style="width:120px" placeholder="Resultado"> <span id="aeU"></span><button class="btn primary" id="aeOk">Comprobar</button><button class="btn" id="aeNew">Otro problema</button></div>
+      <div id="aeMsg" class="msg" role="status"></div>
+      <p class="note" id="aeScore"></p>
+      <div class="controls"><button class="btn" id="aeEnt">Entregar mis resultados</button></div>
+    </div><div><div class="stage"><svg id="aeSvg" viewBox="0 0 320 200" style="width:100%"></svg></div></div></div>
+  </article>
+
+  <article class="topic" id="aco-proy"><span class="num">06</span><h3>Proyecto · La ruta de la excursión</h3>
+    <p>Vais a preparar el perfil de una ruta real cerca de vuestro centro, como hacen los guías de montaña antes de una salida.</p>
+    <ol><li><b>Elige la ruta.</b> Busca un camino cercano en el visor de mapas del Instituto Geográfico Nacional (IGN) o en un mapa topográfico impreso de tu comarca.</li>
+    <li><b>Lee el mapa.</b> Localiza la escala, la equidistancia y las curvas maestras. Marca el punto de salida y el de llegada.</li>
+    <li><b>Mide.</b> Divide el recorrido en tramos rectos y mide la distancia de cada tramo en el mapa. Pásala a metros con la escala.</li>
+    <li><b>Dibuja el perfil</b> en papel milimetrado, con la distancia en horizontal y la altitud en vertical. Indica la exageración vertical que uses.</li>
+    <li><b>Calcula</b> el desnivel total y la pendiente de cada tramo, y marca el tramo más duro.</li>
+    <li><b>Presenta</b> la ficha de la ruta con el mapa, el perfil y una recomendación para la excursión, y entrégala escaneada.</li></ol>
+    <div class="controls"><a class="btn" href="#laminas/lam-entrega">Entregar la ficha escaneada</a></div>
+  </article>
 </section>
 
 <!-- ================= VISTAS ================= -->
@@ -2851,7 +2930,7 @@ const CURR_EXTRA={
   sda:['Repuestos para el instituto','Por parejas, el alumnado localiza una pieza rota o perdida del centro (un tirador, un tapón, un soporte de estantería, una pieza de un juego de mesa), la mide, dibuja su croquis acotado y la modela en CAD combinando primitivas. Después se reparten las piezas de un objeto más complejo y se ensamblan en un modelo común.','Producto final. Piezas impresas en 3D y entregadas al centro, con su plano normalizado y una ficha de fabricación.']},
  patrimonio:{c:['ep1','ep2','ea4'],ce:['CE.EPVA.1','CE.EPVA.3','CE.EPVA.6','CE.EA.1'],cr:['EPVA 1.1','EPVA 1.2','EPVA 3.1','EPVA 6.2','EA 1.1'],s:['EPVA A · Los géneros artísticos','EPVA A · Manifestaciones culturales y artísticas, incluidas las contemporáneas y las del patrimonio local','EA A · Técnicas mixtas y alternativas de las vanguardias'],
   sda:['Guías de nuestro patrimonio','Cada grupo investiga un monumento o un artista de su comarca y elabora una guía visual con infografía, fotografías propias y una audioguía breve.','Producto final. Ruta patrimonial con códigos QR que enlazan a las guías del alumnado.']}};
-const SECN_EXTRA={ud:'Unidades didácticas',cad:'Diseño asistido por ordenador',moda:'Diseño de moda',producto:'Diseño de producto',audiovisual:'Imagen y audiovisual',patrimonio:'Patrimonio artístico'};
+const SECN_EXTRA={ud:'Unidades didácticas',acotados:'Sistema de planos acotados',cad:'Diseño asistido por ordenador',moda:'Diseño de moda',producto:'Diseño de producto',audiovisual:'Imagen y audiovisual',patrimonio:'Patrimonio artístico'};
 const CRL_EXTRA={'DT 5.1':'Crear figuras planas y tridimensionales mediante programas de dibujo vectorial, usando sus herramientas y técnicas','DT 5.2':'Recrear virtualmente piezas en tres dimensiones aplicando operaciones algebraicas entre primitivas para la presentación de proyectos en grupo','EA 4.1':'Crear un producto artístico diseñando sus fases para un público determinado','EA 4.2':'Exponer el resultado y valorar el desarrollo del proceso, las dificultades y los logros','EA 3.2':'Realizar producciones audiovisuales con tecnologías digitales e intención expresiva','EPVA 1.1':'Reconocer los factores históricos y sociales, funciones y finalidades de las producciones artísticas'};
 
 /* funciones de la imagen */
@@ -4169,6 +4248,8 @@ const CURR={
   sda:['Lámparas poliédricas','Tras estudiar los sólidos platónicos y sus desarrollos, cada equipo diseña y construye una lámpara de papel a partir de un poliedro o de módulos entrelazados.','Producto final. Exposición de lámparas iluminadas con una ficha técnica del poliedro usado.']},
  diedrico:{c:['ep2','dt'],ce:['CE.EPVA.4','CE.DT.3'],cr:['EPVA 4.1','DT 3.1','DT 3.5'],s:['EPVA C · Sistemas de representación de formas tridimensionales en el plano','DT B · Geometría proyectiva'],
   sda:['La caja de los planos','El alumnado construye una maqueta de cartón con los planos de proyección, sitúa puntos con palillos y comprueba cómo se abate el plano horizontal.','Producto final. Maqueta y lámina diédrica de cinco puntos en distintos cuadrantes.']},
+ acotados:{c:['dt'],ce:['CE.DT.3'],cr:['DT 3.3','DT 3.5'],s:['DT B · Geometría proyectiva'],
+  sda:['La ruta de la excursión','Sobre el mapa topográfico de una ruta cercana, el alumnado mide los tramos, dibuja el perfil del recorrido y calcula desniveles y pendientes, como hacen los guías de montaña antes de una salida.','Producto final. Ficha de la ruta con el mapa, el perfil y una recomendación para la excursión.']},
  vistas:{c:['ep2','ea4','dt'],ce:['CE.EPVA.5','CE.DT.3','CE.DT.4'],cr:['EPVA 5.2','DT 3.1','DT 4.1'],s:['EPVA C · Sistemas de representación de formas tridimensionales en el plano','EA A · Representación de formas tridimensionales en el plano','DT C · Normalización y documentación gráfica'],
   sda:['Reto de piezas','Por equipos, construyen piezas con cubos encajables, las crean en el generador y se retan entre sí. Un equipo dibuja las vistas y el otro reconstruye la pieza.','Producto final. Catálogo de piezas con su perspectiva y sus vistas, y un torneo de modelado.']},
  perspectivas:{c:['ep2','ea4','dt'],ce:['CE.EPVA.4','CE.EPVA.5','CE.DT.3'],cr:['EPVA 4.1','EPVA 5.2','DT 3.2','DT 3.4'],s:['EPVA C · Sistemas de representación de formas tridimensionales en el plano','DT B · Geometría proyectiva'],
@@ -4194,7 +4275,7 @@ $('#sdaList').innerHTML=Object.entries(CURR).map(([id,d])=>`<a href="#${id}" cla
 $$('section.view').forEach(sec=>{if(sec.id==='v-inicio'||sec.id==='v-profesorado')return;const d=document.createElement('div');d.className='byline';
   d.innerHTML='<span class="mono">RLF</span><div class="who"><b>Rubén López Fernández</b>Docente de Secundaria y Artes · CreaPlástica</div><a class="more" href="https://createescay.com" target="_blank" rel="noopener">Más sobre el autor →</a>';sec.appendChild(d);});
 /* ================== NAVEGACIÓN ================== */
-const VIEWS=['inicio','ud','percepcion','lenguaje','composicion','diseno','moda','producto','audiovisual','patrimonio','trazados','modulares2d','modulares3d','diedrico','vistas','laminas','perspectivas','normalizacion','cad','referentes','galeria','descargas','profesorado','aula','progreso','juego','legal','indice','novedades','panel'];
+const VIEWS=['inicio','ud','acotados','percepcion','lenguaje','composicion','diseno','moda','producto','audiovisual','patrimonio','trazados','modulares2d','modulares3d','diedrico','vistas','laminas','perspectivas','normalizacion','cad','referentes','galeria','descargas','profesorado','aula','progreso','juego','legal','indice','novedades','panel'];
 $$('section.view').forEach(sec=>{const nav=sec.querySelector('.subnav');if(!nav)return;nav.innerHTML=[...sec.querySelectorAll('.topic')].map(t=>`<button data-go="${t.id}">${t.querySelector('h3').textContent}</button>`).join('');});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b){document.getElementById(b.dataset.go).scrollIntoView({behavior:'smooth'});}
   const a=e.target.closest('a[data-scroll]');if(a){setTimeout(()=>document.getElementById(a.dataset.scroll).scrollIntoView({behavior:'smooth'}),60);}});
@@ -6285,8 +6366,9 @@ $$('[data-share]').forEach(b=>b.addEventListener('click',()=>shareSite(b)));
 $$('[data-sugg]').forEach(b=>b.addEventListener('click',()=>$('#fbFoot').click()));
 
 /* ===== Versión, novedades, índice, buscador y avisos de error ===== */
-const CP_VER='2.8',CP_FECHA='13 de diciembre de 2026';
+const CP_VER='2.9',CP_FECHA='15 de diciembre de 2026';
 const NOVEDADES=[
+ ['2.9','15 de diciembre de 2026',['Nueva sección «Sistema de planos acotados» en Dibujo técnico. Cotas, la recta con su pendiente, intervalo y graduación, el plano con sus rectas de nivel y su escala de pendiente, y un mapa de curvas de nivel en el que se traza el perfil arrastrando la línea de corte.','Problemas de pendiente e intervalo generados al azar, con corrección al momento y entrega al profesorado, y el proyecto «La ruta de la excursión».','La unidad 9 de 1.º de Bachillerato ya enlaza con la nueva sección.']],
  ['2.8','13 de diciembre de 2026',['«Mi progreso» suma «Mis trabajos», con todo lo entregado desde la web, CreaPlástica CAD y CreaPlástica VR, su miniatura, el bloque al que pertenece y su estado.','El profesorado puede corregir desde su hoja de cálculo. Escribe una nota y un comentario en las columnas «Nota» y «Comentario» y cada alumno lo ve en su «Mi progreso», solo desde su dispositivo. Hace falta pegar el código nuevo de Tu aula y publicar una nueva versión.','«Mis resultados» cuenta los trabajos entregados por bloque y los revisados por el profesor.','CreaPlástica CAD 2D suma medida en directo, recuadro de medida exacta, punto a una distancia y selección por recuadro.','Nueva sección «Unidades didácticas» (en el menú, apartado Más). Empieza con las diez unidades de 1.º de Bachillerato, Dibujo Técnico I, con la ruta del alumnado y, en el modo profesorado, la ficha docente con situación de aprendizaje, criterios y rúbrica.']],
  ['2.7','12 de diciembre de 2026',['El programa pasa a llamarse CreaPlástica CAD y suma un modo 2D. Se dibuja con regla, compás, escuadra y cartabón que se ven en pantalla, con imán a puntos e intersecciones, cotas, curvas Bézier, edición, rayados, texto, capas, escala y cajetín opcional.','El modo 2D trae retos que se corrigen solos, repite la construcción paso a paso, entrega la lámina al profesor y convierte el contorno rojo en una pieza 3D.','Nuevo PDF Teoría · Tangencias y enlaces para 1.º de Bachillerato, con propiedades, esquema de tipos, tres piezas para dibujar en la misma hoja y el mini proyecto Tu logotipo personal.','Nuevo proyecto en Imagen y audiovisual, Nuestro corto en 3D, con tres niveles, roles rotativos, ocho sesiones, turnos del visor para todo el grupo y rúbrica.','Nuevo programa CreaPlástica VR · Pinta y anima (beta). Pinta en el espacio con cinta, tubo o línea, anima fotograma a fotograma con capas y papel cebolla, mueve la cámara de rodaje y graba tu corto en vídeo. Funciona en el ordenador, en el móvil y con visor de realidad virtual. Está en Imagen y audiovisual, apartado de animación.','El modo 2D de CreaPlástica CAD suma la herramienta Relleno de color, que colorea cualquier zona cerrada por trazos rojos o de datos.']],
  ['2.6','11 de diciembre de 2026',['Todas las secciones empiezan ya con un reto para despertar la curiosidad, de Diédrico y Perspectivas a Moda, Referentes, Modulares, Láminas y CAD.','CreaPlástica 3D aparece en los programas sugeridos de los apartados de dibujo técnico, modulares 3D y diseño de producto.']],
@@ -7415,7 +7497,7 @@ const UDS={bach1:[
   ru:[['Construcción','Perspectiva deformada','Proporciones aproximadas','Perspectiva correcta','Perspectiva exacta y bien elegida'],['Relación con las vistas','No corresponde con las vistas','Corresponde en parte','Corresponde con las vistas','Corresponde y explica el paso de un sistema a otro'],['Presentación','Lámina sucia o incompleta','Limpieza irregular','Limpia y ordenada','Limpia, ordenada y con jerarquía de líneas']]},
  {n:9,t:3,s:6,ti:'Sistema de planos acotados',
   ap:['Entender las cotas y las curvas de nivel','Leer un mapa topográfico sencillo','Representar puntos, rectas y pendientes'],
-  r:[['Material de la web en preparación. Mientras tanto, trabaja con un mapa topográfico de tu comarca',''],['Escalas','#normalizacion/nor-escalas']],
+  r:[['Fundamentos y cotas','#acotados/aco-fund'],['La recta, pendiente e intervalo','#acotados/aco-recta'],['El plano y la escala de pendiente','#acotados/aco-plano'],['Curvas de nivel y perfiles','#acotados/aco-terreno'],['Practica con problemas','#acotados/aco-practica'],['Escalas','#normalizacion/nor-escalas'],['Proyecto · La ruta de la excursión','#acotados/aco-proy']],
   fin:'Perfil de un recorrido real a partir de un mapa topográfico.',
   ce:[3],cr:['3.3','3.5'],sb:['B'],
   sa:['La ruta de la excursión','Sobre el mapa topográfico de una ruta cercana, el alumnado dibuja el perfil del recorrido y calcula pendientes.'],
@@ -7665,6 +7747,146 @@ function udRender(){const el=$('#udBody');if(!el)return;
   </div></div></details>`).join('')+
  `<p class="note udnot">${M.nota} Las fichas docentes solo se ven en el modo profesorado.</p>`;}
 udRender();window.addEventListener('hashchange',()=>{if(location.hash==='#ud')udRender();});
+
+/* ===== Sistema de planos acotados (dic. 2026) ===== */
+(function(){
+const fm=(n,d=2)=>Number(n).toLocaleString('es-ES',{maximumFractionDigits:d});
+const NV='#2C3550',BL='#2F6FB6',RD='#C9483B',GR='#8A93A8',YL='#D8B04A';
+const T=(x,y,t,o='')=>`<text x="${x}" y="${y}" font-family="Inter" font-size="11" fill="${NV}" ${o}>${t}</text>`;
+/* proyección oblicua sencilla para las vistas 3D (x a la derecha, y hacia el fondo, z arriba) */
+const O=(x,y,z,k=1)=>[30+x*26*k+y*14*k,190-y*9*k-z*16*k];
+const pts=a=>a.map(p=>p.map(v=>v.toFixed(1)).join(',')).join(' ');
+function drag(svg,vb,get,set,done){let cur=null;
+  const pos=e=>{const r=svg.getBoundingClientRect();return [(e.clientX-r.left)/r.width*vb[0],(e.clientY-r.top)/r.height*vb[1]];};
+  svg.addEventListener('pointerdown',e=>{const p=pos(e);let best=null,bd=1e9;get().forEach((q,i)=>{const d=Math.hypot(q[0]-p[0],q[1]-p[1]);if(d<bd){bd=d;best=i;}});if(bd<26){cur=best;try{svg.setPointerCapture(e.pointerId);}catch(_){}e.preventDefault();}});
+  svg.addEventListener('pointermove',e=>{if(cur===null)return;set(cur,pos(e));done();});
+  const up=()=>{cur=null;};svg.addEventListener('pointerup',up);svg.addEventListener('pointercancel',up);}
+
+/* ---------- 01 Fundamentos ---------- */
+function afDraw(){const z=+$('#afZ').value,x=+$('#afX').value,y=3;$('#afZv').textContent=fm(z);$('#afXv').textContent=fm(x);
+  const pc=[O(0,0,0),O(8,0,0),O(8,6,0),O(0,6,0)],A=O(x,y,z),A1=O(x,y,0);
+  let s=`<polygon points="${pts(pc)}" fill="#E6ECF4" fill-opacity="${z<0?.75:.95}" stroke="${GR}"/>`+T(O(7.2,0.4,0)[0],O(7.2,0.4,0)[1],'PC','font-weight="700"');
+  s+=`<line x1="${A[0]}" y1="${A[1]}" x2="${A1[0]}" y2="${A1[1]}" stroke="${BL}" stroke-width="1.6" stroke-dasharray="4 3"/>`;
+  s+=`<circle cx="${A1[0]}" cy="${A1[1]}" r="3.5" fill="${NV}"/>`+T(A1[0]+8,A1[1]+16,`A(${fm(z)})`,'font-weight="700"');
+  s+=`<circle cx="${A[0]}" cy="${A[1]}" r="5" fill="${RD}"/>`+T(A[0]+8,A[1]-4,'A','font-weight="700" fill="'+RD+'"');
+  if(z!==0)s+=T((A[0]+A1[0])/2-50,(A[1]+A1[1])/2+4,'cota '+fm(z),'fill="'+BL+'"');
+  $('#af3d').innerHTML=s;
+  const X=20+x*20,Y=150;let q=`<rect x="20" y="70" width="160" height="120" fill="#E6ECF4" stroke="${GR}"/>`;
+  for(let i=1;i<8;i++)q+=`<line x1="${20+i*20}" y1="70" x2="${20+i*20}" y2="190" stroke="#fff"/>`;for(let j=1;j<6;j++)q+=`<line x1="20" y1="${70+j*20}" x2="180" y2="${70+j*20}" stroke="#fff"/>`;
+  q+=`<circle cx="${X}" cy="${Y-20}" r="4" fill="${NV}"/>`+T(X+6,Y-24,`A(${fm(z)})`,'font-weight="700"')+T(20,60,'Lo que se dibuja, vista desde arriba','font-size="10" fill="'+GR+'"');
+  $('#af2d').innerHTML=q;
+  $('#afTxt').textContent=z>0?`A está ${fm(z)} unidades por encima del plano de comparación. En el dibujo solo se ve su proyección, con la cota entre paréntesis, A(${fm(z)}).`:z<0?`A está ${fm(-z)} unidades por debajo del plano de comparación, así que su cota es negativa, A(${fm(z)}).`:'A está en el propio plano de comparación, así que su cota es cero, A(0).';}
+['#afZ','#afX'].forEach(id=>$(id).addEventListener('input',afDraw));afDraw();
+
+/* ---------- 02 La recta ---------- */
+const AR={A:[2,6],B:[10,2]},U=24,OX=20,OY=12;
+const toS=p=>[OX+p[0]*U,OY+p[1]*U];
+function arDraw(){const za=+$('#arA').value,zb=+$('#arB').value;$('#arAv').textContent=fm(za);$('#arBv').textContent=fm(zb);
+  const A=toS(AR.A),B=toS(AR.B),d=Math.hypot(AR.B[0]-AR.A[0],AR.B[1]-AR.A[1]),dh=zb-za;
+  let s=`<rect x="${OX}" y="${OY}" width="${12*U}" height="${8*U}" fill="#fff" stroke="#dde2ea"/>`;
+  for(let i=1;i<12;i++)s+=`<line x1="${OX+i*U}" y1="${OY}" x2="${OX+i*U}" y2="${OY+8*U}" stroke="#eef1f5"/>`;for(let j=1;j<8;j++)s+=`<line x1="${OX}" y1="${OY+j*U}" x2="${OX+12*U}" y2="${OY+j*U}" stroke="#eef1f5"/>`;
+  s+=`<line x1="${A[0]}" y1="${A[1]}" x2="${B[0]}" y2="${B[1]}" stroke="${NV}" stroke-width="2"/>`;
+  if(d>0&&dh!==0){const lo=Math.ceil(Math.min(za,zb)),hi=Math.floor(Math.max(za,zb)),ux=(B[0]-A[0])/(d*U),uy=(B[1]-A[1])/(d*U),nx=-uy,ny=ux;
+    for(let c=lo;c<=hi;c++){if(c===za||c===zb)continue;const t=(c-za)/dh,P=[A[0]+(B[0]-A[0])*t,A[1]+(B[1]-A[1])*t];
+      s+=`<line x1="${P[0]-nx*5}" y1="${P[1]-ny*5}" x2="${P[0]+nx*5}" y2="${P[1]+ny*5}" stroke="${BL}" stroke-width="1.6"/>`+T(P[0]+nx*9-4,P[1]+ny*9+4,c,'font-size="10" fill="'+BL+'"');}}
+  [[A,'A',za],[B,'B',zb]].forEach(([P,n,z])=>{s+=`<circle cx="${P[0]}" cy="${P[1]}" r="7" fill="${RD}" fill-opacity=".9"/><circle cx="${P[0]}" cy="${P[1]}" r="13" fill="transparent" style="cursor:grab"/>`+T(P[0]+10,P[1]-9,`${n}(${fm(z)})`,'font-weight="700"');});
+  s+=T(OX,OY+8*U+16,'1 cuadro = 1 unidad · arrastra A y B','font-size="10" fill="'+GR+'"');
+  $('#arPlan').innerHTML=s;
+  /* perfil en verdadera magnitud */
+  const k=Math.min(280/Math.max(d,.1),9.5),x0=20,y0=118;let q='';
+  for(let c=0;c<=10;c+=2){q+=`<line x1="${x0}" y1="${y0-c*k}" x2="${x0+d*k}" y2="${y0-c*k}" stroke="#eef1f5"/>`;if(y0-c*k>6)q+=T(2,y0-c*k+4,c,'font-size="9" fill="'+GR+'"');}
+  const P1=[x0,y0-za*k],P2=[x0+d*k,y0-zb*k];
+  q+=`<line x1="${x0}" y1="${y0}" x2="${x0+d*k}" y2="${y0}" stroke="${GR}"/><line x1="${P1[0]}" y1="${y0}" x2="${P1[0]}" y2="${P1[1]}" stroke="${GR}" stroke-dasharray="3 3"/><line x1="${P2[0]}" y1="${y0}" x2="${P2[0]}" y2="${P2[1]}" stroke="${GR}" stroke-dasharray="3 3"/>`;
+  q+=`<line x1="${P1[0]}" y1="${P1[1]}" x2="${P2[0]}" y2="${P2[1]}" stroke="${RD}" stroke-width="2.5"/>`+T(P1[0]+3,P1[1]-6,'A','font-weight="700"')+T(P2[0]-12,P2[1]-6,'B','font-weight="700"');
+  q+=T(x0,y0+11,'Perfil de la recta (verdadera magnitud)','font-size="10" fill="'+GR+'"');
+  $('#arPerf').innerHTML=q;
+  const p=d>0?Math.abs(dh)/d:0,vm=Math.hypot(d,dh);
+  $('#arTxt').innerHTML=dh===0?`Las dos cotas son iguales. Es una <b>recta horizontal</b> (de nivel), con pendiente cero, y no se gradúa.`:
+   `Distancia en proyección <b>${fm(d)}</b> · Diferencia de cotas <b>${fm(Math.abs(dh))}</b><br>Pendiente <b>p = ${fm(p,3)}</b> (${fm(p*100,1)} %, ${fm(Math.atan(p)*180/Math.PI,1)}°) · Intervalo <b>i = ${fm(1/p,3)}</b><br>Verdadera magnitud del segmento <b>${fm(vm)}</b>`;}
+drag($('#arPlan'),[320,220],()=>[toS(AR.A),toS(AR.B)],(i,p)=>{const k=i?'B':'A',x=Math.max(0,Math.min(12,Math.round((p[0]-OX)/U*2)/2)),y=Math.max(0,Math.min(8,Math.round((p[1]-OY)/U*2)/2));const o=i?AR.A:AR.B;if(x===o[0]&&y===o[1])return;AR[k]=[x,y];},arDraw);
+['#arA','#arB'].forEach(id=>$(id).addEventListener('input',arDraw));arDraw();
+
+/* ---------- 03 El plano ---------- */
+function clipLine(px,py,dx,dy,x0,y0,x1,y1){let t0=-1e9,t1=1e9;const ck=(p,q)=>{if(Math.abs(p)<1e-12)return q>=0;const r=q/p;if(p<0){if(r>t1)return false;if(r>t0)t0=r;}else{if(r<t0)return false;if(r<t1)t1=r;}return true;};
+  if(!ck(-dx,px-x0)||!ck(dx,x1-px)||!ck(-dy,py-y0)||!ck(dy,y1-py))return null;return [[px+t0*dx,py+t0*dy],[px+t1*dx,py+t1*dy]];}
+function apDraw(){const p=+$('#apP').value/100,th=+$('#apD').value*Math.PI/180;$('#apPv').textContent=$('#apP').value+' %';$('#apDv').textContent=$('#apD').value+'°';
+  const ux=Math.cos(th),uy=Math.sin(th),z0=5,C=[4,4],z=(x,y)=>z0+p*((x-C[0])*ux+(y-C[1])*uy);
+  /* planta: unidades 0..8 en x e y (y hacia arriba en el papel) */
+  const S=22.5,M=(x,y)=>[20+x*S,200-y*S];let s=`<rect x="20" y="20" width="180" height="180" fill="#fff" stroke="#dde2ea"/>`;
+  const lv=[];for(let c=-12;c<=22;c++){const t=(c-z0)/p,P=[C[0]+ux*t,C[1]+uy*t],L=clipLine(P[0],P[1],-uy,ux,0,0,8,8);if(L)lv.push([c,L]);}
+  lv.forEach(([c,L])=>{const a=M(...L[0]),b=M(...L[1]);s+=`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="${BL}" stroke-width="${c%5===0?1.8:1}"/>`;s+=T(b[0]+(b[0]>190?-14:3),b[1]+(b[1]>190?-3:10),c,'font-size="9" fill="'+BL+'"');});
+  const E=clipLine(C[0],C[1],ux,uy,0,0,8,8);if(E){const a=M(...E[0]),b=M(...E[1]),nx=uy,ny=ux,dd=2;
+    s+=`<line x1="${a[0]+nx*dd}" y1="${a[1]+ny*dd}" x2="${b[0]+nx*dd}" y2="${b[1]+ny*dd}" stroke="${RD}" stroke-width="1.6"/><line x1="${a[0]-nx*dd}" y1="${a[1]-ny*dd}" x2="${b[0]-nx*dd}" y2="${b[1]-ny*dd}" stroke="${RD}" stroke-width="1.6"/>`;
+    const tip=M(C[0]+ux*1.6,C[1]+uy*1.6),bas=M(C[0],C[1]);s+=`<line x1="${bas[0]}" y1="${bas[1]}" x2="${tip[0]}" y2="${tip[1]}" stroke="${RD}" stroke-width="2.5" marker-end="url(#apAr)"/>`;}
+  s=`<defs><marker id="apAr" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="${RD}"/></marker></defs>`+s+T(20,214,'Azul, rectas de nivel · Rojo, escala de pendiente','font-size="9" fill="'+GR+'"');
+  $('#ap2d').innerHTML=s;
+  /* vista 3D: el plano sobre el cuadrado 0..8 de la planta; la z se escala para que quepa */
+  const zs=Math.min(1,7/Math.max(...[[0,0],[8,0],[8,8],[0,8]].map(q=>Math.abs(z(...q)-z0)))),Z=(x,y)=>z0+(z(x,y)-z0)*zs,K=.75,P3=(x,y,zz)=>O(x,y,zz,K).map((v,i)=>i?v-10:v+20);
+  const pc=[[0,0],[8,0],[8,8],[0,8]];let q=`<polygon points="${pts(pc.map(([x,y])=>P3(x,y,0)))}" fill="#E6ECF4" stroke="${GR}"/>`+T(P3(7.4,0.5,0)[0],P3(7.4,0.5,0)[1],'PC','font-size="10" font-weight="700"');
+  pc.forEach(([x,y])=>{const a=P3(x,y,0),b=P3(x,y,Z(x,y));q+=`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="${GR}" stroke-dasharray="2 3"/>`;});
+  q+=`<polygon points="${pts(pc.map(([x,y])=>P3(x,y,Z(x,y))))}" fill="${YL}" fill-opacity=".35" stroke="${NV}"/>`;
+  lv.forEach(([c,L])=>{const a=P3(L[0][0],L[0][1],z0+(c-z0)*zs),b=P3(L[1][0],L[1][1],z0+(c-z0)*zs);q+=`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="${BL}" stroke-width="1"/>`;});
+  if(E){const a=P3(E[0][0],E[0][1],Z(...E[0])),b=P3(E[1][0],E[1][1],Z(...E[1]));q+=`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="${RD}" stroke-width="2"/>`;}
+  $('#ap3d').innerHTML=q+(zs<1?T(30,244,'Altura del dibujo reducida para que quepa','font-size="9" fill="'+GR+'"'):'');
+  $('#apTxt').innerHTML=`Pendiente <b>${fm(p*100,0)} %</b> · Intervalo <b>${fm(1/p,2)}</b> unidades. Las rectas de nivel de cota entera quedan separadas ${fm(1/p,2)} unidades en el dibujo.`;}
+['#apP','#apD'].forEach(id=>$(id).addEventListener('input',apDraw));apDraw();
+
+/* ---------- 04 Terreno ---------- */
+const g=(x,y,a,b,s)=>Math.exp(-((x-a)**2+(y-b)**2)/(2*s*s));
+const H=(x,y)=>18+128*g(x,y,120,115,68)+96*g(x,y,272,168,58)+70*g(x,y,338,62,42)-22*g(x,y,200,250,55)+10*Math.sin(x/37)*Math.cos(y/41);
+const MS=1000/400; /* metros por píxel */
+let atBase='';
+function atContours(){const st=5,nx=81,ny=57,V=[];for(let j=0;j<ny;j++){V.push([]);for(let i=0;i<nx;i++)V[j].push(H(i*st,j*st));}
+  let o='<rect width="400" height="280" fill="#F6F3E8"/>';
+  for(let L=10;L<=200;L+=10){const segs=[];
+    for(let j=0;j<ny-1;j++)for(let i=0;i<nx-1;i++){const v=[V[j][i],V[j][i+1],V[j+1][i+1],V[j+1][i]],P=[[i,j],[i+1,j],[i+1,j+1],[i,j+1]],cut=[];
+      for(let e=0;e<4;e++){const a=v[e],b=v[(e+1)%4];if((a<L)!==(b<L)){const t=(L-a)/(b-a),p=P[e],q=P[(e+1)%4];cut.push([(p[0]+(q[0]-p[0])*t)*st,(p[1]+(q[1]-p[1])*t)*st]);}}
+      if(cut.length===2)segs.push(cut);else if(cut.length===4){segs.push([cut[0],cut[1]]);segs.push([cut[2],cut[3]]);}}
+    if(!segs.length)continue;const mas=L%50===0;
+    o+=`<path d="${segs.map(s=>`M${s[0][0].toFixed(1)} ${s[0][1].toFixed(1)}L${s[1][0].toFixed(1)} ${s[1][1].toFixed(1)}`).join('')}" stroke="#8B5E34" stroke-width="${mas?1.5:.7}" fill="none" stroke-opacity="${mas?.95:.65}"/>`;
+    if(mas){const s=segs[Math.floor(segs.length*.37)];o+=`<text x="${s[0][0]}" y="${s[0][1]}" font-family="Inter" font-size="9" font-weight="700" fill="#8B5E34" stroke="#F6F3E8" stroke-width="3" paint-order="stroke">${L}</text>`;}}
+  o+=`<g font-family="Inter" font-size="9" fill="${GR}"><line x1="300" y1="268" x2="380" y2="268" stroke="${NV}" stroke-width="2"/><text x="300" y="262">0</text><text x="362" y="262">200 m</text></g>`;
+  return o;}
+const AT={P:[40,210],Q:[360,90]};
+function atDraw(){if(!atBase)atBase=atContours();const P=AT.P,Q=AT.Q,ex=+$('#atE').value;
+  let s=atBase+`<line x1="${P[0]}" y1="${P[1]}" x2="${Q[0]}" y2="${Q[1]}" stroke="${RD}" stroke-width="2"/>`;
+  [[P,'P'],[Q,'Q']].forEach(([p,n])=>{s+=`<circle cx="${p[0]}" cy="${p[1]}" r="7" fill="${RD}"/><circle cx="${p[0]}" cy="${p[1]}" r="14" fill="transparent" style="cursor:grab"/><text x="${p[0]+9}" y="${p[1]-8}" font-family="Inter" font-size="12" font-weight="700" fill="${RD}" stroke="#F6F3E8" stroke-width="3" paint-order="stroke">${n}</text>`;});
+  $('#atMap').innerHTML=s;
+  const N=160,lenPx=Math.hypot(Q[0]-P[0],Q[1]-P[1]),D=lenPx*MS,hs=[];for(let k=0;k<=N;k++){const t=k/N;hs.push(H(P[0]+(Q[0]-P[0])*t,P[1]+(Q[1]-P[1])*t));}
+  const hmax=Math.max(...hs),hmin=Math.min(...hs),x0=34,w=356,y0=132,hx=w/Math.max(D,1);let vs=hx*ex,fit='';if(hmax*vs>118){vs=118/hmax;fit=' (reducida para que quepa)';}
+  let q='';for(let L=0;L<=200;L+=50){const y=y0-L*vs;if(y<4)break;q+=`<line x1="${x0}" y1="${y}" x2="${x0+w}" y2="${y}" stroke="#eef1f5"/>`+T(2,y+4,L+' m','font-size="9" fill="'+GR+'"');}
+  const pth=hs.map((h,k)=>`${(x0+w*k/N).toFixed(1)},${(y0-h*vs).toFixed(1)}`).join(' ');
+  q+=`<polygon points="${x0},${y0} ${pth} ${x0+w},${y0}" fill="#E9DFC7"/><polyline points="${pth}" fill="none" stroke="#8B5E34" stroke-width="2"/><line x1="${x0}" y1="${y0}" x2="${x0+w}" y2="${y0}" stroke="${GR}"/>`;
+  q+=T(x0,y0+13,'P','font-weight="700" fill="'+RD+'"')+T(x0+w-8,y0+13,'Q','font-weight="700" fill="'+RD+'"')+T(x0+120,y0+13,`Perfil · ${fm(D,0)} m · exageración × ${fm(vs/hx,1)}${fit}`,'font-size="9" fill="'+GR+'"');
+  $('#atPerf').innerHTML=q;
+  const dz=hs[N]-hs[0];$('#atTxt').innerHTML=`Distancia horizontal <b>${fm(D,0)} m</b> · Altitud de P <b>${fm(hs[0],0)} m</b> y de Q <b>${fm(hs[N],0)} m</b><br>Desnivel entre P y Q <b>${fm(Math.abs(dz),0)} m</b> · Pendiente media <b>${fm(Math.abs(dz)/Math.max(D,1)*100,1)} %</b> · Punto más alto del corte <b>${fm(hmax,0)} m</b>`;}
+drag($('#atMap'),[400,280],()=>[AT.P,AT.Q],(i,p)=>{AT[i?'Q':'P']=[Math.max(4,Math.min(396,p[0])),Math.max(4,Math.min(276,p[1]))];},atDraw);
+$('#atE').addEventListener('change',atDraw);
+let atDone=false;const atGo=()=>{if(!atDone&&location.hash.startsWith('#acotados')){atDone=true;atDraw();}};window.addEventListener('hashchange',atGo);atGo();
+if(!atDone)setTimeout(()=>{if(!atDone){atDone=true;atDraw();}},4000);
+
+/* ---------- 05 Practica ---------- */
+const AE={q:null,n:0,ok:0,log:[]};const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+function aeNew(){const t=rnd(0,3),a=rnd(0,6),b=a+rnd(2,8),d=rnd(4,16);let q;
+  if(t===0)q={t,txt:`A(${a}) y B(${b}) están a ${d} m en proyección. ¿Cuál es la pendiente de la recta AB, en %?`,ans:(b-a)/d*100,tol:.6,u:'%',a,b,d};
+  else if(t===1)q={t,txt:`A(${a}) y B(${b}) están a ${d} m en proyección. ¿Cuál es el intervalo de la recta AB, en metros?`,ans:d/(b-a),tol:.03,u:'m',a,b,d};
+  else if(t===2){const c=rnd(a+1,b-1);q={t,txt:`A(${a}) y B(${b}) están a ${d} m en proyección. ¿A qué distancia de A, en proyección, está el punto de cota ${c}?`,ans:d*(c-a)/(b-a),tol:.06,u:'m',a,b,d,c};}
+  else{const p=[10,20,25,40,50,80,100,125][rnd(0,7)];q={t,txt:`Una recta tiene una pendiente del ${p} %. ¿Cuál es su intervalo, en metros?`,ans:100/p,tol:.02,u:'m',p};}
+  AE.q=q;$('#aeQ').textContent=q.txt;$('#aeU').textContent=q.u;$('#aeIn').value='';$('#aeMsg').className='msg';$('#aeMsg').textContent='';aeSvg();}
+function aeSvg(){const q=AE.q;if(q.t===3){$('#aeSvg').innerHTML=`<line x1="30" y1="160" x2="290" y2="160" stroke="${GR}"/><line x1="30" y1="160" x2="290" y2="${160-260*q.p/100*.5}" stroke="${RD}" stroke-width="2.5"/>`+T(40,185,`Pendiente ${q.p} %`,'font-weight="700"');return;}
+  const A=[40,150],B=[280,60];let s=`<line x1="${A[0]}" y1="${A[1]}" x2="${B[0]}" y2="${B[1]}" stroke="${NV}" stroke-width="2"/>`;
+  [[A,'A',q.a],[B,'B',q.b]].forEach(([P,n,z])=>{s+=`<circle cx="${P[0]}" cy="${P[1]}" r="5" fill="${RD}"/>`+T(P[0]-8,P[1]+20,`${n}(${z})`,'font-weight="700"');});
+  s+=T(140,120,`${q.d} m`,'fill="'+BL+'" font-weight="700"');if(q.t===2){const t=(q.c-q.a)/(q.b-q.a),P=[A[0]+(B[0]-A[0])*t,A[1]+(B[1]-A[1])*t];s+=`<circle cx="${P[0]}" cy="${P[1]}" r="5" fill="${BL}"/>`+T(P[0]+6,P[1]-8,`(${q.c})`,'fill="'+BL+'" font-weight="700"');}
+  $('#aeSvg').innerHTML=s;}
+$('#aeOk').onclick=()=>{const v=parseFloat(String($('#aeIn').value).replace(',','.'));if(isNaN(v)){msg($('#aeMsg'),'ko','Escribe un número.');return;}
+  const q=AE.q,good=Math.abs(v-q.ans)<=Math.max(q.tol,Math.abs(q.ans)*.01);AE.n++;if(good)AE.ok++;AE.log.push((good?'✓ ':'✗ ')+q.txt+' Respuesta '+fm(v)+' '+q.u);
+  msg($('#aeMsg'),good?'ok':'ko',good?`¡Correcto! ${fm(q.ans,2)} ${q.u}.`:`No es correcto. El resultado es ${fm(q.ans,2)} ${q.u}. ${q.t===3?'El intervalo es 100 entre la pendiente en %.':q.t===0?'Pendiente = diferencia de cotas ÷ distancia × 100.':q.t===1?'Intervalo = distancia ÷ diferencia de cotas.':'Distancia = intervalo × (cota del punto − cota de A).'}`);
+  $('#aeScore').textContent=`Llevas ${AE.ok} de ${AE.n} correctos.`;};
+$('#aeIn').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('#aeOk').click();}});
+$('#aeNew').onclick=aeNew;
+$('#aeEnt').onclick=()=>{if(!AE.n){msg($('#aeMsg'),'info','Resuelve antes algún problema.');return;}entregar('Planos acotados · Práctica',`${AE.ok} de ${AE.n} (${Math.round(AE.ok/AE.n*100)} %)`,AE.log.slice(-20).join('\n'),'',$('#aeMsg'));};
+aeNew();
+})();
 
 /* ===== Secciones por capas: Aprende · Practica · Comprueba (dic. 2026) ===== */
 const SX_TABS=[['Aprende','teoría e interactivos'],['Practica','Hazlo tú, proyectos y láminas'],['Comprueba','lectura fácil y test']];
