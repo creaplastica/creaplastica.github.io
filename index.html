@@ -4308,6 +4308,7 @@ function route(){let h=(location.hash||'#inicio').slice(1);let tp=null;{const sl
   const m=h.match(/^pieza-([0-4]{16})$/);if(m){piece=m[1];h='vistas';}
   if(!VIEWS.includes(h))h='inicio';
   $$('section.view').forEach(s=>s.classList.toggle('show',s.id==='v-'+h));$('#mega').classList.remove('open');window.scrollTo(0,0);
+  {const tt=h==='inicio'?null:document.querySelector('#v-'+h+' h2.title');document.title=tt?tt.textContent.trim()+' · CreaPlástica':'CreaPlástica · Educación Plástica, Visual y Audiovisual';}
   if(h==='vistas'){simRender();modRender();genRender();}
   if(h==='perspectivas')perRender();
   document.body.classList.toggle('en-juego',h==='juego');if(h==='juego')juegoAbrir();
