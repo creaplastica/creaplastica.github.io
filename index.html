@@ -7432,29 +7432,142 @@ const UDS={bach1:[
   ev:['Modelos entregados desde CreaPlástica CAD','Presentación en grupo con rúbrica'],
   ru:[['Modelado','Modelo incompleto','Modelo con errores de forma','Modelo correcto','Modelo correcto y eficiente'],['Correspondencia con los planos','No corresponde','Corresponde en parte','Corresponde','Corresponde y lo verifica con las vistas'],['Trabajo en equipo','No colabora','Colabora poco','Colabora','Organiza y ayuda al equipo']]}
 ]};
+const UD_CR_EP={'1.1':'Reconocer el contexto histórico y social de producciones artísticas relevantes y su función, con perspectiva de género.',
+ '1.2':'Valorar la conservación del patrimonio cultural y artístico a partir del análisis guiado de obras.',
+ '2.1':'Explicar el proceso que une realidad, imaginación y producción, superando estereotipos y respetando la diversidad cultural.',
+ '2.2':'Analizar con criterio estético y respeto las producciones propias y de los compañeros.',
+ '3.1':'Seleccionar y describir producciones de distintos tipos y épocas, con curiosidad y perspectiva de género.',
+ '3.2':'Argumentar el disfrute que producen las obras compartiendo impresiones con respeto.',
+ '4.1':'Reconocer las características de distintas técnicas y lenguajes y cómo el contexto influye en sus procesos y resultados.',
+ '4.2':'Analizar los lenguajes específicos de diferentes producciones y usarlos de forma creativa en las propias.',
+ '5.1':'Expresar ideas y sentimientos experimentando con herramientas, técnicas y soportes.',
+ '5.2':'Realizar producciones individuales o colectivas justificando el proceso creativo y eligiendo técnicas y soportes adecuados.',
+ '6.1':'Explicar su pertenencia a un contexto cultural analizando los factores formales y sociales de producciones actuales.',
+ '6.2':'Utilizar de forma creativa referentes culturales y artísticos del entorno en sus producciones, con una visión personal.',
+ '7.1':'Realizar un proyecto artístico con intención, experimentando con técnicas visuales o audiovisuales para crear mensajes propios.',
+ '8.1':'Reconocer los usos y funciones del arte y las oportunidades que genera para la sociedad.',
+ '8.2':'Desarrollar producciones con una intención previa, organizando sus fases y teniendo en cuenta el público destinatario.',
+ '8.3':'Exponer el proceso y el resultado final, reconociendo los errores y buscando mejoras.'};
+const UD_CE_EP={1:'CE1 · Valorar el patrimonio cultural y artístico y su conservación',2:'CE2 · Explicar producciones propias y ajenas, del proceso a la obra',3:'CE3 · Analizar producciones diversas y disfrutarlas',4:'CE4 · Explorar técnicas, lenguajes e intenciones de las producciones',5:'CE5 · Realizar producciones con herramientas, técnicas y soportes',6:'CE6 · Apropiarse de referentes culturales del entorno',7:'CE7 · Aplicar técnicas y convenciones en un proyecto, también digital',8:'CE8 · Compartir producciones pensando en el público'};
+const UD_SB_EP={A:'A · Patrimonio artístico y cultural',B:'B · Elementos formales de la imagen y del lenguaje visual',C:'C · Expresión artística y gráfico-plástica (incluye geometría plana y sistemas de representación)',D:'D · Imagen y comunicación visual y audiovisual'};
+const UD_META={bach1:{cr:UD_CR,ce:UD_CE,sb:UD_SB,ses:'55 minutos',nota:'Criterios del Real Decreto 243/2022, recogidos en la Orden ECD/1173/2022 de Aragón.'},
+ eso2:{cr:UD_CR_EP,ce:UD_CE_EP,sb:UD_SB_EP,ses:'50 minutos, dos por semana',nota:'Competencias y criterios del Real Decreto 217/2022 y de la Orden ECD/1172/2022 de Aragón. El texto de los criterios está resumido; consulta la orden para el texto completo.'}};
 const UD={c:'bach1'};
+UDS.eso2=[
+ {n:1,t:1,s:6,ti:'Trazados geométricos básicos',
+  ap:['Usar la regla, la escuadra, el cartabón y el compás','Trazar paralelas, perpendiculares, mediatrices y bisectrices','Operar con ángulos y dividir segmentos'],
+  r:[['Construcciones paso a paso','#trazados/tra-basicos'],['Practica en la mesa de trazado','#trazados/tra-hazlo'],['Retos de CreaPlástica CAD 2D','3d/'],['Entrega tu lámina escaneada','#laminas/lam-entrega']],
+  fin:'Lámina de trazados básicos, entregada escaneada.',
+  ce:[4,5],cr:['4.1','5.2'],sb:['C'],
+  sa:['Geometría en mi pueblo','El alumnado busca en su localidad ejemplos de paralelas, perpendiculares y ángulos (rejas, fachadas, baldosas), los fotografía y repite sus trazados con regla y compás.'],
+  ref:['Torres mudéjares de Aragón','Rejería tradicional aragonesa'],
+  ev:['Retos con corrección automática','Lámina con rúbrica','Observación del uso del material'],
+  ru:[['Precisión','Trazos imprecisos','Precisión irregular','Trazos precisos con algún error','Trazos exactos y finos'],['Procedimiento','No sigue los pasos','Sigue los pasos con ayuda','Sigue los pasos','Explica los pasos a un compañero'],['Presentación','Lámina sucia o incompleta','Limpieza irregular','Limpia y ordenada','Limpia, ordenada y cuidada']]},
+ {n:2,t:1,s:7,ti:'Polígonos, estrellas y tangencias',
+  ap:['Construir polígonos regulares inscritos en una circunferencia','Trazar estrellados sencillos','Resolver tangencias básicas y el óvalo'],
+  r:[['Polígonos regulares y estrellados','#trazados/tra-estrella'],['Fichas de polígonos estrellados','fichas/Fichas_Poligonos_estrellados.pdf'],['La circunferencia y las tangencias','#trazados/tra-circ'],['Practica en la mesa de trazado','#trazados/tra-hazlo']],
+  fin:'Estrella mudéjar construida con regla y compás y coloreada.',
+  ce:[1,5,6],cr:['1.2','5.2','6.2'],sb:['A','C'],
+  sa:['La estrella mudéjar','A partir de los paños de las torres mudéjares de Aragón, el alumnado identifica polígonos y estrellas y reconstruye un motivo con regla y compás.'],
+  ref:['Torre de San Pablo de Zaragoza','Torres mudéjares de Teruel'],
+  ev:['Fichas de ejercicios','Lámina de la estrella con rúbrica'],
+  ru:[['Construcción','Polígono irregular','Polígono con errores de cierre','Polígono correcto','Polígono exacto y bien explicado'],['Relación con el patrimonio','No relaciona','Relaciona con ayuda','Relaciona con el referente','Explica el valor del referente'],['Color y presentación','Sin terminar','Color irregular','Color limpio','Color con intención y muy cuidado']]},
+ {n:3,t:1,s:5,ti:'Redes modulares y simetrías',
+  ap:['Reconocer el módulo, la red y el ritmo','Diseñar sobre redes cuadradas, triangulares y hexagonales','Aplicar simetrías axiales y radiales'],
+  r:[['Módulo, red y ritmo','#modulares2d/mod-conc'],['Diseña sobre una red','#modulares2d/mod-redes'],['Embaldosados','#modulares2d/mod-emb'],['Mosaicos tipo Escher','#modulares2d/mod-escher'],['La simetría axial y radial','#composicion/com-axial']],
+  fin:'Diseño de un azulejo modular y su repetición formando un mosaico.',
+  ce:[1,5,6],cr:['1.2','5.2','6.2'],sb:['A','C'],
+  sa:['El azulejo del centro','El alumnado diseña un azulejo modular para decorar un espacio del instituto y comprueba cómo cambia al girarlo y repetirlo.'],
+  ref:['M. C. Escher','Azulejería de Muel'],
+  ev:['Ejercicios en la red interactiva','Diseño del azulejo con rúbrica'],
+  ru:[['Módulo','Módulo mal encajado','Módulo encajado con errores','Módulo correcto','Módulo original y bien encajado'],['Ritmo','Repetición sin orden','Ritmo poco claro','Ritmo claro','Varios ritmos comparados'],['Presentación','Sin terminar','Limpieza irregular','Limpio y ordenado','Muy cuidado']]},
+ {n:4,t:1,s:8,ti:'Vistas y perspectivas',
+  ap:['Entender las vistas de una pieza en el sistema europeo','Dibujar piezas sencillas en perspectiva isométrica y caballera','Conocer la perspectiva cónica frontal'],
+  r:[['Fundamentos del sistema diédrico','#diedrico/die-fund'],['Las vistas en el sistema europeo','#vistas/vis-teoria'],['Simulador para dibujar las vistas','#vistas/vis-sim'],['Tipos de perspectiva','#perspectivas/per-tipos'],['Construye la pieza en perspectiva','#perspectivas/per-iso'],['Cónica frontal','#perspectivas/per-conica']],
+  fin:'Catálogo de piezas con su perspectiva y sus vistas.',
+  ce:[4,5],cr:['4.1','5.2'],sb:['C'],
+  sa:['Reto de piezas','Por equipos construyen piezas con cubos encajables, las crean en el generador de la web y se retan entre sí. Un equipo dibuja las vistas y el otro reconstruye la pieza.'],
+  ref:['Planos de arquitectura y de objetos cotidianos'],
+  ev:['Simulador de vistas con corrección','Catálogo con rúbrica'],
+  ru:[['Vistas','Vistas incorrectas','Vistas con errores','Vistas correctas','Vistas correctas y bien colocadas'],['Perspectiva','Pieza deformada','Proporciones aproximadas','Perspectiva correcta','Perspectiva exacta y limpia'],['Trabajo en equipo','No colabora','Colabora poco','Colabora','Organiza y ayuda al equipo']]},
+ {n:5,t:2,s:7,ti:'Percepción y elementos del lenguaje visual',
+  ap:['Entender cómo percibimos las formas','Usar el punto, la línea, el plano y la textura con intención','Reconocer ilusiones ópticas'],
+  r:[['La Gestalt y la percepción de la forma','#percepcion/per-forma'],['Ilusiones ópticas','#percepcion/per-ilusiones'],['El punto','#lenguaje/len-punto'],['La línea','#lenguaje/len-linea'],['El plano y la forma','#lenguaje/len-plano'],['La textura','#lenguaje/len-textura']],
+  fin:'Composición expresiva con punto, línea y textura.',
+  ce:[3,4,5],cr:['3.1','4.2','5.1'],sb:['B'],
+  sa:['El alfabeto visual de mi barrio','El alumnado fotografía puntos, líneas, planos y texturas de su barrio y los usa para crear una composición propia.'],
+  ref:['Wassily Kandinsky, «Punto y línea sobre el plano»','Yayoi Kusama'],
+  ev:['Ejercicios interactivos','Composición con rúbrica','Autoevaluación'],
+  ru:[['Uso de los elementos','No los reconoce','Los usa sin intención','Los usa con intención','Los combina de forma expresiva y original'],['Técnica','Técnica descuidada','Técnica irregular','Técnica correcta','Técnica muy cuidada'],['Explicación','No explica su obra','Explica con ayuda','Explica su obra','Explica y relaciona con referentes']]},
+ {n:6,t:2,s:8,ti:'El color',
+  ap:['Diferenciar el color luz y el color pigmento','Usar el círculo cromático y las armonías','Expresar emociones con el color'],
+  r:[['El color, luz y pigmento','#lenguaje/len-color'],['Círculo cromático y armonías','#lenguaje/len-circulo'],['Cualidades del color','#lenguaje/len-cualidades'],['Percepción del color','#percepcion/per-color']],
+  fin:'La misma imagen pintada con dos armonías que transmiten emociones distintas.',
+  ce:[3,4,5],cr:['3.2','4.1','5.1'],sb:['B'],
+  sa:['Paleta de emociones','El alumnado elige una escena sencilla y la pinta dos veces, con una armonía cálida y otra fría, y comenta qué cambia en lo que transmite.'],
+  ref:['Sonia Delaunay','Joaquín Sorolla'],
+  ev:['Ejercicios interactivos de color','Trabajo con rúbrica','Coloquio sobre las obras'],
+  ru:[['Mezclas y armonías','Mezclas incorrectas','Mezclas aceptables','Armonías correctas','Armonías ricas y con intención'],['Expresión','Sin intención','Intención poco clara','Intención clara','Intención clara y explicada'],['Técnica','Técnica descuidada','Técnica irregular','Técnica correcta','Técnica muy cuidada']]},
+ {n:7,t:2,s:7,ti:'La composición',
+  ap:['Reconocer el peso visual, el equilibrio y el ritmo','Componer con simetría y asimetría','Aplicar la regla de los tercios'],
+  r:[['Peso visual, equilibrio y ritmo','#composicion/com-elem'],['Composición al estilo de Mondrian','#composicion/com-mondrian'],['El bodegón en cinco pasos','#composicion/com-bodegon']],
+  fin:'Composición propia con una intención (calma o tensión) explicada.',
+  ce:[2,5,7],cr:['2.2','5.2','7.1'],sb:['B','C'],
+  sa:['Un Mondrian para el aula','Por grupos componen un gran panel con rectángulos y colores primarios para el aula, buscando el equilibrio asimétrico.'],
+  ref:['Piet Mondrian','Maruja Mallo'],
+  ev:['Composición con rúbrica','Exposición del panel'],
+  ru:[['Equilibrio','Sin equilibrio','Equilibrio casual','Equilibrio buscado','Equilibrio con intención expresiva'],['Proceso','Sin bocetos','Bocetos escasos','Bocetos y versión final','Varias alternativas y elección razonada'],['Trabajo en equipo','No colabora','Colabora poco','Colabora','Organiza y ayuda al equipo']]},
+ {n:8,t:3,s:7,ti:'Diseño gráfico y publicidad',
+  ap:['Conocer las fases del proceso de diseño','Diseñar una identidad visual sencilla','Analizar mensajes publicitarios y estereotipos'],
+  r:[['¿Qué es el diseño gráfico?','#diseno/dis-que'],['La identidad visual','#diseno/dis-ident'],['Tipografía y color para tu marca','#diseno/dis-tipo'],['El proceso de diseño','#diseno/dis-proc'],['Publicidad y estereotipos','#audiovisual/av-publi']],
+  fin:'Logotipo y cartel para una causa del centro, con su proceso.',
+  ce:[7,8],cr:['7.1','8.2','8.3'],sb:['D'],
+  sa:['Una marca para una causa','Por grupos diseñan la marca y el cartel de una campaña del centro (reciclaje, convivencia, lectura) y la presentan a la clase.'],
+  ref:['Paula Scher','José María Cruz Novillo'],
+  ev:['Proceso de diseño (bocetos)','Logotipo y cartel con rúbrica','Presentación oral'],
+  ru:[['Idea','Sin idea propia','Idea poco clara','Idea clara','Idea original y adecuada al público'],['Diseño','Diseño confuso','Diseño mejorable','Diseño legible','Diseño legible, sintético y cuidado'],['Presentación','No presenta','Presenta con dificultad','Presenta con claridad','Presenta y argumenta sus decisiones']]},
+ {n:9,t:3,s:8,ti:'Imagen, fotografía, cine y cómic',
+  ap:['Leer imágenes fijas y en movimiento','Usar los planos y ángulos de cámara','Contar una historia con un storyboard o un cómic'],
+  r:[['La imagen fija y en movimiento','#audiovisual/av-imagen'],['Planos y ángulos de cámara','#audiovisual/av-planos'],['La fotografía y la cámara oscura','#audiovisual/av-foto'],['Los movimientos de cámara','#audiovisual/av-cine'],['Guion y storyboard','#audiovisual/av-story'],['El cómic','#audiovisual/av-comic']],
+  fin:'Storyboard o cómic de una historia corta con distintos planos.',
+  ce:[4,7,8],cr:['4.2','7.1','8.2'],sb:['D'],
+  sa:['Mi primera historia','El alumnado escribe una historia de seis viñetas con Niko, elige el plano y el ángulo de cada una y la convierte en cómic o en storyboard.'],
+  ref:['Carlos Saura y Luis Buñuel, cineastas aragoneses','Ana Juan, ilustradora'],
+  ev:['Ejercicios de planos','Storyboard o cómic con rúbrica'],
+  ru:[['Lenguaje de cámara','Planos al azar','Algún plano con intención','Planos adecuados','Planos y ángulos con intención narrativa'],['Narración','Historia confusa','Historia incompleta','Historia clara','Historia clara y con ritmo'],['Presentación','Sin terminar','Limpieza irregular','Limpio y ordenado','Muy cuidado']]},
+ {n:10,t:3,s:5,ti:'Patrimonio artístico de Aragón',
+  ap:['Situar obras en una línea del tiempo','Analizar una obra de arte paso a paso','Valorar y proteger el patrimonio aragonés'],
+  r:[['Línea del tiempo','#patrimonio/pa-linea'],['Patrimonio aragonés','#patrimonio/pa-aragon'],['Cómo analizar una obra de arte','#patrimonio/pa-analisis'],['Referentes','#referentes']],
+  fin:'Ficha de análisis de una obra o un monumento de su localidad.',
+  ce:[1,6],cr:['1.1','1.2','6.1'],sb:['A'],
+  sa:['Guía del patrimonio de mi localidad','Cada grupo elige una obra o un monumento cercano, lo analiza y prepara una ficha para una guía digital de la clase.'],
+  ref:['Francisco de Goya','Pablo Gargallo','Mudéjar de Aragón'],
+  ev:['Ficha de análisis con rúbrica','Guía de la clase'],
+  ru:[['Análisis','Descripción superficial','Análisis incompleto','Análisis correcto','Análisis completo y con contexto'],['Valoración','No valora','Valora con ayuda','Valora el patrimonio','Propone cómo protegerlo y difundirlo'],['Fuentes','Sin fuentes','Fuentes escasas','Cita sus fuentes','Fuentes variadas y bien citadas']]}
+];
+
 function udLink(h){if(!h)return '';return /^(#|3d\/|vr\/)/.test(h)?h:h;}
 function udRender(){const el=$('#udBody');if(!el)return;
  $('#udTabs').innerHTML=UD_CURSOS.map(c=>`<button class="chip${UD.c===c[0]?' on':''}" data-udc="${c[0]}">${c[1]}</button>`).join('');
  $('#udTabs').querySelectorAll('button').forEach(b=>b.onclick=()=>{UD.c=b.dataset.udc;udRender();});
  const L=UDS[UD.c];
  if(!L){el.innerHTML=`<p class="note">Las unidades de este curso están en preparación. El formato será el mismo que el de 1.º de Bachillerato.</p>`;return;}
- const tri={1:'1.er trimestre',2:'2.º trimestre',3:'3.er trimestre',0:'Todo el curso'},tot=L.reduce((a,u)=>a+u.s,0);
- el.innerHTML=`<p class="note">${L.length} unidades · unas ${tot} sesiones de 55 minutos. Toca una unidad para ver su ruta.</p>`+
+ const M=UD_META[UD.c],tri={1:'1.ª evaluación',2:'2.ª evaluación',3:'3.ª evaluación',0:'Todo el curso'},tot=L.reduce((a,u)=>a+u.s,0);
+ el.innerHTML=`<p class="note">${L.length} unidades · unas ${tot} sesiones de ${M.ses}. Toca una unidad para ver su ruta.</p>`+
  L.map(u=>`<details class="udc"><summary><span class="udn">UD ${u.n}</span><span class="udt"><b>${u.ti}</b><small>${tri[u.t]} · ${u.s} sesiones</small></span></summary>
   <div class="udin"><div class="udcol"><h5>Lo que vas a aprender</h5><ul>${u.ap.map(x=>`<li>${x}</li>`).join('')}</ul>
    <h5>Tu ruta</h5><ol class="udr">${u.r.map(x=>x[1]?`<li><a href="${udLink(x[1])}"${/\.pdf$/.test(x[1])||/^3d\//.test(x[1])?' target="_blank" rel="noopener"':''}>${x[0]}</a></li>`:`<li>${x[0]}</li>`).join('')}</ol>
    <h5>Producto final</h5><p>${u.fin}</p></div>
   <div class="udcol solo-profe udpro"><span class="udtag">Ficha docente</span>
    <h5>Situación de aprendizaje · ${u.sa[0]}</h5><p>${u.sa[1]}</p>
-   <h5>Competencias específicas</h5><ul>${u.ce.map(k=>`<li>${UD_CE[k]}</li>`).join('')}</ul>
-   <h5>Criterios de evaluación</h5><ul class="udcr">${u.cr.map(k=>`<li><b>${k}</b> ${UD_CR[k]}</li>`).join('')}</ul>
-   <h5>Saberes básicos</h5><p>${u.sb.map(k=>UD_SB[k]).join(' · ')}</p>
+   <h5>Competencias específicas</h5><ul>${u.ce.map(k=>`<li>${M.ce[k]}</li>`).join('')}</ul>
+   <h5>Criterios de evaluación</h5><ul class="udcr">${u.cr.map(k=>`<li><b>${k}</b> ${M.cr[k]}</li>`).join('')}</ul>
+   <h5>Saberes básicos</h5><p>${u.sb.map(k=>M.sb[k]).join(' · ')}</p>
    <h5>Referentes</h5><p>${u.ref.join(' · ')}</p>
    <h5>Instrumentos de evaluación</h5><ul>${u.ev.map(x=>`<li>${x}</li>`).join('')}</ul>
    <h5>Rúbrica del producto final</h5><div class="udru"><table><thead><tr><th></th><th>1 · Inicial</th><th>2 · En desarrollo</th><th>3 · Conseguido</th><th>4 · Excelente</th></tr></thead><tbody>${u.ru.map(r=>`<tr><th>${r[0]}</th>${r.slice(1).map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
   </div></div></details>`).join('')+
- `<p class="note udnot">Criterios del Real Decreto 243/2022, recogidos en la Orden ECD/1173/2022 de Aragón. Las fichas docentes solo se ven en el modo profesorado.</p>`;}
+ `<p class="note udnot">${M.nota} Las fichas docentes solo se ven en el modo profesorado.</p>`;}
 udRender();window.addEventListener('hashchange',()=>{if(location.hash==='#ud')udRender();});
 
 /* ===== Secciones por capas: Aprende · Practica · Comprueba (dic. 2026) ===== */
