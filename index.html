@@ -62,6 +62,30 @@ header .bar{pointer-events:auto;max-width:1168px;margin:0 auto;background:#fff;b
 .mega h4{margin:0 0 10px;font-size:12px;font-weight:500;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
 .mega a{display:block;text-decoration:none;padding:6px 0;font-weight:500;color:#000;font-size:15px}
 .mega a:hover{color:var(--blue)}
+.px-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 16px;padding:8px;background:#fff;border-radius:20px;box-shadow:0 0 0 1px var(--line),0 8px 22px rgba(52,58,86,.07)}
+.px-tabs button{border:2px solid transparent;background:#EEF2F8;color:var(--ink);border-radius:14px;padding:10px 16px;font:600 15px Inter,sans-serif;cursor:pointer;min-height:46px;display:inline-flex;align-items:center;gap:8px}
+.px-tabs button:hover{border-color:var(--navy)}.px-tabs button.on{background:var(--navy);color:#fff}
+.px-badge{background:#d6402b;color:#fff;border-radius:999px;font-size:12px;padding:1px 8px;min-width:10px}.px-badge:empty{display:none}
+.px-acts{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.px-csv{min-height:38px;padding:7px 12px;font-size:13.5px}
+.px-cors{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:14px;margin-top:10px}
+.px-cor{display:flex;gap:12px;border:1px solid var(--line);border-radius:16px;padding:12px;background:#fff}.px-cor.done{background:#f6fbf8;border-color:#cfe6da}
+.px-th{flex:none;width:96px;height:96px;border-radius:12px;background:#EEF2F8;overflow:hidden;position:relative;display:flex;align-items:flex-end;justify-content:center}.px-th img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.px-th span{position:relative;font-size:11px;font-weight:600;color:var(--muted);padding:4px;text-align:center}
+.px-cb{flex:1;min-width:0}.px-cb b{display:block;color:var(--ink)}.px-cb small{color:var(--muted)}.px-cb p{margin:4px 0;font-size:14px}.px-det{max-height:60px;overflow:auto}
+.px-lk a{font-size:13.5px;margin-right:10px}
+.px-ed{display:flex;gap:8px;align-items:flex-end;flex-wrap:wrap;margin-top:8px}.px-ed label{display:flex;flex-direction:column;font-size:12px;color:var(--muted);gap:2px}.px-ed input{width:70px}.px-ed .c{flex:1;min-width:150px}.px-ed textarea{width:100%;font:inherit;font-size:13.5px}
+.px-alert{background:#fdecea;border:1px solid #f3c1bb;border-radius:12px;padding:10px 12px;margin:10px 0}
+.px-mat th span{display:inline-block;max-width:110px;white-space:normal;font-size:12px;line-height:1.2}.px-mat td{text-align:center}.px-mat td.nm{text-align:left;white-space:nowrap}
+.px-mat .px-no{color:#d6402b;background:#fdf3f2}.px-mat .px-pe{color:#c08a1e;background:#fdf6e6}.px-mat .px-ok{color:#2f7d5b;font-weight:600;background:#f1f9f5}
+.px-errs{display:grid;gap:8px;margin:6px 0 16px}.px-err{display:flex;justify-content:space-between;gap:16px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:10px 12px}.px-err b{color:var(--ink)}.px-err small{display:block;color:var(--muted);font-size:12.5px}
+.px-pc{flex:none;width:190px;display:grid;grid-template-columns:1fr auto;align-items:center;gap:2px 8px}.px-pc small{grid-column:1/-1}
+.px-pc .tr,.px-prog .tr{display:block;height:8px;border-radius:8px;background:#eef1f5;overflow:hidden}.px-pc .tr i,.px-prog .tr i{display:block;height:100%;border-radius:8px;background:var(--navy)}
+.px-prog{display:grid;grid-template-columns:110px auto;gap:8px;align-items:center}
+.px-sin{margin-top:4px;font-size:12.5px;color:var(--muted)}.px-sin summary{cursor:pointer;color:#d6402b}
+.px-spark{display:inline-flex;align-items:flex-end;gap:2px;height:26px;width:90px}.px-spark i{flex:1;background:#9fb4d6;border-radius:2px}.px-spark.big{height:40px;width:150px}
+.px-fk{display:grid;grid-template-columns:repeat(4,auto);gap:10px;margin:8px 0}.px-fk>div{background:#f4f6fa;border-radius:12px;padding:8px 12px}.px-fk b{display:block;font-size:20px;color:var(--ink)}.px-fk small{color:var(--muted);font-size:12px}.px-fw{display:flex;flex-direction:column;gap:4px}
+.px-pend{display:inline-block;font-size:11px;color:#c08a1e;background:#fdf6e6;border-radius:8px;padding:1px 6px}
+@media(max-width:760px){.px-cors{grid-template-columns:1fr}.px-err{flex-direction:column;align-items:stretch}.px-pc{width:auto}.px-fk{grid-template-columns:1fr 1fr}.px-tabs button{flex:1 1 45%;font-size:14px;padding:8px}}
+
 .gascode{background:#F4F6FA;color:#2C3550;border:1px solid #DCE2EC;border-radius:14px;padding:12px 14px;margin:0;max-height:230px;overflow:auto;font-family:'Space Mono',monospace;font-size:11.5px;line-height:1.5;white-space:pre;scrollbar-width:thin;scrollbar-color:#9AA8C0 #E6EAF1}
 .gascode::-webkit-scrollbar{width:10px;height:10px}.gascode::-webkit-scrollbar-track{background:#E6EAF1;border-radius:10px}.gascode::-webkit-scrollbar-thumb{background:#9AA8C0;border-radius:10px;border:2px solid #E6EAF1}
 
@@ -2349,7 +2373,7 @@ body.profe .udhint{display:none}.udprep{color:var(--muted,#777);font-style:itali
 <section class="view" id="v-panel">
   <p class="eyebrow">Tu aula · zona del profesorado</p>
   <h2 class="title">Panel de seguimiento</h2>
-  <p class="lead">Las entregas y el videojuego de tus grupos en una sola pantalla. Los datos se leen de tu propia hoja de cálculo.</p>
+  <p class="lead">Las entregas y el videojuego de tus grupos en una sola pantalla. Corrige, mira quién falta, qué se falla más y cómo va cada unidad y cada grupo. Los datos se leen de tu propia hoja de cálculo.</p>
   <div id="pnSetup" class="pn-card pn-setup">
     <h3>Conecta tu panel</h3>
     <p class="note">Pega la URL /exec de tu Apps Script y la clave que has puesto en <code>CLAVE_PANEL</code>. <a href="#aula/pro-panel">¿Cómo lo preparo?</a> · <a href="#aula/pro-video">Ver el vídeo de 2 minutos</a></p>
@@ -2365,6 +2389,8 @@ body.profe .udhint{display:none}.udprep{color:var(--muted,#777);font-style:itali
       <div class="pn-tools"><input type="search" id="pnFind" placeholder="Buscar alumno o alumna" aria-label="Buscar alumno o alumna"><button class="btn" id="pnRef">Actualizar</button><button class="btn" id="pnCfg">Cambiar conexión</button></div>
     </div>
     <div class="msg info" id="pnInfo" role="status"></div>
+    <div class="px-tabs" id="pxTabs" role="tablist" aria-label="Vistas del panel"></div>
+    <div data-pxv="res">
     <div class="pn-kpis" id="pnKpis"></div>
     <div class="pn-grid">
       <div class="pn-card pn-wide"><div class="pn-h"><h3>Actividad de las últimas semanas</h3><span class="pn-leg"><i class="b"></i>Entregas <i class="g"></i>Fases del videojuego</span></div><div id="pnWeeks"></div></div>
@@ -2376,6 +2402,12 @@ body.profe .udhint{display:none}.udprep{color:var(--muted,#777);font-style:itali
       <div class="pn-card pn-wide" id="pnStudents"><div class="pn-h"><h3>Todo el alumnado</h3><span class="note">pulsa un nombre para ver su detalle</span></div><div id="pnAll" class="pn-tablewrap"></div></div>
       <div class="pn-card pn-wide pn-warn" id="pnNoCode" hidden></div>
     </div>
+    </div>
+    <div data-pxv="cor" hidden><div class="pn-card" id="pxCor"></div></div>
+    <div data-pxv="fal" hidden><div class="pn-card" id="pxFal"></div></div>
+    <div data-pxv="err" hidden><div class="pn-card" id="pxErr"></div></div>
+    <div data-pxv="ud" hidden><div class="pn-card" id="pxUD"></div></div>
+    <div data-pxv="cmp" hidden><div class="pn-card" id="pxCmp"></div></div>
   </div>
   <div id="pnDet" class="pinmodal" role="dialog" aria-modal="true" aria-labelledby="pnDetT" hidden><div class="mdbox pn-det"><div class="pn-h"><h3 id="pnDetT"></h3><button class="btn" id="pnDetX">Cerrar</button></div><div id="pnDetB"></div></div></div>
 </section>
@@ -4644,14 +4676,31 @@ function doGet(e) {
   var res;
   if (CLAVE_PANEL === 'cambia-esta-clave' || String(p.clave || '') !== CLAVE_PANEL) {
     res = { ok: false, error: CLAVE_PANEL === 'cambia-esta-clave' ? 'sin-clave' : 'clave' };
+  } else if (p.accion === 'nota') {
+    res = ponerNota(p);
   } else {
     var libro = SpreadsheetApp.getActiveSpreadsheet();
-    res = { ok: true, version: 2, grupos: CODIGOS,
+    res = { ok: true, version: 4, notas: true, grupos: CODIGOS,
             entregas: filas(libro, 'Entregas'), sinCodigo: filas(libro, 'Sin código'),
             videojuego: filas(libro, 'Videojuego').concat(filas(libro, 'Juego')),
             videojuegoSinCodigo: filas(libro, 'Videojuego sin código') };
   }
   return salida(res, p);
+}
+
+// Nota y comentario puestos desde el panel. Busca la entrega por su ID o, si es antigua, por fecha, nombre y actividad.
+function ponerNota(p) {
+  var h = SpreadsheetApp.getActiveSpreadsheet().getSheetByName('Entregas');
+  if (!h || h.getLastRow() < 2) return { ok: false, error: 'fila' };
+  hojaEntregas(SpreadsheetApp.getActiveSpreadsheet(), 'Entregas');
+  var n = h.getLastRow() - 1, v = h.getRange(2, 1, n, 12).getDisplayValues(), fila = -1;
+  for (var i = n - 1; i >= 0; i--) {
+    if ((p.id && v[i][11] === p.id) || (!p.id && v[i][0] === p.f && v[i][1] === p.n && v[i][3] === p.a)) { fila = i + 2; break; }
+  }
+  if (fila < 0) return { ok: false, error: 'fila' };
+  var limpia = function (t, m) { t = String(t || '').slice(0, m); return '=+-@'.indexOf(t.charAt(0)) >= 0 ? "'" + t : t; };
+  h.getRange(fila, 10, 1, 2).setValues([[limpia(p.nota, 20), limpia(p.com, 500)]]);
+  return { ok: true, guardado: true };
 }
 
 function salida(res, p) {
@@ -4709,7 +4758,7 @@ Object.entries(QZ).forEach(([id,qs])=>{const sec=document.getElementById('v-'+id
   art.querySelector('[data-qc]').onclick=()=>{if(Object.keys(ans).length<qs.length){msg(m,'ko','Te faltan preguntas por responder.');return;}art.dataset.done=1;render(true);const s=score(),pc=Math.round(s/qs.length*100);
     QZS[id]=Math.max(QZS[id]||0,pc);store('ap.quiz',QZS);msg(m,pc>=80?'ok':'ko',`Has acertado ${s} de ${qs.length} (${pc} %). ${pc>=80?'¡Insignia conseguida!':'Repasa los apartados de la sección y vuelve a intentarlo.'}`);awardCheck();};
   art.querySelector('[data-qr]').onclick=()=>{ans={};delete art.dataset.done;seed=Math.floor(Math.random()*1e5);m.className='msg';render(false);};
-  art.querySelector('[data-qe]').onclick=()=>{if(!art.dataset.done){msg(m,'ko','Corrige el test antes de entregarlo.');return;}const s=score();entregar('Test · '+(SECN[id]||id),`${s}/${qs.length} (${Math.round(s/qs.length*100)} %)`,'','',m);};
+  art.querySelector('[data-qe]').onclick=()=>{if(!art.dataset.done){msg(m,'ko','Corrige el test antes de entregarlo.');return;}const s=score(),det=qs.map((q,i)=>(ans[i]===0?'✓ ':'✗ ')+(i+1)+'. '+q[0]+(ans[i]===0?'':' → respondió «'+q[1][ans[i]]+'»')).join('\n');entregar('Test · '+(SECN[id]||SECN_EXTRA[id]||id),`${s}/${qs.length} (${Math.round(s/qs.length*100)} %)`,det,'',m);};
   render(false);});
 
 $$('section.view').forEach(sec=>{const nav=sec.querySelector('.subnav');if(!nav)return;nav.innerHTML=[...sec.querySelectorAll('.topic')].filter(t=>t.id&&t.querySelector('h3')).map(t=>`<button data-go="${t.id}">${t.querySelector('h3').textContent}</button>`).join('');});
@@ -6485,7 +6534,7 @@ const pnStars=a=>{const r=Math.round(a);return '★'.repeat(Math.max(0,Math.min(
 function pnMundo(v){const s=String(v||'').trim();const m=s.match(/\d+/);if(m&&+m[0]>=1&&+m[0]<=5)return +m[0]-1;const n=pnNorm(s);const i=PNL_MUNDOS.findIndex(x=>n&&pnNorm(x).includes(n)||n.includes(pnNorm(x)));return i;}
 
 /* --- datos --- */
-function pnModel(raw){const E=(raw.entregas||[]).map(r=>({f:pnFecha(r[0]),fs:r[0],n:String(r[1]||'').trim(),g:String(r[2]||'').trim(),a:String(r[3]||'').trim(),r:String(r[4]||''),det:String(r[5]||''),rev:r[6],arc:r[7],c:r[8]})).filter(x=>x.n);
+function pnModel(raw){const E=(raw.entregas||[]).map(r=>({f:pnFecha(r[0]),fs:r[0],n:String(r[1]||'').trim(),g:String(r[2]||'').trim(),a:String(r[3]||'').trim(),r:String(r[4]||''),det:String(r[5]||''),rev:r[6],arc:r[7],c:r[8],nt:String(r[9]==null?'':r[9]),cm:String(r[10]||''),id:String(r[11]||'')})).filter(x=>x.n);
   const V=(raw.videojuego||[]).map(r=>({f:pnFecha(r[0]),fs:r[0],n:String(r[1]||'').trim(),g:String(r[2]||'').trim(),c:r[3],cu:r[4],m:pnMundo(r[5]),ms:r[5],fa:String(r[6]||''),p:+r[7]||0,ac:+r[8]||0,fl:+r[9]||0,e:+r[10]||0,t:+r[11]||0})).filter(x=>x.n);
   const NC=[...(raw.sinCodigo||[]).map(r=>({f:pnFecha(r[0]),n:r[1],g:r[2],a:r[3],c:r[8]})),...(raw.videojuegoSinCodigo||[]).map(r=>({f:pnFecha(r[0]),n:r[1],g:r[2],a:'Videojuego · '+(r[5]||'')+' · '+(r[6]||''),c:r[3]}))];
   const gs=new Set(Object.values(raw.grupos||{}).map(String));E.forEach(x=>x.g&&gs.add(x.g));V.forEach(x=>x.g&&gs.add(x.g));
@@ -6530,7 +6579,7 @@ function pnRender(){if(!PNL.d)return;const F=pnFilter(),S=pnStudents(F),now=new 
   // sin código
   const nc=PNL.d.NC;$('#pnNoCode').hidden=!nc.length;
   if(nc.length)$('#pnNoCode').innerHTML=`<div class="pn-h"><h3>⚠️ ${nc.length} ${nc.length===1?'envío ha llegado':'envíos han llegado'} sin un código de clase válido</h3></div><p class="note">Suele ser un código mal escrito. Están en las pestañas «Sin código» y «Videojuego sin código» de tu hoja. Si el código es de un grupo nuevo, añádelo a <code>CODIGOS</code> en tu Apps Script.</p><div class="pn-tablewrap"><table class="pn-tbl"><thead><tr><th>Fecha</th><th>Nombre</th><th>Grupo escrito</th><th>Código escrito</th><th>Actividad</th></tr></thead><tbody>${nc.slice(-10).reverse().map(x=>`<tr><td class="dt">${pnFmt(x.f)}</td><td>${pnEsc(x.n)}</td><td>${pnEsc(x.g)}</td><td>${pnEsc(x.c)}</td><td>${pnEsc(x.a)}</td></tr>`).join('')}</tbody></table></div>`;
-  PNL.S=S;}
+  PNL.S=S;if(window.pxAfter)pxAfter();}
 function pnLinks(x){let o='';if(PNL.demo){if(x.rev)o+='<span class="note">Ver respuesta</span> ';if(x.arc)o+='<span class="note">Ver lámina</span>';return o;}
   if(pnUrlOk(x.rev))o+=`<a href="${pnEsc(x.rev)}" target="_blank" rel="noopener">Ver respuesta</a>`;if(pnUrlOk(x.arc))o+=`<a href="${pnEsc(x.arc)}" target="_blank" rel="noopener">Ver lámina</a>`;return o;}
 function pnDetail(k){const s=(PNL.S||[]).find(x=>x.k===k);if(!s)return;
@@ -7887,6 +7936,166 @@ $('#aeIn').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault()
 $('#aeNew').onclick=aeNew;
 $('#aeEnt').onclick=()=>{if(!AE.n){msg($('#aeMsg'),'info','Resuelve antes algún problema.');return;}entregar('Planos acotados · Práctica',`${AE.ok} de ${AE.n} (${Math.round(AE.ok/AE.n*100)} %)`,AE.log.slice(-20).join('\n'),'',$('#aeMsg'));};
 aeNew();
+})();
+
+/* ===== Panel de seguimiento · ampliación (corregir, quién falta, errores, unidades, grupos, exportar) ===== */
+(function(){if(!$('#v-panel'))return;
+const PX={t:'res',ver:false,cur:''};
+const num=t=>{const m=String(t==null?'':t).replace(',','.').match(/-?\d+(\.\d+)?/);return m?+m[0]:null;};
+const fmtN=(v,d=1)=>v==null||isNaN(v)?'—':(Math.round(v*10**d)/10**d).toLocaleString('es-ES');
+// Resultado automático pasado a nota sobre 10 (orientativo)
+function autoNota(r){r=String(r||'');let m=r.match(/\((\d+)\s*%\)/);if(m)return +m[1]/10;m=r.match(/(\d+)\s*(?:\/|de)\s*(\d+)/);if(m&&+m[2]>0)return Math.min(10,+m[1]/+m[2]*10);
+  if(/^(correcto|superado)/i.test(r))return 10;if(/^incorrecto/i.test(r))return 0;return null;}
+const esAuto=x=>autoNota(x.r)!=null;
+const notaDe=x=>{const n=num(x.nt);return n!=null&&String(x.nt).trim()!==''?n:autoNota(x.r);};
+const media=a=>{const v=a.filter(x=>x!=null&&!isNaN(x));return v.length?v.reduce((s,x)=>s+x,0)/v.length:null;};
+const pend=x=>!String(x.nt||'').trim()&&!esAuto(x);
+// Actividad → sección de la web
+const SEC_ALL=Object.assign({},typeof SECN!=='undefined'?SECN:{},typeof SECN_EXTRA!=='undefined'?SECN_EXTRA:{});
+function actView(a){a=String(a||'');const n=pnNorm(a);
+  for(const[k,v]of Object.entries(SEC_ALL)){if(n.includes(pnNorm(v)))return k;}
+  const R=[[/^hazlo tu|construccion/,'trazados'],[/^vistas|^modelado 3d|pieza/,'vistas'],[/storyboard|comic|plano/,'audiovisual'],[/analisis de una obra/,'referentes'],[/acotados/,'acotados'],[/^lamina/,'laminas'],[/cad|modelo 3d|^3d/,'cad'],[/vr|escena/,'audiovisual'],[/logotipo|cartel|marca/,'diseno'],[/color/,'lenguaje'],[/perspectiva/,'perspectivas'],[/diedrico/,'diedrico'],[/poligono|tangenc|mediatriz|bisectriz/,'trazados']];
+  for(const[re,v]of R)if(re.test(n))return v;return '';}
+const famDe=a=>String(a||'').replace(/ · pieza .*$/,'').replace(/ · nivel .*$/,m=>m.replace(/ · pieza .*$/,''));
+// Listas de clase (solo en este ordenador)
+const LST=()=>store('ap.listas')||{};
+function listaDe(g){return String(LST()[g]||'').split(/\n|;/).map(s=>s.trim()).filter(Boolean);}
+const clave=n=>{const w=pnNorm(n).replace(/[.]/g,'').split(' ').filter(Boolean);return (w[0]||'')+' '+((w[1]||'')[0]||'');};
+// Alumnado de un grupo: lista de clase y quien ha entregado, emparejando nombres parecidos
+function alumnado(g,F){const vistos={};F.E.concat(F.V).filter(x=>x.g===g).forEach(x=>{vistos[pnNorm(x.n)]=x.n;});
+  const L=listaDe(g),out=[],usados=new Set();
+  L.forEach(nm=>{const k=pnNorm(nm);let m=vistos[k]?k:null;if(!m){const c=clave(nm),cand=Object.keys(vistos).filter(v=>!usados.has(v)&&clave(vistos[v])===c);if(cand.length===1)m=cand[0];}
+    if(m)usados.add(m);out.push({n:nm,keys:m?[m]:[],lista:true});});
+  Object.keys(vistos).forEach(k=>{if(!usados.has(k))out.push({n:vistos[k],keys:[k],lista:false});});return out;}
+function csv(nombre,filas){const esc=v=>{v=String(v==null?'':v);return /[;"\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;};
+  const txt='﻿'+filas.map(r=>r.map(esc).join(';')).join('\r\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'text/csv;charset=utf-8'}));
+  a.download='CreaPlastica_'+nombre.replace(/[^\wáéíóúñ-]+/gi,'_')+'_'+new Date().toISOString().slice(0,10)+'.csv';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},500);}
+const btnCSV=id=>`<button class="btn px-csv" data-pxcsv="${id}">Descargar Excel (CSV)</button>`;
+const driveId=u=>{const m=String(u||'').match(/\/d\/([\w-]{20,})|[?&]id=([\w-]{20,})/);return m?(m[1]||m[2]):'';};
+const grupoTxt=()=>PNL.g==='all'?'todos los grupos':PNL.g;
+const filtrar=()=>pnFilter();
+let EXP={};
+
+/* --- 1 · Corregir --- */
+function rCor(F){const L=[...F.E].filter(x=>PX.ver?!esAuto(x):pend(x)).sort((a,b)=>(b.f||0)-(a.f||0));
+  const nP=F.E.filter(pend).length;$('#pxTabCorN').textContent=nP?String(nP):'';
+  EXP.cor=[['Fecha','Nombre','Grupo','Actividad','Resultado','Nota','Comentario']].concat(L.map(x=>[x.fs,x.n,x.g,x.a,x.r,x.nt,x.cm]));
+  const card=x=>{const id=driveId(x.arc),k=PNL.d.E.indexOf(x);return `<div class="px-cor${String(x.nt||'').trim()?' done':''}">
+    <div class="px-th">${id&&!PNL.demo?`<img loading="lazy" decoding="async" src="https://drive.google.com/thumbnail?id=${pnEsc(id)}&sz=w320" alt="Miniatura de la entrega" loading="lazy" onerror="this.remove()">`:''}<span>${pnEsc((x.a.split(' · ')[0]||'').slice(0,18))}</span></div>
+    <div class="px-cb"><b>${pnEsc(x.n)}</b><small>${pnEsc(x.g)} · ${pnFmt(x.f)}</small><p>${pnEsc(x.a)}${x.r?' · <em>'+pnEsc(x.r)+'</em>':''}</p>${x.det&&!/^✓|^✗/.test(x.det)?`<p class="note px-det">${pnEsc(x.det.slice(0,240))}</p>`:''}<div class="px-lk">${pnLinks(x)}</div>
+    <div class="px-ed"><label>Nota<input type="text" maxlength="20" data-pxn="${k}" value="${pnEsc(x.nt||'')}" placeholder="Nota"></label><label class="c">Comentario<textarea maxlength="500" rows="2" data-pxc="${k}" placeholder="Lo que el alumno verá en Mis trabajos">${pnEsc(x.cm||'')}</textarea></label><button class="btn primary" data-pxsave="${k}">Guardar</button></div><div class="msg" data-pxm="${k}" role="status"></div></div></div>`;};
+  $('#pxCor').innerHTML=`<div class="pn-h"><h3>Pendiente de corregir · ${grupoTxt()}</h3><span class="px-acts"><label class="note pn-chk"><input type="checkbox" id="pxVer" ${PX.ver?'checked':''}> Ver también lo ya corregido</label>${btnCSV('cor')}</span></div>
+   <p class="note">Láminas, diseños, modelos y respuestas abiertas que la web no puede corregir sola. La nota y el comentario se guardan en tu hoja y cada alumno los ve en Mis trabajos, solo desde su dispositivo.</p>
+   ${L.length?`<div class="px-cors">${L.slice(0,60).map(card).join('')}</div>${L.length>60?`<p class="note">Se muestran las 60 más recientes de ${L.length}. Usa el buscador o elige un grupo para ver otras.</p>`:''}`:'<p class="pn-empty">No hay nada pendiente de corregir. ¡Al día!</p>'}`;}
+async function guardar(k){const x=PNL.d.E[k];if(!x)return;const m=document.querySelector(`[data-pxm="${k}"]`);
+  const nt=document.querySelector(`[data-pxn="${k}"]`).value.trim(),cm=document.querySelector(`[data-pxc="${k}"]`).value.trim();
+  if(PNL.demo){x.nt=nt;x.cm=cm;msg(m,'ok','Guardado (en el ejemplo no se guarda en ninguna hoja).');setTimeout(()=>pnRender(),900);return;}
+  const c=pnCfg();if(!c){msg(m,'ko','Vuelve a conectar el panel.');return;}msg(m,'info','Guardando en tu hoja…');
+  const q='accion=nota&id='+encodeURIComponent(x.id||'')+'&nota='+encodeURIComponent(nt)+'&com='+encodeURIComponent(cm)+'&f='+encodeURIComponent(x.fs||'')+'&n='+encodeURIComponent(x.n)+'&a='+encodeURIComponent(x.a);
+  try{const d=await pnLoad(c.u+(c.u.includes('?')?'&':'?')+q,c.k);
+    if(d&&d.guardado){x.nt=nt;x.cm=cm;msg(m,'ok','Guardado en tu hoja. El alumno lo verá en Mis trabajos.');setTimeout(()=>pnRender(),900);}
+    else if(d&&d.ok&&!d.guardado)msg(m,'ko','Tu Apps Script todavía no permite poner notas desde el panel. Copia el código nuevo de Tu aula, pégalo en tu Apps Script y publica una Nueva versión.');
+    else msg(m,'ko',d&&d.error==='fila'?'No se ha encontrado esa entrega en tu hoja. Puede que se haya borrado o movido.':'No se ha podido guardar. Inténtalo de nuevo.');}
+  catch(e){msg(m,'ko','No se ha podido conectar con tu hoja. Inténtalo de nuevo.');}}
+
+/* --- 2 · Quién falta --- */
+function rFal(F){const el=$('#pxFal');
+  if(PNL.g==='all'){el.innerHTML=`<div class="pn-h"><h3>Quién falta por entregar</h3></div><p class="pn-empty">Elige un grupo arriba para ver quién ha entregado cada actividad y quién no.</p>`;EXP.fal=null;return;}
+  const g=PNL.g,AL=alumnado(g,F),EG=F.E.filter(x=>x.g===g);const cnt={};EG.forEach(x=>{const f=famDe(x.a);cnt[f]=(cnt[f]||0)+1;});
+  const ACT=Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a]).slice(0,14);
+  const fila=s=>ACT.map(a=>{const xs=EG.filter(x=>s.keys.includes(pnNorm(x.n))&&famDe(x.a)===a).sort((p,q)=>(q.f||0)-(p.f||0));const x=xs[0];
+    return x?(String(x.nt||'').trim()?{t:x.nt,c:'ok'}:pend(x)?{t:'●',c:'pe'}:{t:fmtN(autoNota(x.r)),c:'ok'}):{t:'—',c:'no'};});
+  const R=AL.map(s=>{const c=fila(s);return {s,c,n:c.filter(v=>v.c!=='no').length};}).sort((a,b)=>a.n-b.n||a.s.n.localeCompare(b.s.n,'es'));
+  const nada=R.filter(r=>!r.s.keys.length||!EG.some(x=>r.s.keys.includes(pnNorm(x.n))));
+  EXP.fal=[['Alumno o alumna','En la lista',...ACT,'Entregadas']].concat(R.map(r=>[r.s.n,r.s.lista?'sí':'no',...r.c.map(v=>v.t==='—'?'':v.t==='●'?'entregado sin nota':v.t),`${r.n}/${ACT.length}`]));
+  const L=listaDe(g);
+  el.innerHTML=`<div class="pn-h"><h3>Quién falta por entregar · ${pnEsc(g)}</h3><span class="px-acts"><button class="btn" id="pxLstB">${L.length?'Editar la lista de clase':'Pegar la lista de clase'}</button>${btnCSV('fal')}</span></div>
+   <div id="pxLst" hidden><p class="note">Pega los nombres de ${pnEsc(g)}, uno por línea, como los escriben al entregar (por ejemplo, nombre y primer apellido). Se guardan solo en este ordenador y no se envían a ningún sitio.</p><textarea id="pxLstT" rows="7" style="width:100%">${pnEsc(L.join('\n'))}</textarea><div class="controls"><button class="btn primary" id="pxLstG">Guardar la lista</button><button class="btn" id="pxLstX">Cancelar</button></div></div>
+   ${L.length?'':'<p class="msg info" style="display:block">Sin la lista de clase solo aparece quien ha entregado algo. Pégala una vez para ver también a quien no ha entregado nada.</p>'}
+   ${nada.length?`<p class="px-alert"><b>${nada.length} ${nada.length===1?'persona no ha entregado':'personas no han entregado'} nada todavía</b> · ${nada.map(r=>pnEsc(r.s.n)).join(', ')}</p>`:''}
+   ${ACT.length?`<div class="pn-tablewrap"><table class="pn-tbl px-mat"><thead><tr><th>Alumno o alumna</th>${ACT.map(a=>`<th title="${pnEsc(a)}"><span>${pnEsc(a.length>26?a.slice(0,25)+'…':a)}</span></th>`).join('')}<th>Total</th></tr></thead><tbody>${R.map(r=>`<tr><td class="nm">${pnEsc(r.s.n)}${r.s.lista?'':' <small class="note">(no está en la lista)</small>'}</td>${r.c.map(v=>`<td class="px-${v.c}">${pnEsc(v.t)}</td>`).join('')}<td><b>${r.n}/${ACT.length}</b></td></tr>`).join('')}</tbody></table></div>
+   <p class="note">— no entregado · ● entregado, pendiente de tu nota · número, nota (la tuya o la automática sobre 10). Se muestran las ${ACT.length} actividades más entregadas del grupo.</p>`:'<p class="pn-empty">Este grupo aún no ha entregado nada.</p>'}`;}
+
+/* --- 3 · Errores frecuentes --- */
+function rErr(F){const T={},ult={};F.E.filter(x=>/^test ·/i.test(x.a)&&/✗|✓/.test(x.det)).forEach(x=>{const k=x.a+'|'+x.g+'|'+pnNorm(x.n);if(!ult[k]||(x.f||0)>(ult[k].f||0))ult[k]=x;});
+  Object.values(ult).forEach(x=>x.det.split('\n').forEach(l=>{const m=l.match(/^([✓✗])\s*\d+\.\s*(.+?)(?:\s*→\s*respondió «(.*)»)?$/);if(!m)return;const k=x.a.replace(/^Test · /,'')+'|'+m[2];const o=T[k]||(T[k]={t:x.a.replace(/^Test · /,''),q:m[2],n:0,f:0,w:{}});o.n++;if(m[1]==='✗'){o.f++;if(m[3])o.w[m[3]]=(o.w[m[3]]||0)+1;}}));
+  const TQ=Object.values(T).filter(o=>o.n>=2&&o.f>0).sort((a,b)=>b.f/b.n-a.f/a.n||b.n-a.n).slice(0,10);
+  const J={};F.V.forEach(x=>{const k=(x.ms||'')+' · '+x.fa;const o=J[k]||(J[k]={k,n:0,fl:0,e1:0});o.n++;o.fl+=x.fl;if(x.e<=1)o.e1++;});
+  const JQ=Object.values(J).filter(o=>o.n>=2).sort((a,b)=>b.fl/b.n-a.fl/a.n).slice(0,8);
+  const P={};F.E.filter(x=>esAuto(x)&&!/^test ·/i.test(x.a)).forEach(x=>{const k=famDe(x.a);const o=P[k]||(P[k]={k,v:[]});o.v.push(autoNota(x.r));});
+  const PQ=Object.values(P).filter(o=>o.v.length>=2).map(o=>({...o,m:media(o.v)})).sort((a,b)=>a.m-b.m).slice(0,8);
+  EXP.err=[['Tipo','Actividad','Pregunta o fase','Respuestas','Fallos','% de fallo','Respuesta equivocada más repetida']]
+   .concat(TQ.map(o=>{const w=Object.entries(o.w).sort((a,b)=>b[1]-a[1])[0];return ['Test',o.t,o.q,o.n,o.f,Math.round(o.f/o.n*100),w?w[0]:''];}))
+   .concat(JQ.map(o=>['Videojuego','',o.k,o.n,o.fl,'',''])).concat(PQ.map(o=>['Reto',o.k,'',o.v.length,'',Math.round(100-o.m*10),'']));
+  const bar=p=>`<span class="tr"><i style="width:${Math.round(p)}%;background:${p>=60?'#d6402b':p>=35?'#e8a33d':'#2f7d5b'}"></i></span>`;
+  $('#pxErr').innerHTML=`<div class="pn-h"><h3>Errores frecuentes · ${grupoTxt()}</h3>${btnCSV('err')}</div>
+   <p class="note">Qué falla más la clase, para saber qué repasar. Los test guardan las preguntas falladas desde el 15 de diciembre de 2026; los anteriores no se pueden analizar por pregunta.</p>
+   <h4>Preguntas de los test que más se fallan</h4>${TQ.length?`<div class="px-errs">${TQ.map(o=>{const p=o.f/o.n*100,w=Object.entries(o.w).sort((a,b)=>b[1]-a[1])[0];return `<div class="px-err"><div><b>${pnEsc(o.q)}</b><small>${pnEsc(o.t)}${w?` · la respuesta equivocada más repetida es «${pnEsc(w[0])}»`:''}</small></div><div class="px-pc">${bar(p)}<b>${Math.round(p)} %</b><small>${o.f} de ${o.n}</small></div></div>`;}).join('')}</div>`:'<p class="pn-empty">Todavía no hay test entregados con el detalle de cada pregunta.</p>'}
+   <h4>Retos con peor resultado</h4>${PQ.length?`<div class="px-errs">${PQ.map(o=>`<div class="px-err"><div><b>${pnEsc(o.k)}</b><small>${o.v.length} entregas</small></div><div class="px-pc">${bar(100-o.m*10)}<b>${fmtN(o.m)}</b><small>nota media sobre 10</small></div></div>`).join('')}</div>`:'<p class="pn-empty">Sin datos todavía.</p>'}
+   <h4>Fases del videojuego que más cuestan</h4>${JQ.length?`<div class="px-errs">${JQ.map(o=>`<div class="px-err"><div><b>${pnEsc(o.k)}</b><small>${o.n} partidas · ${Math.round(o.e1/o.n*100)} % con una estrella o menos</small></div><div class="px-pc">${bar(Math.min(100,o.fl/o.n*20))}<b>${fmtN(o.fl/o.n)}</b><small>fallos de media</small></div></div>`).join('')}</div>`:'<p class="pn-empty">Sin datos todavía.</p>'}`;}
+
+/* --- 4 · Por unidades --- */
+function cursoDe(g){g=pnNorm(g);return /bach|dt|dibujo/.test(g)?'bach1':/^4|4º|4o/.test(g)?'eso4':/^2|2º|2o/.test(g)?'eso2':/^1|1º|1o/.test(g)?'eso1':'bach1';}
+function rUD(F){const el=$('#pxUD');if(typeof UDS==='undefined'){el.innerHTML='';return;}
+  const cursos=UD_CURSOS.filter(c=>UDS[c[0]]&&UDS[c[0]].length);if(!PX.cur||!UDS[PX.cur])PX.cur=PNL.g!=='all'?cursoDe(PNL.g):cursos[0][0];if(!UDS[PX.cur])PX.cur=cursos[0][0];
+  const grupos=PNL.g==='all'?PNL.d.grupos:[PNL.g];const AL=[].concat(...grupos.map(g=>alumnado(g,F).map(s=>({...s,g}))));const N=AL.length;
+  const U=UDS[PX.cur].map(u=>{const vs=new Set((u.r||[]).map(r=>String(r[1]||'').replace(/^#/,'').split('/')[0]).filter(v=>v&&!/^http|^3d|\.pdf/.test(v)));
+    const xs=F.E.filter(x=>grupos.includes(x.g)&&vs.has(actView(x.a)));const con=new Set(xs.map(x=>x.g+'|'+pnNorm(x.n)));
+    const sin=AL.filter(s=>!s.keys.some(k=>con.has(s.g+'|'+k)));return {u,xs,con:N-sin.length,sin,m:media(xs.map(notaDe)),p:xs.filter(pend).length};});
+  EXP.ud=[['Unidad','Título','Evaluación','Alumnado con entregas','Total','Entregas','Nota media orientativa','Pendientes de corregir','Sin ninguna entrega']].concat(U.map(o=>[o.u.n,o.u.ti||'',o.u.t?o.u.t+'.ª':'',o.con,N,o.xs.length,o.m==null?'':fmtN(o.m),o.p,o.sin.map(s=>s.n).join(', ')]));
+  el.innerHTML=`<div class="pn-h"><h3>Progreso por unidades didácticas · ${grupoTxt()}</h3><span class="px-acts"><select id="pxCur" class="sel">${cursos.map(c=>`<option value="${c[0]}" ${c[0]===PX.cur?'selected':''}>${pnEsc(c[1])}</option>`).join('')}</select>${btnCSV('ud')}</span></div>
+   <p class="note">Cuenta lo entregado en los apartados de la web que usa cada unidad. La nota media mezcla tus notas y los resultados automáticos sobre 10, y es solo orientativa.</p>
+   <div class="pn-tablewrap"><table class="pn-tbl"><thead><tr><th>Unidad</th><th>Evaluación</th><th>Alumnado con entregas</th><th>Entregas</th><th>Nota media</th><th>Por corregir</th></tr></thead><tbody>${U.map(o=>`<tr><td><b>UD ${o.u.n}</b> · ${pnEsc(o.u.ti||'')}${o.sin.length&&o.xs.length?`<details class="px-sin"><summary>${o.sin.length} sin entregas</summary>${o.sin.map(s=>pnEsc(s.n)+(PNL.g==='all'?' ('+pnEsc(s.g)+')':'')).join(', ')}</details>`:''}</td><td class="dt">${o.u.t?o.u.t+'.ª':''}</td><td><span class="px-prog"><span class="tr"><i style="width:${N?o.con/N*100:0}%"></i></span>${o.con}/${N}</span></td><td>${o.xs.length}</td><td>${fmtN(o.m)}</td><td>${o.p||''}</td></tr>`).join('')}</tbody></table></div>`;}
+
+/* --- 5 · Comparar grupos --- */
+function rCmp(){const D=PNL.d,q=pnNorm(PNL.q),now=new Date(),d14=new Date(now-14*864e5);
+  const mon=d=>{const x=new Date(d.getFullYear(),d.getMonth(),d.getDate());x.setDate(x.getDate()-((x.getDay()+6)%7));return +x;};const w0=mon(now),WK=[...Array(8)].map((_,i)=>w0-(7-i)*7*864e5);
+  const G=D.grupos.map(g=>{const F={E:D.E.filter(x=>x.g===g&&(!q||pnNorm(x.n).includes(q))),V:D.V.filter(x=>x.g===g&&(!q||pnNorm(x.n).includes(q)))};const AL=alumnado(g,F),act=new Set(F.E.concat(F.V).filter(x=>x.f&&x.f>=d14).map(x=>pnNorm(x.n)));
+    const tests=F.E.filter(x=>/^test ·/i.test(x.a)).map(x=>autoNota(x.r));const wk=WK.map(w=>F.E.filter(x=>x.f&&mon(x.f)===w).length+F.V.filter(x=>x.f&&mon(x.f)===w).length);
+    return {g,n:AL.length,ac:AL.filter(s=>s.keys.some(k=>act.has(k))).length,e:F.E.length,epa:AL.length?F.E.length/AL.length:0,m:media(F.E.map(notaDe)),t:media(tests),p:F.E.filter(pend).length,v:F.V.length,st:media(F.V.map(x=>x.e)),wk};});
+  const mx=Math.max(1,...G.map(o=>o.epa)),mw=Math.max(1,...[].concat(...G.map(o=>o.wk)));
+  EXP.cmp=[['Grupo','Alumnado','Activo en 14 días','Entregas','Entregas por alumno','Nota media orientativa','Media de los test','Por corregir','Fases del videojuego','Estrellas de media']].concat(G.map(o=>[o.g,o.n,o.ac,o.e,fmtN(o.epa),o.m==null?'':fmtN(o.m),o.t==null?'':fmtN(o.t),o.p,o.v,o.st==null?'':fmtN(o.st)]));
+  $('#pxCmp').innerHTML=`<div class="pn-h"><h3>Comparar grupos</h3>${btnCSV('cmp')}</div>
+   ${G.length?`<div class="pn-tablewrap"><table class="pn-tbl"><thead><tr><th>Grupo</th><th>Alumnado</th><th>Activo en 14 días</th><th>Entregas por alumno</th><th>Nota media</th><th>Media test</th><th>Por corregir</th><th>Estrellas</th><th>Últimas 8 semanas</th></tr></thead><tbody>${G.map(o=>`<tr><td class="nm"><b>${pnEsc(o.g)}</b></td><td>${o.n}</td><td>${o.ac}/${o.n}</td><td><span class="px-prog"><span class="tr"><i style="width:${o.epa/mx*100}%"></i></span>${fmtN(o.epa)}</span></td><td>${fmtN(o.m)}</td><td>${fmtN(o.t)}</td><td>${o.p||''}</td><td>${o.st==null?'—':fmtN(o.st)+' ★'}</td><td><span class="px-spark" title="Entregas y fases por semana">${o.wk.map(v=>`<i style="height:${Math.max(4,v/mw*100)}%"></i>`).join('')}</span></td></tr>`).join('')}</tbody></table></div>
+   <p class="note">La nota media mezcla tus notas y los resultados automáticos sobre 10. El alumnado cuenta la lista de clase si la has pegado y, si no, a quien ha entregado algo.</p>`:'<p class="pn-empty">Sin datos todavía.</p>'}`;}
+
+/* --- Exportar la tabla del resumen y la ficha --- */
+function expRes(){const S=PNL.S||[];EXP.res=[['Nombre','Grupo','Entregas','Láminas','Fases del videojuego','Estrellas de media','Nota media orientativa','Por corregir','Última actividad']].concat(S.map(s=>[s.n,s.g,s.e,s.l,s.v,s.v?fmtN(s.ea):'',fmtN(media(s.E.map(notaDe))),s.E.filter(pend).length,s.ult?s.ult.toLocaleDateString('es-ES'):'']));
+  const h=$('#pnStudents .pn-h');if(h&&!h.querySelector('.px-csv'))h.insertAdjacentHTML('beforeend',btnCSV('res'));}
+function ficha(){const b=$('#pnDetB');if(!b||!b.innerHTML||b.dataset.px===b.innerHTML.length+'')return;const t=$('#pnDetT').textContent||'';const s=(PNL.S||[]).find(x=>t.includes(x.n)&&t.includes(x.g));if(!s)return;
+  const ns=s.E.map(notaDe),m=media(ns),p=s.E.filter(pend).length,ts=media(s.E.filter(x=>/^test ·/i.test(x.a)).map(x=>autoNota(x.r)));
+  const now=new Date(),mon=d=>{const x=new Date(d.getFullYear(),d.getMonth(),d.getDate());x.setDate(x.getDate()-((x.getDay()+6)%7));return +x;},w0=mon(now),wk=[...Array(10)].map((_,i)=>{const w=w0-(9-i)*7*864e5;return s.E.filter(x=>x.f&&mon(x.f)===w).length+s.V.filter(x=>x.f&&mon(x.f)===w).length;}),mw=Math.max(1,...wk);
+  const E=[...s.E].sort((a,b)=>(b.f||0)-(a.f||0));
+  EXP.ficha=[['Fecha','Actividad','Resultado','Nota','Comentario']].concat(E.map(x=>[x.fs,x.a,x.r,x.nt,x.cm]));EXP.fichaN=s.n;
+  const top=`<div class="px-fk"><div><b>${fmtN(m)}</b><small>nota media orientativa</small></div><div><b>${fmtN(ts)}</b><small>media de los test</small></div><div><b>${p}</b><small>por corregir</small></div><div class="px-fw"><span class="px-spark big">${wk.map(v=>`<i style="height:${Math.max(4,v/mw*100)}%"></i>`).join('')}</span><small>actividad en las últimas 10 semanas</small></div></div>
+   <div class="controls" style="margin:6px 0 4px">${btnCSV('ficha')}${p?'<button class="btn" data-pxgocor="'+pnEsc(s.n)+'">Corregir sus entregas</button>':''}</div>`;
+  const tb=[...b.querySelectorAll('table')].find(t=>/Actividad/.test((t.querySelector('thead')||{}).textContent||''));if(tb){const hr=tb.querySelector('thead tr');if(hr&&!hr.querySelector('.px-nh')){hr.insertAdjacentHTML('beforeend','<th class="px-nh">Nota</th><th>Comentario</th>');
+    const rows=tb.querySelectorAll('tbody tr');rows.forEach((r,i)=>{const x=E[i];if(x)r.insertAdjacentHTML('beforeend',`<td><b>${pnEsc(x.nt||'')}</b>${!x.nt&&pend(x)?'<span class="px-pend">por corregir</span>':''}</td><td class="note">${pnEsc(x.cm||'')}</td>`);});}}
+  b.insertAdjacentHTML('afterbegin',top);b.dataset.px=b.innerHTML.length+'';}
+
+/* --- datos de ejemplo con notas y preguntas --- */
+const _demo=pnDemoData;pnDemoData=function(){const d=_demo();let sd=11;const R=()=>(sd=(sd*16807)%2147483647)/2147483647;
+  const qzKey=a=>{const n=pnNorm(a.replace(/^Test · /,''));return Object.keys(typeof QZ!=='undefined'?QZ:{}).find(k=>pnNorm(SEC_ALL[k]||'')===n);};
+  d.entregas.forEach((r,i)=>{r[11]='demo'+i;const a=String(r[3]);
+    if(/^Test ·/.test(a)){const k=qzKey(a);if(k){const qs=QZ[k];let ok=0;r[5]=qs.map((q,qi)=>{const dif=[.15,.55,.3,.7,.2,.45,.35,.6,.25,.5][qi%10];const bien=R()>dif;if(bien)ok++;return (bien?'✓ ':'✗ ')+(qi+1)+'. '+q[0]+(bien?'':' → respondió «'+q[1][1+Math.floor(R()*(q[1].length-1))]+'»');}).join('\n');r[4]=`${ok}/${qs.length} (${Math.round(ok/qs.length*100)} %)`;}}
+    if(autoNota(r[4])==null&&R()<.55){r[9]=String(5+Math.floor(R()*10)/2).replace('.',',');r[10]=['Buen trabajo, cuida la limpieza del trazado.','Muy bien resuelto.','Revisa las proporciones.','Repasa la composición y vuelve a entregarlo.'][Math.floor(R()*4)];}});
+  return d;};
+
+/* --- pestañas --- */
+const TABS=[['res','Resumen'],['cor','Corregir'],['fal','Quién falta'],['err','Errores frecuentes'],['ud','Por unidades'],['cmp','Comparar grupos']];
+function tabs(){$('#pxTabs').innerHTML=TABS.map(t=>`<button role="tab" aria-selected="${PX.t===t[0]}" class="${PX.t===t[0]?'on':''}" data-pxt="${t[0]}">${t[1]}${t[0]==='cor'?'<span class="px-badge" id="pxTabCorN"></span>':''}</button>`).join('');
+  $$('[data-pxv]').forEach(v=>v.hidden=v.dataset.pxv!==PX.t);}
+window.pxAfter=function(){if(!PNL.d)return;tabs();const F=filtrar();expRes();rCor(F);
+  if(PX.t==='fal')rFal(F);if(PX.t==='err')rErr(F);if(PX.t==='ud')rUD(F);if(PX.t==='cmp')rCmp();};
+$('#v-panel').addEventListener('click',e=>{const t=e.target.closest('[data-pxt]');if(t){PX.t=t.dataset.pxt;pxAfter();return;}
+  const s=e.target.closest('[data-pxsave]');if(s){guardar(+s.dataset.pxsave);return;}
+  const c=e.target.closest('[data-pxcsv]');if(c){const k=c.dataset.pxcsv;if(EXP[k])csv(k==='ficha'?'ficha_'+EXP.fichaN:{res:'alumnado',cor:'por_corregir',fal:'quien_falta',err:'errores_frecuentes',ud:'unidades',cmp:'comparar_grupos'}[k]+'_'+grupoTxt(),EXP[k]);return;}
+  const gc=e.target.closest('[data-pxgocor]');if(gc){$('#pnDet').hidden=true;PNL.q=gc.dataset.pxgocor;$('#pnFind').value=PNL.q;PX.t='cor';pnRender();return;}
+  if(e.target.id==='pxLstB'){$('#pxLst').hidden=false;$('#pxLstT').focus();return;}
+  if(e.target.id==='pxLstX'){$('#pxLst').hidden=true;return;}
+  if(e.target.id==='pxLstG'){const L=LST();L[PNL.g]=$('#pxLstT').value.trim();store('ap.listas',L);pxAfter();return;}});
+$('#v-panel').addEventListener('change',e=>{if(e.target.id==='pxVer'){PX.ver=e.target.checked;pxAfter();}if(e.target.id==='pxCur'){PX.cur=e.target.value;pxAfter();}});
+new MutationObserver(()=>{if(!$('#pnDet').hidden)ficha();}).observe($('#pnDet'),{attributes:true,attributeFilter:['hidden']});
 })();
 
 /* ===== Secciones por capas: Aprende · Practica · Comprueba (dic. 2026) ===== */
