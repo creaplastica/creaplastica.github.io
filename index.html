@@ -627,7 +627,7 @@ html,body{overflow-x:clip;max-width:100%}img,canvas,video,svg{max-width:100%}@me
 .udin{display:grid;grid-template-columns:1fr 1fr;gap:22px;padding:4px 22px 20px}.udcol h5{font-size:13px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted,#666);margin:14px 0 6px}.udcol p,.udcol li{font-size:15px;line-height:1.45}.udcol ul,.udcol ol{margin:0;padding-left:20px}
 .udr li{margin:3px 0}.udpro{background:#F7F8FB;border-radius:16px;padding:4px 16px 14px}.udtag{display:inline-block;margin-top:12px;font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;background:#E6ECF4;color:#2C4E7E;border-radius:20px;padding:3px 10px}
 .udcr li b{color:#2C4E7E;margin-right:4px}.udru{overflow-x:auto}.udru table{border-collapse:collapse;font-size:12.5px;width:100%;min-width:520px}.udru th,.udru td{border:1px solid #dde2ea;padding:6px;vertical-align:top;text-align:left}.udru thead th{background:#E6ECF4}
-body.profe .udhint{display:none}body:not(.profe) .udin{grid-template-columns:1fr}
+body.profe .udhint{display:none}.udprep{color:var(--muted,#777);font-style:italic}body:not(.profe) .udin{grid-template-columns:1fr}
 @media(max-width:900px){.udin{grid-template-columns:1fr}}
 </style>
 </head>
@@ -7450,9 +7450,105 @@ const UD_CR_EP={'1.1':'Reconocer el contexto histórico y social de producciones
  '8.3':'Exponer el proceso y el resultado final, reconociendo los errores y buscando mejoras.'};
 const UD_CE_EP={1:'CE1 · Valorar el patrimonio cultural y artístico y su conservación',2:'CE2 · Explicar producciones propias y ajenas, del proceso a la obra',3:'CE3 · Analizar producciones diversas y disfrutarlas',4:'CE4 · Explorar técnicas, lenguajes e intenciones de las producciones',5:'CE5 · Realizar producciones con herramientas, técnicas y soportes',6:'CE6 · Apropiarse de referentes culturales del entorno',7:'CE7 · Aplicar técnicas y convenciones en un proyecto, también digital',8:'CE8 · Compartir producciones pensando en el público'};
 const UD_SB_EP={A:'A · Patrimonio artístico y cultural',B:'B · Elementos formales de la imagen y del lenguaje visual',C:'C · Expresión artística y gráfico-plástica (incluye geometría plana y sistemas de representación)',D:'D · Imagen y comunicación visual y audiovisual'};
+const UD_CR_EA={'1.1':'Analizar manifestaciones artísticas de distintas épocas y culturas en su contexto, valorando su proceso y su resultado con actitud abierta y respetuosa.',
+ '1.2':'Valorar de forma crítica los hábitos, gustos y referentes artísticos de distintas épocas y su relación con el presente.',
+ '2.1':'Explorar con iniciativa, confianza y creatividad diferentes técnicas gráfico-plásticas, con distintas herramientas, medios, soportes y lenguajes.',
+ '2.2':'Elaborar producciones gráfico-plásticas con una intención expresiva clara, eligiendo las técnicas y los materiales adecuados.',
+ '3.1':'Explorar medios, técnicas y formatos audiovisuales, descifrando sus lenguajes e identificando sus herramientas y finalidades.',
+ '3.2':'Realizar producciones audiovisuales, individuales o colectivas, siguiendo un proyecto previo y usando herramientas digitales con intención expresiva.',
+ '4.1':'Crear un producto artístico individual o en grupo, planificando sus fases y eligiendo técnicas y herramientas para una intención y un público.',
+ '4.2':'Presentar el producto final valorando de forma crítica el proceso, las dificultades, los avances y los logros.',
+ '4.3':'Identificar oportunidades personales, sociales, académicas o profesionales relacionadas con las artes y dar una opinión razonada y respetuosa.'};
+const UD_CE_EA={1:'CE1 · Analizar manifestaciones artísticas en su contexto',2:'CE2 · Explorar y usar técnicas gráfico-plásticas',3:'CE3 · Explorar y usar medios y formatos audiovisuales',4:'CE4 · Crear y compartir producciones artísticas con una intención'};
+const UD_SB_EA={A:'A · Técnicas gráfico-plásticas (dibujo, pintura, grabado, volumen, geometría y formas tridimensionales)',B:'B · Fotografía, lenguaje visual, audiovisual y multimedia'};
 const UD_META={bach1:{cr:UD_CR,ce:UD_CE,sb:UD_SB,ses:'55 minutos',nota:'Criterios del Real Decreto 243/2022, recogidos en la Orden ECD/1173/2022 de Aragón.'},
+ eso4:{cr:UD_CR_EA,ce:UD_CE_EA,sb:UD_SB_EA,ses:'50 minutos, tres por semana',nota:'Competencias y criterios del Real Decreto 217/2022 y de la Orden ECD/1172/2022 de Aragón. El texto de los criterios está resumido; consulta la orden para el texto completo. Las líneas marcadas como «en preparación» aún no tienen apartado en la web.'},
  eso2:{cr:UD_CR_EP,ce:UD_CE_EP,sb:UD_SB_EP,ses:'50 minutos, dos por semana',nota:'Competencias y criterios del Real Decreto 217/2022 y de la Orden ECD/1172/2022 de Aragón. El texto de los criterios está resumido; consulta la orden para el texto completo.'}};
 const UD={c:'bach1'};
+UDS.eso4=[
+ {n:1,t:1,s:10,ti:'Lenguaje visual, color y composición',
+  ap:['Repasar los elementos del lenguaje visual y la percepción','Usar el color con intención','Componer una imagen con un objetivo expresivo'],
+  r:[['La Gestalt y la percepción de la forma','#percepcion/per-forma'],['Círculo cromático y armonías','#lenguaje/len-circulo'],['Cualidades del color','#lenguaje/len-cualidades'],['Peso visual, equilibrio y ritmo','#composicion/com-elem'],['El bodegón en cinco pasos','#composicion/com-bodegon']],
+  fin:'Bodegón pintado con una intención (calma, tensión, alegría) y su explicación.',
+  ce:[1,2],cr:['1.1','2.2'],sb:['B'],
+  sa:['Un bodegón con intención','El alumnado compone y fotografía un bodegón con objetos de casa, lo dibuja y lo pinta eligiendo la composición y la armonía de color según lo que quiere transmitir.'],
+  ref:['Clara Peeters, pintora de bodegones','Juan Sánchez Cotán'],
+  ev:['Ejercicios interactivos','Bodegón con rúbrica','Autoevaluación'],
+  ru:[['Composición','Sin intención','Intención poco clara','Composición con intención','Composición expresiva y muy pensada'],['Color','Color sin criterio','Armonía mejorable','Armonía adecuada','Armonía rica y expresiva'],['Explicación','No explica','Explica con ayuda','Explica sus decisiones','Explica y lo relaciona con referentes']]},
+ {n:2,t:1,s:14,ti:'Dibujo y pintura, técnicas secas y húmedas',
+  ap:['Experimentar con grafito, carboncillo, lápices de color y rotuladores','Pintar con acuarela, témpera y acrílico','Representar el volumen con luz y sombra'],
+  r:[['En preparación · técnicas secas y húmedas y claroscuro',''],['La textura','#lenguaje/len-textura'],['El color, luz y pigmento','#lenguaje/len-color'],['Referentes','#referentes']],
+  fin:'Autorretrato resuelto con tres técnicas distintas.',
+  ce:[1,2],cr:['1.2','2.1','2.2'],sb:['A'],
+  sa:['Autorretrato en tres técnicas','El alumnado se fotografía con luz lateral y hace tres versiones de su autorretrato (carboncillo, acuarela y una técnica mixta), comparando lo que aporta cada una.'],
+  ref:['Frida Kahlo','Antonio López'],
+  ev:['Cuaderno de pruebas de técnicas','Autorretratos con rúbrica','Coloquio de clase'],
+  ru:[['Técnica','Uso torpe de la técnica','Uso irregular','Uso correcto','Dominio y uso expresivo'],['Volumen y luz','Sin volumen','Volumen poco convincente','Volumen correcto','Luz y sombra muy expresivas'],['Experimentación','No experimenta','Experimenta poco','Experimenta con varias técnicas','Experimenta y extrae conclusiones propias']]},
+ {n:3,t:1,s:10,ti:'Grabado y estampación',
+  ap:['Conocer las técnicas de grabado y estampación','Preparar una matriz en goma de carvado o en relieve','Estampar una serie y firmarla'],
+  r:[['En preparación · grabado y estampación',''],['Embaldosados (repetición de un motivo)','#modulares2d/mod-emb'],['Patrimonio aragonés','#patrimonio/pa-aragon']],
+  fin:'Serie de estampas firmadas y numeradas a partir de una matriz propia.',
+  ce:[1,2],cr:['1.1','2.1','2.2'],sb:['A'],
+  sa:['Mi ex libris','Cada alumno diseña un ex libris (sello para sus libros), lo talla en goma de carvado y estampa una pequeña serie numerada.'],
+  ref:['Francisco de Goya, «Los Caprichos»','Käthe Kollwitz'],
+  ev:['Bocetos y matriz','Serie estampada con rúbrica'],
+  ru:[['Diseño','Diseño confuso','Diseño mejorable','Diseño claro','Diseño original y adaptado a la técnica'],['Talla y estampación','Matriz o estampas defectuosas','Estampas irregulares','Estampas correctas','Serie limpia y homogénea'],['Seguridad y orden','No cuida el material','Cuida el material a veces','Trabaja con seguridad y orden','Ayuda a mantener el taller']]},
+ {n:4,t:2,s:12,ti:'Volumen, geometría y espacio',
+  ap:['Construir poliedros a partir de sus desarrollos','Representar formas tridimensionales en el plano','Modelar en 3D con el ordenador'],
+  r:[['Los cinco sólidos platónicos','#modulares3d/m3-plat'],['Desarrollos, del plano al volumen','#modulares3d/m3-desarrollo'],['Maquetas y estructuras modulares','#modulares3d/m3-maquetas'],['Simulador de vistas','#vistas/vis-sim'],['Construye la pieza en perspectiva','#perspectivas/per-iso'],['Abrir CreaPlástica CAD','3d/']],
+  fin:'Lámpara o escultura poliédrica de cartulina y su modelo en 3D.',
+  ce:[2,4],cr:['2.1','2.2','4.1'],sb:['A'],
+  sa:['Lámparas poliédricas','Por grupos diseñan una lámpara a partir de un poliedro, la modelan en CreaPlástica CAD, imprimen el desarrollo y la montan con cartulina y una luz LED.'],
+  ref:['Pablo Gargallo','Ruth Asawa'],
+  ev:['Desarrollos y maqueta','Modelo 3D entregado','Rúbrica del producto'],
+  ru:[['Construcción','Piezas que no encajan','Encaje con errores','Construcción correcta','Construcción precisa y cuidada'],['Diseño','Sin idea propia','Idea poco desarrollada','Idea clara','Idea original y funcional'],['Trabajo en equipo','No colabora','Colabora poco','Colabora','Organiza y ayuda al equipo']]},
+ {n:5,t:2,s:12,ti:'Fotografía',
+  ap:['Entender cómo funciona una cámara y la cámara oscura','Usar el encuadre, la luz y el punto de vista','Hacer un fotomontaje y una fotografía sin cámara'],
+  r:[['La fotografía y la cámara oscura','#audiovisual/av-foto'],['Planos y ángulos de cámara','#audiovisual/av-planos'],['La imagen fija y en movimiento','#audiovisual/av-imagen'],['En preparación · exposición, edición, fotomontaje y cianotipia','']],
+  fin:'Serie de seis fotografías sobre un tema y una cianotipia o fotograma.',
+  ce:[1,3],cr:['1.1','3.1','3.2'],sb:['B'],
+  sa:['Mi barrio en seis fotos','El alumnado cuenta una historia de su barrio en seis fotografías con distintos planos y ángulos, y hace un fotograma o cianotipia con objetos cotidianos.'],
+  ref:['Cristina García Rodero','Man Ray y los rayogramas'],
+  ev:['Prácticas de encuadre','Serie fotográfica con rúbrica','Presentación de la serie'],
+  ru:[['Encuadre y luz','Fotos sin intención','Algún encuadre cuidado','Encuadres y luz adecuados','Encuadres y luz expresivos'],['Narración','Fotos sueltas','Historia poco clara','Historia clara','Historia clara y sugerente'],['Edición','Sin seleccionar','Selección pobre','Selección y edición correctas','Edición cuidada y coherente']]},
+ {n:6,t:2,s:12,ti:'Diseño gráfico, de moda y de producto',
+  ap:['Reconocer los campos del diseño','Seguir el proceso de diseño de la idea al prototipo','Diseñar para un público y un uso concretos'],
+  r:[['La identidad visual','#diseno/dis-ident'],['Proyecto de cartel','#diseno/dis-cartel'],['El proceso del diseño de moda','#moda/mod-proc'],['El figurín','#moda/mod-fig'],['Pensar como diseñadores','#producto/prd-proc'],['Del boceto al prototipo','#producto/prd-tab']],
+  fin:'Proyecto de diseño (cartel, colección o prototipo de producto) con su proceso documentado.',
+  ce:[4],cr:['4.1','4.2','4.3'],sb:['B'],
+  sa:['Diseñar para alguien','Cada alumno elige un campo del diseño y resuelve un encargo real de un compañero o de una entidad del barrio, del briefing al prototipo.'],
+  ref:['Charlotte Perriand','Cristóbal Balenciaga'],
+  ev:['Cuaderno de proceso','Proyecto con rúbrica','Presentación'],
+  ru:[['Proceso','Sin proceso','Proceso incompleto','Proceso completo','Proceso completo y bien argumentado'],['Adecuación al encargo','No responde al encargo','Responde en parte','Responde al encargo','Responde y mejora el encargo'],['Presentación','No presenta','Presenta con dificultad','Presenta con claridad','Presenta y defiende sus decisiones']]},
+ {n:7,t:3,s:14,ti:'Lenguaje audiovisual, animación y cómic',
+  ap:['Leer y escribir con el lenguaje del cine','Planificar con guion y storyboard','Animar fotograma a fotograma'],
+  r:[['Los movimientos de cámara','#audiovisual/av-cine'],['Guion y storyboard','#audiovisual/av-story'],['El cómic','#audiovisual/av-comic'],['Animación con tu propio flipbook','#audiovisual/av-anim'],['Publicidad y estereotipos','#audiovisual/av-publi']],
+  fin:'Spot de 30 segundos o animación corta contra un estereotipo.',
+  ce:[3],cr:['3.1','3.2'],sb:['B'],
+  sa:['Un spot contra un estereotipo','Por grupos analizan anuncios con estereotipos y crean un spot o una animación que los cuestione, con guion, storyboard y montaje.'],
+  ref:['Lotte Reiniger, pionera de la animación','Carlos Saura'],
+  ev:['Análisis de anuncios','Guion y storyboard','Spot con rúbrica'],
+  ru:[['Lenguaje audiovisual','Planos al azar','Algún plano con intención','Planos y montaje adecuados','Planos y montaje muy expresivos'],['Mensaje','Mensaje confuso','Mensaje poco claro','Mensaje claro','Mensaje claro y crítico'],['Trabajo en equipo','No colabora','Colabora poco','Colabora','Organiza y ayuda al equipo']]},
+ {n:8,t:3,s:8,ti:'Arte contemporáneo, intervención y videoarte',
+  ap:['Conocer la instalación, la performance, el land art y el arte urbano','Relacionar el arte actual con el del pasado','Opinar sobre una obra con argumentos'],
+  r:[['En preparación · arte contemporáneo y videoarte',''],['Referentes','#referentes'],['Cómo analizar una obra de arte','#patrimonio/pa-analisis']],
+  fin:'Intervención efímera en un espacio del centro, documentada en foto o vídeo.',
+  ce:[1,4],cr:['1.2','4.1','4.3'],sb:['A','B'],
+  sa:['Intervenimos el instituto','Por grupos diseñan una intervención efímera y sostenible en un espacio del centro, la montan, la documentan y la explican al resto.'],
+  ref:['Cristina Iglesias','Bill Viola'],
+  ev:['Comentario de una obra','Intervención con rúbrica','Debate de clase'],
+  ru:[['Idea','Sin concepto','Concepto poco claro','Concepto claro','Concepto original y bien relacionado con el espacio'],['Realización','Inacabada','Realización irregular','Realización correcta','Realización cuidada y sostenible'],['Argumentación','No argumenta','Argumenta poco','Argumenta','Argumenta con referentes']]},
+ {n:9,t:3,s:14,ti:'Proyecto final, nuestro corto en 3D',
+  ap:['Planificar un proyecto artístico en equipo','Dibujar y animar en 3D con CreaPlástica VR','Presentar y valorar el resultado'],
+  r:[['Proyecto · Nuestro corto en 3D','#audiovisual/av-corto3d'],['Abrir CreaPlástica VR','vr/'],['Guion y storyboard','#audiovisual/av-story'],['Galería de clase','#galeria']],
+  fin:'Corto de animación en 3D presentado en la muestra de fin de curso.',
+  ce:[3,4],cr:['3.2','4.1','4.2','4.3'],sb:['A','B'],
+  sa:['Muestra de fin de curso','Cada equipo produce un corto en 3D con CreaPlástica VR, desde la idea y el storyboard hasta el montaje, y lo presenta en una muestra abierta a las familias.'],
+  ref:['Goro Fujita','Wesley Allsbrook'],
+  ev:['Plan de producción','Corto con rúbrica','Autoevaluación y coevaluación'],
+  ru:[['Planificación','Sin plan','Plan incompleto','Plan completo','Plan completo y cumplido'],['Resultado','Inacabado','Resultado irregular','Resultado correcto','Resultado cuidado y expresivo'],['Valoración del proceso','No valora','Valora poco','Valora con criterio','Valora con criterio y propone mejoras']]}
+];
+
 UDS.eso2=[
  {n:1,t:1,s:6,ti:'Trazados geométricos básicos',
   ap:['Usar la regla, la escuadra, el cartabón y el compás','Trazar paralelas, perpendiculares, mediatrices y bisectrices','Operar con ángulos y dividir segmentos'],
@@ -7556,7 +7652,7 @@ function udRender(){const el=$('#udBody');if(!el)return;
  el.innerHTML=`<p class="note">${L.length} unidades · unas ${tot} sesiones de ${M.ses}. Toca una unidad para ver su ruta.</p>`+
  L.map(u=>`<details class="udc"><summary><span class="udn">UD ${u.n}</span><span class="udt"><b>${u.ti}</b><small>${tri[u.t]} · ${u.s} sesiones</small></span></summary>
   <div class="udin"><div class="udcol"><h5>Lo que vas a aprender</h5><ul>${u.ap.map(x=>`<li>${x}</li>`).join('')}</ul>
-   <h5>Tu ruta</h5><ol class="udr">${u.r.map(x=>x[1]?`<li><a href="${udLink(x[1])}"${/\.pdf$/.test(x[1])||/^3d\//.test(x[1])?' target="_blank" rel="noopener"':''}>${x[0]}</a></li>`:`<li>${x[0]}</li>`).join('')}</ol>
+   <h5>Tu ruta</h5><ol class="udr">${u.r.map(x=>x[1]?`<li><a href="${udLink(x[1])}"${/\.pdf$/.test(x[1])||/^3d\//.test(x[1])?' target="_blank" rel="noopener"':''}>${x[0]}</a></li>`:`<li class="udprep">${x[0]}</li>`).join('')}</ol>
    <h5>Producto final</h5><p>${u.fin}</p></div>
   <div class="udcol solo-profe udpro"><span class="udtag">Ficha docente</span>
    <h5>Situación de aprendizaje · ${u.sa[0]}</h5><p>${u.sa[1]}</p>
