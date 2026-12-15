@@ -618,6 +618,17 @@ html,body{overflow-x:clip;max-width:100%}img,canvas,video,svg{max-width:100%}@me
 .trst.env{background:#E6EEF8;color:#2C4E7E}.trst.rev{background:#E3F2E8;color:#1d6b40}.trst.rep{background:#FBEFD8;color:#8A5A00}
 .trcom{margin:6px 0 0;font-size:13.5px;background:#F7F8FB;border-radius:10px;padding:8px 10px;line-height:1.4}.trcom b{display:block;font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted,#666)}
 
+
+.udtabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 6px}.udtabs .chip{border:1px solid var(--line,#ddd);background:#fff;border-radius:40px;padding:8px 15px;font:inherit;font-size:14.5px;cursor:pointer;color:inherit}.udtabs .chip.on{background:var(--ink,#1F2433);color:#fff;border-color:transparent}
+.udc{background:#fff;border-radius:20px;margin:12px 0;box-shadow:0 1px 0 #e3e7ee;overflow:hidden}
+.udc summary{display:flex;gap:14px;align-items:center;padding:16px 20px;cursor:pointer;list-style:none}.udc summary::-webkit-details-marker{display:none}
+.udn{flex:0 0 auto;background:var(--yellow,#D8B04A);color:#1F2433;font-weight:700;border-radius:12px;padding:6px 10px;font-size:14px}
+.udt{display:flex;flex-direction:column}.udt b{font-size:17px}.udt small{color:var(--muted,#666);font-size:13px;margin-top:2px}
+.udin{display:grid;grid-template-columns:1fr 1fr;gap:22px;padding:4px 22px 20px}.udcol h5{font-size:13px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted,#666);margin:14px 0 6px}.udcol p,.udcol li{font-size:15px;line-height:1.45}.udcol ul,.udcol ol{margin:0;padding-left:20px}
+.udr li{margin:3px 0}.udpro{background:#F7F8FB;border-radius:16px;padding:4px 16px 14px}.udtag{display:inline-block;margin-top:12px;font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;background:#E6ECF4;color:#2C4E7E;border-radius:20px;padding:3px 10px}
+.udcr li b{color:#2C4E7E;margin-right:4px}.udru{overflow-x:auto}.udru table{border-collapse:collapse;font-size:12.5px;width:100%;min-width:520px}.udru th,.udru td{border:1px solid #dde2ea;padding:6px;vertical-align:top;text-align:left}.udru thead th{background:#E6ECF4}
+body.profe .udhint{display:none}body:not(.profe) .udin{grid-template-columns:1fr}
+@media(max-width:900px){.udin{grid-template-columns:1fr}}
 </style>
 </head>
 <body><a class="skip" href="#main" onclick="document.getElementById('main').focus();return false;">Saltar al contenido</a>
@@ -643,7 +654,7 @@ html,body{overflow-x:clip;max-width:100%}img,canvas,video,svg{max-width:100%}@me
     <div><h4>Patrimonio y referentes</h4><a href="#patrimonio">Patrimonio artístico</a><a href="#referentes">Referentes</a></div>
     <div><h4>Geometría y forma</h4><a href="#trazados">Trazados geométricos</a><a href="#modulares2d">Estructuras modulares 2D</a><a href="#modulares3d">Estructuras modulares 3D</a></div>
     <div><h4>Dibujo técnico</h4><a href="#diedrico">Sistema diédrico</a><a href="#vistas">Vistas de piezas</a><a href="#laminas">Láminas de vistas</a><a href="#perspectivas">Perspectivas</a><a href="#normalizacion">Normalización</a><a href="#cad">CAD</a></div>
-    <div><h4>Más</h4><a href="#indice">Índice completo</a><a href="#novedades">Novedades</a><a href="#juego">El videojuego</a><a href="#progreso">Mi progreso</a><a href="#galeria">Galería</a><a href="#descargas">Descargas</a><a class="solo-profe" href="#aula">Tu aula</a><a class="solo-profe" href="#panel">Panel de seguimiento</a><a class="solo-profe" href="#profesorado">Información para el profesorado</a><a href="#legal">Aviso legal y privacidad</a></div>
+    <div><h4>Más</h4><a href="#ud">Unidades didácticas</a><a href="#indice">Índice completo</a><a href="#novedades">Novedades</a><a href="#juego">El videojuego</a><a href="#progreso">Mi progreso</a><a href="#galeria">Galería</a><a href="#descargas">Descargas</a><a class="solo-profe" href="#aula">Tu aula</a><a class="solo-profe" href="#panel">Panel de seguimiento</a><a class="solo-profe" href="#profesorado">Información para el profesorado</a><a href="#legal">Aviso legal y privacidad</a></div>
   </div></div>
 </header>
 
@@ -1741,6 +1752,16 @@ html,body{overflow-x:clip;max-width:100%}img,canvas,video,svg{max-width:100%}@me
   </article>
 </section>
 
+<!-- ================= UNIDADES DIDÁCTICAS ================= -->
+<section class="view" id="v-ud">
+  <p class="eyebrow">Programación</p>
+  <h2 class="title">Unidades didácticas</h2>
+  <p class="lead">El curso organizado en unidades. Cada unidad dice qué vas a aprender, qué apartados de la web recorrer en orden y qué producto final entregar.</p>
+  <p class="note udhint">¿Eres docente? Entra en el <a href="#aula">modo profesorado</a> y verás también la ficha docente de cada unidad, con su situación de aprendizaje, criterios de evaluación y rúbrica.</p>
+  <div id="udTabs" class="chips udtabs"></div>
+  <div id="udBody"></div>
+</section>
+
 <!-- ================= VISTAS ================= -->
 <section class="view" id="v-vistas">
   <p class="eyebrow">Dibujo técnico</p>
@@ -2830,7 +2851,7 @@ const CURR_EXTRA={
   sda:['Repuestos para el instituto','Por parejas, el alumnado localiza una pieza rota o perdida del centro (un tirador, un tapón, un soporte de estantería, una pieza de un juego de mesa), la mide, dibuja su croquis acotado y la modela en CAD combinando primitivas. Después se reparten las piezas de un objeto más complejo y se ensamblan en un modelo común.','Producto final. Piezas impresas en 3D y entregadas al centro, con su plano normalizado y una ficha de fabricación.']},
  patrimonio:{c:['ep1','ep2','ea4'],ce:['CE.EPVA.1','CE.EPVA.3','CE.EPVA.6','CE.EA.1'],cr:['EPVA 1.1','EPVA 1.2','EPVA 3.1','EPVA 6.2','EA 1.1'],s:['EPVA A · Los géneros artísticos','EPVA A · Manifestaciones culturales y artísticas, incluidas las contemporáneas y las del patrimonio local','EA A · Técnicas mixtas y alternativas de las vanguardias'],
   sda:['Guías de nuestro patrimonio','Cada grupo investiga un monumento o un artista de su comarca y elabora una guía visual con infografía, fotografías propias y una audioguía breve.','Producto final. Ruta patrimonial con códigos QR que enlazan a las guías del alumnado.']}};
-const SECN_EXTRA={cad:'Diseño asistido por ordenador',moda:'Diseño de moda',producto:'Diseño de producto',audiovisual:'Imagen y audiovisual',patrimonio:'Patrimonio artístico'};
+const SECN_EXTRA={ud:'Unidades didácticas',cad:'Diseño asistido por ordenador',moda:'Diseño de moda',producto:'Diseño de producto',audiovisual:'Imagen y audiovisual',patrimonio:'Patrimonio artístico'};
 const CRL_EXTRA={'DT 5.1':'Crear figuras planas y tridimensionales mediante programas de dibujo vectorial, usando sus herramientas y técnicas','DT 5.2':'Recrear virtualmente piezas en tres dimensiones aplicando operaciones algebraicas entre primitivas para la presentación de proyectos en grupo','EA 4.1':'Crear un producto artístico diseñando sus fases para un público determinado','EA 4.2':'Exponer el resultado y valorar el desarrollo del proceso, las dificultades y los logros','EA 3.2':'Realizar producciones audiovisuales con tecnologías digitales e intención expresiva','EPVA 1.1':'Reconocer los factores históricos y sociales, funciones y finalidades de las producciones artísticas'};
 
 /* funciones de la imagen */
@@ -4173,7 +4194,7 @@ $('#sdaList').innerHTML=Object.entries(CURR).map(([id,d])=>`<a href="#${id}" cla
 $$('section.view').forEach(sec=>{if(sec.id==='v-inicio'||sec.id==='v-profesorado')return;const d=document.createElement('div');d.className='byline';
   d.innerHTML='<span class="mono">RLF</span><div class="who"><b>Rubén López Fernández</b>Docente de Secundaria y Artes · CreaPlástica</div><a class="more" href="https://createescay.com" target="_blank" rel="noopener">Más sobre el autor →</a>';sec.appendChild(d);});
 /* ================== NAVEGACIÓN ================== */
-const VIEWS=['inicio','percepcion','lenguaje','composicion','diseno','moda','producto','audiovisual','patrimonio','trazados','modulares2d','modulares3d','diedrico','vistas','laminas','perspectivas','normalizacion','cad','referentes','galeria','descargas','profesorado','aula','progreso','juego','legal','indice','novedades','panel'];
+const VIEWS=['inicio','ud','percepcion','lenguaje','composicion','diseno','moda','producto','audiovisual','patrimonio','trazados','modulares2d','modulares3d','diedrico','vistas','laminas','perspectivas','normalizacion','cad','referentes','galeria','descargas','profesorado','aula','progreso','juego','legal','indice','novedades','panel'];
 $$('section.view').forEach(sec=>{const nav=sec.querySelector('.subnav');if(!nav)return;nav.innerHTML=[...sec.querySelectorAll('.topic')].map(t=>`<button data-go="${t.id}">${t.querySelector('h3').textContent}</button>`).join('');});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b){document.getElementById(b.dataset.go).scrollIntoView({behavior:'smooth'});}
   const a=e.target.closest('a[data-scroll]');if(a){setTimeout(()=>document.getElementById(a.dataset.scroll).scrollIntoView({behavior:'smooth'}),60);}});
@@ -6266,7 +6287,7 @@ $$('[data-sugg]').forEach(b=>b.addEventListener('click',()=>$('#fbFoot').click()
 /* ===== Versión, novedades, índice, buscador y avisos de error ===== */
 const CP_VER='2.8',CP_FECHA='13 de diciembre de 2026';
 const NOVEDADES=[
- ['2.8','13 de diciembre de 2026',['«Mi progreso» suma «Mis trabajos», con todo lo entregado desde la web, CreaPlástica CAD y CreaPlástica VR, su miniatura, el bloque al que pertenece y su estado.','El profesorado puede corregir desde su hoja de cálculo. Escribe una nota y un comentario en las columnas «Nota» y «Comentario» y cada alumno lo ve en su «Mi progreso», solo desde su dispositivo. Hace falta pegar el código nuevo de Tu aula y publicar una nueva versión.','«Mis resultados» cuenta los trabajos entregados por bloque y los revisados por el profesor.','CreaPlástica CAD 2D suma medida en directo, recuadro de medida exacta, punto a una distancia y selección por recuadro.']],
+ ['2.8','13 de diciembre de 2026',['«Mi progreso» suma «Mis trabajos», con todo lo entregado desde la web, CreaPlástica CAD y CreaPlástica VR, su miniatura, el bloque al que pertenece y su estado.','El profesorado puede corregir desde su hoja de cálculo. Escribe una nota y un comentario en las columnas «Nota» y «Comentario» y cada alumno lo ve en su «Mi progreso», solo desde su dispositivo. Hace falta pegar el código nuevo de Tu aula y publicar una nueva versión.','«Mis resultados» cuenta los trabajos entregados por bloque y los revisados por el profesor.','CreaPlástica CAD 2D suma medida en directo, recuadro de medida exacta, punto a una distancia y selección por recuadro.','Nueva sección «Unidades didácticas» (en el menú, apartado Más). Empieza con las diez unidades de 1.º de Bachillerato, Dibujo Técnico I, con la ruta del alumnado y, en el modo profesorado, la ficha docente con situación de aprendizaje, criterios y rúbrica.']],
  ['2.7','12 de diciembre de 2026',['El programa pasa a llamarse CreaPlástica CAD y suma un modo 2D. Se dibuja con regla, compás, escuadra y cartabón que se ven en pantalla, con imán a puntos e intersecciones, cotas, curvas Bézier, edición, rayados, texto, capas, escala y cajetín opcional.','El modo 2D trae retos que se corrigen solos, repite la construcción paso a paso, entrega la lámina al profesor y convierte el contorno rojo en una pieza 3D.','Nuevo PDF Teoría · Tangencias y enlaces para 1.º de Bachillerato, con propiedades, esquema de tipos, tres piezas para dibujar en la misma hoja y el mini proyecto Tu logotipo personal.','Nuevo proyecto en Imagen y audiovisual, Nuestro corto en 3D, con tres niveles, roles rotativos, ocho sesiones, turnos del visor para todo el grupo y rúbrica.','Nuevo programa CreaPlástica VR · Pinta y anima (beta). Pinta en el espacio con cinta, tubo o línea, anima fotograma a fotograma con capas y papel cebolla, mueve la cámara de rodaje y graba tu corto en vídeo. Funciona en el ordenador, en el móvil y con visor de realidad virtual. Está en Imagen y audiovisual, apartado de animación.','El modo 2D de CreaPlástica CAD suma la herramienta Relleno de color, que colorea cualquier zona cerrada por trazos rojos o de datos.']],
  ['2.6','11 de diciembre de 2026',['Todas las secciones empiezan ya con un reto para despertar la curiosidad, de Diédrico y Perspectivas a Moda, Referentes, Modulares, Láminas y CAD.','CreaPlástica 3D aparece en los programas sugeridos de los apartados de dibujo técnico, modulares 3D y diseño de producto.']],
  ['2.5','11 de diciembre de 2026',['CreaPlástica 3D suma la galería de la clase, retos que crea el profesor con un enlace o un código QR, encargos de diseño que se comprueban solos, insignias, envío del progreso, hojas de perspectiva isométrica y caballera, corte normalizado con rayado, acotación de las medidas generales y realidad aumentada en el móvil.','Para usar la galería de la clase hay que copiar de nuevo el código de Apps Script en la zona docente y volver a implantarlo.']],
@@ -7299,6 +7320,142 @@ function build(k,G){const sec=document.getElementById('v-'+k);if(!sec)return;con
  let s=0;stg.innerHTML=G.st(0);const btn=d.querySelector('button');btn.onclick=()=>{s=1-s;stg.innerHTML=G.st(s);aft.hidden=!s;btn.textContent=s?'Volver al principio':G.b;};}
 Object.keys(GG).forEach(k=>{try{build(k,GG[k]);}catch(e){console.error('gancho',k,e);}});
 })();
+
+/* ===== Unidades didácticas por curso (piloto 1.º Bachillerato DT I, dic. 2026) ===== */
+const UD_CURSOS=[['bach1','1.º Bachillerato · Dibujo Técnico I'],['eso1','1.º ESO · EPVA'],['eso2','2.º ESO · EPVA'],['eso4','4.º ESO · Expresión Artística']];
+const UD_CR={'1.1':'Analizar, a lo largo de la historia, la relación entre las matemáticas y el dibujo geométrico, valorando su importancia en diferentes campos como la arquitectura o la ingeniería.',
+ '1.2':'Analizar los fundamentos y las estructuras geométricas de elementos o conjuntos arquitectónicos y de ingeniería, empleando un vocabulario específico técnico y artístico.',
+ '2.1':'Solucionar gráficamente cálculos matemáticos y transformaciones básicas aplicando conceptos y propiedades de la geometría plana.',
+ '2.2':'Trazar gráficamente construcciones poligonales basándose en sus propiedades y mostrando interés por la precisión, claridad y limpieza.',
+ '2.3':'Resolver gráficamente tangencias y trazar curvas aplicando sus propiedades con rigor en su ejecución.',
+ '3.1':'Representar en sistema diédrico elementos básicos en el espacio determinando su relación de pertenencia, posición y distancia.',
+ '3.2':'Definir elementos y figuras planas en sistemas axonométricos valorando su importancia como métodos de representación espacial.',
+ '3.3':'Representar e interpretar elementos básicos en el sistema de planos acotados haciendo uso de sus fundamentos.',
+ '3.4':'Dibujar elementos en el espacio empleando la perspectiva cónica.',
+ '3.5':'Valorar el rigor gráfico del proceso, la claridad, la precisión y el proceso de resolución y construcción gráfica.',
+ '4.1':'Documentar gráficamente objetos sencillos mediante sus vistas acotadas aplicando la normativa UNE e ISO en la utilización de sintaxis, escalas y formatos, valorando la importancia de usar un lenguaje técnico común.',
+ '4.2':'Utilizar el croquis y el boceto como medio de expresión de ideas, valorando la importancia del proceso en la documentación gráfica.',
+ '5.1':'Crear figuras planas y tridimensionales mediante programas de dibujo vectorial, usando las herramientas que aportan y las técnicas asociadas.',
+ '5.2':'Recrear virtualmente piezas en tres dimensiones aplicando operaciones algebraicas entre primitivas para la presentación de proyectos en grupo.'};
+const UD_CE={1:'CE1 · Interpretar elementos arquitectónicos y de ingeniería analizando sus estructuras geométricas',2:'CE2 · Resolver problemas gráfico-matemáticos con los fundamentos de la geometría plana',3:'CE3 · Desarrollar la visión espacial con la geometría descriptiva',4:'CE4 · Formalizar y definir diseños técnicos aplicando la normalización UNE e ISO',5:'CE5 · Representar digitalmente elementos y piezas con programas de diseño'};
+const UD_SB={A:'A · Fundamentos geométricos',B:'B · Geometría proyectiva',C:'C · Normalización y documentación gráfica de proyectos',D:'D · Sistemas CAD'};
+/* t trimestre, s sesiones (de 55 min, 4 por semana), ap lo que se aprende, r ruta [texto, enlace], fin producto final; docente: ce, cr, sb, sa (situación de aprendizaje), ref (referentes), ev (instrumentos), ru (rúbrica, 3 filas de 4 niveles) */
+const UDS={bach1:[
+ {n:1,t:1,s:8,ti:'Trazados fundamentales y lugares geométricos',
+  ap:['Usar con precisión regla, escuadra, cartabón y compás','Trazar paralelas, perpendiculares, mediatrices y bisectrices','Reconocer los lugares geométricos y operar con segmentos y ángulos'],
+  r:[['Construcciones paso a paso','#trazados/tra-basicos'],['Practica en la mesa de trazado','#trazados/tra-hazlo'],['Retos con corrección automática en CreaPlástica CAD 2D','3d/'],['Entrega tu lámina escaneada','#laminas/lam-entrega']],
+  fin:'Lámina de trazados fundamentales y operaciones con ángulos, entregada escaneada.',
+  ce:[1,2,3],cr:['1.1','2.1','3.5'],sb:['A'],
+  sa:['Geometría en la torre mudéjar','A partir de las torres mudéjares de Teruel, el alumnado localiza ejes, mediatrices y ángulos en una fotografía y reconstruye una franja decorativa con regla y compás.'],
+  ref:['Torres mudéjares de Teruel (Patrimonio de la Humanidad)','Euclides, Elementos'],
+  ev:['Retos de CreaPlástica CAD 2D con corrección automática','Lámina evaluada con rúbrica','Observación del uso del material'],
+  ru:[['Precisión del trazado','Trazos imprecisos que no se cortan donde deben','Precisión irregular','Trazos precisos con algún error menor','Trazos exactos y finos en toda la lámina'],['Construcción','No sigue el procedimiento','Sigue el procedimiento con ayuda','Sigue el procedimiento correcto','Elige el procedimiento y lo justifica'],['Presentación','Lámina sucia o incompleta','Limpieza irregular','Limpia y ordenada','Limpia, ordenada y con jerarquía de líneas']]},
+ {n:2,t:1,s:12,ti:'Triángulos, cuadriláteros y polígonos',
+  ap:['Construir triángulos y cuadriláteros a partir de sus datos','Hallar los puntos y rectas notables del triángulo','Construir polígonos regulares y estrellados'],
+  r:[['Puntos notables del triángulo','#trazados/tra-notables'],['Polígonos regulares y estrellados','#trazados/tra-estrella'],['Fichas de polígonos estrellados','fichas/Fichas_Poligonos_estrellados.pdf'],['Practica en la mesa de trazado','#trazados/tra-hazlo']],
+  fin:'Lámina de un rosetón o celosía basado en polígonos y estrellados.',
+  ce:[1,2],cr:['1.2','2.2','3.5'],sb:['A'],
+  sa:['El rosetón de la catedral','El alumnado analiza el trazado geométrico de un rosetón o una celosía de su entorno y diseña uno propio con polígonos regulares y estrellados.'],
+  ref:['Rosetón de la catedral de Notre Dame de París','Yeserías de la Aljafería de Zaragoza'],
+  ev:['Fichas de ejercicios','Lámina del rosetón con rúbrica','Prueba escrita de construcciones'],
+  ru:[['Construcción de polígonos','Polígonos irregulares','Polígonos correctos con errores de cierre','Polígonos correctos','Polígonos exactos y procedimiento justificado'],['Análisis del referente','No identifica la estructura','Identifica algún elemento','Identifica la estructura principal','Explica la estructura y la relaciona con su diseño'],['Presentación','Lámina sucia o incompleta','Limpieza irregular','Limpia y ordenada','Limpia, ordenada y con jerarquía de líneas']]},
+ {n:3,t:1,s:14,ti:'Tangencias, enlaces y curvas técnicas',
+  ap:['Aplicar las propiedades de las tangencias','Resolver tangencias entre rectas y circunferencias','Construir enlaces, óvalos, ovoides y espirales'],
+  r:[['La circunferencia, las tangencias y los enlaces','#trazados/tra-circ'],['Teoría de tangencias y enlaces (PDF)','fichas/Teoria_Tangencias_y_enlaces.pdf'],['Fichas de tangencias','fichas/Fichas_Tangencias.pdf'],['Compás y medida exacta en CreaPlástica CAD 2D','3d/'],['Entrega tu lámina escaneada','#laminas/lam-entrega']],
+  fin:'Mini proyecto «Tu logotipo personal», con al menos tres tipos de tangencias y su color.',
+  ce:[2,3],cr:['2.3','3.5'],sb:['A'],
+  sa:['Tu logotipo personal','Cada alumno diseña el logotipo de sus iniciales usando al menos tres tipos de tangencias. Lo boceta, lo construye con precisión en papel o en CAD 2D y lo colorea.'],
+  ref:['Paula Scher, diseñadora gráfica','Piezas mecánicas con enlaces (palancas y soportes)'],
+  ev:['Fichas de tangencias','Proyecto con rúbrica','Autoevaluación del proceso'],
+  ru:[['Tangencias','Los arcos no son tangentes','Algunas tangencias son correctas','Tangencias correctas con centros y puntos marcados','Tangencias exactas y muy variadas'],['Creatividad','Diseño copiado o sin idea','Idea poco desarrollada','Idea propia y clara','Idea original, legible y bien resuelta'],['Proceso','Sin bocetos','Bocetos escasos','Bocetos y versión final','Varias alternativas y elección razonada']]},
+ {n:4,t:2,s:10,ti:'Proporcionalidad, escalas y transformaciones',
+  ap:['Aplicar el teorema de Tales y la proporcionalidad','Construir y usar escalas gráficas','Aplicar giros, traslaciones, simetrías y homotecias'],
+  r:[['Transformaciones en el plano','#trazados/tra-transf'],['Escalas','#normalizacion/nor-escalas'],['Estructuras modulares 2D','#modulares2d/mod-redes'],['Mosaicos tipo Escher','#modulares2d/mod-escher']],
+  fin:'Lámina de un mosaico propio construido con transformaciones y plano de una estancia a escala.',
+  ce:[2,4],cr:['2.1','4.1','3.5'],sb:['A','C'],
+  sa:['El plano de mi habitación','El alumnado mide su habitación, elige la escala adecuada y la dibuja con escala gráfica. Después diseña un mosaico para el suelo con transformaciones.'],
+  ref:['M. C. Escher, teselados','Mosaicos nazaríes de la Alhambra'],
+  ev:['Ejercicios de escalas','Lámina del mosaico con rúbrica','Plano a escala'],
+  ru:[['Escala','Escala mal elegida o mal aplicada','Escala correcta con errores de medida','Escala correcta y bien aplicada','Escala correcta, escala gráfica y medidas exactas'],['Transformaciones','No aplica la transformación','Aplica alguna con errores','Aplica las transformaciones correctamente','Combina varias transformaciones con intención'],['Presentación','Lámina sucia o incompleta','Limpieza irregular','Limpia y ordenada','Limpia, ordenada y con jerarquía de líneas']]},
+ {n:5,t:2,s:10,ti:'Curvas cónicas',
+  ap:['Entender el origen de las cónicas al cortar un cono','Construir elipse, parábola e hipérbola por puntos','Trazar tangentes a las cónicas'],
+  r:[['Curvas cónicas, la elipse','#trazados/tra-conicas'],['Parábola e hipérbola','#trazados/tra-conicas2'],['Curvas cíclicas','#trazados/tra-ciclicas']],
+  fin:'Lámina de las tres cónicas con sus elementos y una aplicación real fotografiada.',
+  ce:[1,2],cr:['1.2','2.3','3.5'],sb:['A'],
+  sa:['Cónicas a mi alrededor','El alumnado fotografía cónicas en su entorno (un chorro de agua, una sombra de lámpara, un puente) y construye la curva sobre la foto.'],
+  ref:['Félix Candela, arquitecto de los paraboloides','Zaha Hadid, arquitecta de las formas curvas'],
+  ev:['Fichas de cónicas','Lámina con rúbrica','Presentación de la fotografía analizada'],
+  ru:[['Construcción','Curva a mano alzada','Puntos correctos pero curva irregular','Curva correcta por puntos','Curva exacta con focos, ejes y tangente'],['Relación con el entorno','Sin ejemplo real','Ejemplo poco claro','Ejemplo correcto','Ejemplo analizado y explicado'],['Presentación','Lámina sucia o incompleta','Limpieza irregular','Limpia y ordenada','Limpia, ordenada y con jerarquía de líneas']]},
+ {n:6,t:2,s:18,ti:'Sistema diédrico I. Punto, recta y plano',
+  ap:['Entender los planos de proyección y la línea de tierra','Representar el punto, la recta y el plano y sus posiciones','Resolver pertenencia, intersecciones y verdadera magnitud sencillas'],
+  r:[['Fundamentos','#diedrico/die-fund'],['Laboratorio del triedro','#diedrico/die-lab'],['Representación del punto','#diedrico/die-punto'],['Representación de la recta','#diedrico/die-recta'],['Representación del plano','#diedrico/die-plano'],['Posiciones particulares del punto','#diedrico/die-alfabeto']],
+  fin:'Cuaderno de láminas de diédrico y maqueta de los planos de proyección.',
+  ce:[3],cr:['3.1','3.5'],sb:['B'],
+  sa:['La caja de los planos','Por parejas construyen una maqueta de cartón con los planos de proyección, sitúan puntos y rectas con palillos y comprueban cómo se abate el plano horizontal.'],
+  ref:['Gaspard Monge, creador de la geometría descriptiva'],
+  ev:['Laboratorio del triedro','Láminas de diédrico con rúbrica','Prueba escrita'],
+  ru:[['Visión espacial','No relaciona proyecciones y espacio','Relaciona con ayuda de la maqueta','Relaciona proyecciones y espacio','Imagina y explica la posición en el espacio'],['Notación y trazado','Sin notación','Notación incompleta','Notación correcta','Notación correcta y trazado muy preciso'],['Resolución','No resuelve','Resuelve casos sencillos','Resuelve los casos trabajados','Resuelve casos nuevos razonando']]},
+ {n:7,t:3,s:16,ti:'Normalización, vistas y acotación',
+  ap:['Obtener las vistas de una pieza en el sistema europeo','Acotar según las normas UNE e ISO','Usar formatos, tipos de línea y escalas normalizadas'],
+  r:[['Las vistas en el sistema europeo','#vistas/vis-teoria'],['Simulador para dibujar las vistas','#vistas/vis-sim'],['Nivel experto','#vistas/vis-experto'],['Formatos y tipos de línea','#normalizacion/nor-formatos'],['Acotación','#normalizacion/nor-acot'],['Repositorio de láminas de vistas','#laminas/lam-repo']],
+  fin:'Plano normalizado y acotado de una pieza propia, del croquis a la lámina final.',
+  ce:[3,4],cr:['4.1','4.2','3.5'],sb:['C'],
+  sa:['Diseña un objeto útil','Cada alumno diseña un soporte para el móvil o un perchero. Hace bocetos, un croquis acotado y el plano final a escala en formato normalizado.'],
+  ref:['Normas UNE e ISO de dibujo técnico','Planos de producto de diseño industrial'],
+  ev:['Simulador de vistas con corrección','Plano acotado con rúbrica','Croquis del proceso'],
+  ru:[['Vistas','Vistas incorrectas o mal situadas','Vistas correctas con errores','Vistas correctas y bien situadas','Vistas correctas, mínimas y suficientes'],['Acotación','Sin cotas o mal colocadas','Cotas incompletas','Acotación correcta','Acotación completa, clara y normalizada'],['Croquis','Sin croquis','Croquis poco proporcionado','Croquis claro','Croquis proporcionado y útil para el plano']]},
+ {n:8,t:3,s:14,ti:'Sistemas axonométrico y cónico',
+  ap:['Distinguir los tipos de perspectiva','Dibujar piezas en isométrica y caballera','Construir perspectiva cónica frontal y oblicua'],
+  r:[['Tipos de perspectiva','#perspectivas/per-tipos'],['La misma pieza en distintas perspectivas','#perspectivas/per-compara'],['Construye la pieza en perspectiva','#perspectivas/per-iso'],['Cónica frontal','#perspectivas/per-conica'],['Cónica oblicua','#perspectivas/per-conica2']],
+  fin:'Lámina de una pieza en isométrica a partir de sus vistas y dibujo de una calle en cónica.',
+  ce:[1,3],cr:['3.2','3.4','3.5'],sb:['B'],
+  sa:['Mi calle en perspectiva','El alumnado fotografía una calle de su localidad, localiza la línea de horizonte y el punto de fuga sobre la foto y después la dibuja en cónica.'],
+  ref:['Filippo Brunelleschi y el experimento del baptisterio','Remedios Varo, pintora'],
+  ev:['Ejercicios de perspectiva','Lámina con rúbrica','Análisis de la fotografía'],
+  ru:[['Construcción','Perspectiva deformada','Proporciones aproximadas','Perspectiva correcta','Perspectiva exacta y bien elegida'],['Relación con las vistas','No corresponde con las vistas','Corresponde en parte','Corresponde con las vistas','Corresponde y explica el paso de un sistema a otro'],['Presentación','Lámina sucia o incompleta','Limpieza irregular','Limpia y ordenada','Limpia, ordenada y con jerarquía de líneas']]},
+ {n:9,t:3,s:6,ti:'Sistema de planos acotados',
+  ap:['Entender las cotas y las curvas de nivel','Leer un mapa topográfico sencillo','Representar puntos, rectas y pendientes'],
+  r:[['Material de la web en preparación. Mientras tanto, trabaja con un mapa topográfico de tu comarca',''],['Escalas','#normalizacion/nor-escalas']],
+  fin:'Perfil de un recorrido real a partir de un mapa topográfico.',
+  ce:[3],cr:['3.3','3.5'],sb:['B'],
+  sa:['La ruta de la excursión','Sobre el mapa topográfico de una ruta cercana, el alumnado dibuja el perfil del recorrido y calcula pendientes.'],
+  ref:['Mapas topográficos del Instituto Geográfico Nacional'],
+  ev:['Ejercicios de planos acotados','Perfil de la ruta con rúbrica'],
+  ru:[['Lectura del mapa','No interpreta las curvas','Interpreta con ayuda','Interpreta correctamente','Interpreta y explica el relieve'],['Perfil','Perfil incorrecto','Perfil aproximado','Perfil correcto','Perfil exacto con escalas indicadas'],['Pendientes','No calcula','Calcula con errores','Calcula correctamente','Calcula y compara tramos']]},
+ {n:10,t:0,s:8,ti:'Diseño asistido por ordenador',
+  ap:['Dibujar en 2D con herramientas de precisión','Modelar piezas en 3D sumando y restando sólidos','Pasar del boceto al modelo y del modelo a los planos'],
+  r:[['Del tablero de dibujo al ordenador','#cad/cad-que'],['Operaciones booleanas','#cad/cad-bool'],['Extrusión y revolución','#cad/cad-ext'],['Del modelo 3D a los planos','#cad/cad-vistas'],['Abrir CreaPlástica CAD','3d/'],['Proyecto de las vistas al modelo 3D','#cad/cad-proy']],
+  fin:'Modelo 3D de la pieza diseñada en la unidad 7, presentado en grupo con sus planos.',
+  ce:[5],cr:['5.1','5.2'],sb:['D'],
+  sa:['De mi plano al modelo','Por equipos modelan en CreaPlástica CAD las piezas diseñadas en la unidad 7, las publican en la galería de clase y las presentan.'],
+  ref:['Neri Oxman, diseñadora e investigadora'],
+  ev:['Modelos entregados desde CreaPlástica CAD','Presentación en grupo con rúbrica'],
+  ru:[['Modelado','Modelo incompleto','Modelo con errores de forma','Modelo correcto','Modelo correcto y eficiente'],['Correspondencia con los planos','No corresponde','Corresponde en parte','Corresponde','Corresponde y lo verifica con las vistas'],['Trabajo en equipo','No colabora','Colabora poco','Colabora','Organiza y ayuda al equipo']]}
+]};
+const UD={c:'bach1'};
+function udLink(h){if(!h)return '';return /^(#|3d\/|vr\/)/.test(h)?h:h;}
+function udRender(){const el=$('#udBody');if(!el)return;
+ $('#udTabs').innerHTML=UD_CURSOS.map(c=>`<button class="chip${UD.c===c[0]?' on':''}" data-udc="${c[0]}">${c[1]}</button>`).join('');
+ $('#udTabs').querySelectorAll('button').forEach(b=>b.onclick=()=>{UD.c=b.dataset.udc;udRender();});
+ const L=UDS[UD.c];
+ if(!L){el.innerHTML=`<p class="note">Las unidades de este curso están en preparación. El formato será el mismo que el de 1.º de Bachillerato.</p>`;return;}
+ const tri={1:'1.er trimestre',2:'2.º trimestre',3:'3.er trimestre',0:'Todo el curso'},tot=L.reduce((a,u)=>a+u.s,0);
+ el.innerHTML=`<p class="note">${L.length} unidades · unas ${tot} sesiones de 55 minutos. Toca una unidad para ver su ruta.</p>`+
+ L.map(u=>`<details class="udc"><summary><span class="udn">UD ${u.n}</span><span class="udt"><b>${u.ti}</b><small>${tri[u.t]} · ${u.s} sesiones</small></span></summary>
+  <div class="udin"><div class="udcol"><h5>Lo que vas a aprender</h5><ul>${u.ap.map(x=>`<li>${x}</li>`).join('')}</ul>
+   <h5>Tu ruta</h5><ol class="udr">${u.r.map(x=>x[1]?`<li><a href="${udLink(x[1])}"${/\.pdf$/.test(x[1])||/^3d\//.test(x[1])?' target="_blank" rel="noopener"':''}>${x[0]}</a></li>`:`<li>${x[0]}</li>`).join('')}</ol>
+   <h5>Producto final</h5><p>${u.fin}</p></div>
+  <div class="udcol solo-profe udpro"><span class="udtag">Ficha docente</span>
+   <h5>Situación de aprendizaje · ${u.sa[0]}</h5><p>${u.sa[1]}</p>
+   <h5>Competencias específicas</h5><ul>${u.ce.map(k=>`<li>${UD_CE[k]}</li>`).join('')}</ul>
+   <h5>Criterios de evaluación</h5><ul class="udcr">${u.cr.map(k=>`<li><b>${k}</b> ${UD_CR[k]}</li>`).join('')}</ul>
+   <h5>Saberes básicos</h5><p>${u.sb.map(k=>UD_SB[k]).join(' · ')}</p>
+   <h5>Referentes</h5><p>${u.ref.join(' · ')}</p>
+   <h5>Instrumentos de evaluación</h5><ul>${u.ev.map(x=>`<li>${x}</li>`).join('')}</ul>
+   <h5>Rúbrica del producto final</h5><div class="udru"><table><thead><tr><th></th><th>1 · Inicial</th><th>2 · En desarrollo</th><th>3 · Conseguido</th><th>4 · Excelente</th></tr></thead><tbody>${u.ru.map(r=>`<tr><th>${r[0]}</th>${r.slice(1).map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
+  </div></div></details>`).join('')+
+ `<p class="note udnot">Criterios del Real Decreto 243/2022, recogidos en la Orden ECD/1173/2022 de Aragón. Las fichas docentes solo se ven en el modo profesorado.</p>`;}
+udRender();window.addEventListener('hashchange',()=>{if(location.hash==='#ud')udRender();});
 
 /* ===== Secciones por capas: Aprende · Practica · Comprueba (dic. 2026) ===== */
 const SX_TABS=[['Aprende','teoría e interactivos'],['Practica','Hazlo tú, proyectos y láminas'],['Comprueba','lectura fácil y test']];
