@@ -766,7 +766,7 @@ body.profe .udhint{display:none}.udprep{color:var(--muted,#777);font-style:itali
       <span class="duo-ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span>
       <b>Tu aula</b>
       <p>Las herramientas para usar CreaPlástica con tus grupos en el día a día.</p>
-      <ul><li>Activar las entregas del alumnado (Google Drive o Classroom)</li><li>Enlace y código QR de tu clase</li><li>Personalizar las láminas con tu centro</li><li>Presentaciones PowerPoint para proyectar</li><li>Tu PIN personal en este ordenador</li></ul>
+      <ul><li>Tu PIN personal en este ordenador</li><li>Activar las entregas del alumnado (Google Drive o Classroom)</li><li>Enlace y código QR de tu clase</li><li>Personalizar las láminas con tu centro</li><li>Presentaciones PowerPoint para proyectar</li></ul>
       <span class="duo-go">Ir a Tu aula →</span><span class="duo-lock">🔒 Requiere PIN de profesorado</span>
     </a>
     <a class="duo-card" href="#profesorado">
@@ -2513,7 +2513,18 @@ body.profe .udhint{display:none}.udprep{color:var(--muted,#777);font-style:itali
     <div><p class="eyebrow">Vídeo · 2 minutos</p><h3>Cómo se activa todo, paso a paso</h3><p class="note">Hoja de cálculo y Apps Script, código, implementación, enlace de clase, entrega de prueba y panel de seguimiento. Las pantallas de Google aparecen simplificadas y pueden cambiar un poco. Los pasos detallados están justo debajo.</p></div>
   </div>
   <div class="subnav"></div>
-  <article class="topic" id="pro-entregas"><span class="num">01</span><h3>Activar las entregas</h3>
+  <article class="topic" id="pro-pin"><span class="num">01</span><h3>Tu PIN en este ordenador</h3>
+    <div class="cols"><div>
+      <p>Si quieres, pon un PIN personal para este navegador (por ejemplo, en el ordenador del aula). Desde ese momento podrás entrar en el modo profesorado con tu PIN, aunque el PIN común cambie.</p>
+      <p class="note">Recuerda pulsar «Modo profesor» para salir antes de dejar el ordenador al alumnado.</p>
+    </div><div>
+      <label class="note">Nuevo PIN personal (4 a 8 cifras)</label><input type="password" id="ppIn" inputmode="numeric" maxlength="8" autocomplete="new-password" style="width:100%;margin:4px 0 10px;letter-spacing:.3em">
+      <div class="controls"><button class="btn primary" id="ppSave">Guardar mi PIN</button><button class="btn" id="ppDel">Quitar mi PIN</button></div>
+      <div class="msg" id="ppMsg" role="status"></div>
+    </div></div>
+  </article>
+
+  <article class="topic" id="pro-entregas"><span class="num">02</span><h3>Activar las entregas</h3>
     <div class="controls" style="margin:4px 0 10px"><div class="chips" id="gdTabs" role="tablist"><button class="chip on" data-g="prof" role="tab" aria-selected="true">Guía del profesorado</button><button class="chip" data-g="alu" role="tab" aria-selected="false">Guía del alumnado</button></div></div>
     <div class="controls" style="margin:0 0 18px"><button class="btn primary" id="gdOne">Descargar esta guía (PDF)</button><button class="btn" id="gdAll">Descargar las dos guías</button></div>
     <div id="proGuide" class="guide"></div>
@@ -2531,8 +2542,7 @@ body.profe .udhint{display:none}.udprep{color:var(--muted,#777);font-style:itali
     <div class="controls"><button class="btn primary" id="gasCopy">Copiar código</button><button class="btn" id="gasSel">Seleccionar todo el código</button></div>
     <div class="msg" id="gasMsg" role="status"></div>
   </article>
-
-  <article class="topic" id="pro-clase"><span class="num">02</span><h3>Tu clase y el enlace para tus alumnos</h3>
+  <article class="topic" id="pro-clase"><span class="num">03</span><h3>Tu clase y el enlace para tus alumnos</h3>
     <div class="cols"><div>
       <p>Para que las entregas de <b>tus</b> alumnos lleguen a <b>tu</b> hoja de Google y a <b>tu</b> Drive (no a los de otro docente).</p>
       <ol><li>Activa tus entregas con el código del apartado anterior (una sola vez).</li>
@@ -2551,7 +2561,7 @@ body.profe .udhint{display:none}.udprep{color:var(--muted,#777);font-style:itali
     </div></div>
   </article>
 
-  <article class="topic" id="pro-panel"><span class="num">03</span><h3>Tu panel de seguimiento</h3>
+  <article class="topic" id="pro-panel"><span class="num">04</span><h3>Tu panel de seguimiento</h3>
     <p>El panel reúne en una sola pantalla las entregas y los resultados del videojuego de tus grupos. Lee los datos directamente de <b>tu</b> hoja de cálculo, así que solo tú los ves y no pasan por ningún otro servidor.</p>
     <ol class="steps">
       <li>Abre tu Apps Script (en tu hoja, <b>Extensiones → Apps Script</b>). Si lo creaste antes del 4 de diciembre de 2026, vuelve a copiar el código de arriba, que ahora incluye el panel, y pon otra vez tus códigos de clase.</li>
@@ -2563,7 +2573,7 @@ body.profe .udhint{display:none}.udprep{color:var(--muted,#777);font-style:itali
     <p class="note">¿Quieres verlo antes de prepararlo? En el panel puedes pulsar «Ver con datos de ejemplo».</p>
   </article>
 
-  <article class="topic" id="lam-pers"><span class="num">04</span><h3>Personalizar las láminas</h3>
+  <article class="topic" id="lam-pers"><span class="num">05</span><h3>Personalizar las láminas</h3>
     <div class="cols"><div>
       <p>Añade el nombre y el logo de tu centro a la cabecera de las láminas que imprimas. Los datos se guardan solo en este navegador.</p>
       <label class="note">Nombre del centro</label><input type="text" id="lpCentro" maxlength="70" placeholder="p. ej. IES Ejemplo · Zaragoza" style="width:100%;margin:4px 0 12px">
@@ -2575,28 +2585,17 @@ body.profe .udhint{display:none}.udprep{color:var(--muted,#777);font-style:itali
     </div><div><p class="note" style="margin:0 0 8px">Vista previa de la cabecera</p><div class="stage" style="display:block;padding:18px;background:#fff"><div id="lpPrev"></div></div></div></div>
   </article>
 
-  <article class="topic" id="pro-pres"><span class="num">05</span><h3>Presentaciones para el aula</h3>
+  <article class="topic" id="pro-pres"><span class="num">06</span><h3>Presentaciones para el aula</h3>
     <p>Cada sección tiene dos formatos de presentación.</p>
     <ul><li><b>Modo presentación en la web.</b> El botón «▶ Presentar en clase» de cada sección la convierte en diapositivas a pantalla completa con los interactivos funcionando en directo. Se avanza con las flechas del teclado o un presentador, y Esc para salir. También funciona sin conexión con la web descargada.</li>
     <li><b>Presentación editable en PowerPoint.</b> Una por sección, con portada, índice, un apartado por diapositiva con la captura de su interactivo y enlace a la web, el test (respuestas en las notas del orador), la ficha curricular, la situación de aprendizaje y los recursos. Se abre con PowerPoint, Google Slides, Keynote o LibreOffice.</li></ul>
     <div id="presList" style="margin-top:10px"></div>
   </article>
 
-  <article class="topic" id="pro-sol"><span class="num">06</span><h3>Soluciones de las fichas</h3>
+  <article class="topic" id="pro-sol"><span class="num">07</span><h3>Soluciones de las fichas</h3>
     <p>Las soluciones no están en la web, porque todo lo que se sube a ella se puede abrir con su enlace. Están en una carpeta de Google Drive que solo puede abrir quien tenga permiso. Si el alumnado consigue el enlace, Google no le deja entrar.</p>
     <div class="dlist" style="margin-top:10px"><div class="dl"><div><b>Fichas · Tangencias, enlaces y curvas técnicas</b><span>Soluciones de las 5 fichas, con la guitarra. Trazados, DT I.</span></div><a class="btn primary" href="https://drive.google.com/drive/folders/10ekV9n5VbFO6xKDOFWi2ftUNLklX9rNM" target="_blank" rel="noopener">Abrir en Drive</a></div></div>
     <p class="note" style="margin-top:10px">¿No puedes abrirla? Pide acceso desde la propia página de Drive con tu cuenta del centro y el autor te dará permiso.</p>
-  </article>
-
-  <article class="topic" id="pro-pin"><span class="num">07</span><h3>Tu PIN en este ordenador</h3>
-    <div class="cols"><div>
-      <p>Si quieres, pon un PIN personal para este navegador (por ejemplo, en el ordenador del aula). Desde ese momento podrás entrar en el modo profesorado con tu PIN, aunque el PIN común cambie.</p>
-      <p class="note">Recuerda pulsar «Modo profesor» para salir antes de dejar el ordenador al alumnado.</p>
-    </div><div>
-      <label class="note">Nuevo PIN personal (4 a 8 cifras)</label><input type="password" id="ppIn" inputmode="numeric" maxlength="8" autocomplete="new-password" style="width:100%;margin:4px 0 10px;letter-spacing:.3em">
-      <div class="controls"><button class="btn primary" id="ppSave">Guardar mi PIN</button><button class="btn" id="ppDel">Quitar mi PIN</button></div>
-      <div class="msg" id="ppMsg" role="status"></div>
-    </div></div>
   </article>
 </section>
 
