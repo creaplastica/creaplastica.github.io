@@ -152,7 +152,7 @@ body.profe .duo-lock{display:none}
 .vrow{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:10px;font-size:14px}.vrow label{display:flex;gap:8px;align-items:center}.vrow input[type=color]{width:42px;height:32px;border:0;background:none;padding:0}
 .mini-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px;margin-top:14px}
 .mini{border-radius:22px;padding:12px;background:#fafafa;text-align:center;font-size:14px;font-weight:600;color:#000;box-shadow:inset 0 0 0 1px #efefef}
-.mini svg{width:100%;height:auto;display:block;margin-bottom:8px;border-radius:14px}
+.mini svg{width:100%;height:auto;display:block;margin-bottom:8px;border-radius:14px}.mini img.ambf{width:100%;height:auto;aspect-ratio:540/315;object-fit:cover;display:block;margin-bottom:10px;border-radius:14px}
 .gcard{text-align:left;padding:10px}.gcard img{width:100%;aspect-ratio:16/10;border-radius:14px;display:block;background:#fff}
 .gsym{display:flex;align-items:center;gap:8px;margin:8px 0 6px}.gsym svg{width:84px!important;margin:0!important;border-radius:8px!important;background:#fff;box-shadow:inset 0 0 0 1px #eee}.gsym span{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
 .gcr{font-size:12px!important;color:var(--muted)}.gcr a{color:#0a66ff;font-weight:600}
@@ -3326,7 +3326,8 @@ const AMB=[['Identidad corporativa','marcas, papelería','<circle cx="90" cy="45
  ['Señalética','orientación en espacios','<rect x="40" y="18" width="100" height="62" rx="8" fill="#2453a6"/><path d="M60 50 h44 l-12 -12 M104 50 l-12 12" stroke="#fff" stroke-width="6" fill="none"/><rect x="86" y="80" width="8" height="20" fill="#1d1b18"/>'],
  ['Cartelería','carteles, publicidad','<rect x="55" y="6" width="70" height="92" fill="#f2b51d" stroke="#1d1b18" stroke-width="2"/><circle cx="90" cy="40" r="20" fill="#d6402b"/><rect x="65" y="72" width="50" height="8" fill="#1d1b18"/>'],
  ['Diseño digital','webs, apps, redes','<rect x="68" y="6" width="44" height="90" rx="8" fill="#1d1b18"/><rect x="72" y="16" width="36" height="66" fill="#fff"/><rect x="76" y="22" width="28" height="18" fill="#d6402b"/><rect x="76" y="46" width="28" height="5" fill="#d9d0bf"/><rect x="76" y="56" width="20" height="5" fill="#d9d0bf"/>']];
-$('#disAmb').innerHTML=AMB.map(a=>`<div class="mini"><svg viewBox="0 0 180 105">${a[2]}</svg>${a[0]}<small>${a[1]}</small></div>`).join('');
+const AMB_F=[['media/d6b7d2dc3d50.webp','Papelería de una identidad corporativa con tarjetas, carta, sobre y libreta'],['media/32204e28128a.webp','Revista abierta con una doble página maquetada'],['media/ea8c6f6aeb46.webp','Botella y caja con etiquetas diseñadas'],['media/96942a4d5555.webp','Cartel de señalética en una estación, con flecha y pictogramas'],['media/a565ae89afd9.webp','Cartel con composición geométrica de colores en una fachada'],['media/703fec14c583.webp','Móvil con una aplicación diseñada']];
+$('#disAmb').innerHTML=AMB.map((a,i)=>`<div class="mini">${AMB_F[i]?`<img loading="lazy" decoding="async" class="ambf" src="${AMB_F[i][0]}" alt="${AMB_F[i][1]}" loading="lazy" width="540" height="315">`:`<svg viewBox="0 0 180 105">${a[2]}</svg>`}${a[0]}<small>${a[1]}</small></div>`).join('');
 const sym=(x,y,s,c)=>`<g transform="translate(${x} ${y}) scale(${s})"><circle cx="0" cy="0" r="30" fill="${c}"/><path d="M-30 6 Q -15 -12 0 6 T 30 6 V 30 H -30Z" fill="#1d1b18" opacity=".85" clip-path="circle(30px)"/></g>`;
 const MARC=[['Logotipo','solo texto',`<text x="90" y="62" text-anchor="middle" font-family="Newsreader" font-size="34" font-style="italic">nube</text>`],
  ['Isotipo','solo símbolo',`<circle cx="90" cy="52" r="32" fill="#2453a6"/><circle cx="76" cy="58" r="16" fill="#fff"/><circle cx="96" cy="50" r="20" fill="#fff"/><circle cx="112" cy="60" r="12" fill="#fff"/>`],
@@ -7341,9 +7342,8 @@ const GG={
   a:'En la foto A Niko está justo en el centro y la imagen queda quieta, como una foto de carné. En la foto B Niko está sobre la línea de un tercio, su cara queda cerca del cruce de arriba y el camino entra en diagonal hacia el fondo, así que la mirada va de Niko al paisaje. Componer es decidir dónde va cada cosa para guiar la mirada.'},
  diseno:{t:'Sin una sola letra',q:'Estas señales no tienen ni una palabra. ¿Sabrías qué significa cada una solo por su forma y su color?',b:'Ver la respuesta',
   st:s=>{const oc=[...Array(8)].map((_,i)=>{const a=Math.PI/8+i*Math.PI/4;return [55+40*Math.cos(a),95+40*Math.sin(a)];});
-   return `<svg viewBox="0 0 300 220">${poly(oc,R,'#fff',3)}<polygon points="110,62 190,62 150,132" fill="#fff" stroke="${R}" stroke-width="9" stroke-linejoin="round"/>
-   <circle cx="245" cy="95" r="36" fill="#fff" stroke="${R}" stroke-width="9"/>
-   ${s?`<g style="animation:ggIn .6s ease">${tx(55,165,'Stop')}${tx(150,165,'Ceda el paso')}${tx(245,165,'Prohibido')}</g>`:''}</svg>`;},
+   return `<svg viewBox="0 0 300 220" role="img" aria-label="Tres señales de tráfico sin texto, un octógono rojo, un triángulo invertido y un círculo con borde rojo"><defs><clipPath id="ggSen"><rect x="14" y="44" width="272" height="108" rx="14"/></clipPath></defs><image href="media/8e1cc067ec06.webp" x="14" y="44" width="272" height="108" clip-path="url(#ggSen)"/>
+   ${s?`<g style="animation:ggIn .6s ease">${tx(59,178,'Stop')}${tx(149,178,'Ceda el paso')}${tx(239,178,'Prohibido')}</g>`:''}</svg>`;},
   a:'Seguro que las has reconocido. La forma y el color comunican antes que cualquier texto, y se leen a gran velocidad. Es la base del diseño gráfico y de la identidad visual, un buen símbolo se reconoce aunque le quites las letras.'},
  audiovisual:{t:'¿Héroe o víctima?',q:'Es el mismo personaje, en el mismo sitio. Solo cambia dónde está la cámara. ¿Cómo te parece en cada imagen?',b:'Cambiar la cámara',
   st:s=>{const fig=(cx,base,h,top)=>{const hd=h*(top?0.24:0.15),bw=h*(top?0.2:0.3);return `<circle cx="${cx}" cy="${base-h+hd}" r="${hd}" fill="#F0C9A8" stroke="${N}" stroke-width="1.5"/><path d="M${cx-bw/2} ${base-h+2*hd} L${cx+bw/2} ${base-h+2*hd} L${cx+bw*(top?0.35:0.75)} ${base} L${cx-bw*(top?0.35:0.75)} ${base}Z" fill="${B}" stroke="${N}" stroke-width="1.5"/>`;};
