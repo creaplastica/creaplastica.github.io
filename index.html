@@ -549,11 +549,15 @@ body.en-juego #betaBar{display:none!important}
 .cont .go{flex:none;background:var(--green);color:#fff;border-radius:50px;padding:10px 18px;font-weight:700}
 @media(max-width:760px){.hero .mock{display:none}.hero-txt{padding-bottom:20px}.doors{grid-template-columns:1fr}.door{min-height:0;padding:24px}.door b{font-size:28px}.cont .go{display:none}}
 /* secciones en pestañas */
-.sx-bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:26px 0 0;padding-bottom:14px;border-bottom:1px solid var(--line)}
-.sx-tab{border:1px solid #d5dae3;background:#fff;border-radius:50px;padding:11px 20px;font:600 15px Inter,sans-serif;color:var(--ink);cursor:pointer;min-height:44px}
-.sx-tab small{font-weight:500;color:var(--muted);margin-left:6px;font-size:13px}
-.sx-tab.on{background:var(--navy);border-color:var(--navy);color:#fff}.sx-tab.on small{color:#cfd5e2}
-.sx-masbtn{margin-left:auto;border:1px dashed #c4c9d4;background:none;border-radius:50px;padding:10px 16px;font:600 14px Inter,sans-serif;color:var(--body);cursor:pointer;min-height:44px}
+.sx-bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:28px 0 0;padding:10px;background:#fff;border-radius:24px;box-shadow:0 0 0 1px var(--line),0 10px 26px rgba(52,58,86,.08)}
+.sx-tab{--c:#4E6E9E;--t:#EAF0F8;display:flex;align-items:center;gap:10px;border:2px solid transparent;background:var(--t);border-radius:18px;padding:9px 18px 9px 10px;font:600 15px Inter,sans-serif;color:var(--ink);cursor:pointer;min-height:56px;text-align:left;transition:transform .12s,box-shadow .12s,background .12s}
+.sx-tab[data-sxt="1"]{--c:#B07A12;--t:#FBF2DD}.sx-tab[data-sxt="2"]{--c:#3F7A62;--t:#E4F1EB}
+.sx-tab:hover{border-color:var(--c);transform:translateY(-1px)}
+.sx-ic{flex:none;width:36px;height:36px;border-radius:12px;background:#fff;color:var(--c);display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 1px rgba(0,0,0,.06)}
+.sx-tx{display:flex;flex-direction:column;line-height:1.15}.sx-tx b{font-size:16.5px;font-weight:700;color:var(--ink)}
+.sx-tab small{font-weight:500;color:var(--muted);font-size:12.5px;margin-top:2px}
+.sx-tab.on{background:var(--c);border-color:var(--c);box-shadow:0 8px 20px rgba(52,58,86,.22)}.sx-tab.on .sx-tx b{color:#fff}.sx-tab.on .sx-ic{background:rgba(255,255,255,.95)}.sx-tab.on small{color:rgba(255,255,255,.85)}
+.sx-masbtn{margin-left:auto;border:2px dashed #b9c1cf;background:#f7f8fb;border-radius:18px;padding:10px 16px;font:600 14.5px Inter,sans-serif;color:var(--ink);cursor:pointer;min-height:56px}.sx-masbtn:hover{border-color:var(--blue);color:var(--blue)}
 .sx-mas{margin-top:16px;display:flex;flex-direction:column;gap:12px}.sx-mas[hidden]{display:none}
 .sx-body{display:flex;gap:28px;align-items:flex-start;margin-top:22px}
 .sx-idx{flex:0 0 250px;position:sticky;top:96px;background:#fff;border-radius:20px;padding:14px;max-height:calc(100vh - 120px);overflow:auto;box-shadow:0 1px 0 #e3e7ee}
@@ -567,8 +571,8 @@ body.en-juego #betaBar{display:none!important}
 .sx-next{display:flex;justify-content:flex-end;margin:22px 0 0}
 .sx-next button{border:none;background:var(--navy);color:#fff;border-radius:50px;padding:12px 20px;font:700 15px Inter,sans-serif;cursor:pointer;max-width:100%;white-space:normal;text-align:left}
 .sx-empty{background:#fff;border-radius:20px;padding:22px;color:var(--muted)}
-@media(max-width:960px){.sx-body{flex-direction:column;gap:14px;align-items:stretch}.sx-main{width:100%}.sx-idx{position:sticky;top:84px;z-index:5;flex:none;width:100%;box-sizing:border-box;max-height:none;display:flex;overflow-x:auto;gap:6px;padding:8px;border-radius:16px}.sx-idx p{display:none}.sx-idx button{flex:none;width:auto;white-space:nowrap;padding:8px 12px;border:1px solid #e3e7ee}.sx-masbtn{margin-left:0}}
-@media(max-width:600px){.sx-tab{flex:1 1 30%;padding:10px 8px;font-size:14px}.sx-tab small{display:none}}
+@media(max-width:960px){.sx-body{flex-direction:column;gap:14px;align-items:stretch}.sx-main{width:100%}.sx-idx{position:sticky;top:84px;z-index:5;flex:none;width:100%;box-sizing:border-box;max-height:none;display:flex;overflow-x:auto;gap:6px;padding:8px;border-radius:16px}.sx-idx p{display:none}.sx-idx button{flex:none;width:auto;white-space:nowrap;padding:8px 12px;border:1px solid #e3e7ee}.sx-masbtn{margin-left:0;flex:1 1 100%;min-height:44px}}
+@media(max-width:600px){.sx-tab{flex:1 1 30%;padding:8px 6px;font-size:14px;flex-direction:column;gap:4px;min-height:64px;text-align:center;justify-content:center}.sx-ic{width:28px;height:28px;border-radius:9px}.sx-tx b{font-size:14.5px}.sx-bar{padding:8px;gap:6px;border-radius:20px}.sx-tab small{display:none}}
 
 /* laboratorio del triedro */
 .tlab{display:grid;grid-template-columns:minmax(300px,360px) 1fr;gap:22px;align-items:start;margin-top:16px}
@@ -7892,6 +7896,7 @@ aeNew();
 })();
 
 /* ===== Secciones por capas: Aprende · Practica · Comprueba (dic. 2026) ===== */
+const SX_IC=[`<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z"/></svg>`, `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>`, `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>`];
 const SX_TABS=[['Aprende','teoría e interactivos'],['Practica','Hazlo tú, proyectos y láminas'],['Comprueba','lectura fácil y test']];
 const SX_PRACTICA=/hazlo|proyecto|l[aá]mina|ficha|reto final|mesa de trazado|taller|viste a tu personaje|maqueta|actividad|^dise[ñn]a |^construye|simulador|generador|nivel experto|flipbook|en cinco pasos|tipo escher/i;
 const SX={}; // estado por sección
@@ -7912,7 +7917,7 @@ function sxMontar(v){const sec=document.getElementById('v-'+v);if(!sec||sec.data
   const nav=sec.querySelector(':scope > .subnav');if(nav)nav.style.display='none';
   const bar=document.createElement('div');bar.className='sx-bar';bar.setAttribute('role','tablist');bar.setAttribute('aria-label','Partes de la sección');
   const cuenta=p=>p.filter(x=>x.matches('article.topic')).length;
-  bar.innerHTML=SX_TABS.map((t,i)=>panes[i].length?`<button class="sx-tab" role="tab" data-sxt="${i}" aria-selected="false">${t[0]}<small>${t[1]}${cuenta(panes[i])?' · '+cuenta(panes[i]):''}</small></button>`:'').join('')+(mas.length?`<button class="sx-masbtn" type="button" aria-expanded="false">Más recursos ▾</button>`:'');
+  bar.innerHTML=SX_TABS.map((t,i)=>panes[i].length?`<button class="sx-tab" role="tab" data-sxt="${i}" aria-selected="false"><span class="sx-ic" aria-hidden="true">${SX_IC[i]}</span><span class="sx-tx"><b>${t[0]}</b><small>${t[1]}${cuenta(panes[i])?' · '+cuenta(panes[i]):''}</small></span></button>`:'').join('')+(mas.length?`<button class="sx-masbtn" type="button" aria-expanded="false">Más recursos ▾</button>`:'');
   const masBox=document.createElement('div');masBox.className='sx-mas';masBox.hidden=true;mas.forEach(m=>masBox.appendChild(m));
   const body=document.createElement('div');body.className='sx-body';
   body.innerHTML='<nav class="sx-idx" aria-label="Apartados"></nav><div class="sx-main"></div>';
