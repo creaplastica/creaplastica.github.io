@@ -64,6 +64,9 @@ header .bar{pointer-events:auto;max-width:1168px;margin:0 auto;background:#fff;b
 .mega h4{margin:0 0 10px;font-size:12px;font-weight:500;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
 .mega a{display:block;text-decoration:none;padding:6px 0;font-weight:500;color:#000;font-size:15px}
 .mega a:hover{color:var(--blue)}
+.gascode{background:#F4F6FA;color:#2C3550;border:1px solid #DCE2EC;border-radius:14px;padding:12px 14px;margin:0;max-height:230px;overflow:auto;font-family:'Space Mono',monospace;font-size:11.5px;line-height:1.5;white-space:pre;scrollbar-width:thin;scrollbar-color:#9AA8C0 #E6EAF1}
+.gascode::-webkit-scrollbar{width:10px;height:10px}.gascode::-webkit-scrollbar-track{background:#E6EAF1;border-radius:10px}.gascode::-webkit-scrollbar-thumb{background:#9AA8C0;border-radius:10px;border:2px solid #E6EAF1}
+
 .mega a.mhl{display:flex;align-items:center;gap:9px;background:#e8f1ff;color:var(--blue);border:1px solid #c6dafc;border-radius:10px;padding:8px 11px;margin:0 0 7px;font-weight:600}.mega a.mhl:hover{background:var(--blue);color:#fff;border-color:var(--blue)}.mega a.mhl svg{flex:none}.mega .mhlsep{display:block;height:1px;background:#e3e6ec;margin:6px 0 4px}
 
 @media(max-width:760px){.topnav .hide-m{display:none}.mega .cols3{grid-template-columns:1fr 1fr}}
@@ -2538,7 +2541,7 @@ body.profe .udhint{display:none}.udprep{color:var(--muted,#777);font-style:itali
     <li><b>Códigos de clase.</b> En la primera línea del código, en <code>CODIGOS</code>, inventa un código para cada grupo y dáselo a tus alumnos. Las entregas con código válido van a la hoja «Entregas» con el grupo correcto; las que no lo traen van a «Sin código» y sus archivos no se guardan. Si cambias un código, vuelve a implementar (<b>Implementar → Gestionar implementaciones → Editar → Nueva versión</b>).</li></ol>
     <div class="msg info" style="margin:10px 0"><b>Nuevo · Corregir y que el alumno lo vea.</b> En la pestaña «Entregas» de tu hoja hay dos columnas, <b>Nota</b> y <b>Comentario</b>. Escribe ahí (por ejemplo «8», «Apto» o «Repetir») y cada alumno lo verá en su «Mi progreso», solo desde su dispositivo. Las columnas «ID» y «Clave» no se tocan. Si ya tenías el código de antes, pega este nuevo, guarda y publica una <b>nueva versión</b> (Implementar → Gestionar implementaciones → lápiz → Versión, Nueva versión). Así tu URL y tu enlace de clase siguen siendo los mismos.</div>
     <div class="msg info" style="margin:10px 0"><b>Errores frecuentes.</b> Si al guardar sale «Error de sintaxis», casi siempre falta una coma al final de una línea de <code>CODIGOS</code> (todas llevan coma menos la última) o hay comillas curvas. Pulsar «Ejecutar» en Apps Script da un error de <code>postData</code>, y es normal. Las entregas no van a «Hoja 1» sino a la pestaña «Entregas» de abajo.</div>
-    <pre id="gasCode" style="background:#1d1b18;color:#f2f2f2;border-radius:18px;padding:18px;overflow:auto;font-family:'Space Mono',monospace;font-size:13px;line-height:1.5"></pre>
+    <p class="note" style="margin:4px 0 6px">No hace falta leer el código, solo copiarlo entero con el botón. Puedes desplazarte por él con la barra de la derecha.</p><pre id="gasCode" class="gascode"></pre>
     <div class="controls"><button class="btn primary" id="gasCopy">Copiar código</button><button class="btn" id="gasSel">Seleccionar todo el código</button></div>
     <div class="msg" id="gasMsg" role="status"></div>
   </article>
