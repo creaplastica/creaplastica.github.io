@@ -687,6 +687,37 @@ html,body{overflow-x:clip;max-width:100%}img,canvas,video,svg{max-width:100%}@me
 .udcr li b{color:#2C4E7E;margin-right:4px}.udru{overflow-x:auto}.udru table{border-collapse:collapse;font-size:12.5px;width:100%;min-width:520px}.udru th,.udru td{border:1px solid #dde2ea;padding:6px;vertical-align:top;text-align:left}.udru thead th{background:#E6ECF4}
 body.profe .udhint{display:none}.udprep{color:var(--muted,#777);font-style:italic}body:not(.profe) .udin{grid-template-columns:1fr}
 @media(max-width:900px){.udin{grid-template-columns:1fr}}
+
+/* barra de recorrido de cada sección (16/12/2026) */
+.topnav a.navud{display:inline-flex;align-items:center;gap:7px;background:var(--yellow);color:#2a2410;font-weight:700;padding:9px 16px;border-radius:999px;box-shadow:0 4px 14px rgba(216,176,74,.45)}
+.topnav a.navud:hover{background:#c99f36;color:#1d180a}
+.topnav .show-s{display:none}@media(max-width:560px){.topnav .show-s{display:inline}.topnav a.navud{padding:8px 12px}}
+.sx-bar{display:block;position:relative;margin:30px 0 0;padding:20px 22px 18px;border-radius:26px;background:linear-gradient(135deg,#2C3550 0%,#3E4A72 100%);box-shadow:0 16px 36px rgba(44,53,80,.28);color:#fff;gap:0}
+.sx-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin:0 4px 14px}
+.sx-kick{font:700 13px Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--yellow)}
+.sx-hint{font-size:14px;color:rgba(255,255,255,.75)}
+.sx-steps{display:flex;align-items:center;gap:0}
+.sx-link{flex:0 0 46px;height:4px;border-radius:4px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.55) 0 8px,transparent 8px 14px);position:relative}
+.sx-link::after{content:"";position:absolute;right:-3px;top:50%;width:10px;height:10px;border-top:3px solid rgba(255,255,255,.75);border-right:3px solid rgba(255,255,255,.75);transform:translateY(-50%) rotate(45deg)}
+.sx-bar .sx-tab{--c:#4E6E9E;flex:1 1 0;display:flex;align-items:center;gap:12px;min-height:74px;padding:12px 16px 12px 12px;border-radius:20px;border:2px solid rgba(255,255,255,.18);background:rgba(255,255,255,.08);color:#fff;text-align:left;cursor:pointer;font:600 15px Inter,sans-serif;transition:transform .15s,background .15s,border-color .15s,box-shadow .15s}
+.sx-bar .sx-tab[data-sxt="1"]{--c:#C08A1E}.sx-bar .sx-tab[data-sxt="2"]{--c:#3F7A62}
+.sx-bar .sx-tab:hover{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.5);transform:translateY(-2px)}
+.sx-num{flex:none;width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:800 16px Inter,sans-serif;background:rgba(255,255,255,.16);color:#fff;border:2px solid rgba(255,255,255,.55)}
+.sx-bar .sx-ic{flex:none;width:40px;height:40px;border-radius:13px;background:#fff;color:var(--c);display:flex;align-items:center;justify-content:center;box-shadow:none}
+.sx-bar .sx-tx b{display:block;font-size:18px;font-weight:800;color:#fff;letter-spacing:.01em}
+.sx-bar .sx-tx small{display:block;font-size:13px;font-weight:500;color:rgba(255,255,255,.78);margin-top:3px}
+.sx-bar .sx-tab.on{background:#fff;border-color:#fff;box-shadow:0 10px 26px rgba(0,0,0,.28);transform:translateY(-3px)}
+.sx-bar .sx-tab.on .sx-tx b{color:var(--ink)}.sx-bar .sx-tab.on .sx-tx small{color:var(--muted)}
+.sx-bar .sx-tab.on .sx-num{background:var(--c);border-color:var(--c);color:#fff}
+.sx-bar .sx-tab.on .sx-ic{background:var(--c);color:#fff}
+.sx-bar .sx-tab.on::after{content:"Estás aquí";position:absolute;margin-top:-92px;margin-left:-6px;font:700 11px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;background:var(--yellow);color:#2a2410;padding:3px 9px;border-radius:999px}
+.sx-bar .sx-tab{position:relative}.sx-bar .sx-tab.on::after{left:12px;top:-12px;margin:0;white-space:nowrap}
+.sx-bar .sx-masbtn{display:inline-flex;align-items:center;gap:6px;margin:14px 4px 0;min-height:40px;padding:8px 16px;border-radius:999px;border:2px dashed rgba(255,255,255,.55);background:transparent;color:#fff;font:600 14px Inter,sans-serif;cursor:pointer}
+.sx-bar .sx-masbtn:hover{border-color:var(--yellow);color:var(--yellow)}
+@media(max-width:900px){.sx-link{flex-basis:22px}.sx-bar .sx-tab{gap:8px;padding:10px}.sx-bar .sx-ic{display:none}}
+@media(max-width:600px){.sx-bar{padding:16px 12px 14px;border-radius:22px}.sx-hint{display:none}.sx-steps{gap:0}.sx-link{flex-basis:12px}.sx-link::after{display:none}
+ .sx-bar .sx-tab{flex-direction:column;align-items:center;text-align:center;min-height:86px;padding:10px 4px;gap:5px}.sx-bar .sx-tx b{font-size:15px}.sx-bar .sx-tx small{display:none}.sx-num{width:30px;height:30px;font-size:14px}
+ .sx-bar .sx-tab.on::after{left:50%;transform:translateX(-50%);font-size:10px;padding:2px 7px}.sx-bar .sx-masbtn{display:flex;justify-content:center;width:100%;margin:12px 0 0}}
 </style>
 </head>
 <body><a class="skip" href="#main" onclick="document.getElementById('main').focus();return false;">Saltar al contenido</a>
@@ -696,8 +727,7 @@ body.profe .udhint{display:none}.udprep{color:var(--muted,#777);font-style:itali
     <a class="logo" href="#inicio" aria-label="CreaPlástica, inicio"><img src="img/logo.png" alt="CreaPlástica" class="logoimg"></a>
     <div class="topnav">
       <a href="#inicio" class="hide-m">Inicio</a>
-      <a href="#vistas" class="hide-m">Simulador de vistas</a>
-      <a href="#galeria" class="hide-m">Galería</a>
+      <a href="#ud" class="navud" title="Unidades didácticas"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z"/></svg><span class="hide-s">Unidades didácticas</span><span class="show-s">Unidades</span></a>
       <a href="#progreso" class="hide-m" id="navProg">Mi progreso</a>
       <a href="#aula" class="solo-profe aulabtn">Tu aula</a>
       <button class="menu-btn locktop" id="profeTop" title="Entrar en el modo profesorado"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path class="sh-c" d="M8 11V7a4 4 0 0 1 8 0v4"/><path class="sh-o" d="M8 11V7a4 4 0 0 1 7.6-1.8"/></svg><span class="lt-txt">Profesorado</span></button>
@@ -8214,7 +8244,8 @@ function sxMontar(v){const sec=document.getElementById('v-'+v);if(!sec||sec.data
   const nav=sec.querySelector(':scope > .subnav');if(nav)nav.style.display='none';
   const bar=document.createElement('div');bar.className='sx-bar';bar.setAttribute('role','tablist');bar.setAttribute('aria-label','Partes de la sección');
   const cuenta=p=>p.filter(x=>x.matches('article.topic')).length;
-  bar.innerHTML=SX_TABS.map((t,i)=>panes[i].length?`<button class="sx-tab" role="tab" data-sxt="${i}" aria-selected="false"><span class="sx-ic" aria-hidden="true">${SX_IC[i]}</span><span class="sx-tx"><b>${t[0]}</b><small>${t[1]}${cuenta(panes[i])?' · '+cuenta(panes[i]):''}</small></span></button>`:'').join('')+(mas.length?`<button class="sx-masbtn" type="button" aria-expanded="false">Más recursos ▾</button>`:'');
+  {let nn=0;const pasos=SX_TABS.map((t,i)=>panes[i].length?`<button class="sx-tab" role="tab" data-sxt="${i}" aria-selected="false"><span class="sx-num" aria-hidden="true">${++nn}</span><span class="sx-ic" aria-hidden="true">${SX_IC[i]}</span><span class="sx-tx"><b>${t[0]}</b><small>${t[1]}${cuenta(panes[i])?' · '+cuenta(panes[i])+(cuenta(panes[i])===1?' apartado':' apartados'):''}</small></span></button>`:'').filter(Boolean);
+  bar.innerHTML=`<div class="sx-head"><span class="sx-kick">Tu recorrido en esta sección</span><span class="sx-hint">Sigue los pasos en orden o salta al que necesites</span></div><div class="sx-steps">${pasos.join('<span class="sx-link" aria-hidden="true"></span>')}</div>`+(mas.length?`<button class="sx-masbtn" type="button" aria-expanded="false">Más recursos ▾</button>`:'');}
   const masBox=document.createElement('div');masBox.className='sx-mas';masBox.hidden=true;mas.forEach(m=>masBox.appendChild(m));
   const body=document.createElement('div');body.className='sx-body';
   body.innerHTML='<nav class="sx-idx" aria-label="Apartados"></nav><div class="sx-main"></div>';
