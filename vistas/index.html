@@ -4782,15 +4782,23 @@ const QZS=store('ap.quiz')||{};
 function shuffle(a,seed){const r=a.map((x,i)=>[x,i]);let s=seed;for(let i=r.length-1;i>0;i--){s=(s*9301+49297)%233280;const j=Math.floor(s/233280*(i+1));[r[i],r[j]]=[r[j],r[i]];}return r;}
 Object.entries(QZ).forEach(([id,qs])=>{const sec=document.getElementById('v-'+id);if(!sec)return;const n=sec.querySelectorAll('.topic').length+1;
   const art=document.createElement('article');art.className='topic';art.id='qz-'+id;
-  art.innerHTML=`<span class="num">${String(n).padStart(2,'0')}</span><h3>Pon a prueba lo aprendido</h3><p class="note">Elige una respuesta en cada pregunta y pulsa «Corregir». Con un 80 % o más consigues la insignia de esta sección.</p><div class="qbody"></div><div class="controls"><button class="btn primary" data-qc>Corregir</button><button class="btn" data-qr>Repetir</button><button class="btn" data-qe>Entregar</button></div><div class="msg" role="status"></div>`;
-  sec.insertBefore(art,sec.querySelector('.byline'));const body=art.querySelector('.qbody'),m=art.querySelector('.msg');let ans={},seed=Math.floor(Math.random()*1e5);
+  art.innerHTML=`<span class="num">${String(n).padStart(2,'0')}</span><h3>Pon a prueba lo aprendido</h3><p class="note qz-nota"></p><div class="qbody"></div><div class="controls"><button class="btn primary" data-qe></button><button class="btn" data-qr hidden>Repetir para practicar</button></div><div class="msg" role="status"></div>`;
+  sec.insertBefore(art,sec.querySelector('.byline'));const body=art.querySelector('.qbody'),m=art.querySelector('.msg'),bE=art.querySelector('[data-qe]'),bR=art.querySelector('[data-qr]');let ans={},seed=Math.floor(Math.random()*1e5);
+  const ENV=()=>store('ap.qzEnv')||{};
+  const modo=()=>{const ya=!!ENV()[id];art.querySelector('.qz-nota').textContent=ya?'Tu primer intento ya está entregado. Ahora puedes repetir el test para practicar, pero estos intentos no se envían.':'Responde todas las preguntas y pulsa «Entregar». El test se envía tal cual, con lo que hayas contestado, y después verás las respuestas correctas. Con un 80 % o más consigues la insignia de esta sección.';bE.textContent=ya?'Corregir (práctica)':'Entregar';};
   const render=(show)=>{body.innerHTML=qs.map((q,qi)=>`<div class="quiz-q"><p>${qi+1}. ${q[0]}</p><div class="quiz-opts">${shuffle(q[1],seed+qi).map(([t,oi])=>`<button data-q="${qi}" data-o="${oi}" class="${show?(oi===0?'ok':ans[qi]===oi?'ko':''):(ans[qi]===oi?'sel':'')}" aria-pressed="${ans[qi]===oi}">${t}</button>`).join('')}</div></div>`).join('');};
   body.addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(!b||art.dataset.done)return;ans[+b.dataset.q]=+b.dataset.o;render(false);});
   const score=()=>qs.filter((_,i)=>ans[i]===0).length;
-  art.querySelector('[data-qc]').onclick=()=>{if(Object.keys(ans).length<qs.length){msg(m,'ko','Te faltan preguntas por responder.');return;}art.dataset.done=1;render(true);const s=score(),pc=Math.round(s/qs.length*100);
-    QZS[id]=Math.max(QZS[id]||0,pc);store('ap.quiz',QZS);msg(m,pc>=80?'ok':'ko',`Has acertado ${s} de ${qs.length} (${pc} %). ${pc>=80?'¡Insignia conseguida!':'Repasa los apartados de la sección y vuelve a intentarlo.'}`);awardCheck();};
-  art.querySelector('[data-qr]').onclick=()=>{ans={};delete art.dataset.done;seed=Math.floor(Math.random()*1e5);m.className='msg';render(false);};
-  art.querySelector('[data-qe]').onclick=()=>{if(!art.dataset.done){msg(m,'ko','Corrige el test antes de entregarlo.');return;}const s=score(),det=qs.map((q,i)=>(ans[i]===0?'✓ ':'✗ ')+(i+1)+'. '+q[0]+(ans[i]===0?'':' → respondió «'+q[1][ans[i]]+'»')).join('\n');entregar('Test · '+(SECN[id]||SECN_EXTRA[id]||id),`${s}/${qs.length} (${Math.round(s/qs.length*100)} %)`,det,'',m);};
+  const corregir=(enviado)=>{art.dataset.done=1;render(true);const s=score(),pc=Math.round(s/qs.length*100);
+    QZS[id]=Math.max(QZS[id]||0,pc);store('ap.quiz',QZS);
+    msg(m,pc>=80?'ok':'ko',`${enviado?'Entregado. ':''}Has acertado ${s} de ${qs.length} (${pc} %). ${pc>=80?'¡Insignia conseguida!':'Repasa los apartados de la sección para la próxima vez.'}${enviado?' En verde, las respuestas correctas.':' Este intento es de práctica y no se envía.'}`);awardCheck();bR.hidden=false;bE.hidden=true;};
+  bE.onclick=()=>{if(Object.keys(ans).length<qs.length){msg(m,'ko','Te faltan preguntas por responder.');return;}
+    if(ENV()[id]){corregir(false);return;}
+    const s=score(),det=qs.map((q,i)=>(ans[i]===0?'✓ ':'✗ ')+(i+1)+'. '+q[0]+(ans[i]===0?'':' → respondió «'+q[1][ans[i]]+'»')).join('\n');
+    entregar('Test · '+(SECN[id]||SECN_EXTRA[id]||id),`${s}/${qs.length} (${Math.round(s/qs.length*100)} %)`,det,'',m);
+    const cb=MD.cb;MD.cb=()=>{cb&&cb();if($('#modal').hidden){const E=ENV();E[id]=new Date().toISOString();store('ap.qzEnv',E);corregir(true);modo();}};};
+  bR.onclick=()=>{ans={};delete art.dataset.done;seed=Math.floor(Math.random()*1e5);m.className='msg';m.textContent='';bR.hidden=true;bE.hidden=false;modo();render(false);};
+  modo();
   render(false);});
 
 $$('section.view').forEach(sec=>{const nav=sec.querySelector('.subnav');if(!nav)return;nav.innerHTML=[...sec.querySelectorAll('.topic')].filter(t=>t.id&&t.querySelector('h3')).map(t=>`<button data-go="${t.id}">${t.querySelector('h3').textContent}</button>`).join('');});
@@ -6977,7 +6985,7 @@ syncChips();refresh();
 })();
 
 /* ===== Ordenadores compartidos, correo sin programa de correo y ficha DPD (dic. 2026) ===== */
-const CP_PERSONAL=['ap.tok','ap.corr','ap.done','ap.moddone','ap.quiz','ap.badges','ap.entregas','ap.sbdone','ap.andone','ap.sb','ap.an','ap.expdone','ap.inv','ap.auto','ap.hazlo','cp.ultimo'];
+const CP_PERSONAL=['ap.tok','ap.corr','ap.qzEnv','ap.done','ap.moddone','ap.quiz','ap.badges','ap.entregas','ap.sbdone','ap.andone','ap.sb','ap.an','ap.expdone','ap.inv','ap.auto','ap.hazlo','cp.ultimo'];
 function cpShared(){try{return localStorage.getItem('ap.compartido')==='1';}catch(e){return false;}}
 function cpWipe(){try{CP_PERSONAL.forEach(k=>localStorage.removeItem(k));localStorage.removeItem('ap.perfil');}catch(e){}
   try{if(window.indexedDB)indexedDB.deleteDatabase('/idbfs');}catch(e){} /* progreso del videojuego (Unity) */}
