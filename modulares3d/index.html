@@ -720,7 +720,56 @@ body.profe .udhint{display:none}.udprep{color:var(--muted,#777);font-style:itali
 @media(max-width:600px){.sx-bar{padding:16px 12px 14px;border-radius:22px}.sx-hint{display:none}.sx-steps{gap:0}.sx-link{flex-basis:12px}.sx-link::after{display:none}
  .sx-bar .sx-tab{flex-direction:column;align-items:center;text-align:center;min-height:86px;padding:10px 4px;gap:5px}.sx-bar .sx-tx b{font-size:15px}.sx-bar .sx-tx small{display:none}.sx-num{width:30px;height:30px;font-size:14px}
  .sx-bar .sx-tab.on::after{left:50%;transform:translateX(-50%);font-size:10px;padding:2px 7px}.sx-bar .sx-masbtn{display:flex;justify-content:center;width:100%;margin:12px 0 0}}
-.topnav a.navstu{display:inline-flex;align-items:center;gap:6px;border:1.5px solid var(--navy);color:var(--navy);border-radius:999px;padding:6px 12px;font-weight:600;text-decoration:none}.topnav a.navstu:hover{background:var(--navy);color:#fff}
+.topnav a.navstu{display:inline-flex;align-items:center;gap:6px;border:1.5px solid var(--navy);color:var(--navy);border-radius:999px;padding:6px 12px;font-weight:600;text-decoration:none}.topnav a.navstu:hover{background:var(--navy);color:#fff}@media (max-width:640px){.topnav a.navstu{padding:7px 9px}.topnav a.navstu .stt{display:none}.topnav>*{flex-shrink:0}.topnav svg{flex-shrink:0;min-width:16px}}@media (max-width:440px){header .logo{flex-shrink:0;width:26px;overflow:hidden}header .logoimg{width:auto!important;max-width:none!important;height:28px!important}.topnav{gap:4px}.topnav .menu-btn{padding-left:10px;padding-right:10px}.topnav a.navud{padding-left:10px;padding-right:10px}header .bar{padding-left:10px;padding-right:10px}}
+.stx{margin:56px 0 8px;border-radius:28px;background:radial-gradient(900px 420px at 85% 10%,rgba(216,176,74,.22),transparent 60%),radial-gradient(700px 500px at 0% 100%,rgba(78,110,158,.45),transparent 60%),linear-gradient(135deg,#1F2433,#343A56 70%,#3d4566);color:#fff;overflow:hidden;position:relative}
+.stx:before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:32px 32px;pointer-events:none}
+.stx-in{position:relative;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:28px;align-items:center;padding:48px clamp(20px,4vw,56px)}
+.stx-eye{margin:0 0 14px;display:flex;align-items:center;gap:10px;font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#C9D2E3}
+.stx-new{background:var(--gold,#D8B04A);color:#1F2433;border-radius:999px;padding:4px 10px;letter-spacing:.06em;animation:stxPulse 2.4s ease-in-out infinite}
+@keyframes stxPulse{50%{box-shadow:0 0 0 8px rgba(216,176,74,.18)}}
+.stx h2{margin:0;font:600 clamp(30px,3.6vw,46px)/1.08 Lexend,Inter,sans-serif;letter-spacing:-.01em;color:#fff}
+.stx-p{margin:16px 0 22px;font-size:16.5px;line-height:1.55;color:#D6DCE8;max-width:560px}
+.stx-steps{list-style:none;margin:0 0 26px;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;counter-reset:none}
+.stx-steps a{display:flex;flex-direction:column;gap:8px;padding:12px 10px;border-radius:14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);color:#fff;text-decoration:none;transition:background .3s,border-color .3s,transform .3s;height:100%;box-sizing:border-box}
+.stx-steps a:hover,.stx-steps a:focus-visible{background:rgba(255,255,255,.14);transform:translateY(-2px)}
+.stx-steps i{font-style:normal;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:700;background:rgba(255,255,255,.12);color:#fff;transition:background .3s,color .3s}
+.stx-steps b{display:block;font:600 15px Lexend,Inter,sans-serif;color:#fff}.stx-steps small{display:block;font-size:11.5px;color:#C9D2E3;margin-top:2px}
+.stx[data-s="0"] [data-s="0"],.stx[data-s="1"] [data-s="1"],.stx[data-s="2"] [data-s="2"],.stx[data-s="3"] [data-s="3"],.stx[data-s="4"] [data-s="4"]{background:rgba(216,176,74,.16);border-color:#D8B04A}
+.stx[data-s="0"] [data-s="0"] i,.stx[data-s="1"] [data-s="1"] i,.stx[data-s="2"] [data-s="2"] i,.stx[data-s="3"] [data-s="3"] i,.stx[data-s="4"] [data-s="4"] i{background:#D8B04A;color:#1F2433}
+.stx-cta{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.stx-go{display:inline-flex;align-items:center;gap:10px;background:#D8B04A;color:#1F2433;font:700 16px Inter,sans-serif;text-decoration:none;padding:14px 24px;border-radius:999px;box-shadow:0 10px 30px rgba(216,176,74,.35);transition:transform .2s,box-shadow .2s}
+.stx-go:hover{transform:translateY(-2px);box-shadow:0 14px 36px rgba(216,176,74,.5)}
+.stx-go span{transition:transform .2s}.stx-go:hover span{transform:translateX(4px)}
+.stx-for{font-size:13px;color:#C9D2E3}
+.stx-stage{position:relative}
+.stx-svg{width:100%;height:auto;display:block;filter:drop-shadow(0 24px 40px rgba(0,0,0,.35))}
+.stx-svg .sx{opacity:0;transform:translateY(14px) scale(.96);transform-origin:260px 210px;transition:opacity .7s ease,transform .7s ease}
+.stx[data-s="0"] .s0,.stx[data-s="1"] .s1,.stx[data-s="2"] .s2,.stx[data-s="3"] .s3,.stx[data-s="4"] .s4{opacity:1;transform:none}
+.stx-svg .sx-draw{stroke-dasharray:var(--l);stroke-dashoffset:var(--l)}
+.stx[data-s="0"] .sx-draw{animation:sxDraw 2.2s .2s ease forwards}
+@keyframes sxDraw{to{stroke-dashoffset:0}}
+.stx-svg .sx-pen{transform-box:fill-box;transform-origin:0 100%}
+.stx[data-s="0"] .sx-pen{animation:sxPen 2.4s ease-in-out infinite alternate}
+@keyframes sxPen{from{transform:translate(-20px,30px) rotate(-6deg)}to{transform:translate(0,0)}}
+.stx-svg .sx-rise{transform-box:fill-box;transform-origin:50% 100%}
+.stx[data-s="1"] .sx-rise{animation:sxRise 1.1s cubic-bezier(.2,.9,.3,1.2) both}
+@keyframes sxRise{from{transform:scaleY(.08)}to{transform:none}}
+.stx[data-s="2"] .sx-brush{animation:sxBrush 3s ease-in-out infinite}
+@keyframes sxBrush{0%{transform:translate(220px,170px)}35%{transform:translate(300px,190px)}70%{transform:translate(250px,240px)}100%{transform:translate(220px,170px)}}
+.stx-svg .sx-l,.stx-svg .sx-r{transition:transform .9s cubic-bezier(.2,.8,.2,1) .25s}
+.stx[data-s="3"] .sx-l{transform:translateX(-34px)}.stx[data-s="3"] .sx-r{transform:translateX(34px)}
+.stx[data-s="4"] .sx-spark{animation:sxSpark 1.6s ease-in-out infinite alternate}
+@keyframes sxSpark{from{opacity:.3}to{opacity:1}}
+.stx-cap{margin:6px 0 0;text-align:center;font-size:13px;color:#C9D2E3;height:20px;position:relative}
+.stx-cap span{position:absolute;left:0;right:0;opacity:0;transition:opacity .5s}
+.stx[data-s="0"] [data-c="0"],.stx[data-s="1"] [data-c="1"],.stx[data-s="2"] [data-c="2"],.stx[data-s="3"] [data-c="3"],.stx[data-s="4"] [data-c="4"]{opacity:1}
+@media (max-width:900px){.stx-in{grid-template-columns:1fr}.stx-stage{order:-1;max-width:420px;margin:0 auto;width:100%}.stx-steps{grid-template-columns:repeat(5,minmax(0,1fr))}.stx-steps small{display:none}}
+@media (max-width:560px){.stx{border-radius:20px}.stx-steps{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (prefers-reduced-motion:reduce){.stx *,.stx-svg .sx{animation:none!important;transition:none!important}.stx-svg .sx-draw{stroke-dashoffset:0}}
+.mega .mbtn{display:block;width:100%;text-align:left;background:none;border:0;padding:6px 0;font-size:15px;font-weight:500;font-family:inherit;color:#000;cursor:pointer}
+.mega .mbtn:hover{color:var(--blue)}
+.boardexit{position:fixed;right:18px;bottom:18px;z-index:90;display:none;background:var(--navy,#343A56);color:#fff;border:0;border-radius:999px;padding:12px 18px;font:600 15px Inter,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.25);cursor:pointer}
+body.board .boardexit{display:block}
 </style>
 </head>
 <body><a class="skip" href="#main" onclick="document.getElementById('main').focus();return false;">Saltar al contenido</a>
@@ -731,12 +780,10 @@ body.profe .udhint{display:none}.udprep{color:var(--muted,#777);font-style:itali
     <div class="topnav">
       <a href="#inicio" class="hide-m">Inicio</a>
       <a href="#ud" class="navud" title="Unidades didácticas"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z"/></svg><span class="hide-s">Unidades didácticas</span><span class="show-s">Unidades</span></a>
-      <a href="/studio/" class="navstu" title="CreaPlástica Studio, con CAD 2D y 3D, escultura, moldes y realidad virtual"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M15 10a3.5 3.5 0 1 0 0 4"/></svg>Studio</a>
-      <a href="#progreso" class="hide-m" id="navProg">Mi progreso</a>
+      <a href="/studio/" class="navstu" title="CreaPlástica Studio, con CAD 2D y 3D, escultura, moldes y realidad virtual"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M15 10a3.5 3.5 0 1 0 0 4"/></svg><span class="stt">Studio</span></a>
       <a href="#aula" class="solo-profe aulabtn">Tu aula</a>
       <button class="menu-btn locktop" id="profeTop" title="Entrar en el modo profesorado"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path class="sh-c" d="M8 11V7a4 4 0 0 1 8 0v4"/><path class="sh-o" d="M8 11V7a4 4 0 0 1 7.6-1.8"/></svg><span class="lt-txt">Profesorado</span></button>
       <button class="menu-btn ghostb srchbtn" id="srchBtn" title="Buscar en CreaPlástica (tecla /)" aria-label="Buscar"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg><span class="hide-s">Buscar</span></button>
-      <button class="menu-btn ghostb hide-s" id="boardBtn" aria-pressed="false" title="Modo pizarra digital">Pizarra</button>
       <button class="menu-btn" id="menuBtn">Menú</button>
     </div>
   </div>
@@ -746,7 +793,7 @@ body.profe .udhint{display:none}.udprep{color:var(--muted,#777);font-style:itali
     <div><h4>Patrimonio y referentes</h4><a href="#patrimonio">Patrimonio artístico</a><a href="#referentes">Referentes</a></div>
     <div><h4>Geometría y forma</h4><a href="#trazados">Trazados geométricos</a><a href="#modulares2d">Estructuras modulares 2D</a><a href="#modulares3d">Estructuras modulares 3D</a></div>
     <div><h4>Dibujo técnico</h4><a href="#diedrico">Sistema diédrico</a><a href="#vistas">Vistas de piezas</a><a href="#laminas">Láminas de vistas</a><a href="#perspectivas">Perspectivas</a><a href="#normalizacion">Normalización</a><a href="#acotados">Planos acotados</a><a href="#cad">CAD</a></div>
-    <div><h4>Más</h4><a class="mhl" href="#ud"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 3h5v10H2zM9 3h5v10H9z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Unidades didácticas</a><a class="mhl solo-profe" href="#aula"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 13V7l6-4 6 4v6M6 13V9h4v4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Tu aula</a><a class="mhl solo-profe" href="#panel"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 14h12M4 11V7M8 11V3M12 11V6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Panel de seguimiento</a><span class="mhlsep"></span><a href="#indice">Índice completo</a><a href="#novedades">Novedades</a><a href="#juego">El videojuego</a><a href="#progreso">Mi progreso</a><a href="#galeria">Galería</a><a href="#descargas">Descargas</a><a class="solo-profe" href="#profesorado">Información para el profesorado</a><a href="#legal">Aviso legal y privacidad</a></div>
+    <div><h4>Más</h4><a class="mhl" href="#ud"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 3h5v10H2zM9 3h5v10H9z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Unidades didácticas</a><a class="mhl solo-profe" href="#aula"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 13V7l6-4 6 4v6M6 13V9h4v4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Tu aula</a><a class="mhl solo-profe" href="#panel"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 14h12M4 11V7M8 11V3M12 11V6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Panel de seguimiento</a><span class="mhlsep"></span><a href="#indice">Índice completo</a><a href="#novedades">Novedades</a><a href="#juego">El videojuego</a><a href="#progreso">Mi progreso</a><button type="button" class="mbtn" id="boardBtn" aria-pressed="false">Modo pizarra digital</button><a href="#galeria">Galería</a><a href="#descargas">Descargas</a><a class="solo-profe" href="#profesorado">Información para el profesorado</a><a href="#legal">Aviso legal y privacidad</a></div>
   </div></div>
 </header>
 
@@ -772,6 +819,95 @@ body.profe .udhint{display:none}.udprep{color:var(--muted,#777);font-style:itali
     <a class="cont" id="homeCont" href="#inicio" hidden><span class="ic" aria-hidden="true">↺</span><span class="tx"><small>CONTINÚA DONDE LO DEJASTE</small><b id="homeContT"></b><span id="homeContS"></span></span><span class="go">Seguir →</span></a>
   </div>
 
+  <section class="stx" id="home-studio" aria-labelledby="stx-t">
+  <div class="stx-in">
+    <div class="stx-txt">
+      <p class="stx-eye"><span class="stx-new">Nuevo</span> CreaPlástica Studio</p>
+      <h2 id="stx-t">Del primer trazo<br>a la sala de exposición</h2>
+      <p class="stx-p">Dibuja el perfil en 2D, levántalo en 3D, esculpe los detalles, diseña su molde y exponlo en realidad virtual. Cinco herramientas conectadas que guardan en la misma biblioteca, gratis y sin instalar nada.</p>
+      <ol class="stx-steps" aria-label="Las cinco herramientas del Studio">
+        <li><a href="/3d/#2d" data-s="0"><i>1</i><span><b>Dibuja</b><small>CAD 2D</small></span></a></li>
+        <li><a href="/3d/" data-s="1"><i>2</i><span><b>Modela</b><small>CAD 3D</small></span></a></li>
+        <li><a href="/studio/sculpt/" data-s="2"><i>3</i><span><b>Esculpe</b><small>Sculpt 3D</small></span></a></li>
+        <li><a href="/studio/moldes/" data-s="3"><i>4</i><span><b>Moldea</b><small>Moldes 3D</small></span></a></li>
+        <li><a href="/vr/" data-s="4"><i>5</i><span><b>Expón</b><small>Realidad virtual</small></span></a></li>
+      </ol>
+      <div class="stx-cta"><a class="stx-go" href="/studio/">Entrar en el Studio <span aria-hidden="true">→</span></a><span class="stx-for">ESO · Bachillerato · Escuelas de Arte</span></div>
+    </div>
+    <div class="stx-stage" aria-hidden="true">
+      <svg viewBox="0 0 520 420" class="stx-svg">
+        <defs>
+          <linearGradient id="sxBlue" x1="0" x2="1"><stop offset="0" stop-color="#C9D6EA"/><stop offset=".45" stop-color="#8FA6C4"/><stop offset="1" stop-color="#4E6E9E"/></linearGradient>
+          <linearGradient id="sxClay" x1="0" x2="1"><stop offset="0" stop-color="#E7C3A2"/><stop offset=".5" stop-color="#C08B66"/><stop offset="1" stop-color="#7D5238"/></linearGradient>
+          <linearGradient id="sxGold" x1="0" x2="1"><stop offset="0" stop-color="#F3D98C"/><stop offset="1" stop-color="#B08A2E"/></linearGradient>
+          <radialGradient id="sxGlow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#D8B04A" stop-opacity=".55"/><stop offset="1" stop-color="#D8B04A" stop-opacity="0"/></radialGradient>
+          <pattern id="sxGrid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#ffffff" stroke-opacity=".07"/></pattern>
+          <clipPath id="sxLens"><rect x="40" y="40" width="440" height="330" rx="70"/></clipPath>
+        </defs>
+        <rect width="520" height="420" fill="url(#sxGrid)"/>
+        <!-- 1 · CAD 2D -->
+        <g class="sx s0">
+          <rect x="120" y="40" width="280" height="340" rx="6" fill="#fff"/>
+          <path d="M260 60V360" stroke="#2453a6" stroke-dasharray="14 4 2 4" stroke-width="1.5"/>
+          <circle cx="260" cy="130" r="58" fill="none" stroke="#2453a6" stroke-width="1.2" class="sx-draw" style="--l:365"/>
+          <path class="sx-draw" style="--l:640" d="M260 340H322C330 340 334 334 330 326C318 300 296 286 296 256C296 216 340 196 340 156C340 120 314 96 300 86C292 80 292 72 300 70H260" fill="none" stroke="#d6402b" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M270 360H330M270 355v10M330 355v10" stroke="#1F2433" stroke-width="1.2"/>
+          <text x="300" y="376" font-size="11" text-anchor="middle" fill="#1F2433" font-family="Inter,sans-serif">60</text>
+          <g class="sx-pen"><path d="M346 150l30-60 6 3-30 60z" fill="#D8B04A"/><path d="M346 150l-3 9 8-5z" fill="#1F2433"/></g>
+        </g>
+        <!-- 2 · CAD 3D -->
+        <g class="sx s1">
+          <g class="sx-rise">
+            <path d="M198 330C190 300 224 286 224 256C224 216 180 196 180 156C180 120 206 96 220 86H300C314 96 340 120 340 156C340 196 296 216 296 256C296 286 330 300 322 330Z" fill="url(#sxBlue)" stroke="#272c43" stroke-width="2.5" stroke-linejoin="round"/>
+            <ellipse cx="260" cy="86" rx="40" ry="11" fill="#E7EEF8" stroke="#272c43" stroke-width="2.5"/>
+            <ellipse cx="260" cy="86" rx="28" ry="7" fill="#4E6E9E"/>
+            <path d="M198 330C220 344 300 344 322 330" fill="none" stroke="#272c43" stroke-width="2.5"/>
+          </g>
+          <path d="M120 360L260 395L400 360" fill="none" stroke="#8FA6C4" stroke-opacity=".6"/>
+          <path d="M260 395V300" stroke="#4E6E9E" stroke-dasharray="4 4"/>
+        </g>
+        <!-- 3 · Sculpt -->
+        <g class="sx s2">
+          <path d="M198 330C190 300 224 286 224 256C224 216 180 196 180 156C180 120 206 96 220 86H300C314 96 340 120 340 156C340 196 296 216 296 256C296 286 330 300 322 330Z" fill="url(#sxClay)"/>
+          <ellipse cx="260" cy="86" rx="40" ry="11" fill="#E9C9A9"/><ellipse cx="260" cy="86" rx="28" ry="7" fill="#7D5238"/>
+          <path d="M214 160c18 10 74 10 92 0M206 190c22 14 86 14 108 0M232 238c10 6 46 6 56 0" fill="none" stroke="#6E4632" stroke-width="3" stroke-linecap="round" opacity=".55"/>
+          <circle cx="248" cy="176" r="9" fill="#F0D2B4" opacity=".7"/><circle cx="276" cy="176" r="9" fill="#F0D2B4" opacity=".7"/>
+          <g class="sx-brush"><circle r="34" fill="none" stroke="#fff" stroke-width="2"/><circle r="17" fill="none" stroke="#fff" stroke-width="1.5" stroke-dasharray="4 4"/></g>
+        </g>
+        <!-- 4 · Moldes -->
+        <g class="sx s3">
+          <g class="sx-l">
+            <path d="M150 70H258V350H150Z" fill="#8FA6C4" stroke="#272c43" stroke-width="2"/>
+            <path d="M258 86H220C206 96 180 120 180 156C180 196 224 216 224 256C224 286 190 300 198 330H258Z" fill="#E7EEF8" stroke="#272c43" stroke-width="2"/>
+            <circle cx="180" cy="110" r="7" fill="#272c43"/><circle cx="180" cy="310" r="7" fill="#272c43"/>
+          </g>
+          <g class="sx-r">
+            <path d="M262 70H370V350H262Z" fill="#4E6E9E" stroke="#272c43" stroke-width="2"/>
+            <path d="M262 86H300C314 96 340 120 340 156C340 196 296 216 296 256C296 286 330 300 322 330H262Z" fill="#C9D6EA" stroke="#272c43" stroke-width="2"/>
+            <circle cx="340" cy="110" r="7" fill="#D8B04A"/><circle cx="340" cy="310" r="7" fill="#D8B04A"/>
+          </g>
+          <path d="M236 40H284L268 70H252Z" fill="url(#sxGold)" stroke="#272c43" stroke-width="2"/>
+        </g>
+        <!-- 5 · VR -->
+        <g class="sx s4">
+          <g clip-path="url(#sxLens)">
+            <rect x="40" y="40" width="440" height="330" fill="#3A4057"/>
+            <path d="M40 300L260 230L480 300V370H40Z" fill="#C9B79C"/>
+            <path d="M260 230V40" stroke="#ffffff" stroke-opacity=".15"/><path d="M140 268L40 370M380 268L480 370M200 249L150 370M320 249L370 370" stroke="#8a7a62" stroke-opacity=".5"/>
+            <rect x="225" y="226" width="70" height="80" fill="#F5F3EE"/><path d="M225 226L240 218H310L295 226Z" fill="#fff"/><path d="M295 226L310 218V298L295 306Z" fill="#DCD8CF"/>
+            <circle cx="262" cy="150" r="90" fill="url(#sxGlow)"/>
+            <g transform="translate(262 226) scale(.42) translate(-260 -340)"><path d="M198 330C190 300 224 286 224 256C224 216 180 196 180 156C180 120 206 96 220 86H300C314 96 340 120 340 156C340 196 296 216 296 256C296 286 330 300 322 330Z" fill="url(#sxClay)"/><ellipse cx="260" cy="86" rx="40" ry="11" fill="#E9C9A9"/></g>
+            <rect x="80" y="150" width="56" height="70" fill="#F5F3EE" opacity=".8"/><rect x="384" y="150" width="56" height="70" fill="#F5F3EE" opacity=".8"/>
+          </g>
+          <rect x="40" y="40" width="440" height="330" rx="70" fill="none" stroke="#D8B04A" stroke-width="5"/>
+          <path d="M240 370q20-24 40 0" fill="none" stroke="#D8B04A" stroke-width="5"/>
+          <g class="sx-spark" fill="#F3D98C"><path d="M110 90l4 10 10 4-10 4-4 10-4-10-10-4 10-4z"/><path d="M420 110l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/><path d="M400 320l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/></g>
+        </g>
+      </svg>
+      <p class="stx-cap"><span data-c="0">Perfil con compás y cotas</span><span data-c="1">Sólido de revolución</span><span data-c="2">Detalles en arcilla digital</span><span data-c="3">Molde de dos taceles</span><span data-c="4">En la sala de exposición VR</span></p>
+    </div>
+  </div>
+  </section>
   <section class="stars" aria-labelledby="st-t">
   <div class="st-head"><p class="eyebrow">Pruébalo ya, sin registrarte</p><h2 id="st-t">Cuatro herramientas para llevar al aula</h2><p>Lo que más sorprende al alumnado, listo para usar en clase desde el navegador.</p></div>
   <div class="st-grid">
@@ -8319,6 +8455,17 @@ setTimeout(sxRuta,50);
         const el=this;setTimeout(()=>{window.dispatchEvent(new Event('resize'));orig.call(el,o);},90);return;}}
     return orig.call(this,o);};})();
 
+</script>
+<button type="button" class="boardexit" id="boardExit">Salir del modo pizarra</button>
+<script>
+(function(){var S=document.getElementById('home-studio');if(!S)return;var n=0,t=null,paused=false,red=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+function show(i){n=i;S.setAttribute('data-s',String(i));}
+function run(){clearInterval(t);if(red)return;t=setInterval(function(){if(!paused)show((n+1)%5);},3400);}
+show(0);
+S.querySelectorAll('.stx-steps a').forEach(function(a){a.addEventListener('mouseenter',function(){paused=true;show(+a.dataset.s);});a.addEventListener('focus',function(){paused=true;show(+a.dataset.s);});a.addEventListener('mouseleave',function(){paused=false;});a.addEventListener('blur',function(){paused=false;});});
+if('IntersectionObserver' in window){new IntersectionObserver(function(e){if(e[0].isIntersecting){show(0);run();}else clearInterval(t);},{threshold:.25}).observe(S);}else run();
+var bx=document.getElementById('boardExit');if(bx)bx.onclick=function(){var b=document.getElementById('boardBtn');if(b)b.click();};
+})();
 </script>
 </body>
 </html>
