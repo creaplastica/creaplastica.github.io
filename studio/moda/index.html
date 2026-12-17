@@ -17,7 +17,25 @@ body{overflow:hidden}
 #ctl{border-right:1px solid var(--line);padding:12px 14px 30px}
 #pat{border-left:1px solid var(--line);padding:12px 14px 30px;display:flex;flex-direction:column}
 #pat>*{flex-shrink:0}
-.row[hidden]{display:none}
+.row[hidden],.b[hidden]{display:none}
+.capas{list-style:none;margin:0 0 6px;padding:0}
+.capas li{display:flex;align-items:center;gap:6px;padding:5px 6px;border:1px solid #E3E7EE;border-radius:9px;margin-bottom:5px;cursor:pointer}
+.capas li[aria-current=true]{border-color:var(--navy);background:#EEF1F8;box-shadow:inset 0 0 0 1px var(--navy)}
+.capas .sw{width:22px;height:22px;border-radius:6px;flex-shrink:0;background-size:cover;border:1px solid rgba(0,0,0,.12)}
+.capas .nm{flex:1;font-weight:600;font-size:12.5px;line-height:1.2}.capas .nm small{display:block;font-weight:400;color:var(--muted)}
+.capas button{width:26px;height:26px;border-radius:6px;border:1px solid transparent;background:none;cursor:pointer;color:var(--ink);font-size:13px;padding:0}
+.capas button:hover{border-color:#D5DAE3}.capas button:disabled{opacity:.25;cursor:default}
+.menuP{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.lb{border:1px solid #E3E7EE;border-radius:10px;padding:8px;margin:8px 0;background:#FAFBFD}
+.lb .seg button{font-size:12px;min-width:0;padding:0 4px}
+.lb label{font-size:12.5px;display:block;margin:6px 0 3px;color:var(--muted)}
+.lb input[type=text],.lb select{width:100%;height:32px;border:1px solid #D5DAE3;border-radius:7px;padding:0 8px;font:13px Inter,sans-serif;box-sizing:border-box;background:#fff}
+#svg .sg{fill:none;stroke:transparent;stroke-width:2.6;cursor:pointer}
+#svg .sg:hover{stroke:rgba(242,193,78,.55)}
+#svg .sg.on{stroke:rgba(47,95,208,.5)}
+#svg .pz.sel{stroke:#2F5FD0;stroke-width:.6}
+#svg .pret{fill:none;stroke:#272C43;stroke-width:1.6;stroke-dasharray:.6 .5;opacity:.55}
+#svg .nbb{cursor:pointer}
 #ctl section{border-top:1px solid var(--line);padding:12px 0}#ctl section:first-child{border-top:0;padding-top:2px}
 h2.h{margin:0 0 8px;font:600 11.5px Inter,sans-serif;letter-spacing:.06em;color:var(--muted);text-transform:uppercase;display:flex;align-items:center;justify-content:space-between}
 .prendas{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
@@ -91,8 +109,13 @@ h2.h{margin:0 0 8px;font:600 11.5px Inter,sans-serif;letter-spacing:.06em;color:
 <div id="top"></div>
 <main id="app">
 <aside id="ctl" aria-label="Prenda, medidas y tejido">
-<section><h2 class="h">Prenda <button class="b" id="lec" style="height:28px;font-size:12px;text-transform:none;letter-spacing:0">Lecciones</button></h2><div class="prendas" id="prendas" role="group" aria-label="Prenda"></div></section>
-<section><h2 class="h">Talla del maniquí</h2><div class="seg" id="tallas" role="group" aria-label="Talla"></div><p class="cps-note" id="medTalla" style="margin:8px 0 0"></p></section>
+<section><h2 class="h">Prendas puestas <button class="b" id="lec" style="height:28px;font-size:12px;text-transform:none;letter-spacing:0">Lecciones</button></h2>
+<ol class="capas" id="capas" aria-label="Prendas puestas, de dentro afuera"></ol>
+<button class="b full" id="bAddCapa">+ Añadir otra prenda encima</button>
+<p class="cps-note" style="margin:6px 0 0">La primera va pegada al cuerpo y cada una se pone encima de la anterior. Para meter la camiseta por dentro, súbela al primer lugar.</p></section>
+<section><h2 class="h">Prenda elegida</h2><div class="prendas" id="prendas" role="group" aria-label="Tipo de prenda"></div></section>
+<section><h2 class="h">Maniquí</h2><div class="seg" id="maniquis" role="group" aria-label="Maniquí"></div>
+<div class="seg" id="tallas" role="group" aria-label="Talla" style="margin-top:6px"></div><p class="cps-note" id="medTalla" style="margin:8px 0 0"></p></section>
 <section><h2 class="h">Medidas del patrón</h2><div id="params"></div></section>
 <section><h2 class="h">Tejido</h2><div class="tej" id="tejidos" role="group" aria-label="Tejido"></div></section>
 <section><h2 class="h">Estampado</h2><div class="est" id="estampados" role="group" aria-label="Estampado"></div>
@@ -116,7 +139,9 @@ h2.h{margin:0 0 8px;font:600 11.5px Inter,sans-serif;letter-spacing:.06em;color:
 <h2 class="h">Patrón plano <span style="text-transform:none;letter-spacing:0;font-weight:500" id="patInfo"></span></h2>
 <div id="svgWrap"><svg id="svg" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Piezas del patrón"></svg></div>
 <p class="cps-note" id="patNota" style="margin:8px 0 0">Arrastra los puntos azules para cambiar la forma y los dorados para curvar escotes y sisas. Al soltar, la prenda se cose otra vez.</p>
+<div id="libreBar"></div>
 <div class="row" id="filaSim"><label class="ck" style="margin:0"><input type="checkbox" id="sim" checked> Simetría</label><button class="b" id="bDeshacer">Patrón original</button></div>
+<button class="b full" id="bLibre">Editar libremente (añadir piezas, puntos y costuras)</button>
 <ul class="legend" id="legend"></ul>
 <h2 class="h" style="margin-top:14px">Llevarlo a la tela real</h2>
 <label class="ck"><input type="checkbox" id="margen" checked> Añadir 1 cm de margen de costura</label>
@@ -127,6 +152,6 @@ h2.h{margin:0 0 8px;font:600 11.5px Inter,sans-serif;letter-spacing:.06em;color:
 </main>
 <script src="/studio/lib/delaunator.min.js"></script>
 <script src="/studio/comun.js?v=4"></script>
-<script type="module" src="app.js?v=1"></script>
+<script type="module" src="app.js?v=2"></script>
 </body>
 </html>

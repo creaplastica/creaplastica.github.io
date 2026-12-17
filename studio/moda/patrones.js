@@ -11,6 +11,11 @@ export const TALLAS = {
   XL: {k: 1.14, pecho: 108, cintura: 90, cadera: 116, hombro: 21}
 };
 
+// medidas de la talla elegida sobre el maniquí elegido
+export function medidasDe(talla, med) {
+  const k = (TALLAS[talla] || TALLAS.M).k, m = med || TALLAS.M;
+  return {k, pecho: Math.round(m.pecho * k), cintura: Math.round(m.cintura * k), cadera: Math.round(m.cadera * k), hombro: Math.round((m.hombro || 19) * k * 10) / 10, talle: m.talle || 42};
+}
 const mirrorX = p => [-p[0], p[1]];
 
 /* cuerpo superior (delantero o espalda) */
@@ -20,7 +25,7 @@ function cuerpo(T, P, espalda, opts) {
   const pts = [[-N2, 0], [N2, 0], [S2, -sd], [C4, -sis]];
   const seg = [{c: [0, -nd * 1.15]}, null, {c: [C4 - 1.5, -sis + 7]}];
   if (opts.cintura) {
-    const W4 = (T.cintura + P.holgura) / 4, vy = -42;
+    const W4 = (T.cintura + P.holgura) / 4, vy = -(T.talle || 42);
     pts.push([W4 + 1, vy]); seg.push({c: [C4 - 1, vy + 12]});
     pts.push([C4 + (opts.vuelo || 0), -L]); seg.push(null);
     seg.push(null);                                       // bajo
@@ -92,9 +97,39 @@ export const PRENDAS = {
       const s0 = 270 - a / 2, s1 = 270 + a / 2, rad = d => d * Math.PI / 180, pt = (r, d) => [r * Math.cos(rad(d)), r * Math.sin(rad(d))];
       const pieza = () => ({pts: [pt(r1, s0), pt(r1, s1), pt(r2, s1), pt(r2, s0)], seg: [{arc: [r1, s0, s1]}, null, {arc: [r2, s1, s0]}, null]});
       void A0;
-      const pieces = [{name: 'Delantero', ...pieza(), place: {type: 'plano', lado: 1, y: 1.03}}, {name: 'Espalda', ...pieza(), place: {type: 'plano', lado: -1, y: 1.03}}];
+      const pieces = [{name: 'Delantero', ...pieza(), place: {type: 'cono', lado: 1, y: 1.03, r1, a}}, {name: 'Espalda', ...pieza(), place: {type: 'cono', lado: -1, y: 1.03, r1, a}}];
       const seams = [{a: [0, 1], b: [1, 3], rev: true}, {a: [0, 3], b: [1, 1], rev: true}];
       return {pieces, seams, pretina: [[0, 0], [1, 0]]};
+    }
+  },
+  pantalon: {
+    t: 'Pantalón', icon: 'M9 4h14l2 24h-6l-3-15-3 15H7z',
+    params: [['largo', 'Largo', 30, 110, 1, 98], ['holgura', 'Holgura de cadera', 2, 16, 1, 6], ['bajo', 'Ancho del bajo', 28, 64, 1, 40], ['tiro', 'Tiro', 22, 34, 1, 28]],
+    build(P, T) {
+      const L = P.largo, ti = P.tiro, Hq = (T.cadera + P.holgura) / 4, Wq = (T.cintura + 2) / 4;
+      // delantero y trasero de la pierna izquierda con el costado hacia +u; la derecha es su simétrica
+      const pieza = tras => {
+        const ext = tras ? T.cadera / 10 : T.cadera / 16, H = Hq + (tras ? 1 : -1), W = Wq + (tras ? .5 : -.5), hb = P.bajo / 2 + (tras ? 1 : -1);
+        const cl = (H - ext) / 2, cb = tras ? 3 : 0;   // raya del pantalón y subida del centro trasero
+        const pts = [[0, cb], [W, 0], [H, -18], [cl + hb / 2, -L], [cl - hb / 2, -L], [-ext, -ti], [0, -ti + 8]];
+        const seg = [null, {c: [H, -5]}, null, null, {c: [cl - hb / 2 - 1, -ti - 14]}, {c: [-.4, -ti + 1]}, null];
+        return {pts, seg, cl};
+      };
+      const espejo = o => ({pts: o.pts.map(p => [-p[0], p[1]]), seg: o.seg.map(sg => sg && sg.c ? {c: [-sg.c[0], sg.c[1]]} : sg), cl: -o.cl});
+      const fI = pieza(false), tI = pieza(true), fD = espejo(fI), tD = espejo(tI);
+      const pl = (o, lado, tras) => ({type: 'pierna', lado, ang: tras ? Math.PI : 0, y: 1.04, R: .15, u0: tras ? -o.cl : o.cl});
+      const pieces = [
+        {name: 'Delantero izquierdo', pts: fI.pts, seg: fI.seg, place: pl(fI, 1, false)},
+        {name: 'Delantero derecho', pts: fD.pts, seg: fD.seg, place: pl(fD, -1, false)},
+        {name: 'Trasero izquierdo', pts: tD.pts, seg: tD.seg, place: {...pl(tD, 1, true), u0: tD.cl}},
+        {name: 'Trasero derecho', pts: tI.pts, seg: tI.seg, place: {...pl(tI, -1, true), u0: tI.cl}}
+      ];
+      const seams = [
+        {a: [0, 1], b: [2, 1]}, {a: [0, 2], b: [2, 2]}, {a: [1, 1], b: [3, 1]}, {a: [1, 2], b: [3, 2]},   // costados
+        {a: [0, 4], b: [2, 4]}, {a: [1, 4], b: [3, 4]},                                                 // entrepiernas
+        {a: [0, 5], b: [1, 5]}, {a: [0, 6], b: [1, 6]}, {a: [2, 5], b: [3, 5]}, {a: [2, 6], b: [3, 6]}  // tiro delantero y trasero
+      ];
+      return {pieces, seams, pretina: [[0, 0], [1, 0], [2, 0], [3, 0]]};
     }
   },
   poncho: {

@@ -1,19 +1,59 @@
 // CreaPlástica Studio · Moda 3D · maniquí, malla de las piezas y simulación de tela (XPBD con pasos pequeños)
 // Rubén López Fernández · CC BY-NC-SA 4.0
-import {tramoLen, tramoMuestras} from './patrones.js?v=1';
+import {tramoLen, tramoMuestras} from './patrones.js?v=2';
 
 /* ---------------- maniquí (metros, y hacia arriba) ---------------- */
 // perfil del tronco: altura, semieje x, semieje z
 const PERFIL = [[.72, .15, .12], [.78, .165, .128], [.86, .178, .134], [.93, .176, .132], [1.0, .142, .104], [1.04, .136, .1], [1.1, .142, .106], [1.18, .156, .118], [1.25, .166, .13], [1.32, .166, .122], [1.38, .172, .11], [1.42, .172, .095], [1.45, .14, .08], [1.475, .085, .07], [1.5, .062, .062], [1.58, .055, .057]];
-export function maniqui(k) {
+// alturas de referencia del maniquí básico; los demás maniquíes dicen dónde caen las suyas
+const ALTURAS_BASE = [0, .78, .9, 1.04, 1.3, 1.45, 1.5, 1.77];
+function mapa(ys) { return y => { const A = ALTURAS_BASE, B = ys; if (y <= A[0]) return y - A[0] + B[0]; for (let i = 1; i < A.length; i++) if (y <= A[i] || i === A.length - 1) { const t = (y - A[i - 1]) / (A[i] - A[i - 1]); return B[i - 1] + (B[i] - B[i - 1]) * t; } return y; }; }
+export const MEDIDAS_BASE = {pecho: 92, cintura: 74, cadera: 100, hombro: 19};
+export function maniqui(k, def) {
+  if (def) {   // maniquí a partir de una malla: colisión con su campo de distancias
+    const zc = def.zc || 0, sc = (p, r0, r1) => [[p[0][0] * k, p[0][1], zc + (p[0][2] - zc) * k], [p[1][0] * k, p[1][1], zc + (p[1][2] - zc) * k], r0 * k, r1 * k];
+    return {k, def, sdf: def.sdf, zc, mapY: mapa(def.alturas), medidas: def.medidas,
+      brazos: def.brazos.map(b => sc(b, b[2], b[3])), piernas: def.piernas.map(b => sc(b, b[2], b[3])), cabeza: [def.cabeza[0], def.cabeza[1]]};
+  }
   const prof = PERFIL.map(([y, a, b]) => [y, a * k, b * k]);
   const sx = .205 * k;
   return {
-    k, prof,
+    k, prof, zc: 0, mapY: y => y, medidas: MEDIDAS_BASE,
     piernas: [[[.085 * k, .8, 0], [.095 * k, .06, 0], .074 * k, .046 * k], [[-.085 * k, .8, 0], [-.095 * k, .06, 0], .074 * k, .046 * k]],
     brazos: [[[sx, 1.405, 0], [.43 * k, .98, .02], .047 * k, .032 * k], [[-sx, 1.405, 0], [-.43 * k, .98, .02], .047 * k, .032 * k]],
     cabeza: [[0, 1.67, .01], .1]
   };
+}
+/* campo de distancias (Int8 en mm, x más rápido) con interpolación trilineal y gradiente */
+function sdfEn(man, x, y, z, out) {
+  const S = man.sdf, k = man.k, zc = man.zc, P = S.paso, [nx, ny, nz] = S.dims;
+  let fx = (x / k - S.lo[0]) / P, fy = (y - S.lo[1]) / P, fz = (zc + (z - zc) / k - S.lo[2]) / P;
+  if (fx < 0 || fy < 0 || fz < 0 || fx >= nx - 1 || fy >= ny - 1 || fz >= nz - 1) return false;
+  const ix = fx | 0, iy = fy | 0, iz = fz | 0; fx -= ix; fy -= iy; fz -= iz;
+  const D = S.data, sx = 1, sy = nx, sz = nx * ny, i = ix + iy * sy + iz * sz;
+  const c000 = D[i], c100 = D[i + sx], c010 = D[i + sy], c110 = D[i + sx + sy], c001 = D[i + sz], c101 = D[i + sx + sz], c011 = D[i + sy + sz], c111 = D[i + sx + sy + sz];
+  const x00 = c000 + (c100 - c000) * fx, x10 = c010 + (c110 - c010) * fx, x01 = c001 + (c101 - c001) * fx, x11 = c011 + (c111 - c011) * fx;
+  const y0 = x00 + (x10 - x00) * fy, y1 = x01 + (x11 - x01) * fy;
+  out[0] = (y0 + (y1 - y0) * fz) * .001 * k;
+  const gx = ((c100 - c000) * (1 - fy) + (c110 - c010) * fy) * (1 - fz) + ((c101 - c001) * (1 - fy) + (c111 - c011) * fy) * fz;
+  const gy = (x10 - x00) * (1 - fz) + (x11 - x01) * fz, gz = y1 - y0;
+  const l = Math.hypot(gx / k, gy, gz / k) || 1; out[1] = gx / k / l; out[2] = gy / l; out[3] = gz / k / l;
+  return true;
+}
+/* distancia aproximada al cuerpo (para apilar capas de ropa) */
+const _o = [0, 0, 0, 0];
+export function cuerpoDist(man, x, y, z, out) {
+  if (man.sdf) { if (!sdfEn(man, x, y, z, out)) { out[0] = 1; return out; } return out; }
+  let best = 1e9;
+  const pf = perfilEn(man.prof, y);
+  if (pf) { const e = Math.sqrt((x / pf[0]) ** 2 + (z / pf[1]) ** 2), r = Math.sqrt(pf[0] * pf[1]), d = (e - 1) * r; if (d < best) { best = d; const l = Math.hypot(x / (pf[0] * pf[0]), z / (pf[1] * pf[1])) || 1; out[1] = x / (pf[0] * pf[0]) / l; out[2] = 0; out[3] = z / (pf[1] * pf[1]) / l; } }
+  for (const [A, B, r0, r1] of man.piernas.concat(man.brazos)) {
+    const ab = [B[0] - A[0], B[1] - A[1], B[2] - A[2]], l2 = dot(ab, ab); let t = ((x - A[0]) * ab[0] + (y - A[1]) * ab[1] + (z - A[2]) * ab[2]) / l2; t = Math.max(0, Math.min(1, t));
+    const cx = x - A[0] - ab[0] * t, cy = y - A[1] - ab[1] * t, cz = z - A[2] - ab[2] * t, dd = Math.hypot(cx, cy, cz), d = dd - (r0 + (r1 - r0) * t);
+    if (d < best && dd > 1e-6) { best = d; out[1] = cx / dd; out[2] = cy / dd; out[3] = cz / dd; }
+  }
+  { const [H, r] = man.cabeza, dx = x - H[0], dy = y - H[1], dz = z - H[2], dd = Math.hypot(dx, dy, dz), d = dd - r; if (d < best && dd > 1e-6) { best = d; out[1] = dx / dd; out[2] = dy / dd; out[3] = dz / dd; } }
+  out[0] = best; return out;
 }
 function perfilEn(prof, y) {
   if (y <= prof[0][0] || y >= prof[prof.length - 1][0]) return null;
@@ -25,7 +65,7 @@ function perfilEn(prof, y) {
 /* ---------------- malla de una prenda ---------------- */
 // devuelve {N, pos, prev, vel, w, uv, piezas:[{tri, idx (vértices), uv}], stretch, bend, seams}
 export function construir(prenda, h, man) {
-  const {pieces, seams} = prenda;
+  const {pieces} = prenda, seams = prenda.seams || [];
   // número de muestras por tramo (las costuras comparten número)
   const nseg = pieces.map(p => p.pts.map((_, k) => Math.max(1, Math.ceil(tramoLen(p, k) / h))));
   seams.forEach(s => { const n = Math.max(nseg[s.a[0]][s.a[1]], nseg[s.b[0]][s.b[1]]); nseg[s.a[0]][s.a[1]] = nseg[s.b[0]][s.b[1]] = n; });
@@ -77,13 +117,17 @@ export function construir(prenda, h, man) {
       const prev = ek.get(key); if (prev === undefined) { ek.set(key, c); st.push(a, b); } else if (prev >= 0) { bd.push(prev, c); ek.set(key, -1); } } } });
   const rest = (arr, uv) => { const r = new Float32Array(arr.length / 2); for (let i = 0; i < r.length; i++) { const a = arr[i * 2], b = arr[i * 2 + 1]; r[i] = Math.hypot(uv[a * 2] - uv[b * 2], uv[a * 2 + 1] - uv[b * 2 + 1]); } return r; };
   // pretina: el borde de la cintura no da de sí aunque el tejido sea elástico
-  const pe = []; (prenda.pretina || []).forEach(([pi, k]) => { const L = segIdx[pi][k]; for (let j = 0; j < L.length - 1; j++) pe.push(L[j], L[j + 1]); });
+  const pe = []; (prenda.pretina || []).forEach(([pi, k]) => { const L = segIdx[pi] && segIdx[pi][k]; if (!L) return; for (let j = 0; j < L.length - 1; j++) pe.push(L[j], L[j + 1]); });
   // costuras: pares de vértices
   const sw = [];
-  seams.forEach(s => { const A = segIdx[s.a[0]][s.a[1]], B = segIdx[s.b[0]][s.b[1]].slice(); if (s.rev) B.reverse(); for (let i = 0; i < A.length; i++) if (A[i] !== B[i]) sw.push(A[i], B[i]); });
+  const d3 = (i, j) => Math.hypot(P[i * 3] - P[j * 3], P[i * 3 + 1] - P[j * 3 + 1], P[i * 3 + 2] - P[j * 3 + 2]);
+  seams.forEach(s => { if (!segIdx[s.a[0]] || !segIdx[s.b[0]] || !segIdx[s.a[0]][s.a[1]] || !segIdx[s.b[0]][s.b[1]]) return;
+    const A = segIdx[s.a[0]][s.a[1]], B = segIdx[s.b[0]][s.b[1]].slice();
+    let rev = s.rev; if (rev === undefined) { const a0 = A[0], a1 = A[A.length - 1], b0 = B[0], b1 = B[B.length - 1]; rev = d3(a0, b0) + d3(a1, b1) > d3(a0, b1) + d3(a1, b0); }   // sentido automático
+    if (rev) B.reverse(); for (let i = 0; i < A.length; i++) if (A[i] !== B[i]) sw.push(A[i], B[i]); });
   // une los pares repetidos (esquinas que caen en dos costuras)
   return {N, pos, prev: new Float32Array(pos), vel: new Float32Array(N * 3), w, area, uv: new Float32Array(UV), piece: PIECE, piezas: out,
-    st: new Uint32Array(st), stR: rest(st, UV), bd: new Uint32Array(bd), bdR: rest(bd, UV), sw: new Uint32Array(sw), segIdx, pinned: new Set(), agarre: (() => { const A = new Uint8Array(N); (prenda.pretina || []).forEach(([pi, k]) => segIdx[pi][k].forEach(i => A[i] = 1)); return A; })(),
+    st: new Uint32Array(st), stR: rest(st, UV), bd: new Uint32Array(bd), bdR: rest(bd, UV), sw: new Uint32Array(sw), segIdx, pinned: new Set(), agarre: (() => { const A = new Uint8Array(N); (prenda.pretina || []).forEach(([pi, k]) => segIdx[pi] && segIdx[pi][k] && segIdx[pi][k].forEach(i => A[i] = 1)); return A; })(),
     pe: new Uint32Array(pe), peR: rest(pe, UV)};
 }
 function dentro(p, poly) { let c = false; for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) { const a = poly[i], b = poly[j]; if ((a[1] > p[1]) !== (b[1] > p[1]) && p[0] < (b[0] - a[0]) * (p[1] - a[1]) / (b[1] - a[1]) + a[0]) c = !c; } return c; }
@@ -91,13 +135,25 @@ function distBorde(p, poly) { let m = 1e9; for (let i = 0, j = poly.length - 1; 
 
 /* colocación inicial de cada pieza alrededor del cuerpo */
 function colocar(pl, u, v, man) {
-  const k = man.k;
-  if (pl.type === 'tronco') { const R = pl.R * k, a = pl.ang + (u / 100) / R; return [R * Math.sin(a), pl.y + v / 100, R * Math.cos(a)]; }
-  if (pl.type === 'plano') { const s = pl.lado; return [s * u / 100, pl.y + .02, -s * v / 100]; }
+  const k = man.k; u -= pl.u0 || 0; v -= pl.v0 || 0;
+  const Y = y => man.mapY(y);
+  if (pl.type === 'tronco') { const R = pl.R * k, a = pl.ang + (u / 100) / R; return [R * Math.sin(a), Y(pl.y) + v / 100, (man.zc || 0) + R * Math.cos(a)]; }
+  if (pl.type === 'plano') { const s = pl.lado; return [s * u / 100, Y(pl.y) + .02, (man.zc || 0) - s * v / 100]; }
+  if (pl.type === 'cono') {   // sector de círculo colgado como un cono (falda de vuelo)
+    const r = Math.hypot(u, v) / 100, th = Math.atan2(v, u) * 180 / Math.PI, d = ((th - 270 + 540) % 360) - 180;
+    const al = 32 * Math.PI / 180, r1 = pl.r1 / 100, rho0 = 2 * r1 * pl.a / 360, rho = rho0 + (r - r1) * Math.sin(al);
+    const phi = (pl.lado > 0 ? 0 : Math.PI) + d / (pl.a / 2) * Math.PI / 2;
+    return [rho * Math.sin(phi), Y(pl.y) + .01 - (r - r1) * Math.cos(al), (man.zc || 0) + rho * Math.cos(phi)];
+  }
+  if (pl.type === 'pierna') {   // pernera: cilindro vertical alrededor de la pierna
+    const P = man.piernas[pl.lado > 0 ? 0 : 1], R = pl.R * k, a = pl.ang + (u / 100) / R, y = Y(pl.y) + v / 100;
+    const t = Math.max(0, Math.min(1, (P[0][1] - y) / (P[0][1] - P[1][1]))), cx = P[0][0] + (P[1][0] - P[0][0]) * t * .6, cz = P[0][2] + (P[1][2] - P[0][2]) * t * .6;
+    return [cx + R * Math.sin(a), y, cz + R * Math.cos(a)];
+  }
   if (pl.type === 'brazo') {
     const [S, W] = man.brazos[pl.lado > 0 ? 0 : 1], d = norm(sub(W, S)), up = [0, 1, 0];
     const e1 = norm(sub(up, mul(d, dot(up, d)))); let e2 = cross(d, e1); if (e2[2] < 0) e2 = mul(e2, -1);
-    const Ra = .075 * k, a = (u / 100) / Ra, along = -v / 100 - .02;
+    const Ra = (pl.R || .075) * k, a = (u / 100) / Ra, along = -v / 100 - .02;
     return add(add(S, mul(d, along)), add(mul(e1, Ra * Math.cos(a)), mul(e2, Ra * Math.sin(a))));
   }
   return [u / 100, v / 100, .3];
@@ -136,6 +192,7 @@ export function paso(c, man, frameDt, opts) {
     if (opts.drag) { const i = opts.drag.i, t = opts.drag.t; pos[i * 3] = t[0]; pos[i * 3 + 1] = t[1]; pos[i * 3 + 2] = t[2]; }
     hit.fill(0); const lim = 1 + Math.max(.03, tej.st * 2);
     for (let it = 0; it < (opts.lim ?? 3); it++) { limite(pos, w, c.st, c.stR, lim); if (c.pe.length) limite(pos, w, c.pe, c.peR, 1.02); costuras(pos, w, c.sw, 0, cer, true); colisiones(pos, N, man, hit, opts.grosor || .004, it === (opts.lim ?? 3) - 1 ? prev : null, tej.fr * (opts.roce ?? 1), c.agarre); }
+    if (opts.capas && opts.capas.length) capasCol(pos, N, man, opts.capas, hit);
     for (let i = 0; i < N; i++) { if (!w[i]) { vel[i * 3] = vel[i * 3 + 1] = vel[i * 3 + 2] = 0; continue; }
       const f = hit[i] ? (1 - tej.fr * .25) : 1;
       vel[i * 3] = (pos[i * 3] - prev[i * 3]) / dt * damp * f; vel[i * 3 + 1] = (pos[i * 3 + 1] - prev[i * 3 + 1]) / dt * damp * (hit[i] ? (1 - tej.fr * .1) : 1); vel[i * 3 + 2] = (pos[i * 3 + 2] - prev[i * 3 + 2]) / dt * damp * f; }
@@ -181,6 +238,7 @@ function capsula(pos, i, A, B, r0, r1, th) {
   return false;
 }
 function colisiones(pos, N, man, hit, th, prev, mu, agarre) {
+  if (man.sdf) return colisionesSDF(pos, N, man, hit, th + .002, prev, mu, agarre);
   const prof = man.prof, [Hc, Hr] = man.cabeza;
   for (let i = 0; i < N; i++) {
     let x = pos[i * 3], y = pos[i * 3 + 1], z = pos[i * 3 + 2], h = 0;
@@ -207,6 +265,48 @@ function colisiones(pos, N, man, hit, th, prev, mu, agarre) {
     for (const [A, B, r0, r1] of man.brazos) if (capsula(pos, i, A, B, r0, r1, th)) h = 1;
     { const dx = pos[i * 3] - Hc[0], dy = pos[i * 3 + 1] - Hc[1], dz = pos[i * 3 + 2] - Hc[2], d = Math.hypot(dx, dy, dz), r = Hr + th; if (d < r && d > 1e-7) { pos[i * 3] = Hc[0] + dx / d * r; pos[i * 3 + 1] = Hc[1] + dy / d * r; pos[i * 3 + 2] = Hc[2] + dz / d * r; h = 1; } }
     if (h) hit[i] = 1;
+  }
+}
+function colisionesSDF(pos, N, man, hit, th, prev, mu, agarre) {
+  const o = _o;
+  for (let i = 0; i < N; i++) {
+    let x = pos[i * 3], y = pos[i * 3 + 1], z = pos[i * 3 + 2];
+    if (y < .001) { pos[i * 3 + 1] = y = .001; hit[i] = 1; }
+    if (!sdfEn(man, x, y, z, o) || o[0] >= th) continue;
+    const depth = th - o[0], nx = o[1], ny = o[2], nz = o[3];
+    x += nx * depth; y += ny * depth; z += nz * depth;
+    if (prev) {
+      let dx = x - prev[i * 3], dy = y - prev[i * 3 + 1], dz = z - prev[i * 3 + 2]; const dn = dx * nx + dy * ny + dz * nz;
+      dx -= dn * nx; dy -= dn * ny; dz -= dn * nz; const dt = Math.hypot(dx, dy, dz), lim = agarre && agarre[i] ? 1 : mu * depth * 4;
+      const f = dt <= lim ? 1 : lim / dt; x -= dx * f; y -= dy * f; z -= dz * f;
+    }
+    pos[i * 3] = x; pos[i * 3 + 1] = y; pos[i * 3 + 2] = z; hit[i] = 1;
+  }
+}
+/* capas: la tela de encima no atraviesa la prenda de debajo (que ya está quieta) */
+export function prepararCapa(man, pos, N) {
+  const cel = .03, H = new Map(), dB = new Float32Array(N), o = [0, 0, 0, 0];
+  for (let i = 0; i < N; i++) {
+    const x = pos[i * 3], y = pos[i * 3 + 1], z = pos[i * 3 + 2]; cuerpoDist(man, x, y, z, o); dB[i] = o[0];
+    const key = (Math.floor(x / cel) * 73856093) ^ (Math.floor(y / cel + 1000) * 19349663) ^ (Math.floor(z / cel + 1000) * 83492791);
+    let L = H.get(key); if (!L) H.set(key, L = []); L.push(i);
+  }
+  return {pos: new Float32Array(pos.subarray(0, N * 3)), N, H, dB, cel};
+}
+function capasCol(pos, N, man, capas, hit) {
+  const o = [0, 0, 0, 0], gap = .006, r2 = .022 * .022;
+  for (let i = 0; i < N; i++) {
+    const x = pos[i * 3], y = pos[i * 3 + 1], z = pos[i * 3 + 2]; let need = -1;
+    for (const C of capas) {
+      const cel = C.cel, cx = Math.floor(x / cel), cy = Math.floor(y / cel + 1000), cz = Math.floor(z / cel + 1000);
+      for (let a = -1; a <= 1; a++) for (let b = -1; b <= 1; b++) for (let d = -1; d <= 1; d++) {
+        const L = C.H.get(((cx + a) * 73856093) ^ ((cy + b) * 19349663) ^ ((cz + d) * 83492791)); if (!L) continue;
+        for (const j of L) { const dx = C.pos[j * 3] - x, dy = C.pos[j * 3 + 1] - y, dz = C.pos[j * 3 + 2] - z; if (dx * dx + dy * dy + dz * dz < r2 && C.dB[j] + gap > need) need = C.dB[j] + gap; }
+      }
+    }
+    if (need < 0) continue;
+    cuerpoDist(man, x, y, z, o); if (o[0] >= need) continue;
+    const m = need - o[0]; pos[i * 3] += o[1] * m; pos[i * 3 + 1] += o[2] * m; pos[i * 3 + 2] += o[3] * m; hit[i] = 1;
   }
 }
 export {perfilEn};
