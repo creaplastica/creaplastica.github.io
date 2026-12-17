@@ -78,21 +78,22 @@ function info() {
   $('#tris').textContent = m ? m.getNbTriangles().toLocaleString('es-ES') : '—';
   const mul = m && m._meshes ? m : null;
   $('#lvl').textContent = mul ? (mul._sel + 1) + ' de ' + mul._meshes.length : (m && m.isDynamic ? 'dinámico' : '1');
-  $('#multi').max = mul ? mul._meshes.length : 1; $('#multi').value = mul ? mul._sel + 1 : 1; $('#multi').disabled = !mul || mul._meshes.length < 2;
+  const ms = $('#multi'); if (document.activeElement !== ms) { ms.max = mul ? mul._meshes.length : 1; ms.value = mul ? mul._sel + 1 : 1; } ms.disabled = !mul || mul._meshes.length < 2;
   $('#dyn').checked = !!(m && m.isDynamic); $('#dynRow').hidden = !$('#dyn').checked;
   $('#subd').disabled = !!(m && m.isDynamic); $('#rev').disabled = !!(m && m.isDynamic);
 }
 function silently(fn) { const c = window.confirm, a = window.alert; window.confirm = () => true; window.alert = () => {}; try { fn(); } finally { window.confirm = c; window.alert = a; } }
 $('#subd').onclick = () => {
   const m = app.getMesh(); if (!m) return;
-  if (m._meshes && m._sel !== m._meshes.length - 1) { CPS.toast('Sube al nivel más alto de detalle antes de subdividir.'); return; }
+  if (m._meshes && m._sel !== m._meshes.length - 1) { G.topo.onResolutionChanged(m._meshes.length); applyLook(); info(); CPS.toast('Vuelto al nivel más alto de detalle.'); return; }
   const n = m.getNbTriangles() * 4;
   if (n > 1.2e6) { CPS.toast('Con más de un millón de triángulos el ordenador iría muy lento. Usa la topología dinámica para añadir detalle solo donde lo necesitas.', 4200); return; }
   if (n > 400000 && !confirm('La malla pasará a ' + n.toLocaleString('es-ES') + ' triángulos y puede ir lenta. ¿Seguir?')) return;
   silently(() => G.topo.subdivide()); applyLook(); info();
 };
-$('#rev').onclick = () => { silently(() => G.topo.reverse()); applyLook(); info(); };
-$('#multi').oninput = e => { G.topo.onResolutionChanged(+e.target.value); info(); };
+$('#rev').onclick = () => { const m = app.getMesh(); if (!m) return; if (m._meshes && m._sel > 0) G.topo.onResolutionChanged(m._sel); else silently(() => G.topo.reverse()); applyLook(); info(); };
+$('#multi').oninput = e => { const m = app.getMesh(); if (!m || !m._meshes) return; G.topo.onResolutionChanged(+e.target.value); applyLook(); info(); };
+$('#multi').onchange = e => e.target.blur();
 $('#dyn').onchange = () => { silently(() => G.topo.dynamicToggleActivate()); applyLook(); applySym(); info(); };
 $('#dynd').oninput = e => { API.MeshDynamic.SUBDIVISION_FACTOR = +e.target.value; API.MeshDynamic.DECIMATION_FACTOR = Math.max(0, 100 - +e.target.value); };
 API.MeshDynamic.SUBDIVISION_FACTOR = 75; API.MeshDynamic.DECIMATION_FACTOR = 25;
@@ -209,6 +210,8 @@ window.addEventListener('keydown', e => {
   if (/^[0-9]$/.test(e.key) || ['C', 'X', 'N', 'E'].includes(k)) e.stopImmediatePropagation();
 }, true);
 
+/* los paneles internos del motor bloquean el arrastre de los deslizadores: se aíslan */
+['mousemove', 'mouseup'].forEach(ev => document.addEventListener(ev, e => { if (e.target && e.target.closest && e.target.closest('#opts,#side,#brushes,#top,#views,.cps-ov')) e.stopPropagation(); }));
 /* ---------- tamaño de la vista ---------- */
 new ResizeObserver(() => app.onCanvasResize()).observe($('#viewport'));
 setInterval(() => { info(); const t = sm.getToolIndex(), cur = BR.find(x => x[0] === state.brush);

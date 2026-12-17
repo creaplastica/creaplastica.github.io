@@ -73,7 +73,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#3A4057;font-family:In
 <section><h2>Malla</h2>
 <div class="kv"><span>Triángulos</span><span id="tris">—</span></div>
 <div class="kv"><span>Nivel de detalle</span><span id="lvl">—</span></div>
-<div class="row"><button class="b" id="subd">Subdividir</button><button class="b" id="rev">Bajar nivel</button></div>
+<div class="row"><button class="b" id="subd" title="Añade un nivel con más detalle">Subdividir</button><button class="b" id="rev" title="Baja un nivel de detalle. En el nivel 1 crea uno más sencillo">Bajar nivel</button></div>
 <div class="sl"><label for="multi">Nivel</label><input type="range" id="multi" min="1" max="1" value="1"></div>
 <label class="ck"><input type="checkbox" id="dyn">Topología dinámica</label>
 <div class="sl" id="dynRow" hidden><label for="dynd">Detalle</label><input type="range" id="dynd" min="0" max="100" value="75"></div>
@@ -97,6 +97,6 @@ html,body{margin:0;height:100%;overflow:hidden;background:#3A4057;font-family:In
 <script>window.CPS_EMBED = true;</script>
 <script src="sculptgl.js?v=1"></script>
 <script type="importmap">{"imports":{"three":"/3d/lib/three.module.min.js","three/addons/":"/studio/lib/addons/"}}</script>
-<script type="module" src="app.js?v=1"></script>
+<script type="module" src="app.js?v=2"></script>
 </body>
 </html>
