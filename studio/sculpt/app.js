@@ -136,12 +136,13 @@ $('#piezas').onclick = e => {
   else if (dl) { const m = L[+dl.dataset.del]; if (!confirm('¿Borrar «' + nombre(m) + '»? Puedes recuperarla con Deshacer.')) return; app.setOrUnsetMesh(m); app.deleteCurrentSelection(); const otra = app.getMeshes().find(x => x.isVisible()); if (otra) app.setOrUnsetMesh(otra); app.render(); piezas(true); info(); }
 };
 $('#piezas').ondblclick = async e => { const se = e.target.closest('[data-sel]'); if (!se) return; const m = app.getMeshes()[+se.dataset.sel]; const n = await CPS.preguntar('Nombre de la pieza', 'Nombre', nombre(m)); if (n) { m._cpNombre = n.slice(0, 40); piezas(true); } };
+function addPlano() { const m = new API.Multimesh(API.Primitives.createPlane(app._gl, -0.5, -0.5, 0, 1, 0, 0, 0, 1, 0)); m.normalizeSize(); app.subdivideClamp(m, true); return app.addNewMesh(m); }
 function nuevaPieza(k) {
   const prev = app.getMeshes().filter(m => m.isVisible()), caja = prev.length ? app.computeBoundingBoxMeshes(prev) : null;
-  if (k === 'cube') app.addCube(); else if (k === 'cylinder') app.addCylinder(); else if (k === 'torus') app.addTorus(false); else app.addSphere();
+  if (k === 'cube') app.addCube(); else if (k === 'cylinder') app.addCylinder(); else if (k === 'torus') app.addTorus(false); else if (k === 'plane') addPlano(); else app.addSphere();
   const m = app.getMesh();
   if (caja && m) { const b = app.computeBoundingBoxMeshes([m]), M = m.getMatrix(); M[12] += caja[3] - b[0] + (b[3] - b[0]) * 0.1; m.updateMatrices && m.updateMatrices(app.getCamera()); }
-  m._cpNombre = {sphere: 'Esfera', cube: 'Cubo', cylinder: 'Cilindro', torus: 'Toro'}[k] + ' ' + (++nPz);
+  m._cpNombre = {sphere: 'Esfera', cube: 'Cubo', cylinder: 'Cilindro', torus: 'Toro', plane: 'Plano'}[k] + ' ' + (++nPz);
   applyLook(); applySym(); app.render(); piezas(true); info();
 }
 $$('[data-pz]').forEach(b => b.onclick = () => nuevaPieza(b.dataset.pz));
@@ -156,7 +157,8 @@ $$('[data-add]').forEach(b => b.onclick = () => {
   if (app.getMeshes().length && !confirm('¿Empezar con una forma nueva? Lo que no hayas guardado se perderá.')) return;
   app.clearScene();
   const k = b.dataset.add;
-  if (k === 'cube') app.addCube(); else if (k === 'cylinder') app.addCylinder(); else if (k === 'torus') { app.addTorus(false); } else app.addSphere();
+  if (k === 'cube') app.addCube(); else if (k === 'cylinder') app.addCylinder(); else if (k === 'torus') { app.addTorus(false); } else if (k === 'plane') addPlano(); else app.addSphere();
+  nPz = 0; const m0 = app.getMesh(); if (m0) m0._cpNombre = {sphere: 'Esfera', cube: 'Cubo', cylinder: 'Cilindro', torus: 'Toro', plane: 'Plano'}[k] + ' ' + (++nPz); piezas(true);
   state.proyecto = null; CPS.estado('Sin guardar'); applyLook(); applySym(); info();
 });
 
