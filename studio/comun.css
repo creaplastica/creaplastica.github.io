@@ -15,6 +15,9 @@
 .cps-acts{display:flex;align-items:center;gap:8px}
 .cps-b{height:38px;padding:0 14px;border-radius:8px;border:1px solid rgba(255,255,255,.3);background:transparent;color:#fff;font:500 14px Inter,sans-serif;cursor:pointer;display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
 .cps-b:hover{background:rgba(255,255,255,.08)}
+a.cps-b{text-decoration:none}
+.cps-back{height:34px;padding:0 10px;margin-right:-6px}
+@media (max-width:1500px){.cps-st{display:none}}
 .cps-b.gold{background:var(--gold);border-color:var(--gold);color:var(--ink);font-weight:600}
 .cps-b.gold:hover{background:#e2bd5c}
 .cps-b svg{width:17px;height:17px;flex-shrink:0}
