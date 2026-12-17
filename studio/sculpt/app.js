@@ -43,6 +43,8 @@ function setBrush(k) {
   $$('#blist .br').forEach(x => x.setAttribute('aria-pressed', x.dataset.b === k));
   $('#chip').textContent = 'Pincel ' + b[1] + (state.sym !== '0' ? ' · simetría ' + state.sym.toUpperCase() : '');
   $('#paintSec').hidden = k !== 'pintar';
+  $('#pzGiz').setAttribute('aria-pressed', k === 'colocar'); $('#pzGiz').style.background = k === 'colocar' ? '#343A56' : ''; $('#pzGiz').style.color = k === 'colocar' ? '#fff' : '';
+  if (k === 'colocar') $('#chip').textContent = 'Gizmo · flechas para mover, arcos para girar, cuadrados para escalar. Clic en otra pieza para cambiar';
   syncSliders();
 }
 function syncSliders() {
@@ -147,6 +149,7 @@ $('#pzDup').onclick = () => { const m = app.getMesh(); if (!m) return; const n =
 $('#pzMerge').onclick = () => { const V = app.getMeshes().filter(m => m.isVisible()); if (V.length < 2) { CPS.toast('Hacen falta al menos dos piezas visibles.'); return; } if (!confirm('¿Unir las ' + V.length + ' piezas visibles en una sola?')) return;
   app.setOrUnsetMesh(V[0]); V.slice(1).forEach(m => app.setOrUnsetMesh(m, true)); G.scene.merge(); const m = app.getMesh(); if (m) m._cpNombre = 'Unión ' + (++nPz); applyLook(); applySym(); app.render(); piezas(true); info(); };
 G.scene = gui._ctrlScene;
+$('#pzGiz').onclick = () => setBrush(state.brush === 'colocar' ? 'arcilla' : 'colocar');
 
 /* ---------- empezar ---------- */
 $$('[data-add]').forEach(b => b.onclick = () => {
