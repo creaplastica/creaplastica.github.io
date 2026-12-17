@@ -4,6 +4,7 @@ import {OrbitControls} from './lib/OrbitControls.js';
 import {GLTFExporter} from './lib/GLTFExporter.js';
 import {GLTFLoader} from './lib/GLTFLoader.js';
 import {STLLoader} from './lib/STLLoader.js';
+import {TransformControls} from './lib/TransformControls.js';
 
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const view = $('#view'), tip = $('#tip');
@@ -46,6 +47,7 @@ const floor = new THREE.Group(); root.add(floor);
 const grid = new THREE.GridHelper(6, 30, 0x8FA6C4, 0xC9D2E0); grid.material.transparent = true; grid.material.opacity = .7; floor.add(grid);
 const floorM = new THREE.Mesh(new THREE.CircleGeometry(3, 48).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({color: 0xffffff, transparent: true, opacity: .35})); floorM.position.y = -.001; floor.add(floorM);
 const propsG = new THREE.Group(); root.add(propsG);
+let SELP = null;   // objeto 3D elegido
 const art = new THREE.Group(); root.add(art);
 const live = new THREE.Group(); root.add(live);
 const guides = new THREE.Group(); root.add(guides);
@@ -179,6 +181,15 @@ function ui() {
     up.onclick = e => { e.stopPropagation(); if (!i) return; push(); [doc.layers[i - 1], doc.layers[i]] = [doc.layers[i], doc.layers[i - 1]]; curL = i - 1; show(); autosave(); };
     del.onclick = e => { e.stopPropagation(); if (doc.layers.length < 2) return say('Tiene que quedar al menos una capa.'); if (!confirm('¿Borrar la capa «' + L.name + '» con todos sus dibujos?')) return; push(); doc.layers.splice(i, 1); curL = Math.min(curL, doc.layers.length - 1); SEL.clear(); show(); autosave(); };
     ly.appendChild(d); });
+  const ob = doc.props || [];
+  if (ob.length) { const h = document.createElement('div'); h.className = 'lyh'; h.textContent = 'Objetos 3D'; ly.appendChild(h);
+    ob.forEach(pr => { const d = document.createElement('div'); d.className = 'ly obj' + (pr.id === SELP ? ' on' : '');
+      d.innerHTML = `<button title="Ver u ocultar">${pr.vis === false ? '◌' : '👁'}</button><span class="pn">${pr.name.replace(/</g, '&lt;')}</span><span class="hold" title="Objeto 3D de la biblioteca o importado">3D</span><button title="Quitar de la escena">✕</button>`;
+      const [eye, , , del] = d.children;
+      d.onclick = e => { if (e.target.tagName === 'BUTTON') return; if (pr.vis === false) { pr.vis = true; buildProps(); } elegirProp(pr.id); };
+      eye.onclick = e => { e.stopPropagation(); push(); pr.vis = pr.vis === false; if (pr.vis === false && SELP === pr.id) soltarProp(); buildProps(); ui(); autosave(); };
+      del.onclick = e => { e.stopPropagation(); push(); const i = doc.props.indexOf(pr); if (i >= 0) doc.props.splice(i, 1); if (SELP === pr.id) soltarProp(); buildProps(); propsKey = ''; ui(); autosave(); };
+      ly.appendChild(d); }); }
   const kx = L && xf(L, cur), kk = L && L.kf ? Object.keys(L.kf).map(k => +k + 1).sort((a, b) => a - b) : [];
   if (document.activeElement !== $('#kfR')) $('#kfR').value = kx ? kx.r : 0; if (document.activeElement !== $('#kfS')) $('#kfS').value = Math.round((kx ? kx.s : 1) * 100); $('#kfEase').checked = !L || L.ease !== false;
   $('#kfInfo').textContent = kk.length ? 'Claves en los fotogramas ' + kk.join(', ') + (L.kf[cur] ? '. Estás en una clave.' : '.') : 'Esta capa no tiene claves de movimiento.';
@@ -285,6 +296,8 @@ const selCenter = () => { const b = new THREE.Box3(); SEL.forEach(s => { for (le
 cv.addEventListener('pointerdown', e => {
   pointers.add(e.pointerId); if (pointers.size > 1) { if (stroke) { live.remove(liveMesh); stroke = null; } mv = null; return; }
   if (e.button !== 0 || shot || playing) return;
+  if (tcP.dragging || (SELP && tcP.axis)) return;
+  if (tool === 'sel' || tool === 'move' || tool === 'nav') { const id = pickProp(e); if (id) { elegirProp(id); return; } if (SELP && tool !== 'nav') soltarProp(); }
   const pen = e.pointerType === 'pen' && $('#press').checked;
   if (e.pointerType === 'pen' && (e.buttons & 32)) { pid = e.pointerId; penErase = true; eraseAt(e); return; }
   if (tool === 'paint') { const h = hitPlane(e); if (!h) return; pid = e.pointerId; try { cv.setPointerCapture(e.pointerId); } catch (_) {} lastT = performance.now();
@@ -352,7 +365,7 @@ function propObj(pr) { let o = PC.get(pr.id); if (o) return o;
     if (pr.k === 'stl') { const g = new STLLoader().parse(bin); g.rotateX(-Math.PI / 2); g.computeBoundingBox(); const b = g.boundingBox, sz = b.getSize(new THREE.Vector3()), m = Math.max(sz.x, sz.y, sz.z) || 1; g.translate(-(b.min.x + b.max.x) / 2, -b.min.y, -(b.min.z + b.max.z) / 2); g.scale(1 / m, 1 / m, 1 / m); g.computeVertexNormals(); o.add(new THREE.Mesh(g, new THREE.MeshStandardMaterial({color: '#C9D2E0', roughness: .7}))); }
     else new GLTFLoader().parse(bin, '', r => { const s = r.scene, b = new THREE.Box3().setFromObject(s), sz = b.getSize(new THREE.Vector3()), m = Math.max(sz.x, sz.y, sz.z) || 1; s.scale.setScalar(1 / m); s.position.set(-(b.min.x + b.max.x) / 2 / m, -b.min.y / m, -(b.min.z + b.max.z) / 2 / m); o.add(s); }, () => say('No se pudo leer la pieza.')); }
   PC.set(pr.id, o); return o; }
-function buildProps() { propsG.clear(); (doc.props || []).forEach(pr => { const o = propObj(pr); if (!o) return; o.position.set(...pr.p); o.rotation.set(0, pr.ry * Math.PI / 180, 0); o.scale.setScalar(pr.s); propsG.add(o); }); }
+function buildProps() { propsG.clear(); (doc.props || []).forEach(pr => { if (pr.vis === false) return; const o = propObj(pr); if (!o) return; o.userData.pid = pr.id; o.position.set(...pr.p); o.rotation.set(0, pr.ry * Math.PI / 180, 0); o.scale.setScalar(pr.s); propsG.add(o); }); reengancharGizmo(); }
 let propsKey = '';
 function propsUI() { const key = P.sc + ':' + (doc.props || []).map(p => p.id).join(','); if (key === propsKey) return; propsKey = key; const box = $('#props'); box.innerHTML = '';
   (doc.props || []).forEach((pr, i) => { const e = document.createElement('div'); e.className = 'prop';
@@ -362,6 +375,38 @@ function propsUI() { const key = P.sc + ':' + (doc.props || []).map(p => p.id).j
     e.onchange = () => autosave();
     e.querySelector('[data-del]').onclick = () => { push(); doc.props.splice(i, 1); buildProps(); ui(); autosave(); };
     box.appendChild(e); }); }
+/* ---------- objetos 3D: elegir con un clic y mover, girar o escalar con el gizmo ---------- */
+let tcModo = 'translate';
+const tcP = new TransformControls(camera, renderer.domElement); tcP.setSize(.9);
+const tcH = tcP.getHelper ? tcP.getHelper() : tcP; scene.add(tcH);
+const cajaP = new THREE.BoxHelper(undefined, 0xF2C94C); cajaP.visible = false; cajaP.material.depthTest = false; cajaP.renderOrder = 8; scene.add(cajaP);
+let sAntes = 1;
+tcP.addEventListener('dragging-changed', e => { controls.enabled = !e.value; if (e.value) { push(); const o = tcP.object; sAntes = o ? o.scale.x : 1; } else { leerGizmo(); propsKey = ''; ui(); autosave(); } });
+tcP.addEventListener('objectChange', () => leerGizmo());
+function propSel() { return (doc.props || []).find(p => p.id === SELP); }
+function leerGizmo() {
+  const pr = propSel(), o = tcP.object; if (!pr || !o) return;
+  if (tcModo === 'scale') { const v = [o.scale.x, o.scale.y, o.scale.z], k = v.reduce((a, b) => Math.abs(b - sAntes) > Math.abs(a - sAntes) ? b : a, sAntes); const s = Math.max(.05, Math.min(10, k)); o.scale.setScalar(s); pr.s = +s.toFixed(3); }
+  if (tcModo === 'rotate') { o.rotation.x = 0; o.rotation.z = 0; pr.ry = Math.round(o.rotation.y * 180 / Math.PI); }
+  pr.p = [+o.position.x.toFixed(3), +o.position.y.toFixed(3), +o.position.z.toFixed(3)];
+}
+function modoGizmo(m) { tcModo = m; tcP.setMode(m); tcP.showX = tcP.showZ = m !== 'rotate'; tcP.showY = true; $$('#gizP [data-gm]').forEach(b => b.classList.toggle('on', b.dataset.gm === m)); }
+function pickProp(e) {
+  setNDC(e); const h = ray.intersectObjects(propsG.children, true).find(x => { let o = x.object; while (o && o.parent !== propsG) o = o.parent; return o && (doc.props || []).some(p => p.id === o.userData.pid && p.k !== 'sala'); });
+  if (!h) return null; let o = h.object; while (o.parent !== propsG) o = o.parent; return o.userData.pid;
+}
+function elegirProp(id) { SELP = id; SEL.clear(); reengancharGizmo(); const pr = propSel(); if (pr) say('«' + pr.name + '» elegido. Arrastra las flechas para moverlo, o cambia a Girar o Tamaño en la barra de arriba.'); show(); }
+function soltarProp() { SELP = null; tcP.detach(); cajaP.visible = false; $('#gizP').hidden = true; ui(); }
+function reengancharGizmo() {
+  if (!SELP) return; const pr = propSel(), o = PC.get(SELP);
+  if (!pr || !o || o.parent !== propsG) { SELP = null; tcP.detach(); cajaP.visible = false; const g = $('#gizP'); if (g) g.hidden = true; return; }
+  if (tcP.object !== o) tcP.attach(o); cajaP.setFromObject(o); $('#gizP').hidden = false; modoGizmo(tcModo);
+}
+function gizOff() { tcH.visible = false; cajaP.visible = false; }
+{ const g = document.createElement('div'); g.id = 'gizP'; g.hidden = true;
+  g.innerHTML = '<button data-gm="translate">Mover</button><button data-gm="rotate">Girar</button><button data-gm="scale">Tamaño</button><button data-gm="x" title="Dejar de editar el objeto">Hecho</button>';
+  g.onclick = e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.gm === 'x') soltarProp(); else modoGizmo(b.dataset.gm); };
+  $('#view').appendChild(g); }
 $('#bImp').onclick = () => $('#impIn').click();
 $('#impIn').onchange = e => { const f = e.target.files[0]; e.target.value = ''; if (!f) return; if (f.size > 6e6) return alert('Ese archivo pesa más de 6 MB. Usa una imagen o una pieza más ligera.');
   const ext = f.name.split('.').pop().toLowerCase(), rd = new FileReader();
@@ -385,6 +430,8 @@ addEventListener('keydown', e => {
   if ((e.ctrlKey || e.metaKey) && k === 'y') { e.preventDefault(); redo(); return; }
   if (e.ctrlKey || e.metaKey || e.altKey) return;
   if (proj && k === 'escape') return projOff();
+  if (SELP && k === 'escape') return soltarProp();
+  if (SELP && (k === 'delete' || k === 'backspace')) { push(); const i = doc.props.findIndex(p => p.id === SELP); if (i >= 0) doc.props.splice(i, 1); soltarProp(); buildProps(); propsKey = ''; ui(); autosave(); return; }
   if (k === ' ') { e.preventDefault(); play(); } else if (k === 'arrowleft') go(cur - 1); else if (k === 'arrowright') go(cur + 1);
   else if (k === 'p') setTool('paint'); else if (k === 'e') setTool('erase'); else if (k === 'i') setTool('pick'); else if (k === 'v') setTool('nav'); else if (k === 's') setTool('sel'); else if (k === 'm') setTool('move');
   else if (k === 'delete' || k === 'backspace') $('#selDel').click();
@@ -400,7 +447,7 @@ function loadAny(d) { if (d.scenes) { P = {v: 2, sc: 0, scenes: d.scenes.map(fix
 $('#fileIn').onchange = async e => { const f = e.target.files[0]; if (!f) return; try { const d = JSON.parse(await f.text()); push(); loadAny(d); cur = 0; curL = Math.min(1, doc.layers.length - 1); afterLoad(); say('Corto abierto.'); } catch (_) { alert('Ese archivo no es una escena de Pinta y anima.'); } e.target.value = ''; };
 function fresh(name) { P = {v: 2, sc: 0, scenes: [newScene(name)], assets: {}, audio: null, audioName: '', hist: []}; doc = P.scenes[0]; PC.clear(); propsKey = ''; setAudio(); cur = 0; curL = 1; }
 $('#bNew').onclick = () => { if (!confirm('¿Empezar un corto nuevo? El actual se borra de este navegador (guárdalo antes si lo quieres).')) return; push(); fresh(); afterLoad(); };
-function framePNG() { cursor.visible = false; renderer.render(scene, camera); return renderer.domElement.toDataURL('image/png'); }
+function framePNG() { cursor.visible = false; gizOff(); renderer.render(scene, camera); return renderer.domElement.toDataURL('image/png'); }
 $('#bPNG').onclick = () => { const u = framePNG(); fetch(u).then(r => r.blob()).then(b => dl(b, 'fotograma-' + (cur + 1) + '.png')); };
 $('#bGLB').onclick = () => { const g = new THREE.Group(); doc.layers.forEach(L => { if (!L.vis) return; const lg = new THREE.Group(); applyXf(lg, L, cur); fr(L, cur).forEach(s => lg.add(new THREE.Mesh(geomOf(s), new THREE.MeshStandardMaterial({color: s.c, side: THREE.DoubleSide})))); g.add(lg); }); if (!g.children.some(c => c.children.length)) return say('Este fotograma está vacío.');
   new GLTFExporter().parse(g, r => dl(new Blob([r], {type: 'model/gltf-binary'}), 'fotograma-' + (cur + 1) + '.glb'), () => alert('No se pudo exportar.'), {binary: true}); };
@@ -413,7 +460,7 @@ $('#bRec').onclick = async () => {
   if (playing) play();
   const [w, h] = $('#fmt').value.split('x').map(Number), loops = Math.max(1, +$('#loops').value || 1), all = $('#recWhat').value === 'all';
   const types = ['video/mp4;codecs=avc1,mp4a', 'video/mp4;codecs=avc1', 'video/webm;codecs=vp9,opus', 'video/webm;codecs=vp8,opus', 'video/webm'], type = types.find(t => MediaRecorder.isTypeSupported(t)) || '';
-  recording = true; cursor.visible = false; canvasGrid.visible = false; $('#rec').style.display = 'block'; const keep = {shot, onion, sc: P.sc}; onion = false; SEL.clear();
+  recording = true; gizOff(); cursor.visible = false; canvasGrid.visible = false; $('#rec').style.display = 'block'; const keep = {shot, onion, sc: P.sc}; onion = false; SEL.clear();
   renderer.setPixelRatio(1); renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix();
   const stream = renderer.domElement.captureStream(30);
   if (audioEl) { try { actx ||= new AudioContext(); if (!aSrc) { aSrc = actx.createMediaElementSource(audioEl); aDest = actx.createMediaStreamDestination(); aSrc.connect(aDest); aSrc.connect(actx.destination); } await actx.resume(); aDest.stream.getAudioTracks().forEach(t => stream.addTrack(t)); audioEl.currentTime = all ? 0 : tAt(0); } catch (e) {} }
@@ -635,7 +682,7 @@ $('#kfCurve').onchange = e => { const L = doc.layers[curL]; push(); L.curve = e.
 import('./lib/gifenc.esm.js').then(m => { window.__gif = m; });
 $('#bGIF').onclick = async () => { const G = window.__gif; if (!G) return alert('Espera un momento, se está cargando el creador de GIF.'); if (playing) play();
   const W = 480, H = 270, enc = G.GIFEncoder(), keep = {onion, shot}; onion = false; SEL.clear(); say('Creando el GIF…');
-  recording = true; renderer.setPixelRatio(1); renderer.setSize(W, H, false); camera.aspect = W / H; camera.updateProjectionMatrix(); shot = true;
+  recording = true; gizOff(); renderer.setPixelRatio(1); renderer.setSize(W, H, false); camera.aspect = W / H; camera.updateProjectionMatrix(); shot = true;
   const cv2 = document.createElement('canvas'); cv2.width = W; cv2.height = H; const x2 = cv2.getContext('2d', {willReadFrequently: true});
   for (let i = 0; i < doc.n; i++) { cur = i; show(); camShot(doc.n > 1 ? i / (doc.n - 1) : 0); renderer.render(scene, camera); x2.drawImage(renderer.domElement, 0, 0, W, H);
     const px = x2.getImageData(0, 0, W, H).data, pal = G.quantize(px, 128), idx = G.applyPalette(px, pal); enc.writeFrame(idx, W, H, {palette: pal, delay: Math.round(1000 * (doc.dur[i] || 1) / doc.fps)}); await new Promise(r => setTimeout(r, 0)); }
@@ -645,7 +692,7 @@ $('#bGIF').onclick = async () => { const G = window.__gif; if (!G) return alert(
 /* ---------- proceso ---------- */
 P.hist ||= []; let histLast = 0, histDirty = 0;
 function histTick() { histDirty++; if (recording || Date.now() - histLast < 120000 || histDirty < 3) return; histNow(); }
-function histNow() { if (recording) return; histLast = Date.now(); histDirty = 0; const c = document.createElement('canvas'); c.width = 192; c.height = 108; const x = c.getContext('2d'); cursor.visible = false; renderer.render(scene, camera); const s = renderer.domElement, k = Math.max(192 / s.width, 108 / s.height);
+function histNow() { if (recording) return; histLast = Date.now(); histDirty = 0; const c = document.createElement('canvas'); c.width = 192; c.height = 108; const x = c.getContext('2d'); cursor.visible = false; gizOff(); renderer.render(scene, camera); const s = renderer.domElement, k = Math.max(192 / s.width, 108 / s.height);
   x.fillStyle = '#fff'; x.fillRect(0, 0, 192, 108); x.drawImage(s, (192 - s.width * k) / 2, (108 - s.height * k) / 2, s.width * k, s.height * k);
   P.hist ||= []; P.hist.push({t: new Date().toLocaleString('es-ES', {day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit'}), i: c.toDataURL('image/jpeg', .6)}); if (P.hist.length > 18) P.hist.splice(1, 1); histUI(); }
 function histUI() { $('#hist').innerHTML = (P.hist || []).map(h => `<figure style="margin:0"><img src="${h.i}" alt=""><figcaption class="note" style="margin:0;font-size:10.5px">${h.t}</figcaption></figure>`).join('') || '<p class="note">Todavía no hay miniaturas.</p>'; }
@@ -671,7 +718,7 @@ const retosOk = () => RETOS.filter(r => r[2]()).map(r => r[0]);
 /* ---------- galería ---------- */
 function jsonp(url) { return new Promise((ok, ko) => { const cb = 'cpg' + Date.now() + Math.floor(Math.random() * 1e4), s = document.createElement('script'); const t = setTimeout(() => { delete window[cb]; s.remove(); ko(new Error('tiempo')); }, 15000);
   window[cb] = d => { clearTimeout(t); delete window[cb]; s.remove(); ok(d); }; s.onerror = () => { clearTimeout(t); delete window[cb]; s.remove(); ko(new Error('red')); }; s.src = url + (url.includes('?') ? '&' : '?') + 'callback=' + cb; document.head.appendChild(s); }); }
-function thumbJ() { renderer.render(scene, camera); const c = document.createElement('canvas'); c.width = 320; c.height = 200; const x = c.getContext('2d'), s = renderer.domElement, k = Math.max(320 / s.width, 200 / s.height); x.drawImage(s, (320 - s.width * k) / 2, (200 - s.height * k) / 2, s.width * k, s.height * k); return c.toDataURL('image/jpeg', .72); }
+function thumbJ() { gizOff(); renderer.render(scene, camera); const c = document.createElement('canvas'); c.width = 320; c.height = 200; const x = c.getContext('2d'), s = renderer.domElement, k = Math.max(320 / s.width, 200 / s.height); x.drawImage(s, (320 - s.width * k) / 2, (200 - s.height * k) / 2, s.width * k, s.height * k); return c.toDataURL('image/jpeg', .72); }
 $('#galPub').onclick = () => { const cl = lsGet('ap.clase'), p = lsGet('ap.perfil') || {}; if (!cl || !cl.u) return alert('Para publicar, conéctate antes a la clase de tu profesor con su enlace o su QR en la web CreaPlástica.');
   const n = p.n || prompt('Tu nombre'), c = (p.c || prompt('Tu código de clase') || '').trim().toUpperCase(); if (!n || !c) return; const t = (prompt('Título del corto', doc.name) || doc.name).slice(0, 34);
   const modelo = JSON.stringify({cpvr: 1, ...P, audio: null, hist: []}); if (modelo.length > 400000) return alert('El corto es demasiado grande para la galería. Entrégalo con «Entregar».');
@@ -762,7 +809,8 @@ renderer.setAnimationLoop(() => {
   if (renderer.xr.isPresenting) vrFrame();
   else if (proj) { const t = controls.target, o = camera.position.clone().sub(t); o.applyAxisAngle(new THREE.Vector3(0, 1, 0), .0025); camera.position.copy(t).add(o); camera.lookAt(t); $('#projInfo').textContent = `${doc.name} · ${cur + 1}/${doc.n}`; }
   else if (controls.enabled) controls.update();
+  { const ver = !!SELP && !recording && !proj && !playing && !shot && !renderer.xr.isPresenting; tcH.visible = ver; cajaP.visible = ver && !!tcP.object; if (cajaP.visible) cajaP.setFromObject(tcP.object); }
   if (!recording) renderer.render(scene, camera); });
 setTool('paint'); afterLoad(); resize();
 window.CPVR = {P: () => P, doc: () => doc, go, show, get cur() { return cur; }, setTool, addFrame, SEL: () => SEL,
-  get curL() { return curL; }, get playing() { return playing; }, push, autosave, ui, buildProps, fr, ribbon, toLayer, say, uid, controls, camera, root, dropProp: id => PC.delete(id), get color() { return color; }};
+  get curL() { return curL; }, get playing() { return playing; }, push, autosave, ui, buildProps, fr, ribbon, toLayer, say, uid, controls, camera, root, dropProp: id => PC.delete(id), elegirProp, soltarProp, get color() { return color; }};

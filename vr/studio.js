@@ -12,7 +12,7 @@ if (C && S) {
     S.obtener(pr.lib).then(p => {
       if (!p || !p.datos) { C.say('La pieza «' + (pr.name || '') + '» ya no está en la biblioteca de este navegador.'); return; }
       return p.datos.arrayBuffer().then(bin => new GLTFLoader().parse(bin, '', r => {
-        const s = r.scene, b = new THREE.Box3().setFromObject(s), sz = b.getSize(new THREE.Vector3()), m = Math.max(sz.x, sz.y, sz.z) || 1;
+        const s = r.scene, b = new THREE.Box3().setFromObject(s), sz = b.getSize(new THREE.Vector3()), m = pr.real ? 1 : (Math.max(sz.x, sz.y, sz.z) || 1);   // Moda 3D viene a tamaño real, en metros
         s.scale.setScalar(1 / m); s.position.set(-(b.min.x + b.max.x) / 2 / m, -b.min.y / m, -(b.min.z + b.max.z) / 2 / m);
         s.traverse(c => { if (c.isMesh) { c.castShadow = true; c.receiveShadow = true; } });
         o.add(s);
@@ -38,10 +38,12 @@ if (C && S) {
 
   function addLib(p, colocar) {
     const doc = C.doc(); doc.props = doc.props || [];
-    const t = C.controls.target, pr = {id: C.uid(), lib: p.id, name: p.nombre, k: 'glb', p: colocar || [t.x, 0, t.z - .4], ry: 0, s: colocar ? .5 : .6};
+    const t = C.controls.target, real = p.herramienta === 'moda';
+    const pr = {id: C.uid(), lib: p.id, name: p.nombre, k: 'glb', p: colocar || [t.x, 0, t.z - .4], ry: 0, s: colocar ? .5 : real ? 1 : .6, ...(real ? {real: 1} : {})};
     C.push(); doc.props.push(pr); C.buildProps(); C.ui(); C.autosave();
-    const d = $('#props'); if (d) d.closest('details').open = true;
-    C.say('«' + p.nombre + '» está en la escena. Colócala y gírala en «Decorados e imágenes».');
+    if (real && !colocar) { C.controls.target.set(pr.p[0], 1, pr.p[2]); C.camera.position.set(pr.p[0] + .4, 1.3, pr.p[2] + 3.2); }
+    if (C.elegirProp) C.elegirProp(pr.id);
+    C.say('«' + p.nombre + '» está en la escena «' + (doc.name || 'Escena') + '»' + (real ? ', a tamaño real' : '') + '. Aparece en Capas, dentro de «Objetos 3D». Con un clic sobre ella la mueves, la giras o cambias su tamaño.');
     return pr;
   }
   function montarSala() {
@@ -63,7 +65,7 @@ if (C && S) {
   if (id) S.obtener(id).then(p => {
     if (!p) { C.say('Esa pieza no está en la biblioteca de este navegador.'); return; }
     const doc = C.doc();
-    if ((doc.props || []).some(x => x.lib === id)) { C.say('«' + p.nombre + '» ya estaba en la escena.'); C.buildProps(); return; }
+    const ya = (doc.props || []).find(x => x.lib === id); if (ya) { if (ya.vis === false) ya.vis = true; C.buildProps(); if (C.elegirProp) C.elegirProp(ya.id); C.say('«' + p.nombre + '» ya estaba en la escena «' + (doc.name || 'Escena') + '». La tienes elegida para moverla.'); return; }
     addLib(p);
     try { history.replaceState(null, '', location.pathname); } catch (e) {}
   });
