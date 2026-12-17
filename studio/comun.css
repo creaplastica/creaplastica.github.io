@@ -60,3 +60,4 @@ a.cps-b{text-decoration:none}
 .cps-ver div{flex-grow:1;font-size:13px}
 .cps-kbd{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:13.5px}
 .cps-kbd kbd{font:600 12px Inter,sans-serif;background:var(--paper);border:1px solid #D5DAE3;border-bottom-width:2px;border-radius:5px;padding:2px 7px;white-space:nowrap}
+@media (max-width:1600px){.cps-nav a{padding:8px 9px;font-size:13.5px}}

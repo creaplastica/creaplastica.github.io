@@ -5,8 +5,8 @@
   'use strict';
   if (window.CPS) return;
   const DBN = 'creaplastica-studio', MAXV = 12;
-  const HERR = {cad2d: 'CAD 2D', cad3d: 'CAD 3D', sculpt: 'Sculpt 3D', moldes: 'Moldes 3D', vr: 'VR'};
-  const URLS = {inicio: '/studio/', cad2d: '/3d/#2d', cad3d: '/3d/', sculpt: '/studio/sculpt/', moldes: '/studio/moldes/', vr: '/vr/'};
+  const HERR = {cad2d: 'CAD 2D', cad3d: 'CAD 3D', sculpt: 'Sculpt 3D', moldes: 'Moldes 3D', moda: 'Moda 3D', vr: 'VR'};
+  const URLS = {inicio: '/studio/', cad2d: '/3d/#2d', cad3d: '/3d/', sculpt: '/studio/sculpt/', moldes: '/studio/moldes/', moda: '/studio/moda/', vr: '/vr/'};
   const ASIG = ['Sin asignatura', 'Dibujo Técnico', 'Educación Plástica', 'Volumen', 'Diseño', 'Cerámica', 'Proyectos'];
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
   const $ = (s, r) => (r || document).querySelector(s);
@@ -134,7 +134,7 @@
   function barra(activa, op) {
     op = op || {};
     const el = document.createElement('header'); el.className = 'cps-bar';
-    const nav = [['inicio', 'Inicio'], ['cad2d', 'CAD 2D'], ['cad3d', 'CAD 3D'], ['sculpt', 'Sculpt 3D'], ['moldes', 'Moldes 3D'], ['vr', 'VR']];
+    const nav = [['inicio', 'Inicio'], ['cad2d', 'CAD 2D'], ['cad3d', 'CAD 3D'], ['sculpt', 'Sculpt 3D'], ['moldes', 'Moldes 3D'], ['moda', 'Moda 3D'], ['vr', 'VR']];
     el.innerHTML = `<a class="cps-b cps-back" href="/" title="Volver a la web CreaPlástica"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 6l-6 6 6 6M4 12h16"/></svg><span class="t">Web</span></a><a class="cps-logo" href="/studio/" title="CreaPlástica Studio">${LOGO}<span>CreaPlástica <b>Studio</b></span></a>
 <nav class="cps-nav" aria-label="Herramientas del Studio">${nav.map(([k, t]) => `<a href="${URLS[k]}"${k === activa ? ' aria-current="page"' : ''}>${t}</a>`).join('')}</nav>
 <div class="cps-acts"><span class="cps-st" id="cpsEstado">${esc(op.estado || '')}</span>

@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moda 3D · CreaPlástica Studio</title>
+<meta name="description" content="Diseño de moda en 3D en el navegador. Patrones editables, maniquí por tallas, costuras que se cierran solas, simulación de tela, tejidos y estampados. Gratis, para el aula.">
+<link rel="canonical" href="https://creaplastica.es/studio/moda/">
+<link rel="stylesheet" href="/studio/comun.css?v=4">
+<script type="importmap">{"imports":{"three":"/3d/lib/three.module.min.js"}}</script>
+<style>
+html,body{margin:0;height:100%;background:#E9ECF2;font-family:Inter,system-ui,sans-serif;color:var(--ink)}
+body{overflow:hidden}
+#top{position:fixed;left:0;right:0;top:0;z-index:20}
+#app{position:fixed;top:56px;left:0;right:0;bottom:0;display:grid;grid-template-columns:292px minmax(0,1fr) 400px}
+#ctl,#pat{background:#fff;overflow-y:auto;box-sizing:border-box;font-size:13px}
+#ctl{border-right:1px solid var(--line);padding:12px 14px 30px}
+#pat{border-left:1px solid var(--line);padding:12px 14px 30px;display:flex;flex-direction:column}
+#pat>*{flex-shrink:0}
+.row[hidden]{display:none}
+#ctl section{border-top:1px solid var(--line);padding:12px 0}#ctl section:first-child{border-top:0;padding-top:2px}
+h2.h{margin:0 0 8px;font:600 11.5px Inter,sans-serif;letter-spacing:.06em;color:var(--muted);text-transform:uppercase;display:flex;align-items:center;justify-content:space-between}
+.prendas{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.prendas button{display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 2px 6px;border-radius:10px;border:1px solid #D5DAE3;background:#fff;font:500 12px Inter,sans-serif;color:var(--ink);cursor:pointer}
+.prendas button svg{width:30px;height:30px}
+.prendas button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.prendas button[aria-pressed=true] svg path{stroke:#FFE7A3}
+.sl{display:grid;grid-template-columns:1fr auto;gap:2px 8px;margin:7px 0}
+.sl span{font-size:12.5px}.sl output{font-variant-numeric:tabular-nums;color:var(--muted);font-size:12.5px}
+.sl input{grid-column:1/3;width:100%;accent-color:var(--navy);margin:0}
+.seg{display:flex;gap:4px;flex-wrap:wrap}
+.seg button{flex:1;height:32px;min-width:40px;border-radius:7px;border:1px solid #D5DAE3;background:#fff;color:var(--ink);font:600 12.5px Inter,sans-serif;cursor:pointer;padding:0 6px}
+.seg button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.tej{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+.tej button{text-align:left;padding:7px 9px;border-radius:8px;border:1px solid #D5DAE3;background:#fff;cursor:pointer;color:var(--ink);font:600 12.5px Inter,sans-serif;line-height:1.25}
+.tej button small{display:block;font-weight:400;color:var(--muted);font-size:11.5px}
+.tej button[aria-pressed=true]{border-color:var(--navy);box-shadow:inset 0 0 0 1px var(--navy);background:#EEF1F8}
+.est{display:flex;gap:6px;flex-wrap:wrap}
+.est button{width:42px;height:42px;border-radius:9px;border:1px solid #D5DAE3;cursor:pointer;padding:0;background-size:cover}
+.est button[aria-pressed=true]{outline:3px solid var(--navy);outline-offset:1px}
+.cols{display:flex;gap:10px;margin-top:9px;align-items:center}
+.cols label{display:flex;align-items:center;gap:6px;font-size:12.5px}
+.cols input{width:36px;height:28px;border:1px solid #D5DAE3;border-radius:6px;padding:1px;background:#fff;cursor:pointer}
+.b{height:36px;border-radius:8px;border:1px solid #D5DAE3;background:#fff;font:500 13px Inter,sans-serif;cursor:pointer;color:var(--ink);padding:0 10px}
+.b:hover{border-color:var(--navy)}.b.full{width:100%;text-align:left;padding:0 12px;margin:3px 0}
+.b.pri{background:var(--navy);border-color:var(--navy);color:#fff;font-weight:600}
+.row{display:flex;gap:6px;margin:6px 0}.row>*{flex:1}
+.tip{background:var(--cream);border-radius:10px;padding:10px 12px;color:#5C4A1A;line-height:1.45;font-size:12.5px;margin:0}
+#view{position:relative;min-width:0;background:radial-gradient(ellipse at 50% 35%,#F7F8FB 0%,#DCE1EA 75%);touch-action:none;overflow:hidden}
+#view canvas{display:block;width:100%;height:100%}
+#chip{position:absolute;left:14px;top:14px;padding:7px 11px;border-radius:9px;background:rgba(39,44,67,.86);color:#fff;font-size:12.5px;pointer-events:none;max-width:calc(100% - 40px)}
+#chip i{display:inline-block;width:8px;height:8px;border-radius:50%;background:#FFD166;margin-right:7px;vertical-align:1px}
+#chip.ok i{background:#7BD389}
+#vbar{position:absolute;left:50%;transform:translateX(-50%);bottom:14px;display:flex;gap:6px;flex-wrap:wrap;justify-content:center;max-width:calc(100% - 24px)}
+#vbar button{height:36px;padding:0 12px;border-radius:9px;border:0;background:rgba(39,44,67,.86);color:#fff;font:500 13px Inter,sans-serif;cursor:pointer;display:flex;align-items:center;gap:6px}
+#vbar button svg{width:16px;height:16px}
+#vbar button.gold{background:#F2C14E;color:#272C43;font-weight:600}
+#vistas{position:absolute;right:14px;bottom:14px;display:flex;flex-direction:column;gap:5px}
+#vistas button{height:30px;padding:0 10px;border-radius:8px;border:1px solid #D5DAE3;background:rgba(255,255,255,.9);color:var(--ink);font:500 12.5px Inter,sans-serif;cursor:pointer}
+@media (max-width:1300px){#vbar{left:14px;transform:none;justify-content:flex-start;max-width:calc(100% - 110px)}}
+#help{position:absolute;right:14px;top:14px;font-size:12px;color:#4A5168;background:rgba(255,255,255,.82);border-radius:9px;padding:7px 10px;line-height:1.5;pointer-events:none}
+#nogl{position:absolute;inset:30px;background:#fff;border-radius:12px;padding:20px;display:none}
+#svgWrap{position:relative;border:1px solid var(--line);border-radius:10px;background:#FBFBF8;background-image:linear-gradient(#EDEDE6 1px,transparent 1px),linear-gradient(90deg,#EDEDE6 1px,transparent 1px);background-size:20px 20px;touch-action:none}
+#svg{display:block;width:100%;height:auto;max-height:52vh;user-select:none}
+#svg .pz{fill:#fff;fill-opacity:.85;stroke:#272C43;stroke-width:.25}
+#svg .sm{fill:none;stroke-width:.9;stroke-linecap:round}
+#svg .h{fill:#343A56;stroke:#fff;stroke-width:.35;cursor:grab}
+#svg .hc{fill:#F2C14E;stroke:#7A5A12;stroke-width:.3;cursor:grab}
+#svg .hl{stroke:#B59340;stroke-width:.2;stroke-dasharray:.8 .6;fill:none}
+#svg text{font-family:Inter,sans-serif;fill:#272C43}
+#svg .nm{font-size:2.6px;font-weight:600;text-anchor:middle}
+#svg .sub{font-size:1.9px;text-anchor:middle;fill:#6B7388}
+#svg .gr{stroke:#6B7388;stroke-width:.25;fill:none}
+#svg .nb{font-size:2.1px;font-weight:700;text-anchor:middle;fill:#fff}
+#svg .h:hover,#svg .hc:hover{stroke:#F2C14E;stroke-width:.6}
+.legend{margin:10px 0 0;padding:0;list-style:none;font-size:12.5px}
+.legend li{display:flex;gap:8px;align-items:center;padding:4px 0;border-bottom:1px dashed #E3E7EE}
+.legend b{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;color:#fff;font-size:11px;flex-shrink:0}
+.legend .w{color:#A3461F}
+.ck{display:flex;align-items:center;gap:8px;margin:8px 0;font-size:13px}.ck input{width:17px;height:17px;accent-color:var(--navy)}
+@media (max-width:1180px){#app{grid-template-columns:260px minmax(0,1fr) 330px}}
+@media (max-width:900px){
+ body{overflow:auto}
+ #app{position:static;margin-top:56px;display:flex;flex-direction:column}
+ #view{order:1;height:62vh;min-height:360px}#pat{order:2;border:0;border-top:1px solid var(--line)}#ctl{order:3;border:0;border-top:1px solid var(--line)}
+ #help{display:none}
+}
+</style>
+</head>
+<body class="cps">
+<div id="top"></div>
+<main id="app">
+<aside id="ctl" aria-label="Prenda, medidas y tejido">
+<section><h2 class="h">Prenda <button class="b" id="lec" style="height:28px;font-size:12px;text-transform:none;letter-spacing:0">Lecciones</button></h2><div class="prendas" id="prendas" role="group" aria-label="Prenda"></div></section>
+<section><h2 class="h">Talla del maniquí</h2><div class="seg" id="tallas" role="group" aria-label="Talla"></div><p class="cps-note" id="medTalla" style="margin:8px 0 0"></p></section>
+<section><h2 class="h">Medidas del patrón</h2><div id="params"></div></section>
+<section><h2 class="h">Tejido</h2><div class="tej" id="tejidos" role="group" aria-label="Tejido"></div></section>
+<section><h2 class="h">Estampado</h2><div class="est" id="estampados" role="group" aria-label="Estampado"></div>
+<div class="cols"><label>Fondo <input type="color" id="col1" value="#C8553D"></label><label>Dibujo <input type="color" id="col2" value="#F4E9D8"></label><label>Escala <input type="range" id="escala" min="4" max="30" value="12" style="width:70px;accent-color:var(--navy)"></label></div></section>
+<section><h2 class="h">Calidad de la tela</h2><div class="seg" id="calidad" role="group" aria-label="Calidad"></div><p class="cps-note" style="margin:8px 0 0">Más fina, más pliegues y más lenta. Empieza en Normal.</p></section>
+</aside>
+
+<div id="view" aria-label="Vista 3D de la prenda en el maniquí">
+<div id="chip"><i></i><span id="chipT">Preparando</span></div>
+<div id="help">Arrastra la tela para moverla<br>Mayús + clic, poner o quitar alfiler<br>Arrastra el fondo para girar</div>
+<div id="vbar" role="toolbar" aria-label="Simulación">
+<button id="bCoser" class="gold" title="Coser de nuevo y vestir el maniquí (R)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12a8 8 0 1 0 3-6.2M4 4v5h5"/></svg>Coser y vestir</button>
+<button id="bPlay" title="Pausar o seguir (Espacio)"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h3v14H7zM14 5h3v14h-3z"/></svg><span>Pausa</span></button>
+<button id="bPins" title="Quitar todos los alfileres">Quitar alfileres</button>
+</div>
+<div id="vistas" role="group" aria-label="Vistas"><button data-v="f" title="Vista de frente (F)">Frente</button><button data-v="l" title="Vista de lado">Lado</button><button data-v="b" title="Vista de espalda">Espalda</button></div>
+<div id="nogl">Tu navegador no ha podido abrir la vista 3D (WebGL). Prueba con Chrome, Edge o Firefox actualizados.</div>
+</div>
+
+<aside id="pat" aria-label="Patrón plano">
+<h2 class="h">Patrón plano <span style="text-transform:none;letter-spacing:0;font-weight:500" id="patInfo"></span></h2>
+<div id="svgWrap"><svg id="svg" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Piezas del patrón"></svg></div>
+<p class="cps-note" id="patNota" style="margin:8px 0 0">Arrastra los puntos azules para cambiar la forma y los dorados para curvar escotes y sisas. Al soltar, la prenda se cose otra vez.</p>
+<div class="row" id="filaSim"><label class="ck" style="margin:0"><input type="checkbox" id="sim" checked> Simetría</label><button class="b" id="bDeshacer">Patrón original</button></div>
+<ul class="legend" id="legend"></ul>
+<h2 class="h" style="margin-top:14px">Llevarlo a la tela real</h2>
+<label class="ck"><input type="checkbox" id="margen" checked> Añadir 1 cm de margen de costura</label>
+<div class="row"><button class="b" id="bSVG">Patrón SVG 1:1</button><button class="b" id="bPDF">PDF en A4</button></div>
+<button class="b full" id="bGLB">Descargar la prenda en 3D (GLB)</button>
+<p class="tip" style="margin-top:10px">Imprime el PDF al 100 %, sin ajustar a la página, y comprueba con una regla el cuadrado de control de 5 cm. Une las hojas por las marcas, recorta y prende el papel sobre la tela siguiendo la flecha del hilo.</p>
+</aside>
+</main>
+<script src="/studio/lib/delaunator.min.js"></script>
+<script src="/studio/comun.js?v=4"></script>
+<script type="module" src="app.js?v=1"></script>
+</body>
+</html>

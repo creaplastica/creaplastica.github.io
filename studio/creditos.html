@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Créditos y licencias · CreaPlástica Studio</title>
-<link rel="stylesheet" href="comun.css?v=3">
+<link rel="stylesheet" href="comun.css?v=4">
 <style>
 body{margin:0;background:var(--paper);font-family:Inter,system-ui,sans-serif;color:var(--ink)}
 main{max-width:860px;margin:0 auto;padding:32px 20px 60px;line-height:1.55}
@@ -30,7 +30,8 @@ a{color:var(--navy)}
 <tr><td><a href="https://github.com/elalish/manifold">Manifold</a></td><td>Operaciones booleanas del CAD 3D</td><td>Autores de Manifold · Apache 2.0</td></tr>
 <tr><td><a href="https://github.com/sgenoud/replicad">replicad</a></td><td>Modo preciso del CAD 3D</td><td>© Steve Genoud · MIT. <a href="/3d/lib/replicad/LICENSE-replicad.txt">Licencia</a></td></tr>
 <tr><td><a href="https://dev.opencascade.org/">Open CASCADE Technology</a>, compilado para el navegador por replicad-opencascadejs</td><td>Geometría exacta (B-Rep), redondeos, vaciados y STEP</td><td>Open Cascade SAS · LGPL 2.1 con excepción. Se sirve el archivo <code>replicad_single.wasm</code> sin modificar y por separado. <a href="/3d/lib/replicad/LICENSE-opencascade.txt">Licencia</a> · <a href="https://github.com/sgenoud/replicad">código fuente</a></td></tr>
-<tr><td><a href="https://github.com/parallax/jsPDF">jsPDF</a></td><td>Láminas del CAD 2D en PDF</td><td>© James Hall y yWorks GmbH · MIT</td></tr>
+<tr><td><a href="https://github.com/parallax/jsPDF">jsPDF</a></td><td>Láminas del CAD 2D y patrones de Moda 3D en PDF</td><td>© James Hall y yWorks GmbH · MIT</td></tr>
+<tr><td><a href="https://github.com/mapbox/delaunator">Delaunator</a></td><td>Malla de triángulos de las piezas de Moda 3D</td><td>© Mapbox · ISC</td></tr>
 <tr><td>gl-matrix, Hammer.js y yagui (incluidos en SculptGL)</td><td>Cálculo, gestos táctiles y paneles internos</td><td>Sus autores · MIT</td></tr>
 </table>
 
@@ -38,12 +39,12 @@ a{color:var(--navy)}
 <p>La interfaz de Sculpt 3D es propia. Del motor original se ha cambiado lo siguiente. Los paneles internos quedan ocultos y la aplicación se maneja desde la interfaz de CreaPlástica, se exponen algunas funciones del motor para esa interfaz y los materiales (matcaps) son imágenes nuevas generadas para CreaPlástica. Se conservan el aviso de copyright y la licencia MIT.</p>
 
 <h2>Recursos propios</h2>
-<p>Los materiales de escultura, los iconos, la interfaz, el generador de moldes (de Rubén López Fernández), la caja de escayola, la comprobación de interferencias, la biblioteca común y la sala de exposición de VR son trabajo propio de CreaPlástica.</p>
+<p>Los materiales de escultura, los iconos, la interfaz, el generador de moldes (de Rubén López Fernández), la caja de escayola, la comprobación de interferencias, los patrones y el simulador de tela de Moda 3D, la biblioteca común y la sala de exposición de VR son trabajo propio de CreaPlástica.</p>
 
 <h2>Privacidad</h2>
 <p>Las herramientas funcionan dentro del navegador. Los trabajos se guardan en el propio dispositivo y solo salen de él cuando el alumno los entrega al profesor, que los recibe en su propio Google Drive. No hay cuentas, ni publicidad, ni seguimiento.</p>
 </main>
-<script src="comun.js?v=3"></script>
+<script src="comun.js?v=4"></script>
 <script>document.getElementById('bar').replaceWith(CPS.barra('', {}));</script>
 </body>
 </html>
