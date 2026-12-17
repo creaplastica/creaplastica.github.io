@@ -29,6 +29,7 @@ const BR = [
   ['pulir', 'Pulir', 'O', T.SMOOTH, t => { t._tangent = true; }],
   ['retorcer', 'Retorcer', 'W', T.TWIST],
   ['escalar', 'Hinchar zona', 'H', T.LOCALSCALE],
+  ['colocar', 'Colocar pieza', 'E', T.TRANSFORM],
   ['pintar', 'Pintar color', 'Q', T.PAINT],
   ['mascara', 'Máscara', 'K', T.MASKING]
 ];
@@ -89,15 +90,15 @@ $('#subd').onclick = () => {
   const n = m.getNbTriangles() * 4;
   if (n > 1.2e6) { CPS.toast('Con más de un millón de triángulos el ordenador iría muy lento. Usa la topología dinámica para añadir detalle solo donde lo necesitas.', 4200); return; }
   if (n > 400000 && !confirm('La malla pasará a ' + n.toLocaleString('es-ES') + ' triángulos y puede ir lenta. ¿Seguir?')) return;
-  silently(() => G.topo.subdivide()); applyLook(); info();
+  { const a = app.getMesh(); heredar(a, () => silently(() => G.topo.subdivide())); } applyLook(); info();
 };
-$('#rev').onclick = () => { const m = app.getMesh(); if (!m) return; if (m._meshes && m._sel > 0) G.topo.onResolutionChanged(m._sel); else silently(() => G.topo.reverse()); applyLook(); info(); };
+$('#rev').onclick = () => { const m = app.getMesh(); if (!m) return; if (m._meshes && m._sel > 0) G.topo.onResolutionChanged(m._sel); else heredar(m, () => silently(() => G.topo.reverse())); applyLook(); info(); };
 $('#multi').oninput = e => { const m = app.getMesh(); if (!m || !m._meshes) return; G.topo.onResolutionChanged(+e.target.value); applyLook(); info(); };
 $('#multi').onchange = e => e.target.blur();
-$('#dyn').onchange = () => { silently(() => G.topo.dynamicToggleActivate()); applyLook(); applySym(); info(); };
+$('#dyn').onchange = () => { const a = app.getMesh(); heredar(a, () => silently(() => G.topo.dynamicToggleActivate())); applyLook(); applySym(); info(); };
 $('#dynd').oninput = e => { API.MeshDynamic.SUBDIVISION_FACTOR = +e.target.value; API.MeshDynamic.DECIMATION_FACTOR = Math.max(0, 100 - +e.target.value); };
 API.MeshDynamic.SUBDIVISION_FACTOR = 75; API.MeshDynamic.DECIMATION_FACTOR = 25;
-$('#remesh').onclick = () => { if (!app.getMesh()) return; silently(() => G.topo.remesh()); applyLook(); applySym(); info(); };
+$('#remesh').onclick = () => { const a = app.getMesh(); if (!a) return; heredar(a, () => silently(() => G.topo.remesh())); applyLook(); applySym(); info(); };
 
 /* ---------- material y vista ---------- */
 $('#mats').innerHTML = API.ShaderMatcap.matcaps.map((m, i) => `<button data-mat="${i}" aria-pressed="${i === 0}" aria-label="${m.name}" title="${m.name}" style="background-image:url(${m.path})"></button>`).join('');
@@ -111,6 +112,41 @@ $('#mClr').onclick = () => { const t = sm.getTool(T.MASKING); if (t.clear) t.cle
 $$('[data-cam]').forEach(b => b.onclick = () => { const c = app.getCamera(), k = b.dataset.cam;
   if (k === 'front') c.resetViewFront(); else if (k === 'left') c.resetViewLeft(); else if (k === 'top') c.resetViewTop(); else { c.resetView(); if (app.getMeshes().length) app.resetCameraMeshes ? app.resetCameraMeshes(app.getMeshes()) : null; }
   app.render(); });
+
+/* ---------- piezas (como subherramientas) ---------- */
+let nPz = 0;
+const nombre = m => m._cpNombre || (m._cpNombre = 'Pieza ' + (++nPz));
+const EYE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
+const EYEX = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 3l18 18M10.6 6.1A10 10 0 0 1 12 6c6 0 10 6 10 6a17 17 0 0 1-3.2 3.7M6.6 6.6C3.8 8.4 2 12 2 12s4 7 10 7a9.6 9.6 0 0 0 4.4-1"/></svg>';
+const BIN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg>';
+let firma = '';
+function piezas(forzar) {
+  const L = app.getMeshes(), act = app.getMesh();
+  const f = L.map(m => nombre(m) + (m.isVisible() ? 1 : 0) + (m === act ? '*' : '')).join('|');
+  if (f === firma && !forzar) return; firma = f;
+  $('#piezas').innerHTML = L.length ? L.map((m, i) => `<div class="pz${m === act ? ' on' : ''}" role="listitem"><button class="ey" data-ey="${i}" aria-pressed="${m.isVisible()}" aria-label="${m.isVisible() ? 'Ocultar' : 'Mostrar'} ${CPS.esc(nombre(m))}">${m.isVisible() ? EYE : EYEX}</button><button class="nm" data-sel="${i}" title="Doble clic para cambiar el nombre">${CPS.esc(nombre(m))}</button><button class="dl" data-del="${i}" aria-label="Borrar ${CPS.esc(nombre(m))}">${BIN}</button></div>`).join('') : '<p class="cps-note">No hay piezas. Añade una forma.</p>';
+}
+function heredar(antes, fn) { const n = antes && antes._cpNombre; fn(); const m = app.getMesh(); if (m && n && !m._cpNombre) m._cpNombre = n; }
+$('#piezas').onclick = e => {
+  const L = app.getMeshes(), ey = e.target.closest('[data-ey]'), se = e.target.closest('[data-sel]'), dl = e.target.closest('[data-del]');
+  if (ey) { const m = L[+ey.dataset.ey]; m.setVisible(!m.isVisible()); if (!m.isVisible() && m === app.getMesh()) { const otra = L.find(x => x.isVisible()); app.setOrUnsetMesh(otra || null); } app.render(); piezas(true); info(); }
+  else if (se) { const m = L[+se.dataset.sel]; if (!m.isVisible()) m.setVisible(true); app.setOrUnsetMesh(m); applySym(); piezas(true); info(); }
+  else if (dl) { const m = L[+dl.dataset.del]; if (!confirm('¿Borrar «' + nombre(m) + '»? Puedes recuperarla con Deshacer.')) return; app.setOrUnsetMesh(m); app.deleteCurrentSelection(); const otra = app.getMeshes().find(x => x.isVisible()); if (otra) app.setOrUnsetMesh(otra); app.render(); piezas(true); info(); }
+};
+$('#piezas').ondblclick = async e => { const se = e.target.closest('[data-sel]'); if (!se) return; const m = app.getMeshes()[+se.dataset.sel]; const n = await CPS.preguntar('Nombre de la pieza', 'Nombre', nombre(m)); if (n) { m._cpNombre = n.slice(0, 40); piezas(true); } };
+function nuevaPieza(k) {
+  const prev = app.getMeshes().filter(m => m.isVisible()), caja = prev.length ? app.computeBoundingBoxMeshes(prev) : null;
+  if (k === 'cube') app.addCube(); else if (k === 'cylinder') app.addCylinder(); else if (k === 'torus') app.addTorus(false); else app.addSphere();
+  const m = app.getMesh();
+  if (caja && m) { const b = app.computeBoundingBoxMeshes([m]), M = m.getMatrix(); M[12] += caja[3] - b[0] + (b[3] - b[0]) * 0.1; m.updateMatrices && m.updateMatrices(app.getCamera()); }
+  m._cpNombre = {sphere: 'Esfera', cube: 'Cubo', cylinder: 'Cilindro', torus: 'Toro'}[k] + ' ' + (++nPz);
+  applyLook(); applySym(); app.render(); piezas(true); info();
+}
+$$('[data-pz]').forEach(b => b.onclick = () => nuevaPieza(b.dataset.pz));
+$('#pzDup').onclick = () => { const m = app.getMesh(); if (!m) return; const n = nombre(m); app.duplicateSelection(); const L2 = app.getMeshes(), c = L2[L2.length - 1]; if (c && c !== m) { app.setOrUnsetMesh(c); c._cpNombre = n + ' (copia)'; const b = app.computeBoundingBoxMeshes([c]); c.getMatrix()[12] += (b[3] - b[0]) * 1.1; } applyLook(); applySym(); app.render(); piezas(true); info(); };
+$('#pzMerge').onclick = () => { const V = app.getMeshes().filter(m => m.isVisible()); if (V.length < 2) { CPS.toast('Hacen falta al menos dos piezas visibles.'); return; } if (!confirm('¿Unir las ' + V.length + ' piezas visibles en una sola?')) return;
+  app.setOrUnsetMesh(V[0]); V.slice(1).forEach(m => app.setOrUnsetMesh(m, true)); G.scene.merge(); const m = app.getMesh(); if (m) m._cpNombre = 'Unión ' + (++nPz); applyLook(); applySym(); app.render(); piezas(true); info(); };
+G.scene = gui._ctrlScene;
 
 /* ---------- empezar ---------- */
 $$('[data-add]').forEach(b => b.onclick = () => {
@@ -188,7 +224,7 @@ document.getElementById('top').appendChild(CPS.barra('sculpt', {
   estado: 'Sin guardar', guardar: () => guardar(false), vr: async () => { const id = await guardar(false); if (id) CPS.enviarVR(id); },
   entregar: () => CPS.entregar({herramienta: 'sculpt', actividad: state.proyecto ? state.proyecto.nombre : 'Escultura digital', detalle: (app.getMesh() ? app.getMesh().getNbTriangles() : 0) + ' triángulos', mini: mini(),
     opciones: [{v: 'img', t: 'Captura de la vista', ext: 'png', get: () => new Promise(r => { app.applyRender(); $('#canvas').toBlob(r, 'image/png'); })}, {v: 'glb', t: 'Modelo 3D (GLB)', ext: 'glb', get: glb}]}),
-  ayuda: () => CPS.ayuda('Atajos de Sculpt 3D', [...BR.map(b => [b[2], b[1]]), ['Mayús', 'Suavizar mientras la mantienes'], ['Alt', 'Hundir en lugar de añadir'], ['Ctrl', 'Pintar máscara'], ['[ y ]', 'Pincel más pequeño o más grande'], ['Ctrl+Z', 'Deshacer'], ['Ctrl+Y', 'Rehacer'], ['F', 'Vista de frente'], ['Botón derecho', 'Girar la vista'], ['Rueda', 'Acercar y alejar']],
+  ayuda: () => CPS.ayuda('Atajos de Sculpt 3D', [...BR.map(b => [b[2], b[1]]), ['Mayús', 'Suavizar mientras la mantienes'], ['Alt', 'Hundir en lugar de añadir'], ['Ctrl', 'Pintar máscara'], ['[ y ]', 'Pincel más pequeño o más grande'], ['Ctrl+Z', 'Deshacer'], ['Ctrl+Y', 'Rehacer'], ['F', 'Vista de frente'], ['E', 'Colocar pieza (mover, girar y escalar la pieza activa)'], ['Botón derecho', 'Girar la vista'], ['Rueda', 'Acercar y alejar']],
     'Empieza con poca malla y sube el detalle poco a poco con Subdividir. Para detalles finos en una zona concreta, activa la topología dinámica.'),
   onAbrir: abrir
 }));
@@ -214,11 +250,11 @@ window.addEventListener('keydown', e => {
 ['mousemove', 'mouseup'].forEach(ev => document.addEventListener(ev, e => { if (e.target && e.target.closest && e.target.closest('#opts,#side,#brushes,#top,#views,.cps-ov')) e.stopPropagation(); }));
 /* ---------- tamaño de la vista ---------- */
 new ResizeObserver(() => app.onCanvasResize()).observe($('#viewport'));
-setInterval(() => { info(); const t = sm.getToolIndex(), cur = BR.find(x => x[0] === state.brush);
+setInterval(() => { info(); piezas(); const t = sm.getToolIndex(), cur = BR.find(x => x[0] === state.brush);
   if (cur && cur[3] !== t) { const b = BR.find(x => x[3] === t); if (b) { state.brush = b[0]; $$('#blist .br').forEach(x => x.setAttribute('aria-pressed', x.dataset.b === b[0])); $('#chip').textContent = 'Pincel ' + b[1]; } } }, 400);
 
 /* ---------- inicio ---------- */
-setBrush('arcilla'); applySym(); applyLook(); info();
+setBrush('arcilla'); applySym(); applyLook(); info(); piezas(true);
 const ab = CPS.param('abrir'); if (ab) CPS.obtener(ab).then(p => { if (p) abrir(p); else CPS.toast('Ese trabajo no está en la biblioteca de este navegador.'); });
 const LEC = [
   {t: 'Una cabeza sencilla', nivel: '1.º y 2.º ESO', pasos: ['Pulsa Esfera en «Empezar con». Deja la simetría en X para que lo que hagas en un lado se repita en el otro.', 'Con Mover (M) y un pincel grande, estira la esfera hacia abajo para hacer la mandíbula y el cuello.', 'Con Arcilla (A) añade volumen en la frente, los pómulos y la nariz. Ve despacio, mejor varias pasadas suaves que una fuerte.', 'Con Hundir activado, o manteniendo Alt, cava las cuencas de los ojos y la boca.', 'Con Pliegue (R) marca la línea de los labios y los párpados. Con Mayús suaviza lo que quede brusco.', 'Pulsa Guardar y ponle tu nombre. Después pulsa Enviar a VR para verla a tamaño real.']},

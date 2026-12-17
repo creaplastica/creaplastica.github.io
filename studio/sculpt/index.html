@@ -41,6 +41,12 @@ html,body{margin:0;height:100%;overflow:hidden;background:#3A4057;font-family:In
 .mats button{width:40px;height:40px;border-radius:50%;border:1px solid #D5DAE3;cursor:pointer;background-size:cover;background-position:center;padding:0}
 .mats button[aria-pressed=true]{outline:3px solid var(--navy);outline-offset:2px}
 .sl[hidden]{display:none}
+.pz{display:flex;align-items:center;gap:6px;padding:4px;border-radius:8px;border:1px solid transparent;margin-bottom:3px}
+.pz.on{background:#EEF1F8;border-color:#C5CFE0}
+.pz button{height:30px;border-radius:6px;border:1px solid transparent;background:none;cursor:pointer;color:var(--ink);font:500 13px Inter,sans-serif}
+.pz .nm{flex:1;text-align:left;padding:0 6px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pz .ey,.pz .dl{width:30px;padding:0}.pz .ey[aria-pressed=false]{opacity:.45}.pz button:hover{border-color:#D5DAE3}
+.pz svg{width:17px;height:17px;vertical-align:middle}
 .tip{background:var(--cream);border-radius:10px;padding:10px 12px;color:#5C4A1A;line-height:1.45;font-size:12.5px}
 #chip{position:fixed;left:194px;top:124px;z-index:12;padding:6px 10px;border-radius:8px;background:rgba(39,44,67,.85);color:#fff;font-size:12.5px;pointer-events:none}
 #views{position:fixed;left:194px;bottom:16px;z-index:12;display:flex;gap:6px}
@@ -70,6 +76,11 @@ html,body{margin:0;height:100%;overflow:hidden;background:#3A4057;font-family:In
 <div id="views"><button data-cam="front">Frente</button><button data-cam="left">Perfil</button><button data-cam="top">Arriba</button><button data-cam="reset">Encuadrar</button></div>
 <aside id="side">
 <button class="b full" id="lec" style="background:#FBF3DE;border-color:#E8D49A;font-weight:600;margin:0 0 12px">Lecciones paso a paso</button>
+<section id="pzSec"><h2>Piezas</h2>
+<div id="piezas" role="list" aria-label="Piezas de la escultura"></div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:6px 0"><button class="b" data-pz="sphere">+ Esfera</button><button class="b" data-pz="cube">+ Cubo</button><button class="b" data-pz="cylinder">+ Cilindro</button><button class="b" data-pz="torus">+ Toro</button></div>
+<div class="row"><button class="b" id="pzDup">Duplicar</button><button class="b" id="pzMerge">Unir las visibles</button></div>
+<p class="cps-note" style="margin:6px 0 0">Haz clic en una pieza de la lista o en la vista para trabajar con ella. Con el ojo la ocultas. Para colocarla, usa el pincel Colocar pieza (E).</p></section>
 <section><h2>Malla</h2>
 <div class="kv"><span>Triángulos</span><span id="tris">—</span></div>
 <div class="kv"><span>Nivel de detalle</span><span id="lvl">—</span></div>
@@ -97,6 +108,6 @@ html,body{margin:0;height:100%;overflow:hidden;background:#3A4057;font-family:In
 <script>window.CPS_EMBED = true;</script>
 <script src="sculptgl.js?v=1"></script>
 <script type="importmap">{"imports":{"three":"/3d/lib/three.module.min.js","three/addons/":"/studio/lib/addons/"}}</script>
-<script type="module" src="app.js?v=2"></script>
+<script type="module" src="app.js?v=3"></script>
 </body>
 </html>
