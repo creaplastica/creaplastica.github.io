@@ -1136,6 +1136,6 @@ commit();sunUpdate();setTool('select');resize();goView(V3(-1,-1.45,.55));
 renderer.setAnimationLoop(t=>{if(spin){spin(t);renderer.render(scene,cam);return;}if(anim)anim(t);orbit.update();renderer.render(scene,cam);});
 addEventListener('keydown',e=>{if(tool==='bez'&&D&&D.A&&e.key==='Enter'&&!(document.activeElement&&document.activeElement.tagName==='INPUT')){e.preventDefault();bezFinish();}});
 renderer.domElement.addEventListener('dblclick',()=>{if(tool==='bez'&&D&&D.A)bezFinish();});
-window.CP3D={vs:()=>VS,ent:(x,png)=>{ENT_PNG=png;entOpen(Object.assign({what:'vistas'},x));},st:()=>({D:D&&{pts:D.pts,cur:D.cur,first:D.first},tool}),objs:()=>objs,add,select,setTool,doBool,toRev,makePlan,meshFromMF,THREE,mf:()=>MF,cam:()=>cam,build,commit};
+window.CP3D={serFull,loadFull,exportGroup,thumb,solids,toast,bbSize,mergeVertices,renderer,scene,vs:()=>VS,ent:(x,png)=>{ENT_PNG=png;entOpen(Object.assign({what:'vistas'},x));},st:()=>({D:D&&{pts:D.pts,cur:D.cur,first:D.first},tool}),objs:()=>objs,add,select,setTool,doBool,toRev,makePlan,meshFromMF,THREE,mf:()=>MF,cam:()=>cam,build,commit};
 
 (function waitMF(){if(!MF){setTimeout(waitMF,200);return;}retoFromHash();})();addEventListener('hashchange',()=>{if(MF)retoFromHash();});

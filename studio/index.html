@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CreaPlástica Studio · dibuja, modela, esculpe y expón</title>
+<meta name="description" content="CreaPlástica Studio reúne en el navegador CAD 2D, CAD 3D, escultura digital, diseño de moldes y realidad virtual, con una biblioteca común. Gratis, para ESO, Bachillerato y Escuelas de Arte.">
+<link rel="canonical" href="https://creaplastica.es/studio/">
+<meta property="og:title" content="CreaPlástica Studio">
+<meta property="og:description" content="Dibuja, modela, esculpe y expón en realidad virtual, todo en el navegador.">
+<link rel="stylesheet" href="comun.css?v=1">
+<style>
+body{margin:0;background:var(--paper);font-family:Inter,system-ui,sans-serif;color:var(--ink);min-height:100vh;display:flex;flex-direction:column}
+main{display:flex;gap:28px;padding:36px clamp(16px,4vw,48px);box-sizing:border-box;flex-wrap:wrap;max-width:1440px;width:100%;margin:0 auto}
+.col{flex:999 1 560px;min-width:0;display:flex;flex-direction:column;gap:22px}
+.kick{margin:0 0 6px;font-size:13px;font-weight:600;letter-spacing:.08em;color:var(--gold2)}
+h1{margin:0;font:600 clamp(30px,4vw,42px)/1.15 Lexend,Inter,sans-serif;color:var(--navy2)}
+.lead{margin:8px 0 0;font-size:16px;color:var(--muted);max-width:640px;line-height:1.5}
+.tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}@media (max-width:760px){.tools{grid-template-columns:1fr}}
+.tool{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px;text-decoration:none;color:var(--ink);display:flex;gap:18px;transition:border-color .15s,box-shadow .15s}
+.tool:hover{border-color:var(--navy);box-shadow:0 6px 18px rgba(39,44,67,.08)}
+.tool.new{border:2px solid var(--gold);padding:21px}
+.ico{width:56px;height:56px;flex-shrink:0;border-radius:12px;background:var(--sky);display:flex;align-items:center;justify-content:center}
+.tool.new .ico{background:var(--cream)}
+.tool h2{margin:0;font:600 20px Lexend,Inter,sans-serif;display:flex;align-items:center;gap:8px}
+.tag{font:700 11px Inter,sans-serif;padding:3px 8px;border-radius:99px;background:var(--gold);color:var(--ink)}
+.tool p{margin:4px 0 10px;font-size:14px;color:var(--muted);line-height:1.45}
+.go{font-size:14px;font-weight:600;color:var(--navy)}
+.vr{background:var(--navy);border-radius:14px;padding:22px 26px;display:flex;align-items:center;gap:24px;color:#fff;flex-wrap:wrap}
+.vr h2{margin:0;font:600 19px Lexend,Inter,sans-serif}.vr p{margin:4px 0 0;font-size:14px;color:var(--soft)}
+.steps{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--soft);flex-wrap:wrap}
+.steps span{padding:8px 12px;border-radius:8px;background:rgba(255,255,255,.1);white-space:nowrap}
+.steps span[aria-hidden]{background:none;padding:0}.steps span.g{background:var(--gold);color:var(--ink);font-weight:600}
+.more{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.more a{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px;text-decoration:none;color:var(--ink)}
+.more b{display:block;font-size:15px}.more span{display:block;font-size:13px;color:var(--muted);margin-top:4px}
+aside{flex:1 1 340px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px;box-sizing:border-box;display:flex;flex-direction:column;gap:12px;align-self:flex-start}
+aside h2{margin:0;font:600 18px Lexend,Inter,sans-serif;display:flex;justify-content:space-between;align-items:baseline}
+aside h2 button{font:500 13px Inter,sans-serif;background:none;border:0;color:var(--navy);text-decoration:underline;cursor:pointer}
+.rec{display:flex;gap:12px;align-items:center;padding:10px;border-radius:10px;background:var(--paper);text-decoration:none;color:var(--ink)}
+.rec img,.rec i{width:56px;height:44px;border-radius:8px;object-fit:cover;background:#DCE3EE;flex-shrink:0}
+.rec div{flex-grow:1;min-width:0}.rec b{display:block;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rec small{font-size:12.5px;color:var(--muted)}
+.priv{border-top:1px solid var(--line);padding-top:12px;font-size:13px;color:var(--muted);line-height:1.5;margin:0}
+footer{margin-top:auto;padding:18px clamp(16px,4vw,48px);font-size:12.5px;color:var(--muted);display:flex;gap:16px;flex-wrap:wrap}
+footer a{color:var(--navy)}
+</style>
+</head>
+<body class="cps">
+<div id="bar"></div>
+<main>
+<section class="col">
+<div>
+<p class="kick">ESO · BACHILLERATO · ESCUELAS DE ARTE</p>
+<h1>Dibuja, modela, esculpe y expón</h1>
+<p class="lead">Cuatro herramientas en el navegador que guardan en la misma biblioteca. Lo que haces en una se abre en las demás y viaja a la realidad virtual con un botón.</p>
+</div>
+<div class="tools">
+<a class="tool" href="/3d/#2d"><div class="ico"><svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="#343A56" stroke-width="2" aria-hidden="true"><circle cx="16" cy="16" r="10"/><path d="M4 26L28 6M16 6v20"/></svg></div><div><h2>CAD 2D</h2><p>Dibujo técnico con regla, compás, tangencias, cotas y láminas. Exporta SVG, DXF y PDF.</p><span class="go">Abrir →</span></div></a>
+<a class="tool" href="/3d/"><div class="ico"><svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="#343A56" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M16 4l11 6v12l-11 6-11-6V10z"/><path d="M5 10l11 6 11-6M16 16v12"/></svg></div><div><h2>CAD 3D</h2><p>Sólidos, operaciones booleanas, vistas normalizadas y modo preciso con redondeos, vaciados y STEP.</p><span class="go">Abrir →</span></div></a>
+<a class="tool new" href="/studio/sculpt/"><div class="ico"><svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="#8A6A1E" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M8 24c-2-6 1-14 8-16 6-1 10 4 9 10-1 5-6 8-11 8"/><path d="M14 13c2 0 4 2 4 4"/><path d="M22 26l5 3"/></svg></div><div><h2>Sculpt 3D <span class="tag">NUEVO</span></h2><p>Escultura digital con pinceles de arcilla, simetría, máscaras y presión del lápiz.</p><span class="go">Abrir →</span></div></a>
+<a class="tool new" href="/studio/moldes/"><div class="ico"><svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="#8A6A1E" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M5 9h10v18H5zM17 9h10v18H17z"/><path d="M10 15a3 3 0 0 0 0 6M22 15a3 3 0 0 1 0 6M16 3v4"/></svg></div><div><h2>Moldes 3D <span class="tag">NUEVO</span></h2><p>Taceles, llaves de registro, bebederos y contrasalidas para cerámica, escayola y vaciado.</p><span class="go">Abrir →</span></div></a>
+</div>
+<div class="vr"><div style="flex:1 1 320px"><h2>Exponlo en realidad virtual</h2><p>Desde cualquier herramienta, pulsa Enviar a VR y tu pieza aparece en CreaPlástica VR. Allí puedes montar una sala de exposición con tus trabajos.</p></div>
+<div class="steps"><span>1 · Crea</span><span aria-hidden="true">→</span><span>2 · Guarda</span><span aria-hidden="true">→</span><span class="g">3 · Enviar a VR</span></div></div>
+<div class="more">
+<a href="/3d/"><b>Lecciones paso a paso</b><span>En cada herramienta, pestaña Lecciones o botón de ayuda</span></a>
+<a href="/3d/"><b>Retos que se corrigen solos</b><span>Vistas, piezas misteriosas, construcciones y encargos</span></a>
+<a href="/vr/"><b>Galería de la clase</b><span>Solo la ven tus compañeros y tu profesor</span></a>
+</div>
+</section>
+<aside aria-label="Seguir trabajando">
+<h2>Seguir trabajando <button id="verTodo">Ver todo</button></h2>
+<div id="recientes"><p class="cps-note">Aún no hay trabajos guardados.</p></div>
+<p class="priv">Tus trabajos se guardan en este navegador y solo salen de aquí cuando los entregas a tu profesor.</p>
+</aside>
+</main>
+<footer><span>CreaPlástica Studio · Rubén López Fernández · CC BY-NC-SA 4.0</span><a href="/studio/creditos.html">Créditos y licencias</a><a href="/">Volver a CreaPlástica</a></footer>
+<script src="comun.js?v=1"></script>
+<script>
+document.getElementById('bar').replaceWith(CPS.barra('inicio', {}));
+document.getElementById('verTodo').onclick = () => CPS.biblioteca();
+async function pintar() {
+  let L = []; try { L = await CPS.lista(); } catch (e) {}
+  const r = document.getElementById('recientes');
+  if (!L.length) { r.innerHTML = '<p class="cps-note">Aún no hay trabajos guardados. Pulsa Guardar en cualquier herramienta.</p>'; return; }
+  r.innerHTML = L.slice(0, 6).map(p => `<a class="rec" href="${CPS.urlAbrir(p.herramienta, p.id)}">${p.mini ? `<img src="${p.mini}" alt="">` : '<i></i>'}<div><b>${CPS.esc(p.nombre)}</b><small>${CPS.esc(CPS.HERR[p.herramienta] || '')} · v${p.version}</small></div></a>`).join('');
+  r.style.display = 'flex'; r.style.flexDirection = 'column'; r.style.gap = '8px';
+}
+pintar(); document.addEventListener('cps-cambio', pintar);
+</script>
+</body>
+</html>

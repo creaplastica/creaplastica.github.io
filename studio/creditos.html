@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Créditos y licencias · CreaPlástica Studio</title>
+<link rel="stylesheet" href="comun.css?v=1">
+<style>
+body{margin:0;background:var(--paper);font-family:Inter,system-ui,sans-serif;color:var(--ink)}
+main{max-width:860px;margin:0 auto;padding:32px 20px 60px;line-height:1.55}
+h1{font:600 30px Lexend,Inter,sans-serif;color:var(--navy2);margin:0 0 6px}
+h2{font:600 19px Lexend,Inter,sans-serif;margin:28px 0 8px}
+table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:14px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}th{background:var(--sky);font-weight:600}
+a{color:var(--navy)}
+.n{color:var(--muted);font-size:14px}
+</style>
+</head>
+<body class="cps">
+<div id="bar"></div>
+<main>
+<h1>Créditos y licencias</h1>
+<p class="n">CreaPlástica Studio es obra de Rubén López Fernández y se publica con licencia Creative Commons BY-NC-SA 4.0. Se apoya en programas libres de otras personas, que conservan sus propias licencias y avisos de autoría.</p>
+
+<h2>Motores y bibliotecas</h2>
+<table>
+<tr><th>Programa</th><th>Para qué se usa</th><th>Autoría y licencia</th></tr>
+<tr><td><a href="https://github.com/mrdoob/three.js">three.js</a></td><td>Visor 3D de todas las herramientas</td><td>Autores de three.js · MIT</td></tr>
+<tr><td><a href="https://github.com/stephomi/sculptgl">SculptGL</a></td><td>Motor de escultura de Sculpt 3D</td><td>© 2019 Stéphane Ginier · MIT. Copia adaptada (ver abajo). <a href="sculpt/LICENSE-SculptGL.txt">Licencia</a></td></tr>
+<tr><td><a href="https://github.com/elalish/manifold">Manifold</a></td><td>Operaciones booleanas del CAD 3D</td><td>Autores de Manifold · Apache 2.0</td></tr>
+<tr><td><a href="https://github.com/sgenoud/replicad">replicad</a></td><td>Modo preciso del CAD 3D</td><td>© Steve Genoud · MIT. <a href="/3d/lib/replicad/LICENSE-replicad.txt">Licencia</a></td></tr>
+<tr><td><a href="https://dev.opencascade.org/">Open CASCADE Technology</a>, compilado para el navegador por replicad-opencascadejs</td><td>Geometría exacta (B-Rep), redondeos, vaciados y STEP</td><td>Open Cascade SAS · LGPL 2.1 con excepción. Se sirve el archivo <code>replicad_single.wasm</code> sin modificar y por separado. <a href="/3d/lib/replicad/LICENSE-opencascade.txt">Licencia</a> · <a href="https://github.com/sgenoud/replicad">código fuente</a></td></tr>
+<tr><td><a href="https://github.com/parallax/jsPDF">jsPDF</a></td><td>Láminas del CAD 2D en PDF</td><td>© James Hall y yWorks GmbH · MIT</td></tr>
+<tr><td>gl-matrix, Hammer.js y yagui (incluidos en SculptGL)</td><td>Cálculo, gestos táctiles y paneles internos</td><td>Sus autores · MIT</td></tr>
+</table>
+
+<h2>Cambios hechos a SculptGL</h2>
+<p>La interfaz de Sculpt 3D es propia. Del motor original se ha cambiado lo siguiente. Los paneles internos quedan ocultos y la aplicación se maneja desde la interfaz de CreaPlástica, se exponen algunas funciones del motor para esa interfaz y los materiales (matcaps) son imágenes nuevas generadas para CreaPlástica. Se conservan el aviso de copyright y la licencia MIT.</p>
+
+<h2>Recursos propios</h2>
+<p>Los materiales de escultura, los iconos, la interfaz, el generador de moldes (de Rubén López Fernández), la caja de escayola, la comprobación de interferencias, la biblioteca común y la sala de exposición de VR son trabajo propio de CreaPlástica.</p>
+
+<h2>Privacidad</h2>
+<p>Las herramientas funcionan dentro del navegador. Los trabajos se guardan en el propio dispositivo y solo salen de él cuando el alumno los entrega al profesor, que los recibe en su propio Google Drive. No hay cuentas, ni publicidad, ni seguimiento.</p>
+</main>
+<script src="comun.js?v=1"></script>
+<script>document.getElementById('bar').replaceWith(CPS.barra('', {}));</script>
+</body>
+</html>

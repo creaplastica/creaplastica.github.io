@@ -95,6 +95,7 @@ dialog h3{font:600 18px Lexend;color:var(--navy);margin:0 0 8px}dialog li{margin
 }
 </style>
 <script type="importmap">{"imports":{"three":"./lib/three.module.min.js"}}</script>
+<link rel="stylesheet" href="/studio/comun.css?v=1">
 </head>
 <body>
 <div id="app">
@@ -187,7 +188,9 @@ dialog h3{font:600 18px Lexend;color:var(--navy);margin:0 0 8px}dialog li{margin
  </details>
  <details><summary>Decorados e imágenes</summary>
   <button class="btn full" id="bImp">Importar imagen o pieza 3D</button>
-  <p class="note">Imágenes PNG o JPG como referencia o fondo, y piezas de CreaPlástica CAD en STL o GLB.</p>
+  <button class="btn full" id="bLib">Traer de mi biblioteca del Studio</button>
+  <button class="btn full" id="bSala">Montar una sala de exposición</button>
+  <p class="note">Imágenes PNG o JPG como referencia o fondo, y piezas en STL o GLB. Desde el Studio, el botón Enviar a VR trae la pieza directamente.</p>
   <div id="props"></div>
   <div class="row"><label>Lienzo visible</label><input type="checkbox" id="gCanvas"></div>
   <div class="row"><label>Niko de referencia</label><input type="checkbox" id="gNiko"></div>
@@ -277,7 +280,9 @@ dialog h3{font:600 18px Lexend;color:var(--navy);margin:0 0 8px}dialog li{margin
 </ul>
 <p class="note">CreaPlástica · Rubén López Fernández · CC BY-NC-SA 4.0</p>
 <button class="btn pri" onclick="this.closest('dialog').close()">Entendido</button></dialog>
-<script type="module" src="app.js?v=9"></script>
+<script type="module" src="app.js?v=10"></script>
 <script type="module" src="dibujo.js?v=1"></script>
+<script src="/studio/comun.js?v=1"></script>
+<script type="module" src="studio.js?v=1"></script>
 </body>
 </html>

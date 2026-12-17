@@ -342,7 +342,9 @@ $('#kfDel').onclick = () => { const L = doc.layers[curL]; if (!L.kf || !L.kf[cur
 
 /* ---------- decorados importados ---------- */
 const PC = new Map();
-function propObj(pr) { let o = PC.get(pr.id); if (o) return o; const data = pr.url || P.assets[pr.a]; if (!data) return null;
+function propObj(pr) { let o = PC.get(pr.id); if (o) return o;
+  if (pr.lib || pr.k === 'sala') { o = window.CPVRSTUDIO ? window.CPVRSTUDIO.obj(pr) : null; if (o) PC.set(pr.id, o); return o; }
+  const data = pr.url || P.assets[pr.a]; if (!data) return null;
   if (pr.k === 'pj') { o = window.CPVRDIB ? window.CPVRDIB.obj(pr, data) : null; if (o) PC.set(pr.id, o); return o; }
   if (pr.k === 'img') { const t = new THREE.TextureLoader().load(data); t.colorSpace = THREE.SRGBColorSpace; o = new THREE.Mesh(new THREE.PlaneGeometry(pr.ar || 1, 1), new THREE.MeshBasicMaterial({map: t, transparent: true, side: THREE.DoubleSide})); }
   else if (pr.url) { o = new THREE.Group(); fetch(pr.url).then(r => r.arrayBuffer()).then(bin => new GLTFLoader().parse(bin, '', r => { const sc = r.scene, b = new THREE.Box3().setFromObject(sc), sz = b.getSize(new THREE.Vector3()), m = Math.max(sz.x, sz.y, sz.z) || 1; sc.scale.setScalar(1 / m); sc.position.set(-(b.min.x + b.max.x) / 2 / m, -b.min.y / m, -(b.min.z + b.max.z) / 2 / m); o.add(sc); }, () => say('No se pudo leer la pieza.'))).catch(() => say('No se pudo cargar la pieza.')); }

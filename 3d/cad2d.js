@@ -512,3 +512,71 @@ document.querySelectorAll('#m2d button').forEach(b=>b.onclick=()=>setMode(b.data
 addEventListener('resize',()=>{if(!$('#cad2d').hidden)draw();});
 try{const s=JSON.parse(localStorage.getItem('cp2d')||'null');if(s&&Array.isArray(s.E)){E=s.E;CJ=Object.assign(CJ,s.CJ||{});PSZ=s.PSZ||'A4';PKIND=s.PKIND||'tec';POR=s.POR||'h';K=+s.K||1;$('#c2k').value=String(K);[['cjT','tit'],['cjN','nom'],['cjG','gru'],['cjL','num']].forEach(([id,k])=>$('#'+id).value=CJ[k]||'');}}catch(e){}
 setPaper(false);setKind(PKIND);setTool('seg');setRole('res');window.CP2D={setMode,E:()=>E,SEL:()=>SEL,state:()=>({RET,K,PAPER}),dump:()=>JSON.parse(JSON.stringify({E,CJ,PSZ,POR,K,PKIND})),restore:o=>{if(!o||!Array.isArray(o.E))return;push();E=o.E;CJ=Object.assign({tit:'',nom:'',gru:'',num:'1'},o.CJ||{});PSZ=o.PSZ||'A4';POR=o.POR||'h';K=+o.K||1;$('#c2k').value=String(K);[['cjT','tit'],['cjN','nom'],['cjG','gru'],['cjL','num']].forEach(([id,k])=>$('#'+id).value=CJ[k]||'');setPaper(false);setKind(o.PKIND||'tec');SEL.clear();RET=null;draw();}};
+
+/* ===== CreaPlástica Studio · DXF, SVG y PDF, construcciones rápidas y coordenadas ===== */
+(function(){
+ const LAYN={aux1:['AUXILIAR',5],aux2:['AUXILIAR_VERDE',3],res:['RESULTADO',1],dat:['DATOS',7]};
+ function dxf(){const o=[],g=(c,v)=>o.push(String(c),String(v)),k=1/K,P=(x,y)=>[+(x*k).toFixed(4),+(y*k).toFixed(4)];
+  const layers=[...Object.values(LAYN),['COTAS',4],['TEXTO',7],['RAYADO',8],['COLOR',2]];
+  g(0,'SECTION');g(2,'HEADER');g(9,'$ACADVER');g(1,'AC1009');g(9,'$INSUNITS');g(70,4);g(0,'ENDSEC');
+  g(0,'SECTION');g(2,'TABLES');g(0,'TABLE');g(2,'LAYER');g(70,layers.length);layers.forEach(([n,c])=>{g(0,'LAYER');g(2,n);g(70,0);g(62,c);g(6,'CONTINUOUS');});g(0,'ENDTAB');g(0,'ENDSEC');
+  g(0,'SECTION');g(2,'ENTITIES');
+  const L=(ly,a,b)=>{const p=P(...a),q=P(...b);g(0,'LINE');g(8,ly);g(10,p[0]);g(20,p[1]);g(30,0);g(11,q[0]);g(21,q[1]);g(31,0);};
+  const PL=(ly,pts,cl)=>{g(0,'POLYLINE');g(8,ly);g(66,1);g(70,cl?1:0);pts.forEach(p=>{const q=P(...p);g(0,'VERTEX');g(8,ly);g(10,q[0]);g(20,q[1]);g(30,0);});g(0,'SEQEND');g(8,ly);};
+  const TX=(ly,p,h,t)=>{const q=P(...p);g(0,'TEXT');g(8,ly);g(10,q[0]);g(20,q[1]);g(30,0);g(40,+(h*k).toFixed(3));g(1,String(t).replace(/[\r\n]/g,' '));};
+  const diag=Math.hypot(PAPER.w,PAPER.h);
+  E.forEach(e=>{if(typeof visE==='function'&&!visE(e))return;const ly=(LAYN[e.r]||LAYN.dat)[0];
+   if(e.t==='seg')L(ly,e.a,e.b);
+   else if(e.t==='line'){const u=dirU(sub(e.b,e.a));L(ly,[e.a[0]-u[0]*diag,e.a[1]-u[1]*diag],[e.a[0]+u[0]*diag,e.a[1]+u[1]*diag]);}
+   else if(e.t==='circ'){const q=P(...e.c);g(0,'CIRCLE');g(8,ly);g(10,q[0]);g(20,q[1]);g(30,0);g(40,+(e.rad*k).toFixed(4));}
+   else if(e.t==='arc'){const q=P(...e.c);g(0,'ARC');g(8,ly);g(10,q[0]);g(20,q[1]);g(30,0);g(40,+(e.rad*k).toFixed(4));g(50,+(NA(e.a0)*180/Math.PI).toFixed(4));g(51,+(NA(e.a1)*180/Math.PI).toFixed(4));}
+   else if(e.t==='bez')PL(ly,bzSamples(e),e.closed);
+   else if(e.t==='pt'){const q=P(...e.p);g(0,'POINT');g(8,ly);g(10,q[0]);g(20,q[1]);g(30,0);}
+   else if(e.t==='txt')TX('TEXTO',e.p,e.s||5,e.txt);
+   else if(e.t==='hatch'){PL('RAYADO',e.poly,true);}
+   else if(e.t==='fill')e.polys.forEach(Q=>PL('COLOR',Q,true));
+   else if(e.t==='dim'){if(e.k==='L'){const u=dirU(sub(e.b,e.a)),n=[-u[1],u[0]],d=dot(sub(e.o,e.a),n),p1=[e.a[0]+n[0]*d,e.a[1]+n[1]*d],p2=[e.b[0]+n[0]*d,e.b[1]+n[1]*d];L('COTAS',e.a,p1);L('COTAS',e.b,p2);L('COTAS',p1,p2);TX('COTAS',[(p1[0]+p2[0])/2,(p1[1]+p2[1])/2+1],3.5,fm(real(dist(e.a,e.b))));}
+    else if(e.c&&e.tp){const r=dist(e.c,e.tp);const far=e.k==='D'?[2*e.c[0]-e.tp[0],2*e.c[1]-e.tp[1]]:e.c;L('COTAS',far,e.tp);TX('COTAS',e.tp,3.5,(e.k==='D'?'Ø':'R')+fm(real(e.k==='D'?2*r:r)));}}});
+  g(0,'ENDSEC');g(0,'EOF');return o.join('\r\n');}
+ const nombre=()=>(CJ.tit||'lamina').replace(/[^\wáéíóúñ -]/gi,'').trim()||'lamina';
+ const bajar=(b,n)=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=n;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),3000);};
+ function svgTxt(){SEL.clear();const was=D;D=null;draw();D=was;const cl=svg.cloneNode(true);cl.querySelectorAll('image,.imgf,.desk').forEach(n=>n.remove());cl.setAttribute('viewBox',`0 ${-PAPER.h} ${PAPER.w} ${PAPER.h}`);cl.setAttribute('width',PAPER.w+'mm');cl.setAttribute('height',PAPER.h+'mm');cl.removeAttribute('style');cl.removeAttribute('id');cl.setAttribute('xmlns','http://www.w3.org/2000/svg');draw();return new XMLSerializer().serializeToString(cl);}
+ let jsPDFp=null;const loadPDF=()=>jsPDFp||(jsPDFp=new Promise((ok,ko)=>{if(window.jspdf)return ok(window.jspdf);const s=document.createElement('script');s.src='/studio/lib/jspdf.umd.min.js';s.onload=()=>ok(window.jspdf);s.onerror=ko;document.head.appendChild(s);}));
+ async function pdf(){const jp=await loadPDF();const W=3508,u=await new Promise(res=>{SEL.clear();const s=svgTxt(),img=new Image(),H=Math.round(W*PAPER.h/PAPER.w);img.onload=()=>{const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,W,H);x.drawImage(img,0,0,W,H);res(c.toDataURL('image/jpeg',.92));};img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(s.replace(/width="[^"]*mm" height="[^"]*mm"/,`width="${W}" height="${Math.round(W*PAPER.h/PAPER.w)}"`));});
+  const doc=new jp.jsPDF({orientation:PAPER.w>PAPER.h?'landscape':'portrait',unit:'mm',format:[PAPER.w,PAPER.h]});doc.addImage(u,'JPEG',0,0,PAPER.w,PAPER.h);doc.setProperties({title:CJ.tit||'Lámina',creator:'CreaPlástica CAD 2D'});return doc.output('blob');}
+ /* construcciones rápidas sobre la selección */
+ const sel=()=>[...SEL],isLin=e=>e.t==='seg'||e.t==='line',isCir=e=>e.t==='circ'||e.t==='arc';
+ const say=t=>{hint.textContent=t;};
+ function mediatriz(){const s=sel().filter(e=>e.t==='seg');const pts=sel().filter(e=>e.t==='pt');let A,B;if(s.length===1){A=s[0].a;B=s[0].b;}else if(pts.length===2){A=pts[0].p;B=pts[1].p;}else return say('Selecciona un segmento, o dos puntos, y pulsa Mediatriz.');
+  const M=[(A[0]+B[0])/2,(A[1]+B[1])/2],u=dirU(sub(B,A));addMany([{t:'line',a:M,b:[M[0]-u[1],M[1]+u[0]],tool:'auto'},{t:'pt',p:M,tool:'auto'}]);say('Mediatriz trazada, con el punto medio.');}
+ function bisectriz(){const l=sel().filter(isLin);if(l.length!==2)return say('Selecciona dos rectas o segmentos que se corten y pulsa Bisectriz.');
+  const X=inter({t:'line',a:l[0].a,b:l[0].b},{t:'line',a:l[1].a,b:l[1].b});if(!X.length)return say('Esas dos rectas son paralelas. Su «bisectriz» es la paralela media.');const V=X[0];
+  const far=e=>dist(e.a,V)>dist(e.b,V)?e.a:e.b,u1=dirU(sub(far(l[0]),V)),u2=dirU(sub(far(l[1]),V)),b=dirU([u1[0]+u2[0],u1[1]+u2[1]]);
+  addMany([{t:'line',a:V,b:[V[0]+b[0],V[1]+b[1]],tool:'auto'}]);say('Bisectriz trazada por el vértice.');}
+ function tangPunto(){const c=sel().find(isCir),p=sel().find(e=>e.t==='pt');if(!c||!p)return say('Selecciona una circunferencia y un punto exterior, y pulsa Tangentes.');
+  const d=dist(c.c,p.p);if(d<=c.rad+1e-6)return say('El punto está dentro de la circunferencia: no hay tangentes desde él.');
+  const a=ang(c.c,p.p),b=Math.acos(c.rad/d),T1=onC(c.c,c.rad,a+b),T2=onC(c.c,c.rad,a-b);addMany([{t:'seg',a:p.p,b:T1,tool:'auto'},{t:'seg',a:p.p,b:T2,tool:'auto'},{t:'pt',p:T1,tool:'auto'},{t:'pt',p:T2,tool:'auto'}]);say('Dos tangentes desde el punto, con sus puntos de tangencia.');}
+ function tangComunes(){const cs=sel().filter(isCir);if(cs.length!==2)return say('Selecciona dos circunferencias y pulsa Tangentes comunes.');
+  const [A,B]=cs,d=dist(A.c,B.c),L=[];if(d<1e-6)return say('Las circunferencias son concéntricas: no tienen tangentes comunes.');
+  const base=ang(A.c,B.c);
+  const add2=(r2s)=>{const x=(A.rad-r2s)/d;if(Math.abs(x)>1)return;const g=Math.acos(x);[1,-1].forEach(sg=>{const t=base+sg*g,T1=onC(A.c,A.rad,t),T2=onC(B.c,r2s>=0?B.rad:-r2s,r2s>=0?t:t+Math.PI);L.push({t:'seg',a:T1,b:T2,tool:'auto'});});};
+  add2(B.rad);add2(-B.rad);if(!L.length)return say('Una circunferencia está dentro de la otra: no hay tangentes comunes.');addMany(L);say(L.length===4?'Cuatro tangentes comunes: dos exteriores y dos interiores.':'Dos tangentes comunes exteriores.');}
+ function porCoord(){const m=$('#c2cm').value,a=parseFloat(String($('#c2cx').value).replace(',','.')),b=parseFloat(String($('#c2cy').value).replace(',','.'));if(!isFinite(a)||!isFinite(b))return say('Escribe los dos valores.');
+  const o=[+$('#c2ox').value||0,+$('#c2oy').value||0];let x,y;if(m==='pol'){x=o[0]+a*Math.cos(b*Math.PI/180);y=o[1]+a*Math.sin(b*Math.PI/180);}else{x=o[0]+a;y=o[1]+b;}
+  add({t:'pt',p:[x*K,y*K],tool:'auto'});say('Punto colocado en ('+fm(x)+', '+fm(y)+') mm desde la esquina inferior izquierda de la lámina.');}
+ const ret=[...document.querySelectorAll('#c2side details summary')].find(s=>/Retos/.test(s.textContent));
+ const det=document.createElement('details');det.innerHTML=`<summary>Construcciones rápidas y coordenadas</summary><p style="color:#5b6274;font-size:12px;margin:4px 0">Selecciona con la flecha los trazos de partida y pulsa una construcción. El resultado sale con el color de trazo elegido.</p>
+<div class="two"><button class="b" id="c2qMed">Mediatriz</button><button class="b" id="c2qBis">Bisectriz</button></div><div class="two"><button class="b" id="c2qTp">Tangentes desde un punto</button><button class="b" id="c2qTc">Tangentes comunes</button></div>
+<p style="color:#5b6274;font-size:12px;margin:8px 0 4px">Punto por coordenadas, en milímetros reales</p><label>Tipo <select id="c2cm"><option value="car">Cartesianas x, y</option><option value="pol">Polares r, ángulo</option></select></label>
+<div class="two"><label>x o r <input type="text" id="c2cx" inputmode="decimal" style="width:70px"></label><label>y o ° <input type="text" id="c2cy" inputmode="decimal" style="width:70px"></label></div>
+<div class="two"><label>Origen x <input type="number" id="c2ox" value="0" style="width:70px"></label><label>Origen y <input type="number" id="c2oy" value="0" style="width:70px"></label></div><button class="b" id="c2cGo">Colocar el punto</button>`;
+ if(ret)ret.parentElement.before(det);else $('#c2side').appendChild(det);
+ $('#c2qMed').onclick=mediatriz;$('#c2qBis').onclick=bisectriz;$('#c2qTp').onclick=tangPunto;$('#c2qTc').onclick=tangComunes;$('#c2cGo').onclick=porCoord;
+ const row=document.createElement('div');row.className='two';row.innerHTML='<button class="b" id="c2svgE">SVG</button><button class="b" id="c2dxfE">DXF</button><button class="b" id="c2pdfE">PDF</button>';
+ $('#c2png').parentElement.after(row);$('#c2png').textContent='PNG';
+ $('#c2svgE').onclick=()=>bajar(new Blob([svgTxt()],{type:'image/svg+xml'}),nombre()+'.svg');
+ $('#c2dxfE').onclick=()=>{if(!E.length)return say('La lámina está vacía.');bajar(new Blob([dxf()],{type:'application/dxf'}),nombre()+'.dxf');say('DXF exportado en milímetros reales, con una capa por tipo de trazo. Se abre en LibreCAD, QCAD, FreeCAD o AutoCAD.');};
+ $('#c2pdfE').onclick=()=>{say('Preparando el PDF…');pdf().then(b=>{bajar(b,nombre()+'.pdf');say('PDF listo, al tamaño de la lámina.');},()=>say('No se ha podido crear el PDF.'));};
+ Object.assign(window.CP2D,{dxf,svgTxt,pdf,mediatriz,bisectriz,tangPunto,tangComunes,loops:()=>loops().map(L=>L.map(p=>[p[0]/K,p[1]/K]))});
+ if(location.hash==='#2d')setTimeout(()=>window.CP2D.setMode('2d'),300);
+})();

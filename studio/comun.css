@@ -1,0 +1,59 @@
+/* CreaPlástica Studio · estilos comunes · Rubén López Fernández · CC BY-NC-SA 4.0 */
+@font-face{font-family:Inter;font-weight:400;font-display:swap;src:url(/3d/fonts/inter400.woff2) format('woff2')}
+@font-face{font-family:Inter;font-weight:600;font-display:swap;src:url(/3d/fonts/inter600.woff2) format('woff2')}
+@font-face{font-family:Inter;font-weight:700;font-display:swap;src:url(/3d/fonts/inter700.woff2) format('woff2')}
+@font-face{font-family:Lexend;font-weight:600;font-display:swap;src:url(/3d/fonts/lexend600.woff2) format('woff2')}
+.cps,.cps-bar,.cps-ov,.cps-toast{--navy:#343A56;--navy2:#272c43;--gold:#D8B04A;--gold2:#8A6A1E;--ink:#1F2433;--muted:#5C6175;--line:#E3E7EE;--paper:#F5F6F8;--soft:#C9D2E3;--sky:#EAF0F8;--cream:#FBF3DE}
+.cps-bar{height:56px;flex-shrink:0;background:var(--navy2);display:flex;align-items:center;gap:18px;padding:0 18px;box-sizing:border-box;font-family:Inter,system-ui,sans-serif;position:relative;z-index:50}
+.cps-logo{display:flex;align-items:center;gap:9px;text-decoration:none;color:#fff;font:600 17px Lexend,Inter,sans-serif;white-space:nowrap}
+.cps-logo b{color:var(--gold);font-weight:600}
+.cps-nav{display:flex;gap:2px;flex-grow:1;min-width:0;overflow-x:auto;scrollbar-width:none}
+.cps-nav::-webkit-scrollbar{display:none}
+.cps-nav a{padding:8px 12px;border-radius:8px;color:var(--soft);text-decoration:none;font-size:14px;white-space:nowrap}
+.cps-nav a:hover{background:rgba(255,255,255,.08);color:#fff}
+.cps-nav a[aria-current=page]{background:rgba(255,255,255,.15);color:#fff;font-weight:600}
+.cps-acts{display:flex;align-items:center;gap:8px}
+.cps-b{height:38px;padding:0 14px;border-radius:8px;border:1px solid rgba(255,255,255,.3);background:transparent;color:#fff;font:500 14px Inter,sans-serif;cursor:pointer;display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
+.cps-b:hover{background:rgba(255,255,255,.08)}
+.cps-b.gold{background:var(--gold);border-color:var(--gold);color:var(--ink);font-weight:600}
+.cps-b.gold:hover{background:#e2bd5c}
+.cps-b svg{width:17px;height:17px;flex-shrink:0}
+.cps-st{font-size:12.5px;color:var(--soft);white-space:nowrap;max-width:240px;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:900px){.cps-b .t{display:none}.cps-b{padding:0 10px}.cps-st{display:none}.cps-logo span{display:none}}
+/* ventanas */
+.cps-ov{position:fixed;inset:0;background:rgba(31,36,51,.55);display:flex;align-items:center;justify-content:center;z-index:1000;font-family:Inter,system-ui,sans-serif;padding:16px;box-sizing:border-box}
+.cps-ov[hidden]{display:none}
+.cps-win{background:#fff;border-radius:14px;width:min(860px,100%);max-height:calc(100vh - 32px);display:flex;flex-direction:column;box-shadow:0 20px 60px rgba(0,0,0,.3);color:var(--ink)}
+.cps-win.sm{width:min(480px,100%)}
+.cps-wh{display:flex;align-items:center;gap:12px;padding:16px 20px;border-bottom:1px solid var(--line)}
+.cps-wh h2{margin:0;font:600 18px Lexend,Inter,sans-serif;flex-grow:1}
+.cps-x{width:36px;height:36px;border-radius:8px;border:0;background:var(--paper);cursor:pointer;font-size:20px;line-height:1;color:var(--ink)}
+.cps-wb{padding:16px 20px;overflow:auto}
+.cps-wf{padding:12px 20px;border-top:1px solid var(--line);display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+.cps-btn{height:38px;padding:0 14px;border-radius:8px;border:1px solid #D5DAE3;background:#fff;color:var(--ink);font:500 13.5px Inter,sans-serif;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.cps-btn:hover{border-color:var(--navy)}
+.cps-btn.pri{background:var(--navy);border-color:var(--navy);color:#fff;font-weight:600}
+.cps-btn.gold{background:var(--gold);border-color:var(--gold);color:var(--ink);font-weight:600}
+.cps-btn.del{color:#9b2c22}
+.cps-btn:disabled{opacity:.5;cursor:default}
+.cps-in{height:38px;border:1px solid #D5DAE3;border-radius:8px;padding:0 10px;font:14px Inter,sans-serif;color:var(--ink);box-sizing:border-box;width:100%}
+.cps-lab{display:block;font-size:12.5px;font-weight:600;color:var(--muted);margin:10px 0 4px}
+.cps-filt{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.cps-filt button{height:32px;padding:0 12px;border-radius:99px;border:1px solid #D5DAE3;background:#fff;font:500 13px Inter,sans-serif;cursor:pointer;color:var(--ink)}
+.cps-filt button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.cps-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px}
+.cps-card{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;display:flex;flex-direction:column}
+.cps-card img,.cps-card .ph{width:100%;aspect-ratio:4/3;object-fit:cover;background:var(--sky);display:block}
+.cps-card .ci{padding:8px 10px;font-size:12.5px;color:var(--muted);flex-grow:1}
+.cps-card .ci b{display:block;color:var(--ink);font-size:13.5px;margin-bottom:2px;word-break:break-word}
+.cps-card .ca{display:flex;gap:4px;padding:0 8px 8px;flex-wrap:wrap}
+.cps-card .ca button{flex:1 1 auto;height:30px;border-radius:6px;border:1px solid #D5DAE3;background:#fff;font:500 12px Inter,sans-serif;cursor:pointer;padding:0 6px}
+.cps-card .ca button.gold{background:var(--gold);border-color:var(--gold);font-weight:600}
+.cps-empty{padding:30px;text-align:center;color:var(--muted);font-size:14px}
+.cps-note{font-size:12.5px;color:var(--muted);line-height:1.5}
+.cps-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--navy2);color:#fff;padding:10px 16px;border-radius:10px;font:500 14px Inter,sans-serif;z-index:1100;box-shadow:0 8px 24px rgba(0,0,0,.25);max-width:90vw}
+.cps-ver{display:flex;gap:10px;align-items:center;padding:8px;border:1px solid var(--line);border-radius:10px;margin-bottom:6px}
+.cps-ver img{width:56px;height:42px;object-fit:cover;border-radius:6px;background:var(--sky)}
+.cps-ver div{flex-grow:1;font-size:13px}
+.cps-kbd{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:13.5px}
+.cps-kbd kbd{font:600 12px Inter,sans-serif;background:var(--paper);border:1px solid #D5DAE3;border-bottom-width:2px;border-radius:5px;padding:2px 7px;white-space:nowrap}
