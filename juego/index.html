@@ -35,12 +35,13 @@
   </div>
   <script>
     var buildUrl = "Build";
-    var loaderUrl = buildUrl + "/juego.loader.js";
+    var V = "?v=202612181800"; // la exportación pone aquí la fecha, para que el navegador no mezcle versiones
+    var loaderUrl = buildUrl + "/juego.loader.js" + V;
     var config = {
       arguments: [],
-      dataUrl: buildUrl + "/juego.data.unityweb",
-      frameworkUrl: buildUrl + "/juego.framework.js.unityweb",
-      codeUrl: buildUrl + "/juego.wasm.unityweb",
+      dataUrl: buildUrl + "/juego.data.unityweb" + V,
+      frameworkUrl: buildUrl + "/juego.framework.js.unityweb" + V,
+      codeUrl: buildUrl + "/juego.wasm.unityweb" + V,
       streamingAssetsUrl: "StreamingAssets",
       companyName: "CreaPlástica",
       productName: "CreaPlástica",

@@ -2522,7 +2522,7 @@ body.board .boardexit{display:block}
 <section class="view" id="v-juego">
   <p class="eyebrow">Zona alumnado · Versión de prueba</p>
   <h2 class="title">El videojuego de CreaPlástica</h2>
-  <p class="lead">Cinco mundos, uno por cada bloque de la web. Supera las fases, consigue estrellas y abre el mundo siguiente. Tus resultados le llegan a tu profesor.</p>
+  <p class="lead">Un calendario del curso con cinco bloques, uno por cada parte de la web. Tu profesor o profesora te dará el código del bloque que estáis trabajando. Supera sus fases, consigue estrellas y tus resultados le llegarán.</p>
   <article class="topic" id="jg-jugar"><span class="num">01</span><h3>Jugar</h3>
     <div id="jgMarco" style="position:relative;width:min(100%,calc((100vh - 150px) * 16 / 9));aspect-ratio:16/9;margin:0 auto;background:#f7f7f7;border:1px solid var(--line);border-radius:18px;overflow:hidden">
       <iframe id="jgFrame" title="Videojuego de CreaPlástica" allow="fullscreen; autoplay" allowfullscreen style="position:absolute;inset:0;width:100%;height:100%;border:0;display:block"></iframe>
@@ -2532,7 +2532,7 @@ body.board .boardexit{display:block}
     <p class="note">Funciona en ordenador y tableta con Chrome, Edge, Firefox o Safari. La primera vez tarda un poco en cargar.</p>
   </article>
   <article class="topic" id="jg-como"><span class="num">02</span><h3>Cómo funciona</h3>
-    <p>Al empezar escribes tu nombre, tu grupo y el código de clase, igual que al entregar un ejercicio. Cada vez que superas una fase se envían a tu profesor tu puntuación, tus aciertos, tus fallos y el tiempo. No se guarda nada más.</p>
+    <p>Al empezar escribes tu nombre, tu grupo y el código de clase, igual que al entregar un ejercicio. Después, en el calendario, pulsa «Tengo un código» y escribe el código del bloque que te hayan dado. Cada vez que superas una fase se envían a tu profesor tu puntuación, tus aciertos, tus fallos y el tiempo. No se guarda nada más.</p>
     <p>Para que le lleguen tus resultados abre antes el enlace de clase que te haya dado. Si juegas sin él, tu progreso se queda guardado en este dispositivo.</p>
   </article>
 </section>
@@ -2801,6 +2801,15 @@ body.board .boardexit{display:block}
     <p>Las soluciones no están en la web, porque todo lo que se sube a ella se puede abrir con su enlace. Están en una carpeta de Google Drive que solo puede abrir quien tenga permiso. Si el alumnado consigue el enlace, Google no le deja entrar.</p>
     <div class="dlist" style="margin-top:10px"><div class="dl"><div><b>Fichas · Tangencias, enlaces y curvas técnicas</b><span>Soluciones de las 5 fichas, con la guitarra. Trazados, DT I.</span></div><a class="btn primary" href="https://drive.google.com/drive/folders/10ekV9n5VbFO6xKDOFWi2ftUNLklX9rNM" target="_blank" rel="noopener">Abrir en Drive</a></div></div>
     <p class="note" style="margin-top:10px">¿No puedes abrirla? Pide acceso desde la propia página de Drive con tu cuenta del centro y el autor te dará permiso.</p>
+  </article>
+
+  <article class="topic" id="pro-juego"><span class="num">08</span><h3>Los códigos del videojuego</h3>
+    <p>El videojuego empieza con un calendario del curso y tiene un bloque por cada parte de la web. Cada bloque se abre con su propio código, así tu alumnado solo hace el bloque que estáis trabajando.</p>
+    <ul><li><b>Elige tus dos semanas.</b> Cuando trabajes un bloque en clase, reserva unas dos semanas para su juego y da el código ese día, en la pizarra o por Classroom.</li>
+    <li><b>El alumnado lo escribe</b> en «Tengo un código», en el calendario del juego. El bloque queda pegado en su calendario el día en que lo empezó.</li>
+    <li><b>Te llegan los resultados</b> de cada fase y, al terminar el bloque, un resumen final con sus estrellas. Llegan a la pestaña «Juego» de tu hoja, como el resto de entregas.</li></ul>
+    <div class="dlist" id="jgCodigos" style="margin-top:10px"></div>
+    <p class="note" style="margin-top:10px">No hay un orden fijo. Puedes dar los códigos en el orden que siga tu programación. No compartas esta lista con el alumnado, solo el código del bloque que toca.</p>
   </article>
 </section>
 
@@ -4522,7 +4531,7 @@ function route(){let h=(location.hash||'#inicio').slice(1);let tp=null;{const sl
   if(piece){genFromCode(piece);useCustom(piece);setTimeout(()=>document.getElementById('vis-sim').scrollIntoView(),50);}
   if(tp)setTimeout(()=>{const el=document.getElementById(tp);if(el&&el.offsetParent)el.scrollIntoView({behavior:'smooth',block:'start'});},90);
 }
-function juegoAbrir(){const f=$('#jgFrame');if(f&&!f.getAttribute('src'))f.setAttribute('src','juego/index.html');
+function juegoAbrir(){const f=$('#jgFrame');if(f&&!f.getAttribute('src'))f.setAttribute('src','juego/index.html?v=202612181800');
   setTimeout(()=>{const t=$('#jgMarco');if(t)window.scrollTo({top:t.getBoundingClientRect().top+window.scrollY-90,behavior:'smooth'});},350);
   const CL=claseGet(),m=$('#jgClase');if(m){if(CL){m.className='msg ok';m.textContent='Estás conectado a la clase de '+(CL.p||'tu profesor')+'. Tus resultados le llegarán directamente.';}
   else{m.className='msg info';m.textContent='Todavía no estás conectado a ninguna clase. Abre el enlace que te haya dado tu profesor para que le lleguen tus resultados.';}}}
@@ -5261,7 +5270,7 @@ function isProfe(){try{const v=localStorage.getItem('ap.profe');return v===pinH(
 let PIN_NEXT='';
 function setProfe(on,hh){try{if(on){if(hh)localStorage.setItem('ap.profe',hh);}else localStorage.removeItem('ap.profe');}catch(e){}
   document.body.classList.toggle('profe',on);$('#profeBtn').textContent=on?'🔓 Salir del modo profesorado':'🔒 Profesorado';
-  $('#profeTop .lt-txt').textContent=on?'Modo profesor':'Profesorado';$('#profeTop').title=on?'Salir del modo profesorado':'Entrar en el modo profesorado';$('#profeTop').setAttribute('aria-pressed',on);if(typeof alumnoMark==='function')alumnoMark();}
+  $('#profeTop .lt-txt').textContent=on?'Modo profesor':'Profesorado';$('#profeTop').title=on?'Salir del modo profesorado':'Entrar en el modo profesorado';$('#profeTop').setAttribute('aria-pressed',on);if(typeof alumnoMark==='function')alumnoMark();if(on&&typeof jgCodigos==='function')setTimeout(jgCodigos,0);}
 /* dispositivo del alumnado: el navegador se conectó a una clase con el enlace del profesor */
 function pinAlumno(){try{return !!claseGet()&&!isProfe();}catch(e){return false;}}
 function alumnoMark(){document.body.classList.toggle('alumno',pinAlumno());}
@@ -5288,6 +5297,14 @@ $('#pinModal').addEventListener('keydown',e=>{if(e.key==='Enter'&&!$('#pinNorm')
 $('#profeBtn').onclick=$('#profeTop').onclick=()=>{if(isProfe()){setProfe(false);if(/^#(profesorado|aula)/.test(location.hash||''))location.hash='#inicio';}else openPin('');};
 setProfe(isProfe());
 
+/* --- códigos del videojuego (se descifran con la huella del PIN, solo en modo profesorado) --- */
+const JG_COD=[['1','El taller de la mirada','Lenguaje visual','32372c367615040b53'],['2','El estudio de diseño','Diseño y comunicación visual','212330367c741a065054'],['3','El museo','Patrimonio y referentes','2f37312776150e0755'],['4','La obra geométrica','Geometría y forma','212d2f32786b1a015456'],['5','La oficina técnica','Dibujo técnico','322e232c7615000257']];
+function jgCodigos(){const box=document.getElementById('jgCodigos');if(!box||!isProfe())return;const k='bbbb9873';
+  const dec=h=>{let o='';for(let i=0;i<h.length;i+=2)o+=String.fromCharCode(parseInt(h.substr(i,2),16)^k.charCodeAt((i/2)%8));return o;};
+  box.innerHTML=JG_COD.map(([n,t,b,c])=>`<div class="dl"><div><b>Bloque ${n} · ${t}</b><span>${b}</span></div><span style="display:flex;gap:8px;align-items:center"><code style="font-size:1.05rem;font-weight:700;letter-spacing:.04em">${dec(c)}</code><button class="btn" data-jgcopy="${dec(c)}">Copiar</button></span></div>`).join('');}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-jgcopy]');if(!b)return;const v=b.dataset.jgcopy;(navigator.clipboard?navigator.clipboard.writeText(v):Promise.reject()).then(()=>{b.textContent='Copiado';setTimeout(()=>b.textContent='Copiar',1500);}).catch(()=>{b.textContent=v;});});
+window.addEventListener('hashchange',()=>{if(/^#aula/.test(location.hash))jgCodigos();});
+setTimeout(jgCodigos,0);
 /* --- solicitar acceso --- */
 const CONTACTO='createescay@gmail.com';
 $('#rqSend').onclick=e=>{const n=$('#rqNom').value.trim(),c=$('#rqCen').value.trim(),s=$('#rqEsp').value.trim();
