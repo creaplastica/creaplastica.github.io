@@ -44,7 +44,7 @@ function setBrush(k) {
   $('#chip').textContent = 'Pincel ' + b[1] + (state.sym !== '0' ? ' · simetría ' + state.sym.toUpperCase() : '');
   $('#paintSec').hidden = k !== 'pintar';
   $('#pzGiz').setAttribute('aria-pressed', k === 'colocar'); $('#pzGiz').style.background = k === 'colocar' ? '#343A56' : ''; $('#pzGiz').style.color = k === 'colocar' ? '#fff' : '';
-  if (k === 'colocar') $('#chip').textContent = 'Gizmo · flechas para mover, arcos para girar, cuadrados para escalar. Clic en otra pieza para cambiar';
+  if (k === 'colocar') $('#chip').textContent = 'Gizmo · flechas para mover, arcos para girar, cuadrados para escalar en un eje y el aro naranja exterior para escalar en los tres ejes a la vez';
   syncSliders();
 }
 function syncSliders() {
@@ -150,6 +150,12 @@ $('#pzDup').onclick = () => { const m = app.getMesh(); if (!m) return; const n =
 $('#pzMerge').onclick = () => { const V = app.getMeshes().filter(m => m.isVisible()); if (V.length < 2) { CPS.toast('Hacen falta al menos dos piezas visibles.'); return; } if (!confirm('¿Unir las ' + V.length + ' piezas visibles en una sola?')) return;
   app.setOrUnsetMesh(V[0]); V.slice(1).forEach(m => app.setOrUnsetMesh(m, true)); G.scene.merge(); const m = app.getMesh(); if (m) m._cpNombre = 'Unión ' + (++nPz); applyLook(); applySym(); app.render(); piezas(true); info(); };
 G.scene = gui._ctrlScene;
+/* escalar la pieza en los tres ejes a la vez, con un porcentaje exacto */
+function escalaUniforme(m, k) { const M = m.getMatrix(), A = new THREE.Matrix4().fromArray(M), b = app.computeBoundingBoxMeshes([m]), c = new THREE.Vector3((b[0] + b[3]) / 2, (b[1] + b[4]) / 2, (b[2] + b[5]) / 2);
+  const R = new THREE.Matrix4().makeTranslation(c.x, c.y, c.z).multiply(new THREE.Matrix4().makeScale(k, k, k)).multiply(new THREE.Matrix4().makeTranslation(-c.x, -c.y, -c.z)).multiply(A);
+  R.toArray().forEach((v, i) => { M[i] = v; }); if (m.updateMatrices) m.updateMatrices(app.getCamera()); app.render(); info(); }
+$('#pzEscGo').onclick = () => { const m = app.getMesh(), pc = +$('#pzEsc').value; if (!m || !(pc > 0)) return; const k = pc / 100; if (Math.abs(k - 1) < 1e-6) return;
+  escalaUniforme(m, k); try { app.getStateManager().pushStateCustom(() => escalaUniforme(m, 1 / k), () => escalaUniforme(m, k)); } catch (e) {} $('#pzEsc').value = 100; };
 $('#pzGiz').onclick = () => setBrush(state.brush === 'colocar' ? 'arcilla' : 'colocar');
 
 /* ---------- empezar ---------- */
