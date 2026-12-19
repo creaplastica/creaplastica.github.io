@@ -765,6 +765,12 @@ body.profe .udhint{display:none}.udprep{color:var(--muted,#777);font-style:itali
 .stx[data-s="0"] [data-c="0"],.stx[data-s="1"] [data-c="1"],.stx[data-s="2"] [data-c="2"],.stx[data-s="3"] [data-c="3"],.stx[data-s="4"] [data-c="4"],.stx[data-s="5"] [data-c="5"]{opacity:1}
 @media (max-width:900px){.stx-in{grid-template-columns:1fr}.stx-stage{order:-1;max-width:420px;margin:0 auto;width:100%}.stx-steps{grid-template-columns:repeat(6,minmax(0,1fr))}.stx-steps small{display:none}}
 @media (max-width:560px){.stx{border-radius:20px}.stx-steps{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.gu-h{margin:20px 0 8px;font:600 16px Lexend,Inter,sans-serif}
+.gu-pasos{margin:0;padding-left:22px;display:grid;gap:8px}
+.gu-modos,.gu-clases{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.gu-modos div,.gu-clases>div{background:var(--paper,#faf8f3);border:1px solid var(--line,#e3e0d8);border-radius:12px;padding:14px 16px}
+.gu-modos b{display:block;margin-bottom:4px}.gu-modos span{font-size:14px;color:var(--muted,#555);line-height:1.45}
+.gu-clases p{margin:0 0 6px;font-size:14px;line-height:1.45}.gu-c{font:600 14px Lexend,Inter,sans-serif;color:#d6402b;margin-bottom:8px!important}
 .gm{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:36px;align-items:center;max-width:1200px;box-sizing:border-box;margin:48px auto;padding:40px clamp(20px,4vw,48px);background:#fff;border:1px solid var(--line,#e3e0d8);border-radius:28px}
 .gm h2{margin:6px 0 0;font:600 clamp(28px,3.2vw,40px)/1.1 Lexend,Inter,sans-serif}
 .gm-p{margin:14px 0 18px;font-size:16px;line-height:1.55;color:var(--muted,#555)}
@@ -3091,6 +3097,39 @@ body.board .boardexit{display:block}
   <h2 class="title">Sobre esta web</h2>
   <p class="lead">Un recurso propio, diseñado para acompañar las sesiones de Educación Plástica, Visual y Audiovisual y de Dibujo Técnico.</p>
   <div class="subnav"></div>
+  <article class="topic" id="pro-guia"><span class="num">01</span><h3>Cómo utilizar CreaPlástica en el aula</h3>
+    <p>Una guía breve para empezar. No hace falta configurar nada para usar la web en clase, solo para recibir entregas y ver el seguimiento de tus grupos.</p>
+    <h4 class="gu-h">Empieza en diez minutos</h4>
+    <ol class="gu-pasos">
+      <li><b>Elige tu unidad.</b> En <a href="#ud">Unidades didácticas</a> están las de 1.º y 2.º ESO, 4.º ESO y 1.º de Bachillerato, con su ruta por la web, la situación de aprendizaje y la rúbrica.</li>
+      <li><b>Activa las entregas.</b> En <a href="#aula">Tu aula</a> copias el código en tu hoja de Google una sola vez. Hay un <a href="#aula/pro-video">vídeo de dos minutos</a> con todos los pasos.</li>
+      <li><b>Crea el enlace de clase.</b> Uno por grupo, en <a href="#aula/pro-clase">Tu clase y el enlace para tus alumnos</a>. El alumnado lo abre una vez y sus trabajos te llegan a ti.</li>
+      <li><b>Sigue el trabajo.</b> El <a href="#panel">panel de seguimiento</a> reúne entregas, test y videojuego, y te deja corregir y escribir comentarios que el alumno ve en Mi progreso.</li>
+    </ol>
+    <h4 class="gu-h">Tres formas de usarla</h4>
+    <div class="gu-modos">
+      <div><b>Proyectada en gran grupo</b><span>Cada sección tiene «▶ Presentar en clase», que la convierte en diapositivas con los interactivos funcionando. En el menú está el modo pizarra digital, con letra y botones más grandes.</span></div>
+      <div><b>En el aula de informática o con tabletas</b><span>Retos que se corrigen solos, talleres con descarga y entrega, el Studio Crea y el videojuego. Funciona sin cuentas y en móviles sencillos.</span></div>
+      <div><b>En papel</b><span>Láminas para imprimir en cada bloque. El alumnado las hace con sus instrumentos y entrega una foto o el escaneo desde <a href="#laminas">Láminas</a>.</span></div>
+    </div>
+    <h4 class="gu-h">Ejemplos de clase de 50 minutos</h4>
+    <div class="gu-clases">
+      <div><p class="gu-c">1.º ESO · El color</p>
+        <p><b>Inicio, 10 min.</b> Proyecta <a href="#lenguaje/len-color">El color, luz y pigmento</a> y mezclad en directo.</p>
+        <p><b>Desarrollo, 30 min.</b> Por parejas, el reto de mezclas y el de armonías de <a href="#lenguaje/len-circulo">Círculo cromático</a>. Después, la lámina 4 del círculo en papel.</p>
+        <p><b>Cierre, 10 min.</b> Fase «Mezcla de colores» del videojuego, que te llega con aciertos y tiempo.</p></div>
+      <div><p class="gu-c">2.º ESO · La composición</p>
+        <p><b>Inicio, 10 min.</b> Proyecta <a href="#composicion/com-elem">Peso visual, equilibrio y ritmo</a> y comentad un cuadro entre todos.</p>
+        <p><b>Desarrollo, 30 min.</b> Retos de esquemas compositivos y <a href="#composicion/com-bodegon">el bodegón</a>, colocando los objetos con su encuadre y encaje.</p>
+        <p><b>Cierre, 10 min.</b> Cada alumno entrega su composición en PNG y queda en tu bandeja para corregir.</p></div>
+      <div><p class="gu-c">1.º Bachillerato · Las vistas</p>
+        <p><b>Inicio, 10 min.</b> Gira una pieza en el <a href="#vistas/vis-sim">simulador de vistas</a> y dibujad juntos alzado, planta y perfil.</p>
+        <p><b>Desarrollo, 30 min.</b> Retos de vistas que se corrigen solos y modelado de la pieza en el <a href="/3d/">CAD 3D</a>.</p>
+        <p><b>Cierre, 10 min.</b> Planos desde el modelo y entrega del archivo con un clic.</p></div>
+    </div>
+    <h4 class="gu-h">Para evaluar</h4>
+    <p>Cada bloque tiene, solo para el profesorado, el desplegable «Evaluación y atención a la diversidad» con la rúbrica de su proyecto, las medidas de refuerzo y ampliación y la hoja de registro para imprimir. Las rúbricas están en <a href="#profesorado/pro-eval">Instrumentos de evaluación</a>, y las situaciones de aprendizaje con sus criterios, en cada unidad didáctica.</p>
+  </article>
   <article class="topic" id="pro-uso"><span class="num">01</span><h3>Metodología, la web como apoyo</h3>
     <p>CreaPlástica no sustituye la explicación del docente ni el trabajo con los instrumentos de dibujo, sino que los acompaña. Su función es ayudar a <b>visualizar</b> lo que cuesta imaginar (el espacio, las proyecciones, el movimiento), a <b>presentar</b> los contenidos en clase, a <b>practicar</b> con corrección inmediata y a <b>organizar las entregas</b>.</p>
     <div class="method" style="margin:14px 0 16px">
@@ -5716,7 +5755,8 @@ document.addEventListener('keydown',e=>{if($('#pres').hidden)return;const tag=(e
 document.addEventListener('fullscreenchange',()=>{});
 
 (function(){const names={percepcion:'Visión y percepción',lenguaje:'Elementos del lenguaje visual',composicion:'La composición',claroscuro:'La luz y el claroscuro',diseno:'Diseño gráfico',audiovisual:'Imagen y audiovisual',patrimonio:'Patrimonio artístico',trazados:'Trazados geométricos',modulares2d:'Estructuras modulares 2D',modulares3d:'Estructuras modulares 3D',diedrico:'Sistema diédrico',vistas:'Vistas de piezas',laminas:'Láminas de vistas',perspectivas:'Perspectivas',normalizacion:'Normalización'};
-  $('#presList').innerHTML=PRES_SECS.map((id,i)=>{const f=`presentaciones/CreaPlastica-${String(i+1).padStart(2,'0')}-${id}.pptx`;return `<div class="dl"><div><b>${names[id]}</b><span>PowerPoint · ${f.split('/')[1]}</span></div><span style="display:flex;gap:8px"><button class="chip" data-presgo="${id}">▶ Presentar</button><a class="btn" href="${f}" download>Descargar .pptx</a></span></div>`;}).join('')+'<p class="note" style="margin-top:12px">Las descargas funcionan cuando la web está publicada en su dominio junto a la carpeta «presentaciones». Dentro de la vista previa de Claude el navegador las bloquea.</p>';
+  const PFILE={percepcion:'01',lenguaje:'02',composicion:'03',diseno:'04',audiovisual:'05',patrimonio:'06',trazados:'07',modulares2d:'08',modulares3d:'09',diedrico:'10',vistas:'11',laminas:'12',perspectivas:'13',normalizacion:'14'};
+  $('#presList').innerHTML=PRES_SECS.map(id=>{const f=PFILE[id]?`presentaciones/CreaPlastica-${PFILE[id]}-${id}.pptx`:'';return `<div class="dl"><div><b>${names[id]}</b><span>${f?'PowerPoint · '+f.split('/')[1]:'Se presenta desde la web'}</span></div><span style="display:flex;gap:8px"><button class="chip" data-presgo="${id}">▶ Presentar</button>${f?`<a class="btn" href="${f}" download>Descargar .pptx</a>`:''}</span></div>`;}).join('')+'<p class="note" style="margin-top:12px">Las descargas funcionan cuando la web está publicada en su dominio junto a la carpeta «presentaciones». Dentro de la vista previa de Claude el navegador las bloquea.</p>';
   $('#presList').addEventListener('click',e=>{const b=e.target.closest('[data-presgo]');if(b){location.hash='#'+b.dataset.presgo;setTimeout(()=>presOpen(b.dataset.presgo),80);}});})();
 
 ['vistas','perspectivas','diedrico','normalizacion','trazados','modulares3d'].forEach(id=>{const sec=document.getElementById('v-'+id);if(!sec)return;const anchor=sec.querySelector('details.curr')||sec.querySelector('.subnav');const d=document.createElement('div');d.className='lamband';
