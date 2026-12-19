@@ -832,6 +832,68 @@ $('#bMore').onclick=()=>palShow($('#palette').hidden);$('#palClose').onclick=()=
 const ACTS={union:()=>actBool('add'),sub:()=>actBool('sub'),int:()=>actBool('int'),array:()=>actPanel('lin'),mirror:()=>actPanel('mir'),sec:()=>$('#bSec').click(),plan:()=>$('#bPlan').click(),fit:()=>$('#bFit').click(),
  iso:()=>$('[data-view="iso"]').click(),front:()=>$('[data-view="front"]').click(),top:()=>$('[data-view="top"]').click(),left:()=>$('[data-view="left"]').click()};
 $$('[data-act]').forEach(b=>b.onclick=()=>{palShow(false);ACTS[b.dataset.act]&&ACTS[b.dataset.act]();});
+/* ---------- apoyar en el suelo, desarrollo imprimible y ver la construcción ---------- */
+ACTS.floor=()=>{const L=(multi.length?multi:sel?[sel]:[]).filter(isSolid);if(!L.length){toast('Primero selecciona una o varias piezas');return;}
+ L.forEach(o=>o.mesh.updateMatrixWorld(true));const b=selBox(L),dz=-b.min.z;if(Math.abs(dz)<.05){toast('Ya está apoyada en el suelo');return;}
+ L.forEach(o=>{o.pos[2]=r1(o.pos[2]+dz);o.mesh.position.z=o.pos[2];});ver++;commit();attachTC();if(typeof panel==='function')panel(true);toast(dz>0?'Pieza subida hasta el suelo':'Pieza bajada hasta el suelo');};
+const UN={};
+function unNet(o){const p=o.p,F=[],FO=[],TB=[],TT=s=>s;
+ const len=(a,b)=>Math.hypot(b[0]-a[0],b[1]-a[1]);
+ const tab=(A,B,C,w)=>{const L=len(A,B);if(L<4)return;const t=Math.min(w||7,L*.35),ux=(B[0]-A[0])/L,uy=(B[1]-A[1])/L;let nx=-uy,ny=ux;const mx=(A[0]+B[0])/2,my=(A[1]+B[1])/2;if((C[0]-mx)*nx+(C[1]-my)*ny>0){nx=-nx;ny=-ny;}
+  TB.push([A,[A[0]+nx*t+ux*t,A[1]+ny*t+uy*t],[B[0]+nx*t-ux*t,B[1]+ny*t-uy*t],B]);FO.push([A,B]);};
+ const teeth=(A,B,C,skip)=>{const L=len(A,B),n=Math.max(1,Math.round(L/12));for(let i=0;i<n;i++){const a=i/n,b=(i+1)/n;if(skip&&skip(a,b))continue;const P=t=>[A[0]+(B[0]-A[0])*t,A[1]+(B[1]-A[1])*t];tab(P(a+.08/n),P(b-.08/n),C,5);}};
+ const prism=(pts,h)=>{pts=ccw(pts);const n=pts.length,E=pts.map((q,i)=>len(q,pts[(i+1)%n])),X=[0];E.forEach(e=>X.push(X[X.length-1]+e));const W=X[n],curvo=n>16;
+  for(let i=0;i<n;i++){F.push([[X[i],0],[X[i+1],0],[X[i+1],h],[X[i],h]]);if(i>0&&!curvo)FO.push([[X[i],0],[X[i],h]]);}
+  if(curvo)F.push([[0,0],[W,0],[W,h],[0,h]]);
+  const p0=pts[0],p1=pts[1],an=Math.atan2(p1[1]-p0[1],p1[0]-p0[0]),c=Math.cos(-an),s=Math.sin(-an);
+  const rot=pts.map(q=>{const x=q[0]-p0[0],y=q[1]-p0[1];return [x*c-y*s,x*s+y*c];});
+  F.push(rot.map(([x,y])=>[x,-y]));F.push(rot.map(([x,y])=>[x,y+h]));FO.push([[0,0],[E[0],0]],[[0,h],[E[0],h]]);
+  tab([W,0],[W,h],[W/2,h/2]);
+  if(curvo){teeth([0,0],[W,0],[W/2,h],(a,b)=>b*W<E[0]+2||a*W<E[0]+2);teeth([0,h],[W,h],[W/2,0],(a,b)=>a*W<E[0]+2);}
+  else for(let i=1;i<n;i++){tab([X[i],0],[X[i+1],0],[(X[i]+X[i+1])/2,h]);tab([X[i],h],[X[i+1],h],[(X[i]+X[i+1])/2,0]);}};
+ if(o.type==='box'){prism([[0,0],[p.w,0],[p.w,p.d],[0,p.d]],p.h);return {F,FO,TB,n:'prisma rectangular'};}
+ if(o.type==='hex'||o.type==='ext'){if(!(p.h>.01)){return null;}prism(polyOf(o),p.h);return {F,FO,TB,n:o.type==='hex'?'prisma hexagonal':'prisma'};}
+ if(o.type==='pyr'){const n=Math.max(3,Math.round(p.n)),base=ccw(regPts(n,p.l/(2*Math.sin(Math.PI/n)),-90-180/n)),a=p.l/(2*Math.tan(Math.PI/n)),sl=Math.hypot(p.h,a);F.push(base);
+  for(let i=0;i<n;i++){const A=base[i],B=base[(i+1)%n],L=len(A,B),mx=(A[0]+B[0])/2,my=(A[1]+B[1])/2,nx=(B[1]-A[1])/L,ny=-(B[0]-A[0])/L,T=[mx+nx*sl,my+ny*sl];F.push([A,B,T]);FO.push([A,B]);tab(B,T,A);}
+  return {F,FO,TB,n:'pirámide'};}
+ if(o.type==='cyl'){const r=p.r,h=p.h,W=2*Math.PI*r,N=72;F.push([[0,0],[W,0],[W,h],[0,h]]);const cx=W/4,circ=cy=>Array.from({length:N},(_,i)=>[cx+r*Math.cos(i/N*2*Math.PI),cy+r*Math.sin(i/N*2*Math.PI)]);
+  F.push(circ(-r));F.push(circ(h+r));tab([W,0],[W,h],[W/2,h/2]);const sk=(a,b)=>Math.abs((a+b)/2*W-cx)<r*.5;teeth([0,0],[W,0],[W/2,h],sk);teeth([0,h],[W,h],[W/2,0],sk);return {F,FO,TB,n:'cilindro'};}
+ if(o.type==='cone'){const r=p.r,g=Math.hypot(r,p.h),th=2*Math.PI*r/g,N=Math.max(24,Math.round(th/(2*Math.PI)*96)),a0=-Math.PI/2-th/2;const sec=[[0,0]];for(let i=0;i<=N;i++){const a=a0+th*i/N;sec.push([g*Math.cos(a),g*Math.sin(a)]);}F.push(sec);
+  const M=72,cy=-g-r;F.push(Array.from({length:M},(_,i)=>[r*Math.cos(i/M*2*Math.PI),cy+r*Math.sin(i/M*2*Math.PI)]));
+  tab([0,0],sec[sec.length-1],sec[1]);const sl=g*th/N,st=Math.max(1,Math.ceil(11/sl));for(let i=1;i+st<=N+1;i+=st){const A=sec[i],B=sec[i+st];const mid=(i-1+st/2)/N;if(Math.abs(mid-.5)<.1)continue;if(((i-1)/st)%2===0)tab(A,B,[0,0],5);}
+  return {F,FO,TB,n:'cono'};}
+ return null;}
+function unSVG(net,k){const all=[...net.F.flat(),...net.TB.flat()];let x0=Math.min(...all.map(q=>q[0])),x1=Math.max(...all.map(q=>q[0])),y0=Math.min(...all.map(q=>q[1])),y1=Math.max(...all.map(q=>q[1]));
+ const m=10,W=(x1-x0)*k+2*m,H=(y1-y0)*k+2*m+16,X=q=>((q[0]-x0)*k+m).toFixed(2),Y=q=>((y1-q[1])*k+m).toFixed(2),P=L=>L.map(q=>X(q)+','+Y(q)).join(' ');
+ const g=[];net.TB.forEach(t=>g.push(`<polygon points="${P(t)}" fill="#e3e3e3" stroke="#000" stroke-width="0.3"/>`));
+ net.F.forEach(f=>g.push(`<polygon points="${P(f)}" fill="#fff" stroke="#000" stroke-width="0.35"/>`));
+ net.FO.forEach(([a,b])=>g.push(`<line x1="${X(a)}" y1="${Y(a)}" x2="${X(b)}" y2="${Y(b)}" stroke="#fff" stroke-width="0.6"/><line x1="${X(a)}" y1="${Y(a)}" x2="${X(b)}" y2="${Y(b)}" stroke="#000" stroke-width="0.3" stroke-dasharray="3 2"/>`));
+ const yb=H-8;g.push(`<line x1="${m}" y1="${yb}" x2="${m+50}" y2="${yb}" stroke="#d6402b" stroke-width="0.6"/><line x1="${m}" y1="${yb-2}" x2="${m}" y2="${yb+2}" stroke="#d6402b" stroke-width="0.6"/><line x1="${m+50}" y1="${yb-2}" x2="${m+50}" y2="${yb+2}" stroke="#d6402b" stroke-width="0.6"/><text x="${m+54}" y="${yb+1.4}" font-size="4" font-family="Arial" fill="#d6402b">50 mm a escala real (control de impresión)</text>`);
+ return {w:W,h:H,svg:`<svg xmlns="http://www.w3.org/2000/svg" width="${W.toFixed(1)}mm" height="${H.toFixed(1)}mm" viewBox="0 0 ${W.toFixed(2)} ${H.toFixed(2)}">${g.join('')}</svg>`};}
+function unDraw(){const net=UN.net;if(!net)return;const all=[...net.F.flat(),...net.TB.flat()];const w=Math.max(...all.map(q=>q[0]))-Math.min(...all.map(q=>q[0])),h=Math.max(...all.map(q=>q[1]))-Math.min(...all.map(q=>q[1]));
+ const v=$('#unEsc').value,k=v==='a4'?Math.min(1,Math.max(Math.min(180/w,257/h),Math.min(257/w,180/h))):+v;
+ UN.k=k;UN.out=unSVG(net,k);$('#unView').innerHTML=UN.out.svg;const fits=(a,b)=>(UN.out.w<=a&&UN.out.h<=b)||(UN.out.w<=b&&UN.out.h<=a);
+ $('#unInfo').textContent=`${net.n} · ${Math.round(UN.out.w)} × ${Math.round(UN.out.h)} mm · ${fits(200,287)?'cabe en un A4':fits(287,410)?'cabe en un A3':'no cabe en un A3, elige otra escala'}${k!==1?' · escala '+(k===.5?'1:2':'reducida al '+Math.round(k*100)+' %'):''}`;}
+ACTS.unfold=()=>{if(!sel||!isSolid(sel)){toast('Primero selecciona un prisma, una pirámide, un cilindro, un cono o una pieza extruida');return;}const net=unNet(sel);
+ if(!net){toast(sel.type==='sph'?'La esfera no se puede desarrollar en un plano':'Esta pieza no tiene desarrollo. Funciona con prismas, pirámides, cilindros, conos y piezas extruidas');return;}
+ if(sel.mesh.scale&&Math.abs(sel.mesh.scale.x-1)+Math.abs(sel.mesh.scale.y-1)+Math.abs(sel.mesh.scale.z-1)>1e-3)bake();UN.net=unNet(sel);UN.name=(sel.name||TYPES[sel.type].n);unDraw();$('#unBox').hidden=false;};
+$('#unEsc').onchange=unDraw;$('#unClose').onclick=()=>{$('#unBox').hidden=true;};
+$('#unSvg').onclick=()=>{if(!UN.out)return;const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([UN.out.svg],{type:'image/svg+xml'}));a.download='desarrollo_'+String(UN.name).replace(/[^\wáéíóúñ]+/gi,'_')+'.svg';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);};
+$('#unPrint').onclick=()=>{if(!UN.out)return;const w=open('','_blank');if(!w){toast('El navegador ha bloqueado la ventana de impresión');return;}w.document.write(`<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Desarrollo · ${UN.name}</title><style>@page{size:auto;margin:8mm}body{margin:0}svg{display:block}</style></head><body>${UN.out.svg}<script>onload=()=>setTimeout(()=>print(),300)<\/script></body></html>`);w.document.close();};
+/* ver la construcción paso a paso */
+const RP={on:false,k:0,S:[],t:null,back:null};
+function rpShow(){load(RP.S[RP.k]);$('#rpT').textContent=`Paso ${RP.k+1} de ${RP.S.length}`;}
+function rpStop(){clearTimeout(RP.t);RP.t=null;$('#rpPlay').textContent='Reproducir';}
+function rpTick(){if(RP.k>=RP.S.length-1){rpStop();return;}RP.k++;rpShow();RP.t=setTimeout(rpTick,+$('#rpVel').value);}
+ACTS.replay=()=>{if(hi<1){toast('Todavía no hay pasos que ver. Se guardan desde que abres el modelo');return;}cancelDraw();setTool('select');select(null);RP.S=hist.slice(0,hi+1);RP.back=hist[hi];RP.k=0;RP.on=true;
+ const sh=document.createElement('div');sh.id='rpShield';document.body.appendChild(sh);$('#rpBar').hidden=false;rpShow();RP.t=setTimeout(rpTick,700);$('#rpPlay').textContent='Pausa';};
+function rpExit(){if(!RP.on)return;rpStop();RP.on=false;load(RP.back);select(null);$('#rpBar').hidden=true;const sh=$('#rpShield');if(sh)sh.remove();ui();}
+$('#rpPlay').onclick=()=>{if(RP.t){rpStop();return;}if(RP.k>=RP.S.length-1){RP.k=0;rpShow();}$('#rpPlay').textContent='Pausa';RP.t=setTimeout(rpTick,300);};
+$('#rpNext').onclick=()=>{rpStop();if(RP.k<RP.S.length-1){RP.k++;rpShow();}};$('#rpPrev').onclick=()=>{rpStop();if(RP.k>0){RP.k--;rpShow();}};
+$('#rpFirst').onclick=()=>{rpStop();RP.k=0;rpShow();};$('#rpExit').onclick=rpExit;addEventListener('keydown',e=>{if(RP.on&&e.key==='Escape'){e.stopPropagation();rpExit();}},true);
+/* teclas en pantalla */
+{const k=$('#cKeys');if(k){k.checked=!!(window.CPAyuda&&CPAyuda.teclasOn());k.onchange=()=>{window.CPAyuda&&CPAyuda.teclas(k.checked);};}}
+
 function actBool(op){if(!sel||multi.length>1||!isSolid(sel)){toast('Primero selecciona una pieza y después elige la operación');return;}if(tool!=='select')setTool('select');boolPending=op;boolA=sel;mark(sel);tab('obj');panel();toast({sub:'Haz clic en la pieza que quieres restar',add:'Haz clic en la pieza que quieres unir',int:'Haz clic en la otra pieza'}[op]);}
 function actPanel(k){if(!multi.length){toast('Primero selecciona una o varias piezas');return;}tab('obj');panel();const b=$(`#cpT [data-t="${k}"]`);if(b){b.click();b.scrollIntoView({block:'center'});}}
 addEventListener('pointerdown',e=>{const p=$('#palette');if(!p.hidden&&!p.contains(e.target)&&!e.target.closest('#bMore'))palShow(false);},true);
@@ -1139,3 +1201,4 @@ renderer.domElement.addEventListener('dblclick',()=>{if(tool==='bez'&&D&&D.A)bez
 window.CP3D={serFull,loadFull,exportGroup,thumb,solids,toast,bbSize,mergeVertices,renderer,scene,vs:()=>VS,ent:(x,png)=>{ENT_PNG=png;entOpen(Object.assign({what:'vistas'},x));},st:()=>({D:D&&{pts:D.pts,cur:D.cur,first:D.first},tool}),objs:()=>objs,add,select,setTool,doBool,toRev,makePlan,meshFromMF,THREE,mf:()=>MF,cam:()=>cam,build,commit};
 
 (function waitMF(){if(!MF){setTimeout(waitMF,200);return;}retoFromHash();})();addEventListener('hashchange',()=>{if(MF)retoFromHash();});
+window.CP3D.acts=ACTS;window.CP3D.pick=i=>select(objs[i]||null);
