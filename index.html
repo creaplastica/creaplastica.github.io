@@ -766,6 +766,7 @@ body.profe .udhint{display:none}.udprep{color:var(--muted,#777);font-style:itali
 @media (max-width:900px){.stx-in{grid-template-columns:1fr}.stx-stage{order:-1;max-width:420px;margin:0 auto;width:100%}.stx-steps{grid-template-columns:repeat(6,minmax(0,1fr))}.stx-steps small{display:none}}
 @media (max-width:560px){.stx{border-radius:20px}.stx-steps{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .px-low td{background:#fff4ef}
+.dcv-reto{margin-top:24px}.dcv-reto h4{margin:0 0 8px}.dcv-stage{max-width:560px}.dcv-svg{width:100%;height:auto;display:block;border-radius:12px}.dcv-card{background:var(--paper,#f7f4ee);border-left:4px solid #2453a6;border-radius:10px;padding:14px 16px;font-size:16px;line-height:1.45}
 .pj-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:18px 0 24px}
 .pj-card{display:flex;flex-direction:column;gap:6px;padding:18px;border-radius:14px;background:#fff;border:1px solid var(--line,#e3e0d8);border-top:6px solid var(--c);text-decoration:none;color:var(--ink,#1d1b18);transition:transform .2s,box-shadow .2s}
 .pj-card:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(31,36,51,.1)}
@@ -1505,6 +1506,9 @@ body.board .boardexit{display:block}
   <article class="topic" id="dis-que"><span class="num">01</span><h3>¿Qué es el diseño gráfico?</h3>
     <p>A diferencia del arte, el diseño responde siempre a un <b>encargo</b> y a una <b>función</b>. Informar, identificar, vender, orientar… Está presente en todo lo que nos rodea.</p>
     <div class="mini-grid" id="disAmb"></div>
+      <div class="dcv-reto"><h4>Reto · ¿Para qué sirve este diseño?</h4><p>Te describimos un trabajo de diseño gráfico. Elige su función principal. Son ocho.</p>
+      <div class="controls"><button class="btn primary" id="rDfnStart">Empezar el reto</button></div>
+      <div id="rDfnStage" class="dcv-stage"></div><div id="rDfnOps" class="controls"></div><div class="msg" id="rDfnMsg" role="status"></div></div>
   </article>
 
   <article class="topic" id="dis-ident"><span class="num">02</span><h3>La identidad visual</h3>
@@ -1517,6 +1521,9 @@ body.board .boardexit{display:block}
       <p>Todo se recoge en un <b>manual de identidad</b>. Colores, tipografías, tamaños mínimos y usos correctos e incorrectos.</p>
     </div><div class="mini-grid" id="marcaGrid" style="grid-template-columns:1fr 1fr;margin-top:0"></div></div>
     <div class="tools" data-tools="inkscape"></div>
+      <div class="dcv-reto"><h4>Reto · ¿Qué tipo de marca es?</h4><p>Marcas inventadas para el reto. Fíjate en si llevan texto, símbolo o las dos cosas, y en si se pueden separar.</p>
+      <div class="controls"><button class="btn primary" id="rMarStart">Empezar el reto</button></div>
+      <div id="rMarStage" class="dcv-stage"></div><div id="rMarOps" class="controls"></div><div class="msg" id="rMarMsg" role="status"></div></div>
   </article>
 
   <article class="topic" id="dis-tipo"><span class="num">03</span><h3>Tipografía y color para diseñar tu marca</h3>
@@ -1528,6 +1535,10 @@ body.board .boardexit{display:block}
       <div class="controls" id="symChips"></div>
     </div><div class="stage" style="flex-direction:column;gap:12px;padding:16px"><svg id="brandSvg" viewBox="0 0 420 200" style="width:100%"></svg><svg id="brandTee" viewBox="0 0 420 200" style="width:100%"></svg></div></div>
     <div class="tools" data-tools="gfonts,inkscape"></div>
+      <div class="controls"><button class="btn" id="brandPng">Descargar mi marca</button><button class="btn primary" id="brandSend">Entregar mi marca</button></div><div class="msg" id="brandMsg" role="status"></div>
+    <div class="dcv-reto"><h4>Reto · ¿Qué familia tipográfica es?</h4><p>La misma palabra escrita con letras distintas. ¿Serif, sans serif, manuscrita o monoespaciada? ¿Y qué transmite?</p>
+      <div class="controls"><button class="btn primary" id="rTipStart">Empezar el reto</button></div>
+      <div id="rTipStage" class="dcv-stage"></div><div id="rTipOps" class="controls"></div><div class="msg" id="rTipMsg" role="status"></div></div>
   </article>
 
   <article class="topic" id="dis-proc"><span class="num">04</span><h3>El proceso de diseño y proyectos para el aula</h3>
@@ -1537,6 +1548,9 @@ body.board .boardexit{display:block}
     <li><b>Desarrollo.</b> Elegir las mejores ideas y trabajarlas con color y tipografía.</li>
     <li><b>Arte final y presentación.</b> Versión definitiva y su aplicación (maqueta, mockup).</li></ol>
     <p><b>Propuestas.</b> Etiqueta para una botella o un tarro · diseño de camiseta · tabla de skate · rotulación de una furgoneta · cartel para un evento del centro · portada de un libro o un disco.</p>
+      <div class="dcv-reto"><h4>Reto · ¿En qué fase del proceso estás?</h4><p>Un estudio de diseño trabaja en el encargo de un festival. ¿En qué fase está en cada momento?</p>
+      <div class="controls"><button class="btn primary" id="rFasStart">Empezar el reto</button></div>
+      <div id="rFasStage" class="dcv-stage"></div><div id="rFasOps" class="controls"></div><div class="msg" id="rFasMsg" role="status"></div></div>
   </article>
   <article class="topic" id="dis-despiece"><span class="num">05</span><h3>Despiece de un objeto y análisis de diseño</h3>
     <p>Para entender un objeto, los diseñadores lo <b>despiezan</b>. Separan sus partes y analizan la función, el material y la forma de cada una. Separa las piezas de este bolígrafo retráctil y toca cada una.</p>
@@ -1549,6 +1563,9 @@ body.board .boardexit{display:block}
       <h4 style="margin-top:0">Analiza tú</h4>
       <ol><li>¿Qué pieza aguanta más desgaste? ¿Por qué crees que es de ese material?</li><li>¿Qué piezas podrían cambiarse para que el bolígrafo fuera más sostenible?</li><li>Elige un objeto de tu casa (una grapadora, una linterna, un rotulador) y dibuja su despiece a mano, con marcas y una lista de piezas.</li></ol>
     </div></div>
+      <div class="dcv-reto"><h4>Taller · Mi despiece</h4><p>Dibuja el despiece de un objeto de tu casa, con sus piezas separadas, flechas y el nombre y el material de cada una. Hazle una foto y entrégala.</p>
+      <div class="controls"><input type="file" accept="image/*" capture="environment" id="despFile"></div><input type="text" id="despObj" placeholder="¿Qué objeto has despiezado?" style="width:100%;max-width:420px;font:inherit;padding:8px;border-radius:8px;border:1px solid #d9d9d9;margin:6px 0">
+      <div class="controls"><button class="btn primary" id="despSend">Entregar mi despiece</button></div><div class="msg" id="despMsg" role="status"></div></div>
   </article>
 
   <article class="topic" id="dis-cartel"><span class="num">06</span><h3>Proyecto de cartel en Inkscape</h3>
@@ -1586,6 +1603,12 @@ body.board .boardexit{display:block}
     </div></div>
     <p class="note solo-profe" style="margin-top:12px">Cuando el departamento decida el tema del curso, se puede fijar aquí como tema principal con su briefing, fechas y criterios propios.</p>
     <div class="tools" data-tools="inkscape,gfonts,openverse"></div>
+      <div class="controls"><button class="btn" id="ctPng">Descargar el boceto del cartel</button><button class="btn primary" id="ctSend">Entregar el boceto del cartel</button></div><div class="msg" id="ctMsg" role="status"></div>
+  </article>
+  <article class="topic" id="dis-laminas"><span class="num">07</span><h3>Láminas para imprimir</h3>
+    <p>Imprime la lámina, resuélvela, escanéala con el móvil y entrégala en <a href="#laminas/lam-entrega">Entregar una lámina</a>.</p>
+    <div id="disLam" class="mini-grid" style="grid-template-columns:repeat(auto-fill,minmax(250px,1fr))"></div>
+    <div class="controls"><a class="btn" href="fichas/Fichas_Diseno_grafico.pdf" target="_blank" rel="noopener">Descargar todas las láminas (PDF)</a></div>
   </article>
 </section>
 
@@ -1791,6 +1814,9 @@ body.board .boardexit{display:block}
       <p>Según su <b>función</b>, una imagen puede ser informativa (una noticia), exhortativa (un anuncio que quiere convencer), estética (una obra de arte), recreativa (un cómic) o didáctica (una infografía).</p>
       <p>La <b>imagen secuenciada</b> (cómic, storyboard, fotonovela) ordena varias imágenes para contar una historia; la <b>imagen en movimiento</b> (cine, animación, vídeo) aprovecha que el ojo une imágenes fijas que pasan rápido.</p>
     </div><div class="mini-grid" style="grid-template-columns:1fr 1fr;margin-top:0" id="funcGrid"></div></div>
+      <div class="dcv-reto"><h4>Reto · ¿Denotativa o connotativa?</h4><p>Frases sobre una misma fotografía, una niña sola en la orilla del mar al atardecer. ¿Describen lo que se ve o lo que sugiere?</p>
+      <div class="controls"><button class="btn primary" id="rDenStart">Empezar el reto</button></div>
+      <div id="rDenStage" class="dcv-stage"></div><div id="rDenOps" class="controls"></div><div class="msg" id="rDenMsg" role="status"></div></div>
   </article>
 
   <article class="topic" id="av-comic"><span class="num">02</span><h3>El cómic</h3>
@@ -1808,6 +1834,10 @@ body.board .boardexit{display:block}
     </div><div class="stage"><svg id="comSvg" viewBox="0 0 420 300" style="width:100%"></svg></div></div>
     <p class="note nikocred">Niko · personaje creado por <a href="https://createescay.com" target="_blank" rel="noopener">Rubén López Fernández</a>.</p>
     <div class="tools" data-tools="krita,inkscape"></div>
+      <div class="controls"><button class="btn" id="comPng">Descargar mi viñeta</button><button class="btn primary" id="comSend">Entregar mi viñeta</button></div><div class="msg" id="comMsg" role="status"></div>
+    <div class="dcv-reto"><h4>Reto · ¿Qué recurso del cómic es?</h4><p>Mira el elemento de la viñeta y elige su nombre.</p>
+      <div class="controls"><button class="btn primary" id="rComStart">Empezar el reto</button></div>
+      <div id="rComStage" class="dcv-stage"></div><div id="rComOps" class="controls"></div><div class="msg" id="rComMsg" role="status"></div></div>
   </article>
 
   <article class="topic" id="av-planos"><span class="num">03</span><h3>Planos y ángulos de cámara</h3>
@@ -1819,6 +1849,9 @@ body.board .boardexit{display:block}
       <div class="msg info" id="planoTxt" style="display:block"></div>
       <div class="stage" style="margin-top:12px;padding:8px"><svg id="angDiag" viewBox="0 0 300 170" style="width:100%"></svg></div>
     </div><div><div class="stage" style="padding:0;overflow:hidden;perspective:900px"><svg id="camView" viewBox="0 0 1600 1000" style="width:100%;display:block;transition:transform .5s"></svg></div></div></div>
+      <div class="dcv-reto"><h4>Reto · ¿Qué plano es?</h4><p>La misma escena con encuadres distintos. Elige el nombre del plano. Son siete.</p>
+      <div class="controls"><button class="btn primary" id="rPlaStart">Empezar el reto</button></div>
+      <div id="rPlaStage" class="dcv-stage"></div><div id="rPlaOps" class="controls"></div><div class="msg" id="rPlaMsg" role="status"></div></div>
   </article>
 
   <article class="topic" id="av-foto"><span class="num">04</span><h3>La fotografía y la cámara oscura</h3>
@@ -1831,6 +1864,9 @@ body.board .boardexit{display:block}
       <p class="note">En el aula se puede fabricar una cámara oscura con una caja de zapatos, papel vegetal y un alfiler. También son técnicas fotográficas analógicas el fotograma, la cianotipia y la antotipia.</p>
     </div><div class="stage"><svg id="phSvg" viewBox="0 0 440 260"></svg></div></div>
     <div class="tools" data-tools="gimp"></div>
+      <div class="dcv-reto"><h4>Reto · La cámara oscura</h4><p>Cinco preguntas sobre cómo funciona la cámara oscura y la fotografía.</p>
+      <div class="controls"><button class="btn primary" id="rCamStart">Empezar el reto</button></div>
+      <div id="rCamStage" class="dcv-stage"></div><div id="rCamOps" class="controls"></div><div class="msg" id="rCamMsg" role="status"></div></div>
   </article>
 
   <article class="topic" id="av-cine"><span class="num">05</span><h3>Los movimientos de cámara en el cine</h3>
@@ -1843,6 +1879,9 @@ body.board .boardexit{display:block}
       <p class="note" style="margin-top:12px">Fíjate en el travelling. Niko y la hierba del primer plano pasan mucho más rápido que los árboles y las montañas del fondo. En la panorámica todo se desliza a la vez, y en el zoom la imagen solo se amplía, sin que nada cambie de sitio.</p>
     </div><div class="stage" style="padding:0;overflow:hidden"><svg id="movSvg" viewBox="0 0 400 225" style="width:100%;display:block"></svg></div></div>
     <div class="tools" data-tools="kdenlive,shotcut,audacity"></div>
+      <div class="dcv-reto"><h4>Reto · ¿Qué movimiento de cámara es?</h4><p>Te contamos cómo se ha rodado una toma. Elige el movimiento.</p>
+      <div class="controls"><button class="btn primary" id="rMovStart">Empezar el reto</button></div>
+      <div id="rMovStage" class="dcv-stage"></div><div id="rMovOps" class="controls"></div><div class="msg" id="rMovMsg" role="status"></div></div>
   </article>
 
   <article class="topic" id="av-story"><span class="num">06</span><h3>Guion y storyboard</h3>
@@ -1852,6 +1891,7 @@ body.board .boardexit{display:block}
     <div class="msg" id="sbMsg"></div>
     <p class="note nikocred">Niko · personaje creado por <a href="https://createescay.com" target="_blank" rel="noopener">Rubén López Fernández</a>.</p>
     <div class="tools" data-tools="krita"></div>
+      <div class="controls"><button class="btn" id="sbPng">Descargar mi storyboard</button><button class="btn primary" id="sbSend">Entregar mi storyboard</button></div><div class="msg" id="sbMsg" role="status"></div>
   </article>
 
   <article class="topic" id="av-anim"><span class="num">07</span><h3>Animación con tu propio flipbook</h3>
@@ -1865,6 +1905,7 @@ body.board .boardexit{display:block}
     </div><div class="stage"><canvas id="fbCv" width="480" height="360" style="width:100%;max-width:480px;touch-action:none;cursor:crosshair;background:#fff;border-radius:16px"></canvas></div></div>
     <p class="note"><b>Da el salto al 3D.</b> Con <a href="vr/" target="_blank" rel="noopener">CreaPlástica VR · Pinta y anima</a> haces lo mismo, pero pintando en el espacio. El fondo va en una capa fija, cada pose en un fotograma, y al final grabas tu corto en vídeo. Si tienes un visor de realidad virtual, puedes pintar dentro de la escena.</p>
     <div class="tools" data-tools="cpvr,opentoonz,krita"></div>
+      <div class="controls"><button class="btn" id="fbPng">Descargar los fotogramas en una tira</button><button class="btn primary" id="fbSend">Entregar mi animación</button></div><div class="msg" id="fbMsg" role="status"></div>
   </article>
 
   <article class="topic" id="av-corto3d"><span class="num">08</span><h3>Proyecto · Nuestro corto en 3D</h3>
@@ -1911,6 +1952,19 @@ body.board .boardexit{display:block}
     <li><b>¿Qué promete?</b> El beneficio que se asocia al producto, como éxito, felicidad, juventud o aceptación social.</li>
     <li><b>¿Qué valores transmite?</b> ¿Aparecen estereotipos? ¿Quién falta en la imagen?</li>
     <li><b>¿Cómo lo cambiarías?</b> Rediseña el anuncio sin estereotipos manteniendo su eficacia.</li></ol>
+      <div class="dcv-reto"><h4>Taller · Analiza un anuncio</h4><p>Elige un anuncio de una revista, de la calle o de internet. Responde con la guía y entrégalo. Si puedes, añade una foto del anuncio.</p>
+      <div class="dcv-form" id="pubForm"></div>
+      <div class="controls"><input type="file" accept="image/*" id="pubFile"></div>
+      <div class="controls"><button class="btn primary" id="pubSend">Entregar mi análisis</button></div><div class="msg" id="pubMsg" role="status"></div></div>
+    <div class="dcv-reto"><h4>Reto · ¿Hay un estereotipo?</h4><p>Descripciones de anuncios inventados. ¿Usan un estereotipo? ¿De qué tipo?</p>
+      <div class="controls"><button class="btn primary" id="rEstStart">Empezar el reto</button></div>
+      <div id="rEstStage" class="dcv-stage"></div><div id="rEstOps" class="controls"></div><div class="msg" id="rEstMsg" role="status"></div></div>
+  </article>
+  <article class="topic" id="av-laminas"><span class="num">10</span><h3>Láminas para imprimir</h3>
+    <p>Imprime la lámina, resuélvela, escanéala con el móvil y entrégala en <a href="#laminas/lam-entrega">Entregar una lámina</a>.</p>
+    <div id="avLam" class="mini-grid" style="grid-template-columns:repeat(auto-fill,minmax(250px,1fr))"></div>
+    <div class="controls"><a class="btn" href="fichas/Fichas_Audiovisual.pdf" target="_blank" rel="noopener">Descargar todas las láminas (PDF)</a></div>
+    <p class="note solo-profe">La solución de la lámina 1 (planos y ángulos) está en la carpeta de soluciones del profesorado.</p>
   </article>
 </section>
 
@@ -7630,6 +7684,180 @@ chipGroup('[data-ctc]','ctc',v=>{CTS.c=v;ctDraw();});chipGroup('[data-ctp]','ctp
 $('#ctTit').placeholder=CTT[0][2];$('#ctTit').addEventListener('input',e=>{CTS.tit=e.target.value.trim();ctDraw();});$('#ctGrid').onchange=ctDraw;
 ctBrief();ctDraw();
 
+/* ================== DISEÑO GRÁFICO E IMAGEN Y AUDIOVISUAL · práctica (19/12/2026) ================== */
+(function(){
+const mz=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);
+const Ri=(a,b)=>Math.floor(a+Math.random()*(b-a+1));
+const bajar=(url,n)=>{const a=document.createElement('a');a.href=url;a.download=n;document.body.appendChild(a);a.click();a.remove();};
+const adj=u=>({archivo:u.split(',')[1],mime:u.slice(5,u.indexOf(';'))});
+/* motor de retos de elegir respuesta */
+function Reto(o){const R={i:0,ok:0,items:[],fallos:[],activo:false};const $o=id=>$('#'+o.id+id);if(!$o('Start'))return;
+  const ronda=()=>{const it=R.items[R.i];$o('Stage').innerHTML=o.pinta(it,false);const ops=o.opciones(it);
+    $o('Ops').innerHTML=ops.map(([k,t])=>`<button class="btn" data-rk="${k}">${t}</button>`).join('');msg($o('Msg'),'info',`${o.unidad||'Pregunta'} ${R.i+1} de ${R.items.length}. ${o.pregunta(it)}`);};
+  $o('Start').onclick=()=>{R.items=o.items();R.i=0;R.ok=0;R.fallos=[];R.activo=true;$o('Start').textContent='Empezar de nuevo';ronda();};
+  $o('Ops').addEventListener('click',e=>{const b=e.target.closest('[data-rk]'),n=e.target.closest('[data-rn]'),en=e.target.closest('[data-re]');
+    if(en){const pct=Math.round(R.ok/R.items.length*100);entregar(o.actividad,`${R.ok} de ${R.items.length} aciertos (${pct} %)`,R.fallos.length?'Falló '+R.fallos.join(', '):'Sin fallos','',$o('Msg'));return;}
+    if(n){R.i++;if(R.i<R.items.length)ronda();else{const pct=Math.round(R.ok/R.items.length*100);R.activo=false;$o('Ops').innerHTML='<button class="btn primary" data-re="1">Entregar el resultado</button>';$o('Stage').innerHTML='';
+      msg($o('Msg'),pct>=70?'ok':'info',`Reto terminado. ${R.ok} de ${R.items.length} aciertos (${pct} %).`);}return;}
+    if(!b||!R.activo||b.disabled)return;const it=R.items[R.i],k=b.dataset.rk,bien=o.correcta(it)===k;if(bien)R.ok++;else R.fallos.push(o.nombre(it));
+    $$('#'+o.id+'Ops [data-rk]').forEach(x=>{x.disabled=true;if(x.dataset.rk===o.correcta(it))x.classList.add('primary');});
+    $o('Stage').innerHTML=o.pinta(it,true);msg($o('Msg'),bien?'ok':'ko',(bien?'¡Correcto! ':'No es esa. ')+o.explica(it));
+    $o('Ops').insertAdjacentHTML('beforeend',`<button class="btn primary" data-rn="1">${R.i+1<R.items.length?'Siguiente':'Ver el resultado'}</button>`);});}
+/* reto de texto, con respuestas fijas */
+function RetoTxt(id,act,lista,ops,n,ud){const O=ops.map((t,i)=>[String(i),t]);
+  Reto({id,actividad:act,unidad:ud,items:()=>mz(lista.map((x,i)=>i)).slice(0,n||8),pinta:i=>`<div class="dcv-card">${lista[i][0]}</div>`,pregunta:()=>'Elige la respuesta.',
+    opciones:()=>O,correcta:i=>String(ops.indexOf(lista[i][1])),nombre:i=>'«'+lista[i][0].replace(/<[^>]+>/g,'').slice(0,40)+'…»',explica:i=>lista[i][2]||('Es '+lista[i][1].toLowerCase()+'.')});}
+
+/* ---------- SVG a PNG con imágenes y tipografías dentro ---------- */
+const FNT=[['Inter','normal',400,'68f645c6b6ff'],['Inter','normal',500,'6b66c741bf8b'],['Inter','normal',600,'e0d61f6dc511'],['Inter','normal',700,'5197a7aeb224'],['Inter','normal',800,'207ec5e15f55'],
+ ['DM Serif Display','normal',400,'3d2a435525b8'],['Newsreader','normal',400,'5bdc28f65f0f'],['Newsreader','italic',400,'a7be0dcaec03'],['Caveat','normal',600,'b59e4ebc55ea'],['Space Mono','normal',400,'e2ee2d370f0d'],['Lexend','normal',500,'8ef4ab11db3b'],['Lexend','normal',600,'b90bd36e5057']];
+const C64={};
+async function toData(url){if(C64[url])return C64[url];const b=await (await fetch(url)).blob();const d=await new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.result);f.readAsDataURL(b);});C64[url]=d;return d;}
+async function svgFull(svg,w,h,vb){const cl=svg.cloneNode(true);cl.setAttribute('xmlns','http://www.w3.org/2000/svg');cl.setAttribute('xmlns:xlink','http://www.w3.org/1999/xlink');cl.setAttribute('width',w);cl.setAttribute('height',h);cl.removeAttribute('style');if(vb)cl.setAttribute('viewBox',vb);
+  for(const im of cl.querySelectorAll('image')){const u=im.getAttribute('href')||im.getAttribute('xlink:href');if(u&&!u.startsWith('data:')){try{im.setAttribute('href',await toData(u));}catch(e){}}}
+  const txt=cl.outerHTML;let css='';for(const [f,st,wt,id] of FNT){if(txt.includes(f)){try{css+=`@font-face{font-family:'${f}';font-style:${st};font-weight:${wt};src:url(${await toData('fonts/'+id+'.woff2')}) format('woff2')}`;}catch(e){}}}
+  if(css){const s=document.createElementNS('http://www.w3.org/2000/svg','style');s.textContent=css;cl.insertBefore(s,cl.firstChild);}
+  return await new Promise((ok,ko)=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,w,h);x.drawImage(im,0,0,w,h);ok(c);};im.onerror=ko;
+    im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer().serializeToString(cl));});}
+function vbSize(svg,k){const v=(svg.getAttribute('viewBox')||'0 0 420 300').split(/[\s,]+/).map(Number);return [Math.round(v[2]*k),Math.round(v[3]*k)];}
+function envio(pfx,act,nombre,make,detalle){const p=$('#'+pfx+'Png'),s=$('#'+pfx+'Send'),m=$('#'+pfx+'Msg');if(!p||!s)return;
+  p.onclick=async()=>{try{const c=await make();bajar(c.toDataURL('image/png'),nombre+'.png');}catch(e){msg(m,'ko','No se ha podido crear la imagen.');}};
+  s.onclick=async()=>{try{const c=await make();entregar(act,'Imagen adjunta para valorar',typeof detalle==='function'?detalle():detalle,'',m,adj(c.toDataURL('image/png')));}catch(e){msg(m,'ko','No se ha podido crear la imagen.');}};}
+function fotoData(file,max){return new Promise((ok,ko)=>{const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,(max||1600)/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);ok(c.toDataURL('image/jpeg',.85));};im.onerror=ko;im.src=r.result;};r.onerror=ko;r.readAsDataURL(file);});}
+
+/* ================= DISEÑO GRÁFICO ================= */
+/* 01 función del diseño */
+RetoTxt('rDfn','Diseño gráfico · Reto función del diseño',[
+ ['Señal de salida de emergencia en un cine','Orientar','Orienta, nos dice por dónde ir. La señalética es diseño para movernos por un espacio.'],
+ ['Escudo de un club de baloncesto en las camisetas del equipo','Identificar','Identifica. Hace que reconozcamos al club en cualquier sitio.'],
+ ['Folleto con el horario de la biblioteca municipal','Informar','Informa. Su trabajo es que el dato se encuentre y se entienda rápido.'],
+ ['Anuncio de unas zapatillas con «¡50 % solo hoy!»','Persuadir','Persuade. Quiere que compremos, y mete prisa con el «solo hoy».'],
+ ['Flechas de colores pintadas en el suelo de un hospital hacia Urgencias','Orientar','Orienta. Cada color lleva a un servicio distinto.'],
+ ['Etiqueta con el nombre y el sello de una cooperativa de aceite','Identificar','Identifica el producto y a quien lo hace, y lo distingue de los demás.'],
+ ['Infografía del periódico sobre la ola de calor','Informar','Informa. Convierte datos en gráficos fáciles de leer.'],
+ ['Cartel de una campaña para animar a donar sangre','Persuadir','Persuade, aunque no vende nada. Quiere cambiar lo que hacemos.'],
+ ['Pictogramas de los aseos en una estación de tren','Orientar','Orienta, y lo entiende cualquiera aunque no sepa el idioma.'],
+ ['Furgonetas y uniformes de una empresa de mensajería con su marca','Identificar','Identifica. La identidad visual se aplica a todo lo que usa la empresa.'],
+ ['Tabla de información nutricional en un envase','Informar','Informa. Tiene que ser legible y ordenada.'],
+ ['Valla publicitaria de un móvil nuevo','Persuadir','Persuade. Asocia el producto a algo que deseamos.']],['Informar','Identificar','Persuadir','Orientar'],8,'Diseño');
+/* 02 tipos de marca, con marcas inventadas */
+const MNOM=['nube','rumbo','alba','faro','brote','cima','lince','duna','ola','tejo'],MCOL=['#d6402b','#2453a6','#2f7d5b','#f2b51d','#7a3a96','#1d1b18'];
+const msym=(k,cx,cy,r,c)=>k===0?`<circle cx="${cx}" cy="${cy}" r="${r}" fill="${c}"/>`:k===1?`<path d="M${cx} ${cy-r} L${cx+r} ${cy+r*.8} L${cx-r} ${cy+r*.8}Z" fill="${c}"/>`:k===2?`<path d="M${cx-r} ${cy} q${r/2} ${-r} ${r} 0 t${r} 0 v${r*.7} h${-2*r}z" fill="${c}"/>`:`<rect x="${cx-r}" y="${cy-r}" width="${2*r}" height="${2*r}" rx="${r*.3}" fill="${c}"/>`;
+const MTIP=['Logotipo','Isotipo','Imagotipo','Isologo'];
+Reto({id:'rMar',actividad:'Diseño gráfico · Reto tipos de marca',unidad:'Marca',items:()=>mz([0,0,1,1,2,2,3,3]).map(t=>({t,n:MNOM[Ri(0,9)],c:MCOL[Ri(0,5)],s:Ri(0,3),f:['Inter','Newsreader','Space Mono'][Ri(0,2)]})),
+  pinta:m=>{const fw=m.f==='Inter'?800:400,col=m.c==='#f2b51d'?'#1d1b18':m.c;let g='';
+    if(m.t===0)g=`<text x="210" y="112" text-anchor="middle" font-family="${m.f}" font-weight="${fw}" font-size="54" fill="${col}">${m.n}</text>`;
+    else if(m.t===1)g=msym(m.s,210,96,56,m.c);
+    else if(m.t===2)g=msym(m.s,120,96,42,m.c)+`<text x="182" y="112" font-family="${m.f}" font-weight="${fw}" font-size="44" fill="${col}">${m.n}</text>`;
+    else g=msym(m.s===1?0:m.s,210,96,74,m.c)+`<text x="210" y="${m.s===1?110:108}" text-anchor="middle" font-family="${m.f}" font-weight="${fw}" font-size="34" fill="${m.c==='#f2b51d'?'#1d1b18':'#fff'}">${m.n}</text>`;
+    return `<svg viewBox="0 0 420 190" class="dcv-svg"><rect width="420" height="190" rx="12" fill="#f6f1e7"/>${g}</svg>`;},
+  pregunta:()=>'¿Qué tipo de marca es?',opciones:()=>MTIP.map((t,i)=>[String(i),t]),correcta:m=>String(m.t),nombre:m=>MTIP[m.t].toLowerCase(),
+  explica:m=>['Solo hay texto con una tipografía propia, así que es un logotipo.','Solo hay un símbolo, sin texto. Es un isotipo.','El símbolo y el texto van juntos, pero se pueden separar. Es un imagotipo.','El texto está dentro del símbolo y no se pueden separar. Es un isologo.'][m.t]});
+/* 03 familias tipográficas */
+const TIPF=[['Serif','Newsreader','400','Tiene remates. Transmite tradición, seriedad y elegancia.'],['Sans serif','Inter','700','De palo seco, sin remates. Transmite modernidad y claridad.'],['Manuscrita','Caveat','600','Imita la escritura a mano. Transmite cercanía y espontaneidad.'],['Monoespaciada','Space Mono','400','Todas las letras ocupan lo mismo. Recuerda a la máquina de escribir y a la tecnología.']];
+const TIPW=['Diseño','Festival','Panadería','Museo','Biblioteca','Huerta','Robótica','Teatro'];
+Reto({id:'rTip',actividad:'Diseño gráfico · Reto familias tipográficas',unidad:'Palabra',items:()=>mz([0,1,2,3,0,1,2,3]).map(f=>({f,w:TIPW[Ri(0,7)]})),
+  pinta:o=>`<svg viewBox="0 0 420 150" class="dcv-svg"><rect width="420" height="150" rx="12" fill="#fffdf8" stroke="#e3e0d8"/><text x="210" y="95" text-anchor="middle" font-family="${TIPF[o.f][1]}" font-weight="${TIPF[o.f][2]}" font-size="58" fill="#1d1b18">${o.w}</text></svg>`,
+  pregunta:()=>'¿Qué familia tipográfica es?',opciones:()=>TIPF.map((t,i)=>[String(i),t[0]]),correcta:o=>String(o.f),nombre:o=>TIPF[o.f][0].toLowerCase(),explica:o=>'Es '+TIPF[o.f][0].toLowerCase()+'. '+TIPF[o.f][3]});
+/* 04 fases del proceso */
+RetoTxt('rFas','Diseño gráfico · Reto fases del proceso',[
+ ['Reunión con la organización para saber qué quieren contar, a quién y con qué presupuesto','Briefing','Es el briefing, el encargo. Sin él no sabemos qué problema resolver.'],
+ ['Preguntar la fecha de entrega, los tamaños y dónde se va a ver el cartel','Briefing','También es el briefing. Son datos del encargo.'],
+ ['Reunir carteles de otros festivales y analizar qué colores y letras usan','Investigación','Es la investigación, conocer la competencia y buscar referentes.'],
+ ['Fotografiar el lugar del festival y buscar referentes de otras épocas','Investigación','Investigación. Cuanto más sabemos, mejores ideas salen.'],
+ ['Llenar dos páginas del cuaderno con ideas rápidas a lápiz','Bocetos','Son bocetos. Muchas ideas, rápidas y sin miedo a equivocarse.'],
+ ['Probar treinta siluetas de símbolo en miniatura','Bocetos','Bocetos en miniatura, para comparar muchas ideas a la vez.'],
+ ['Elegir las tres mejores ideas y probarlas con color y tipografía','Desarrollo','Es el desarrollo. Las ideas elegidas se trabajan a fondo.'],
+ ['Ajustar el espacio entre letras y comprobar que el logotipo se lee en pequeño','Desarrollo','Desarrollo. Se pule cada detalle.'],
+ ['Preparar el archivo para la imprenta con sus márgenes y colores','Arte final','Es el arte final, la versión definitiva lista para producir.'],
+ ['Presentar el cartel definitivo a la organización con una maqueta','Arte final','Arte final y presentación. Se enseña aplicado, como quedará de verdad.']],['Briefing','Investigación','Bocetos','Desarrollo','Arte final'],8,'Momento');
+/* 03 y 06 · descargar y entregar la marca y el cartel */
+envio('brand','Diseño gráfico · Mi marca','mi_marca',()=>svgFull($('#brandSvg'),...vbSize($('#brandSvg'),2)),()=>'Marca «'+(($('#brandTxt')||{}).value||'Mi marca')+'».');
+envio('ct','Diseño gráfico · Boceto de cartel','boceto_cartel',()=>{const s=$('#ctSvg');return svgFull(s,...vbSize(s,2));},()=>'Boceto de cartel: '+((($('#ctTit')||{}).value)||'sin título'));
+/* 05 · entregar el despiece */
+{const b=$('#despSend');if(b)b.onclick=async()=>{const f=$('#despFile').files[0],m=$('#despMsg');if(!f){msg(m,'info','Primero haz la foto de tu despiece.');return;}try{const d=await fotoData(f);entregar('Diseño gráfico · Mi despiece','Foto adjunta para valorar','Objeto: '+($('#despObj').value||'sin indicar'),'',m,adj(d));}catch(e){msg(m,'ko','No se ha podido leer la foto.');}};}
+/* láminas */
+const DISL=[['Diseno_1_Identidad_visual','Identidad visual · Mi marca','2.º ESO'],['Diseno_2_Tipografia','Tipografía · Letras que comunican','2.º ESO'],['Diseno_3_Cartel','Proyecto · El cartel','4.º ESO']];
+const lamGrid=(el,L,dir)=>{if(el)el.innerHTML=L.map(([f,t,c],i)=>`<div class="mini" style="text-align:left"><span class="note">Lámina ${i+1} · ${c}</span><b style="display:block;margin:4px 0 10px">${t}</b><a class="btn" href="${dir}/laminas/${f}.pdf" target="_blank" rel="noopener">Abrir e imprimir</a></div>`).join('');};
+lamGrid($('#disLam'),DISL,'diseno');
+
+/* ================= IMAGEN Y AUDIOVISUAL ================= */
+/* 01 denotativa o connotativa */
+RetoTxt('rDen','Audiovisual · Reto denotativa o connotativa',[
+ ['«Hay una niña de pie en la orilla.»','Denotativa','Describe lo que se ve. Es denotativa.'],['«El cielo es naranja y el sol está muy bajo.»','Denotativa','Es un dato que cualquiera ve. Denotativa.'],
+ ['«La niña lleva un vestido azul.»','Denotativa','Describe, no interpreta. Denotativa.'],['«Hay huellas en la arena que llegan hasta ella.»','Denotativa','Es lo que aparece en la foto. Denotativa.'],
+ ['«La niña está de espaldas a la cámara.»','Denotativa','Describe la posición. Denotativa.'],['«Transmite calma y algo de nostalgia.»','Connotativa','Es lo que la imagen sugiere. Connotativa.'],
+ ['«Parece que espera a alguien que no llega.»','Connotativa','Es una interpretación. Connotativa.'],['«Sugiere el final del verano.»','Connotativa','Es lo que evoca, no lo que se ve. Connotativa.'],
+ ['«Da sensación de soledad.»','Connotativa','Es una emoción que provoca. Connotativa.'],['«Evoca la libertad de la infancia.»','Connotativa','Es un valor que sugiere. Connotativa.']],['Denotativa','Connotativa'],8,'Frase');
+/* 02 recursos del cómic */
+const CREC=[['Bocadillo de diálogo','<ellipse cx="210" cy="80" rx="120" ry="52" fill="#fff" stroke="#1d1b18" stroke-width="3"/><path d="M180 126 L160 170 L215 130" fill="#fff" stroke="#1d1b18" stroke-width="3"/><rect x="150" y="122" width="70" height="10" fill="#fff"/><text x="210" y="88" text-anchor="middle" font-family="Inter" font-size="22">¿Vienes al cine?</text>','Su forma redonda y su rabillo indican que alguien habla con normalidad.'],
+ ['Bocadillo de pensamiento','<g fill="#fff" stroke="#1d1b18" stroke-width="3"><circle cx="150" cy="80" r="44"/><circle cx="210" cy="64" r="50"/><circle cx="270" cy="82" r="44"/><circle cx="210" cy="104" r="42"/><circle cx="170" cy="150" r="10"/><circle cx="150" cy="172" r="6"/></g><text x="210" y="92" text-anchor="middle" font-family="Inter" font-size="20">Mmm… ¿y si…?</text>','Tiene forma de nube y burbujas en lugar de rabillo. El personaje piensa, no habla.'],
+ ['Bocadillo de grito','<path d="M80 80 L110 40 L140 62 L170 22 L200 56 L235 18 L255 58 L295 30 L300 70 L345 74 L305 100 L330 138 L280 122 L262 160 L232 124 L205 165 L190 124 L150 150 L150 112 L95 122 L118 94Z" fill="#fff" stroke="#1d1b18" stroke-width="3"/><text x="212" y="98" text-anchor="middle" font-family="Inter" font-weight="800" font-size="30">¡CUIDADO!</text>','Sus bordes en picos y las letras grandes indican un grito.'],
+ ['Bocadillo de susurro','<ellipse cx="210" cy="84" rx="120" ry="52" fill="#fff" stroke="#1d1b18" stroke-width="2.5" stroke-dasharray="8 7"/><text x="210" y="92" text-anchor="middle" font-family="Inter" font-style="italic" font-size="20" fill="#636363">no se lo digas a nadie</text>','El borde discontinuo y las letras pequeñas indican que se habla en voz baja.'],
+ ['Cartela','<rect x="60" y="50" width="300" height="70" fill="#f2b51d" stroke="#1d1b18" stroke-width="3"/><text x="210" y="93" text-anchor="middle" font-family="Inter" font-weight="600" font-size="22">Mientras tanto, en Teruel…</text>','Es la voz del narrador, en un recuadro. Sitúa el tiempo o el lugar.'],
+ ['Onomatopeya','<text x="210" y="120" text-anchor="middle" style="font:800 84px Inter,sans-serif;fill:#d6402b;stroke:#1d1b18;stroke-width:4px;paint-order:stroke" transform="rotate(-8 210 100)">¡CRASH!</text>','Es una palabra que imita un sonido.'],
+ ['Líneas cinéticas','<circle cx="300" cy="96" r="38" fill="#f2b51d" stroke="#1d1b18" stroke-width="3"/><g stroke="#1d1b18" stroke-width="4" stroke-linecap="round"><line x1="80" y1="70" x2="240" y2="70"/><line x1="60" y1="96" x2="250" y2="96"/><line x1="90" y1="122" x2="240" y2="122"/></g>','Las líneas detrás de la pelota indican que se mueve deprisa.'],
+ ['Metáfora visual','<circle cx="210" cy="140" r="40" fill="#f6d7b5" stroke="#1d1b18" stroke-width="3"/><path d="M190 44 a24 24 0 1 1 40 0 c-6 8 -8 14 -8 22 h-24 c0 -8 -2 -14 -8 -22z" fill="#fff36b" stroke="#1d1b18" stroke-width="3"/><rect x="198" y="66" width="24" height="10" fill="#bdbdbd" stroke="#1d1b18" stroke-width="2"/><g stroke="#f2b51d" stroke-width="4"><line x1="160" y1="30" x2="146" y2="20"/><line x1="260" y1="30" x2="274" y2="20"/><line x1="210" y1="6" x2="210" y2="-6"/></g>','Una bombilla sobre la cabeza significa que se le ha ocurrido una idea.']];
+Reto({id:'rCom',actividad:'Audiovisual · Reto recursos del cómic',unidad:'Elemento',items:()=>mz(CREC.map((x,i)=>i)),pinta:i=>`<svg viewBox="0 -10 420 200" class="dcv-svg"><rect y="-10" width="420" height="200" rx="12" fill="#fdf6e3"/>${CREC[i][1]}</svg>`,
+  pregunta:()=>'¿Qué recurso es?',opciones:i=>mz([i].concat(mz(CREC.map((x,k)=>k).filter(k=>k!==i)).slice(0,3))).map(k=>[String(k),CREC[k][0]]),correcta:i=>String(i),nombre:i=>CREC[i][0].toLowerCase(),explica:i=>CREC[i][2]});
+/* 03 planos */
+if(typeof PLANOS!=='undefined'&&typeof sceneSVG==='function'){const PK=Object.keys(PLANOS),POSE=['frente','andando','sorpresa','contento','enfadado'];
+ Reto({id:'rPla',actividad:'Audiovisual · Reto planos',unidad:'Encuadre',items:()=>mz(PK).map(k=>({k,p:POSE[Ri(0,4)]})),
+  pinta:o=>`<svg viewBox="${PLANOS[o.k][1].join(' ')}" class="dcv-svg" style="aspect-ratio:16/10;background:#cfe0f2" preserveAspectRatio="xMidYMid slice">${sceneSVG(o.p)}</svg>`,
+  pregunta:()=>'¿Qué plano es?',opciones:o=>mz([o.k].concat(mz(PK.filter(k=>k!==o.k)).slice(0,3))).map(k=>[k,PLANOS[k][0]]),correcta:o=>o.k,nombre:o=>PLANOS[o.k][0].toLowerCase(),explica:o=>PLANOS[o.k][0]+'. '+PLANOS[o.k][2]});}
+/* 04 cámara oscura */
+{const Q=[['¿Cómo es la imagen que forma la cámara oscura?',['Invertida, cabeza abajo','Igual que la realidad','Solo en blanco y negro'],'La luz viaja en línea recta y se cruza en el orificio. Por eso la imagen sale invertida.'],
+ ['¿Qué pasa si el orificio es más grande?',['Entra más luz y la imagen sale más borrosa','La imagen sale más nítida','La imagen se da la vuelta otra vez'],'Con un orificio mayor entra más luz, pero los rayos se mezclan y se pierde nitidez.'],
+ ['¿Y si la caja es más profunda?',['La imagen es más grande y más tenue','La imagen es más pequeña','No cambia nada'],'Cuanto más lejos está la pared del orificio, más grande sale la imagen, y la misma luz se reparte en más superficie.'],
+ ['¿Para qué la usaron muchos pintores?',['Para dibujar con precisión perspectivas y proporciones','Para mezclar los colores','Para secar los cuadros'],'Proyectaban la escena sobre el papel y así podían dibujarla con mucha exactitud.'],
+ ['¿Qué ocupa hoy el lugar del material sensible a la luz?',['El sensor digital','El objetivo','El flash'],'El sensor recoge la luz y la convierte en datos. El objetivo solo la dirige.']];
+ Reto({id:'rCam',actividad:'Audiovisual · Reto cámara oscura',items:()=>[0,1,2,3,4],pinta:i=>`<div class="dcv-card">${Q[i][0]}</div>`,pregunta:()=>'Elige la respuesta.',opciones:i=>mz(Q[i][1].map((t,k)=>[String(k),t])),correcta:()=>'0',nombre:i=>'pregunta '+(i+1),explica:i=>Q[i][2]});}
+/* 05 movimientos de cámara */
+RetoTxt('rMov','Audiovisual · Reto movimientos de cámara',[
+ ['La cámara gira sobre el trípode para enseñar toda la plaza de izquierda a derecha.','Panorámica','Gira sobre su eje sin desplazarse. Es una panorámica.'],
+ ['La cámara va en un carrito sobre raíles junto a los ciclistas.','Travelling','La cámara se desplaza. Es un travelling.'],
+ ['La cámara no se mueve, pero el objetivo acerca la cara del protagonista.','Zoom','Solo cambia el objetivo, sin moverse. Es un zoom.'],
+ ['La cámara está quieta y los personajes entran y salen del encuadre.','Plano fijo','No hay movimiento de cámara. Es un plano fijo.'],
+ ['Un dron avanza sobre el río siguiendo una barca.','Travelling','El dron desplaza la cámara. Es un travelling aéreo.'],
+ ['La cámara gira hacia arriba para enseñar la torre de la catedral.','Panorámica','Gira sobre su eje hacia arriba. Es una panorámica vertical.'],
+ ['Los árboles cercanos pasan rápido y las montañas del fondo casi no se mueven.','Travelling','Es el efecto de paralaje, que solo aparece cuando la cámara se desplaza. Travelling.'],
+ ['Todo el paisaje se agranda a la vez, sin que cambie la perspectiva.','Zoom','Sin paralaje, todo crece igual. Es un zoom.'],
+ ['Una conversación en una cocina grabada con la cámara en el trípode, sin tocarla.','Plano fijo','La cámara no se mueve. Plano fijo.']],['Panorámica','Travelling','Zoom','Plano fijo'],8,'Toma');
+/* 02 · 06 · 07 descargar y entregar viñeta, storyboard y animación */
+envio('com','Audiovisual · Mi viñeta de cómic','mi_vineta',()=>{const s=$('#comSvg');return svgFull(s,...vbSize(s,2));},()=>'Texto: '+((($('#comTxt')||{}).value)||''));
+async function sbImagen(){const cells=[...$$('#sbGrid .mini')],n=cells.length,cols=2,W=560,H=350,cap=96,P=24,rows=Math.ceil(n/cols),c=document.createElement('canvas');c.width=P+cols*(W+P);c.height=90+rows*(H+cap+P);
+  const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.fillStyle='#1d1b18';x.font='700 30px Inter,sans-serif';x.fillText('Mi storyboard',P,52);
+  for(let i=0;i<n;i++){const s=cells[i].querySelector('svg');const X=P+(i%cols)*(W+P),Y=80+Math.floor(i/cols)*(H+cap+P);try{const t=await svgFull(s,W,H);x.drawImage(t,X,Y);}catch(e){x.fillStyle='#eee';x.fillRect(X,Y,W,H);}
+    x.strokeStyle='#1d1b18';x.lineWidth=3;x.strokeRect(X,Y,W,H);const sb=(typeof SB!=='undefined'&&SB[i])||{};x.fillStyle='#1d1b18';x.font='700 20px Inter,sans-serif';
+    x.fillText(`${i+1}. ${(PLANOS[sb.p]||[''])[0]} · ${(ANG[sb.a]||[''])[0]}`,X,Y+H+28);x.font='400 18px Inter,sans-serif';const words=String(sb.t||'').split(/\s+/);let line='',yy=Y+H+54;
+    for(const w of words){if(x.measureText(line+w).width>W){x.fillText(line,X,yy);line='';yy+=22;if(yy>Y+H+cap)break;}line+=w+' ';}if(yy<=Y+H+cap)x.fillText(line,X,yy);}
+  return c;}
+envio('sb','Audiovisual · Mi storyboard','mi_storyboard',sbImagen,()=>(typeof SB!=='undefined'?SB.map((c,i)=>`${i+1}. ${(PLANOS[c.p]||[''])[0]} · ${(ANG[c.a]||[''])[0]} — ${c.t}`).join('\n'):''));
+function fbTira(){const F=(typeof FB!=='undefined'&&FB.frames)||[],cols=4,w=240,h=180,P=12,rows=Math.max(1,Math.ceil(F.length/cols)),c=document.createElement('canvas');c.width=P+cols*(w+P);c.height=60+rows*(h+P+20);
+  const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.fillStyle='#1d1b18';x.font='700 24px Inter,sans-serif';x.fillText(`Mi animación · ${F.length} fotogramas`,P,38);
+  F.forEach((f,i)=>{const X=P+(i%cols)*(w+P),Y=54+Math.floor(i/cols)*(h+P+20);x.drawImage(f,X,Y,w,h);x.strokeStyle='#999';x.strokeRect(X,Y,w,h);x.fillStyle='#636363';x.font='600 14px Inter,sans-serif';x.fillText(String(i+1),X+4,Y+h+16);});return Promise.resolve(c);}
+envio('fb','Audiovisual · Mi animación','mi_animacion',fbTira,()=>((typeof FB!=='undefined'&&FB.frames)?FB.frames.length:0)+' fotogramas');
+/* 09 analizar un anuncio y estereotipos */
+const PUBQ=[['vende','¿Qué vende y a quién se dirige?'],['vemos','¿Qué vemos? Personajes, escenario, colores, letras, plano y ángulo.'],['promete','¿Qué promete? ¿Con qué valor lo asocia?'],['estereotipo','¿Hay algún estereotipo? ¿De qué tipo?'],['opinion','Tu opinión. ¿Te convence? ¿Lo cambiarías?']];
+{const f=$('#pubForm');if(f){f.innerHTML=PUBQ.map(([k,t])=>`<label style="display:block;margin:8px 0 4px;font-weight:600">${t}</label><textarea data-pq="${k}" rows="2" style="width:100%;font:inherit;padding:8px;border-radius:10px;border:1px solid #d9d9d9"></textarea>`).join('');
+ $('#pubSend').onclick=async()=>{const m=$('#pubMsg'),R=PUBQ.map(([k,t])=>[t,(f.querySelector(`[data-pq="${k}"]`).value||'').trim()]);if(R.filter(r=>r[1]).length<3){msg(m,'info','Responde al menos tres preguntas.');return;}
+  let ex;const fl=$('#pubFile').files[0];if(fl){try{ex=adj(await fotoData(fl,1400));}catch(e){}}entregar('Audiovisual · Análisis de un anuncio','Respuesta escrita para valorar',R.map(([t,v])=>t+'\n'+(v||'—')).join('\n\n'),'',m,ex);};}}
+RetoTxt('rEst','Audiovisual · Reto estereotipos en publicidad',[
+ ['Un anuncio de detergente en el que siempre limpia la madre mientras el padre lee el periódico.','De género','Reparte las tareas de casa según el sexo. Es un estereotipo de género.'],
+ ['Juguetes con cocinitas rosas para niñas y coches para niños.','De género','Asigna colores y juegos según el sexo. Estereotipo de género.'],
+ ['Una crema que promete «borrar» las arrugas, como si envejecer fuera un problema.','De edad','Presenta la edad como algo malo. Estereotipo de edad.'],
+ ['Personas mayores que no saben usar el móvil, puestas como chiste.','De edad','Ridiculiza a las personas mayores. Estereotipo de edad.'],
+ ['Solo aparecen modelos muy delgadas y retocadas para vender bañadores.','De belleza','Impone un único tipo de cuerpo. Estereotipo de belleza.'],
+ ['Un champú en el que el pelo rizado es un problema que hay que alisar.','De belleza','Presenta un rasgo natural como un defecto. Estereotipo de belleza.'],
+ ['En un anuncio de alarmas, el ladrón siempre tiene acento extranjero.','Cultural o de origen','Asocia el delito a un origen. Estereotipo cultural.'],
+ ['Un anuncio de bicicletas con gente de distintas edades y cuerpos, cada una a su ritmo.','No hay estereotipo','Muestra la diversidad sin reírse de nadie. No usa estereotipos.'],
+ ['Un anuncio de cereales con una familia que desayuna y cada uno elige el suyo.','No hay estereotipo','No asigna papeles por sexo, edad u origen.']],['De género','De belleza','De edad','Cultural o de origen','No hay estereotipo'],8,'Anuncio');
+/* láminas */
+const AVL=[['Audiovisual_1_Planos_y_angulos','Planos y ángulos','2.º ESO'],['Audiovisual_2_Comic','Mi página de cómic','1.º ESO'],['Audiovisual_3_Storyboard','Storyboard de un anuncio','4.º ESO']];
+lamGrid($('#avLam'),AVL,'audiovisual');
+setTimeout(()=>{const sel=$('#leSheet');if(!sel)return;[['Diseño gráfico',DISL],['Imagen y audiovisual',AVL]].forEach(([g,L])=>{const og=document.createElement('optgroup');og.label=g;og.innerHTML=L.map(([f,t],i)=>`<option>${g} · Lámina ${i+1} · ${t}</option>`).join('');sel.insertBefore(og,sel.lastElementChild);});},0);
+})();
+
 /* ===== Programas por apartado: catálogo y tiras de enlaces ===== */
 /* t: 'libre' (libre y gratuito), 'gratis' (gratuito, no libre), 'pago'; c: necesita cuenta */
 const TOOLS={
@@ -8896,7 +9124,7 @@ UDS.eso1=[
   ru:[['Equilibrio','Desequilibrada sin intención','Equilibrio poco logrado','Equilibrada','Equilibrio buscado y explicado'],['Uso del formato','Elementos amontonados','Ocupación irregular','Buen uso del formato','Uso del formato con intención'],['Análisis','No analiza','Analiza con ayuda','Analiza su obra','Analiza la suya y la de otros con criterio']]},
  {n:8,t:3,s:7,ti:'Signos, señales e iconos',
   ap:['Distinguir signo, símbolo, icono y pictograma','Entender cómo comunican las formas y los colores de las señales','Diseñar iconos claros para un espacio real'],
-  r:[['¿Qué es el diseño gráfico?','#diseno/dis-que'],['La identidad visual','#diseno/dis-ident'],['Diseño para todas las personas','#referentes/ref-inclusivo'],['Mundo 2 del videojuego, señales e iconos','#juego']],
+  r:[['¿Qué es el diseño gráfico?','#diseno/dis-que'],['La identidad visual','#diseno/dis-ident'],['Láminas de diseño gráfico','#diseno/dis-laminas'],['Diseño para todas las personas','#referentes/ref-inclusivo'],['Mundo 2 del videojuego, señales e iconos','#juego']],
   fin:'Familia de cuatro pictogramas para espacios del instituto (biblioteca, aula de plástica, salida, aseos).',
   ce:[7,8],cr:['7.1','8.2','8.3'],sb:['D'],
   sa:['Iconos para mi instituto','El alumnado estudia la señalética del centro, detecta lo que no se entiende y diseña pictogramas sin texto que cualquier persona pueda entender, también quien no lee castellano.'],
@@ -8905,7 +9133,7 @@ UDS.eso1=[
   ru:[['Claridad','No se entienden','Se entienden con explicación','Se entienden a la primera','Se entienden y forman una familia coherente'],['Síntesis','Demasiados detalles','Síntesis irregular','Formas sencillas','Máxima síntesis sin perder el mensaje'],['Exposición','No presenta','Presenta leyendo','Presenta con claridad','Presenta y recoge mejoras']]},
  {n:9,t:3,s:7,ti:'El cómic',
   ap:['Reconocer la viñeta, los bocadillos, las cartelas y las onomatopeyas','Usar planos y ángulos para contar','Leer y crear una historia en viñetas'],
-  r:[['El cómic','#audiovisual/av-comic'],['Planos y ángulos de cámara','#audiovisual/av-planos'],['Guion y storyboard','#audiovisual/av-story']],
+  r:[['El cómic','#audiovisual/av-comic'],['Planos y ángulos de cámara','#audiovisual/av-planos'],['Láminas de imagen y audiovisual','#audiovisual/av-laminas'],['Guion y storyboard','#audiovisual/av-story']],
   fin:'Historieta de una página protagonizada por Niko, con al menos seis viñetas.',
   ce:[7,8],cr:['7.1','8.2'],sb:['D'],
   sa:['Mi primera historieta','El alumnado escribe un guion breve, lo reparte en viñetas eligiendo planos y bocadillos y dibuja una página de cómic con Niko como protagonista.'],
@@ -8962,7 +9190,7 @@ UDS.eso4=[
   ru:[['Construcción','Piezas que no encajan','Encaje con errores','Construcción correcta','Construcción precisa y cuidada'],['Diseño','Sin idea propia','Idea poco desarrollada','Idea clara','Idea original y funcional'],['Trabajo en equipo','No colabora','Colabora poco','Colabora','Organiza y ayuda al equipo']]},
  {n:5,t:2,s:12,ti:'Fotografía',
   ap:['Entender cómo funciona una cámara y la cámara oscura','Usar el encuadre, la luz y el punto de vista','Hacer un fotomontaje y una fotografía sin cámara'],
-  r:[['La imagen fija y en movimiento','#audiovisual/av-imagen'],['Planos y ángulos de cámara','#audiovisual/av-planos'],['La fotografía y la cámara oscura','#audiovisual/av-foto'],['En preparación · exposición, edición, fotomontaje y cianotipia','']],
+  r:[['La imagen fija y en movimiento','#audiovisual/av-imagen'],['Planos y ángulos de cámara','#audiovisual/av-planos'],['La fotografía y la cámara oscura','#audiovisual/av-foto'],['Láminas de imagen y audiovisual','#audiovisual/av-laminas'],['En preparación · exposición, edición, fotomontaje y cianotipia','']],
   fin:'Serie de seis fotografías sobre un tema y una cianotipia o fotograma.',
   ce:[1,3],cr:['1.1','3.1','3.2'],sb:['B'],
   sa:['Mi barrio en seis fotos','El alumnado cuenta una historia de su barrio en seis fotografías con distintos planos y ángulos, y hace un fotograma o cianotipia con objetos cotidianos.'],
@@ -8971,7 +9199,7 @@ UDS.eso4=[
   ru:[['Encuadre y luz','Fotos sin intención','Algún encuadre cuidado','Encuadres y luz adecuados','Encuadres y luz expresivos'],['Narración','Fotos sueltas','Historia poco clara','Historia clara','Historia clara y sugerente'],['Edición','Sin seleccionar','Selección pobre','Selección y edición correctas','Edición cuidada y coherente']]},
  {n:6,t:2,s:12,ti:'Diseño gráfico, de moda y de producto',
   ap:['Reconocer los campos del diseño','Seguir el proceso de diseño de la idea al prototipo','Diseñar para un público y un uso concretos'],
-  r:[['La identidad visual','#diseno/dis-ident'],['Proyecto de cartel','#diseno/dis-cartel'],['El proceso del diseño de moda','#moda/mod-proc'],['El figurín','#moda/mod-fig'],['Pensar como diseñadores','#producto/prd-proc'],['Del boceto al prototipo','#producto/prd-tab']],
+  r:[['La identidad visual','#diseno/dis-ident'],['Proyecto de cartel','#diseno/dis-cartel'],['Láminas de diseño gráfico','#diseno/dis-laminas'],['El proceso del diseño de moda','#moda/mod-proc'],['El figurín','#moda/mod-fig'],['Pensar como diseñadores','#producto/prd-proc'],['Del boceto al prototipo','#producto/prd-tab']],
   fin:'Proyecto de diseño (cartel, colección o prototipo de producto) con su proceso documentado.',
   ce:[4],cr:['4.1','4.2','4.3'],sb:['B'],
   sa:['Diseñar para alguien','Cada alumno elige un campo del diseño y resuelve un encargo real de un compañero o de una entidad del barrio, del briefing al prototipo.'],
@@ -8980,7 +9208,7 @@ UDS.eso4=[
   ru:[['Proceso','Sin proceso','Proceso incompleto','Proceso completo','Proceso completo y bien argumentado'],['Adecuación al encargo','No responde al encargo','Responde en parte','Responde al encargo','Responde y mejora el encargo'],['Presentación','No presenta','Presenta con dificultad','Presenta con claridad','Presenta y defiende sus decisiones']]},
  {n:7,t:3,s:14,ti:'Lenguaje audiovisual, animación y cómic',
   ap:['Leer y escribir con el lenguaje del cine','Planificar con guion y storyboard','Animar fotograma a fotograma'],
-  r:[['El cómic','#audiovisual/av-comic'],['Los movimientos de cámara','#audiovisual/av-cine'],['Guion y storyboard','#audiovisual/av-story'],['Animación con tu propio flipbook','#audiovisual/av-anim'],['Publicidad y estereotipos','#audiovisual/av-publi']],
+  r:[['El cómic','#audiovisual/av-comic'],['Los movimientos de cámara','#audiovisual/av-cine'],['Guion y storyboard','#audiovisual/av-story'],['Animación con tu propio flipbook','#audiovisual/av-anim'],['Láminas de imagen y audiovisual','#audiovisual/av-laminas'],['Publicidad y estereotipos','#audiovisual/av-publi']],
   fin:'Spot de 30 segundos o animación corta contra un estereotipo.',
   ce:[3],cr:['3.1','3.2'],sb:['B'],
   sa:['Un spot contra un estereotipo','Por grupos analizan anuncios con estereotipos y crean un spot o una animación que los cuestione, con guion, storyboard y montaje.'],
@@ -9073,7 +9301,7 @@ UDS.eso2=[
   ru:[['Equilibrio','Sin equilibrio','Equilibrio casual','Equilibrio buscado','Equilibrio con intención expresiva'],['Proceso','Sin bocetos','Bocetos escasos','Bocetos y versión final','Varias alternativas y elección razonada'],['Trabajo en equipo','No colabora','Colabora poco','Colabora','Organiza y ayuda al equipo']]},
  {n:8,t:3,s:7,ti:'Diseño gráfico y publicidad',
   ap:['Conocer las fases del proceso de diseño','Diseñar una identidad visual sencilla','Analizar mensajes publicitarios y estereotipos'],
-  r:[['¿Qué es el diseño gráfico?','#diseno/dis-que'],['La identidad visual','#diseno/dis-ident'],['Tipografía y color para tu marca','#diseno/dis-tipo'],['El proceso de diseño','#diseno/dis-proc'],['Publicidad y estereotipos','#audiovisual/av-publi']],
+  r:[['¿Qué es el diseño gráfico?','#diseno/dis-que'],['La identidad visual','#diseno/dis-ident'],['Tipografía y color para tu marca','#diseno/dis-tipo'],['El proceso de diseño','#diseno/dis-proc'],['Láminas de diseño gráfico','#diseno/dis-laminas'],['Publicidad y estereotipos','#audiovisual/av-publi']],
   fin:'Logotipo y cartel para una causa del centro, con su proceso.',
   ce:[7,8],cr:['7.1','8.2','8.3'],sb:['D'],
   sa:['Una marca para una causa','Por grupos diseñan la marca y el cartel de una campaña del centro (reciclaje, convivencia, lectura) y la presentan a la clase.'],
@@ -9082,7 +9310,7 @@ UDS.eso2=[
   ru:[['Idea','Sin idea propia','Idea poco clara','Idea clara','Idea original y adecuada al público'],['Diseño','Diseño confuso','Diseño mejorable','Diseño legible','Diseño legible, sintético y cuidado'],['Presentación','No presenta','Presenta con dificultad','Presenta con claridad','Presenta y argumenta sus decisiones']]},
  {n:9,t:3,s:8,ti:'Imagen, fotografía, cine y cómic',
   ap:['Leer imágenes fijas y en movimiento','Usar los planos y ángulos de cámara','Contar una historia con un storyboard o un cómic'],
-  r:[['La imagen fija y en movimiento','#audiovisual/av-imagen'],['El cómic','#audiovisual/av-comic'],['Planos y ángulos de cámara','#audiovisual/av-planos'],['La fotografía y la cámara oscura','#audiovisual/av-foto'],['Los movimientos de cámara','#audiovisual/av-cine'],['Guion y storyboard','#audiovisual/av-story']],
+  r:[['La imagen fija y en movimiento','#audiovisual/av-imagen'],['El cómic','#audiovisual/av-comic'],['Planos y ángulos de cámara','#audiovisual/av-planos'],['La fotografía y la cámara oscura','#audiovisual/av-foto'],['Los movimientos de cámara','#audiovisual/av-cine'],['Láminas de imagen y audiovisual','#audiovisual/av-laminas'],['Guion y storyboard','#audiovisual/av-story']],
   fin:'Storyboard o cómic de una historia corta con distintos planos.',
   ce:[4,7,8],cr:['4.2','7.1','8.2'],sb:['D'],
   sa:['Mi primera historia','El alumnado escribe una historia de seis viñetas con Niko, elige el plano y el ángulo de cada una y la convierte en cómic o en storyboard.'],
