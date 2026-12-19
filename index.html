@@ -1147,8 +1147,14 @@ body.board .boardexit{display:block}
   <article class="topic" id="com-axial"><span class="num">01</span><h3>La simetría axial</h3>
     <div class="cols"><div>
       <p>En la <b>simetría axial</b> cada punto tiene su pareja a la misma distancia del eje, al otro lado. Aparece en el cuerpo humano, en muchos animales, en la arquitectura y en el diseño de logotipos.</p>
-      <p>Pinta cuadros en la mitad izquierda y la derecha se completará sola de forma simétrica. Prueba a crear una máscara, un insecto imaginario o un robot.</p>
+      <div class="controls"><button class="chip on" data-axm="libre">Dibujo libre</button><button class="chip" data-axm="reto">Reto · Completa la figura</button></div>
+      <div id="axLibre"><p>Pinta cuadros en la mitad izquierda y la derecha se completará sola de forma simétrica. Prueba a crear una máscara, un insecto imaginario o un robot.</p>
       <div class="controls"><input type="color" id="axCol" value="#d6402b"><button class="btn" id="axClear">Borrar</button><label class="note"><input type="checkbox" id="axFree"> Desactivar simetría (para comparar)</label></div>
+      <div class="controls"><button class="btn" id="axPng">Descargar imagen</button></div></div>
+      <div id="axReto" hidden><p>La mitad izquierda ya está pintada. Pinta la derecha para que sea su <b>reflejo exacto</b> respecto al eje rojo. Elige el color en la paleta y pulsa los cuadros (pulsa otra vez para borrar).</p>
+      <div class="controls" id="axPal"></div>
+      <div class="controls"><button class="btn primary" id="axCheck">Comprobar</button><button class="btn" id="axNew">Otra figura</button><button class="btn" id="axSend">Entregar</button></div></div>
+      <div class="msg" id="axMsg" role="status"></div>
     </div><div class="stage"><svg id="axSvg" viewBox="0 0 400 400" style="max-width:400px;width:100%;touch-action:none"></svg></div></div>
     <div class="tools" data-tools="krita"></div>
   </article>
@@ -1159,7 +1165,16 @@ body.board .boardexit{display:block}
       <p>Dibuja con el ratón o el dedo sobre el lienzo. Cada trazo se repetirá alrededor del centro.</p>
       <label class="rng">Ejes <input type="range" id="kalN" min="3" max="16" value="8"> <span id="kalNv">8</span></label>
       <div class="controls"><input type="color" id="kalCol" value="#2453a6"><label class="rng">Grosor <input type="range" id="kalW" min="1" max="14" value="4"></label><label class="note"><input type="checkbox" id="kalMir" checked> Espejo</label><button class="btn" id="kalClear">Borrar</button></div>
+      <div class="controls"><button class="btn" id="kalPng">Descargar imagen</button><button class="btn primary" id="kalSend">Entregar mi caleidoscopio</button></div><div class="msg" id="kalMsg" role="status"></div>
     </div><div class="stage"><canvas id="kalCv" width="440" height="440" style="width:100%;max-width:440px;touch-action:none;cursor:crosshair"></canvas></div></div>
+    <div class="cols" style="margin-top:28px"><div>
+      <h4 style="margin:0 0 8px">Reto · Completa el rosetón</h4>
+      <p>El sector de arriba es el modelo. Repítelo en todos los sectores, girándolo alrededor del centro, para que el rosetón tenga simetría radial. Elige el color en la paleta y pulsa las piezas.</p>
+      <div class="controls"><button class="chip on" data-ron="6">6 sectores</button><button class="chip" data-ron="8">8 sectores</button><button class="chip" data-ron="12">12 sectores</button></div>
+      <div class="controls" id="roPal"></div>
+      <div class="controls"><button class="btn primary" id="roCheck">Comprobar</button><button class="btn" id="roNew">Otro rosetón</button><button class="btn" id="roSend">Entregar</button></div>
+      <div class="msg" id="roMsg" role="status"></div>
+    </div><div class="stage"><svg id="roSvg" viewBox="-210 -210 420 420" style="max-width:420px;width:100%"></svg></div></div>
     <div class="tools" data-tools="krita,inkscape"></div>
   </article>
 
@@ -1175,6 +1190,10 @@ body.board .boardexit{display:block}
       <div class="controls"><button class="chip on" data-cq="tercios">Regla de los tercios</button><button class="chip" data-cq="triang">Triangular</button><button class="chip" data-cq="diag">Diagonal</button><button class="chip" data-cq="sim">Simétrica</button><button class="chip" data-cq="aureo">Proporción áurea</button><button class="chip" data-cq="peso">Peso y equilibrio</button><button class="chip" data-cq="ritmo">Ritmo</button></div>
       <label class="note"><input type="checkbox" id="esqShow" checked> Mostrar estructura</label>
     </div><div><div class="stage" style="display:block;padding:8px"><svg id="esqSvg" viewBox="0 0 400 300" style="width:100%;height:auto;display:block;border-radius:12px"></svg></div><div class="msg info" id="esqCap" style="margin-top:10px"></div></div></div>
+    <div style="margin-top:22px"><h4 style="margin:0 0 8px">Reto · ¿Qué esquema tiene?</h4>
+      <p>Ahora al revés. Verás una obra sin las líneas de estructura. Analízala y elige qué esquema o recurso compositivo la organiza. Después se muestra la estructura para que compruebes por qué.</p>
+      <div class="controls"><button class="btn primary" id="cqStart">Empezar el reto</button></div>
+      <div id="cqQ" class="controls"></div><div class="msg" id="cqMsg" role="status"></div></div>
   </article>
 
   <article class="topic" id="com-mondrian"><span class="num">04</span><h3>Composición con rectángulos al estilo de Mondrian</h3>
@@ -1182,6 +1201,11 @@ body.board .boardexit{display:block}
       <p>Piet Mondrian redujo la pintura a lo esencial, con líneas negras horizontales y verticales, rectángulos y los tres colores primarios más el blanco. Con muy pocos elementos buscaba un <b>equilibrio asimétrico</b> perfecto.</p>
       <p>Genera una composición y pulsa los rectángulos para cambiar su color hasta conseguir una imagen equilibrada. Fíjate en cómo un pequeño rectángulo rojo puede compensar uno grande blanco.</p>
       <div class="controls"><button class="btn primary" id="mondNew">Nueva estructura</button><button class="btn" id="mondClear">Todo en blanco</button></div>
+      <p style="margin:18px 0 6px"><b>La balanza del peso visual.</b> Pesan más los rectángulos grandes y los colores intensos (negro y rojo más que azul, y azul más que amarillo). Consigue que la aguja quede en el centro usando al menos tres rectángulos de color.</p>
+      <div style="position:relative;height:34px;border-radius:999px;background:linear-gradient(90deg,#f6d7d2 0,#fff 35%,#e3f1e8 45%,#e3f1e8 55%,#fff 65%,#f6d7d2 100%);border:1px solid #d9d9d9" aria-hidden="true"><span style="position:absolute;left:50%;top:-6px;bottom:-6px;width:2px;background:#1d1b18;opacity:.25"></span><span id="mondNeedle" style="position:absolute;top:3px;width:26px;height:26px;margin-left:-13px;border-radius:50%;background:#1d1b18;left:50%;transition:left .35s"></span></div>
+      <div class="note" style="display:flex;justify-content:space-between;margin-top:4px"><span>pesa más la izquierda</span><span>equilibrio</span><span>pesa más la derecha</span></div>
+      <div class="msg" id="mondBal" role="status" style="margin-top:8px"></div>
+      <div class="controls"><button class="btn" id="mondPng">Descargar imagen</button><button class="btn primary" id="mondSend">Entregar mi composición</button></div><div class="msg" id="mondMsg" role="status"></div>
     </div><div class="stage"><svg id="mondSvg" viewBox="0 0 400 400" style="max-width:400px;width:100%"></svg></div></div>
     <div class="tools" data-tools="inkscape"></div>
   </article>
@@ -1193,6 +1217,26 @@ body.board .boardexit{display:block}
     <li><b>Proporciones.</b> Comparar alturas y anchuras con el lápiz a brazo extendido.</li>
     <li><b>Luces y sombras.</b> Localizar el foco de luz y separar zonas claras, medias y oscuras, incluida la sombra arrojada.</li>
     <li><b>Color y detalle.</b> Aplicar el color por manchas, de lo general a lo particular, con una gama armónica.</li></ol>
+    <p>Practícalo con sólidos de escayola en las láminas <a href="composicion/laminas/Composicion_7_Bodegon_I.pdf" target="_blank" rel="noopener">Bodegón de sólidos I</a> (1.º ESO) y <a href="composicion/laminas/Composicion_8_Bodegon_II.pdf" target="_blank" rel="noopener">Bodegón de sólidos II</a> (2.º ESO, con aristas ocultas). Al terminar, escanéala y entrégala en <a href="#laminas/lam-entrega">Entregar una lámina</a>.</p>
+  </article>
+
+  <article class="topic" id="com-foto"><span class="num">06</span><h3>Proyecto · Reto fotográfico</h3>
+    <p>Sal a buscar la composición en la vida real. Haz <b>tres fotografías</b> con el móvil, en el instituto o en casa, y explica en cada una dónde está el peso visual y cómo está organizada.</p>
+    <div class="mini-grid" style="grid-template-columns:repeat(auto-fill,minmax(240px,1fr))">
+      <div class="mini" style="text-align:left"><b>1 · Regla de los tercios</b><small>Coloca lo importante en una de las intersecciones de la cuadrícula de 3 × 3, no en el centro.</small><input type="file" accept="image/*" capture="environment" data-fo="0" style="margin:10px 0;width:100%"><textarea data-ft="0" rows="3" style="width:100%;font:inherit;padding:8px;border-radius:10px;border:1px solid #d9d9d9" placeholder="¿Dónde está el centro de interés?"></textarea></div>
+      <div class="mini" style="text-align:left"><b>2 · Simetría axial</b><small>Busca una fachada, una puerta, un objeto o un reflejo con dos mitades iguales y centra bien el eje.</small><input type="file" accept="image/*" capture="environment" data-fo="1" style="margin:10px 0;width:100%"><textarea data-ft="1" rows="3" style="width:100%;font:inherit;padding:8px;border-radius:10px;border:1px solid #d9d9d9" placeholder="¿Dónde pasa el eje de simetría?"></textarea></div>
+      <div class="mini" style="text-align:left"><b>3 · Equilibrio asimétrico</b><small>Un elemento grande o claro compensado por otro pequeño y oscuro, o por varios elementos pequeños.</small><input type="file" accept="image/*" capture="environment" data-fo="2" style="margin:10px 0;width:100%"><textarea data-ft="2" rows="3" style="width:100%;font:inherit;padding:8px;border-radius:10px;border:1px solid #d9d9d9" placeholder="¿Qué pesa más y qué lo compensa?"></textarea></div>
+    </div>
+    <div class="stage" style="margin-top:14px;padding:8px;display:block"><canvas id="foCv" width="1800" height="560" style="width:100%;height:auto;display:block;border-radius:10px;background:#f5f5f5"></canvas></div>
+    <div class="controls"><button class="btn primary" id="foSend">Entregar las tres fotografías</button></div><div class="msg" id="foMsg" role="status"></div>
+    <p class="note">Las tres fotos se juntan en una sola imagen para la entrega. No fotografíes a personas sin su permiso.</p>
+  </article>
+
+  <article class="topic" id="com-laminas"><span class="num">07</span><h3>Láminas para imprimir</h3>
+    <p>Lo que has ensayado en pantalla, ahora en papel, con regla, escuadra, cartabón, compás y lápices de color. Imprime la lámina a tamaño real, resuélvela, escanéala con el móvil y entrégala en <a href="#laminas/lam-entrega">Entregar una lámina</a>.</p>
+    <div id="comLam" class="mini-grid" style="grid-template-columns:repeat(auto-fill,minmax(250px,1fr))"></div>
+    <div class="controls"><a class="btn" href="fichas/Fichas_Composicion.pdf" target="_blank" rel="noopener">Descargar todas las láminas (PDF)</a></div>
+    <p class="note solo-profe">Las soluciones de las láminas 1 a 4 están en la carpeta de soluciones del profesorado (Tu aula → Soluciones de las fichas).</p>
   </article>
 </section>
 
@@ -3505,19 +3549,37 @@ function mondDraw(){$('#mondSvg').innerHTML=MOND.rects.map((r,i)=>`<rect data-m=
 $('#mondSvg').addEventListener('click',e=>{const i=e.target.dataset.m;if(i===undefined)return;MOND.rects[i].c=(MOND.rects[i].c+1)%MC.length;mondDraw();});
 $('#mondNew').onclick=mondNew;$('#mondClear').onclick=()=>{MOND.rects.forEach(r=>r.c=0);mondDraw();};mondNew();
 
-const AX={N:16,cells:{}};
-function axDraw(){const s=400/AX.N;let o='';for(let i=0;i<AX.N;i++)for(let j=0;j<AX.N;j++){const c=AX.cells[i+'_'+j];o+=`<rect data-ax="${i}_${j}" x="${i*s}" y="${j*s}" width="${s}" height="${s}" fill="${c||'#fff'}" stroke="#f0f0f0"/>`;}
+const AX={N:16,cells:{},mode:'libre',meta:{},col:null,marcas:{}};
+function axDraw(){const s=400/AX.N,R=AX.mode==='reto';let o='';for(let i=0;i<AX.N;i++)for(let j=0;j<AX.N;j++){const k=i+'_'+j;const c=R&&i<AX.N/2?AX.meta[k]:AX.cells[k];
+    o+=`<rect data-ax="${k}" x="${i*s}" y="${j*s}" width="${s}" height="${s}" fill="${c||'#fff'}" stroke="${R?'#e2e2e2':'#f0f0f0'}"/>`;}
+  if(R)Object.keys(AX.marcas).forEach(k=>{const[i,j]=k.split('_').map(Number);o+=`<rect x="${i*s+2}" y="${j*s+2}" width="${s-4}" height="${s-4}" fill="none" stroke="${AX.marcas[k]}" stroke-width="3" pointer-events="none"/>`;});
   o+='<line x1="200" y1="0" x2="200" y2="400" stroke="#d6402b" stroke-width="2.5" stroke-dasharray="8 5" pointer-events="none"/>';$('#axSvg').innerHTML=o;}
+function axNuevaMeta(){const P=[['#2453a6','#f2b51d','#1d1b18'],['#2f7d5b','#d6402b','#1d1b18'],['#7b3fa0','#f2b51d','#2453a6'],['#d6402b','#2453a6','#f2b51d']][Math.floor(Math.random()*4)],M={};
+  const j0=2+Math.floor(Math.random()*2),j1=12+Math.floor(Math.random()*2);let w=2+Math.floor(Math.random()*3);
+  for(let j=j0;j<=j1;j++){w=Math.max(1,Math.min(7,w+[-1,0,0,1][Math.floor(Math.random()*4)]));for(let i=8-w;i<8;i++)M[i+'_'+j]=P[0];}
+  const ej=j0+2+Math.floor(Math.random()*3),ei=4+Math.floor(Math.random()*3);M[ei+'_'+ej]=P[2];M[(ei+1)+'_'+ej]=P[1];
+  const cuerpo=Object.keys(M).filter(k=>M[k]===P[0]);for(let k=0;k<6;k++){const c=cuerpo[Math.floor(Math.random()*cuerpo.length)];M[c]=P[1];}
+  M['7_'+(j1+1)]=P[2];M['6_'+(j0-1)]=P[1];
+  AX.meta=M;AX.cells={};AX.marcas={};AX.pal=P;AX.col=P[0];axPal();axDraw();msg($('#axMsg'),'info','Pinta la mitad derecha. Cuando acabes, pulsa «Comprobar».');}
+function axPal(){$('#axPal').innerHTML=AX.pal.map(c=>`<button class="chip${c===AX.col?' on':''}" data-axc="${c}" style="background:${c};width:38px;height:32px;border:3px solid ${c===AX.col?'#1d1b18':'transparent'}" aria-label="Color ${c}"></button>`).join('');}
+function axComprobar(){let ok=0,tot=0;AX.marcas={};for(let i=8;i<16;i++)for(let j=0;j<16;j++){const k=i+'_'+j,e=AX.meta[(15-i)+'_'+j]||'',v=AX.cells[k]||'';if(!e&&!v)continue;tot++;if(e===v)ok++;else AX.marcas[k]=v?'#d6402b':'#f2b51d';}
+  axDraw();const pct=tot?Math.round(ok/tot*100):0;AX.res={ok,tot,pct};
+  msg($('#axMsg'),pct===100?'ok':'ko',pct===100?`¡Perfecto! Los ${tot} cuadros son el reflejo exacto (100 %).`:`${ok} de ${tot} cuadros correctos (${pct} %). En rojo, los cuadros mal pintados; en amarillo, los que faltan.`);}
 (function(){let down=false,paint=true;const svg=$('#axSvg');
   const act=(e,first)=>{const t=document.elementFromPoint(e.clientX,e.clientY);if(!t||!t.dataset||!t.dataset.ax)return;let[i,j]=t.dataset.ax.split('_').map(Number);
+    if(AX.mode==='reto'){if(i<AX.N/2)return;const k=i+'_'+j;if(first)paint=AX.cells[k]!==AX.col;if(paint)AX.cells[k]=AX.col;else delete AX.cells[k];delete AX.marcas[k];axDraw();return;}
     const free=$('#axFree').checked;if(!free&&i>=AX.N/2)i=AX.N-1-i;const k=i+'_'+j,m=(AX.N-1-i)+'_'+j;
     if(first)paint=AX.cells[k]!==$('#axCol').value;
     if(paint){AX.cells[k]=$('#axCol').value;if(!free)AX.cells[m]=$('#axCol').value;}else{delete AX.cells[k];if(!free)delete AX.cells[m];}axDraw();};
   svg.addEventListener('pointerdown',e=>{down=true;svg.setPointerCapture(e.pointerId);act(e,true);});
   svg.addEventListener('pointermove',e=>{if(down)act(e,false);});svg.addEventListener('pointerup',()=>down=false);
   $('#axClear').onclick=()=>{AX.cells={};axDraw();};
-  [[7,3],[6,4],[7,4],[5,5],[6,5],[7,5],[7,6],[6,7],[4,8],[5,8],[6,8],[7,8],[7,9],[6,10],[7,10],[5,11],[7,12],[4,13]].forEach(([i,j])=>{AX.cells[i+'_'+j]='#1d1b18';AX.cells[(15-i)+'_'+j]='#1d1b18';});
-  AX.cells['6_6']=AX.cells['9_6']='#d6402b';axDraw();})();
+  const ejemplo=()=>{AX.cells={};[[7,3],[6,4],[7,4],[5,5],[6,5],[7,5],[7,6],[6,7],[4,8],[5,8],[6,8],[7,8],[7,9],[6,10],[7,10],[5,11],[7,12],[4,13]].forEach(([i,j])=>{AX.cells[i+'_'+j]='#1d1b18';AX.cells[(15-i)+'_'+j]='#1d1b18';});
+    AX.cells['6_6']=AX.cells['9_6']='#d6402b';};ejemplo();axDraw();
+  $$('[data-axm]').forEach(b=>b.onclick=()=>{AX.mode=b.dataset.axm;$$('[data-axm]').forEach(x=>x.classList.toggle('on',x===b));$('#axLibre').hidden=AX.mode!=='libre';$('#axReto').hidden=AX.mode!=='reto';
+    $('#axMsg').className='msg';$('#axMsg').textContent='';if(AX.mode==='reto')axNuevaMeta();else{ejemplo();axDraw();}});
+  $('#axPal').addEventListener('click',e=>{const b=e.target.closest('[data-axc]');if(!b)return;AX.col=b.dataset.axc;axPal();});
+  $('#axCheck').onclick=axComprobar;$('#axNew').onclick=axNuevaMeta;})();
 
 (function(){const cv=$('#kalCv'),ctx=cv.getContext('2d');let down=false,last=null;
   const clear=()=>{ctx.fillStyle='#fff';ctx.fillRect(0,0,440,440);ctx.save();ctx.translate(220,220);ctx.strokeStyle='rgba(214,64,43,.25)';ctx.setLineDash([4,5]);
@@ -5918,6 +5980,100 @@ function cqDraw(){const c=CQ[CQK],I=CQI[CQK],W=I.w,H=I.h,k=W/400,show=$('#esqSho
   sv.innerHTML=st+`<image href="${I.s}" width="${W}" height="${H}"/>`+(show?c.ov(W,H):'');
   $('#esqCap').innerHTML=`<b>${c.t}.</b> ${c.txt}<br><span class="note">${c.cap}</span>`;}
 (function(){if(!$('#esqShow'))return;$$('[data-cq]').forEach(b=>b.onclick=()=>{CQK=b.dataset.cq;$$('[data-cq]').forEach(x=>x.classList.toggle('on',x===b));cqDraw();});$('#esqShow').onchange=cqDraw;cqDraw();})();
+/* ===== Composición · retos guiados, descargas y entregas ===== */
+(function(){if(!$('#v-composicion'))return;
+const bajar=(url,nombre)=>{const a=document.createElement('a');a.href=url;a.download=nombre;document.body.appendChild(a);a.click();a.remove();};
+const b64=u=>u.split(',')[1];
+function svgPng(svg,w,h,cb){const cl=svg.cloneNode(true);cl.setAttribute('xmlns','http://www.w3.org/2000/svg');cl.setAttribute('width',w);cl.setAttribute('height',h);
+  const img=new Image();img.onload=()=>{const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,w,h);x.drawImage(img,0,0,w,h);cb(c.toDataURL('image/png'));};
+  img.onerror=()=>cb(null);img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer().serializeToString(cl));}
+const enviar=(act,res,det,el,url)=>entregar(act,res,det,'',el,url?{archivo:b64(url),mime:url.slice(5,url.indexOf(';'))}:undefined);
+
+/* simetría axial: descargar y entregar el reto */
+$('#axPng').onclick=()=>svgPng($('#axSvg'),800,800,u=>u&&bajar(u,'simetria-axial.png'));
+$('#axSend').onclick=()=>{axComprobar();const r=AX.res;if(!r||!r.tot)return;
+  svgPng($('#axSvg'),600,600,u=>enviar('Composición · Reto simetría axial',`${r.ok} de ${r.tot} cuadros correctos (${r.pct} %)`,'Completar la mitad derecha de una figura como reflejo de la izquierda.',$('#axMsg'),u));};
+
+/* caleidoscopio: descargar y entregar */
+$('#kalPng').onclick=()=>bajar($('#kalCv').toDataURL('image/png'),'caleidoscopio.png');
+$('#kalSend').onclick=()=>enviar('Composición · Mi caleidoscopio','Imagen adjunta para valorar','Simetría radial de '+$('#kalN').value+' ejes'+($('#kalMir').checked?' con espejo':''),$('#kalMsg'),$('#kalCv').toDataURL('image/png'));
+
+/* reto del rosetón: completar la simetría radial */
+const RO={n:6,meta:[],est:{},col:null,pal:[],res:null};const RR=[[34,80],[80,130],[130,185]];
+function roPieza(k,a,h){const n=RO.n,da=360/n,c=-90+k*da,a0=(h?c:c-da/2)*Math.PI/180,a1=(h?c+da/2:c)*Math.PI/180,[r0,r1]=RR[a];
+  const P=(r,t)=>`${(r*Math.cos(t)).toFixed(2)} ${(r*Math.sin(t)).toFixed(2)}`;
+  return `M${P(r0,a0)} L${P(r1,a0)} A${r1} ${r1} 0 0 1 ${P(r1,a1)} L${P(r0,a1)} A${r0} ${r0} 0 0 0 ${P(r0,a0)}Z`;}
+function roNuevo(){const P=[['#2453a6','#f2b51d','#d6402b'],['#2f7d5b','#f2b51d','#7b3fa0'],['#d6402b','#2453a6','#1d1b18']][Math.floor(Math.random()*3)];
+  RO.pal=P;RO.col=P[0];RO.meta=[];let pint=0;
+  for(let a=0;a<3;a++)for(let h=0;h<2;h++){const c=Math.random()<.22?'':P[Math.floor(Math.random()*3)];RO.meta.push(c);if(c)pint++;}
+  if(pint<4){RO.meta[0]=P[0];RO.meta[3]=P[1];RO.meta[5]=P[2];}
+  RO.est={};RO.res=null;RO.marcas={};roPal();roDraw();msg($('#roMsg'),'info','Copia el sector de arriba en todos los demás.');}
+function roPal(){$('#roPal').innerHTML=RO.pal.concat(['#ffffff']).map(c=>`<button class="chip${c===RO.col?' on':''}" data-roc="${c}" style="background:${c};width:38px;height:32px;border:3px solid ${c===RO.col?'#1d1b18':'#ddd'}" aria-label="${c==='#ffffff'?'Borrar':'Color '+c}"></button>`).join('');}
+function roDraw(){let o='';for(let k=0;k<RO.n;k++)for(let a=0;a<3;a++)for(let h=0;h<2;h++){const i=a*2+h,key=k+'_'+i,c=k===0?RO.meta[i]:RO.est[key];
+    const m=RO.marcas&&RO.marcas[key];o+=`<path d="${roPieza(k,a,h)}" data-ro="${key}" fill="${c||'#fff'}" stroke="${m||'#1d1b18'}" stroke-width="${m?3.5:1}" style="cursor:${k?'pointer':'default'}"/>`;}
+  o+=`<path d="${roPieza(0,0,0)}" fill="none"/>`;for(let k=0;k<RO.n;k++){const t=(-90+k*360/RO.n-180/RO.n)*Math.PI/180;o+=`<line x1="0" y1="0" x2="${200*Math.cos(t)}" y2="${200*Math.sin(t)}" stroke="#d6402b" stroke-width="1" stroke-dasharray="5 4" pointer-events="none"/>`;}
+  o+=`<circle r="34" fill="#fff" stroke="#1d1b18"/><circle r="4" fill="#1d1b18"/>`;
+  const da=360/RO.n,t0=(-90-da/2)*Math.PI/180,t1=(-90+da/2)*Math.PI/180;o+=`<path d="M0 0 L${190*Math.cos(t0)} ${190*Math.sin(t0)} A190 190 0 0 1 ${190*Math.cos(t1)} ${190*Math.sin(t1)}Z" fill="none" stroke="#f2b51d" stroke-width="5" pointer-events="none"/>`;
+  $('#roSvg').innerHTML=o;}
+$('#roSvg').addEventListener('click',e=>{const p=e.target.closest('[data-ro]');if(!p)return;const[k]=p.dataset.ro.split('_').map(Number);if(k===0)return;
+  if(RO.col==='#ffffff'||RO.est[p.dataset.ro]===RO.col)delete RO.est[p.dataset.ro];else RO.est[p.dataset.ro]=RO.col;if(RO.marcas)delete RO.marcas[p.dataset.ro];roDraw();});
+$('#roPal').addEventListener('click',e=>{const b=e.target.closest('[data-roc]');if(!b)return;RO.col=b.dataset.roc;roPal();});
+$$('[data-ron]').forEach(b=>b.onclick=()=>{RO.n=+b.dataset.ron;$$('[data-ron]').forEach(x=>x.classList.toggle('on',x===b));RO.est={};RO.marcas={};RO.res=null;roDraw();});
+function roComprobar(){let ok=0,tot=0;RO.marcas={};for(let k=1;k<RO.n;k++)for(let i=0;i<6;i++){const key=k+'_'+i,e=RO.meta[i]||'',v=RO.est[key]||'';tot++;if(e===v)ok++;else RO.marcas[key]=v?'#d6402b':'#f2b51d';}
+  roDraw();const pct=Math.round(ok/tot*100);RO.res={ok,tot,pct};
+  msg($('#roMsg'),pct===100?'ok':'ko',pct===100?`¡Rosetón perfecto! Las ${tot} piezas están bien (100 %).`:`${ok} de ${tot} piezas correctas (${pct} %). En rojo, las mal pintadas; en amarillo, las que faltan.`);}
+$('#roCheck').onclick=roComprobar;$('#roNew').onclick=roNuevo;
+$('#roSend').onclick=()=>{roComprobar();const r=RO.res;svgPng($('#roSvg'),600,600,u=>enviar('Composición · Reto del rosetón',`${r.ok} de ${r.tot} piezas correctas (${r.pct} %)`,'Simetría radial de '+RO.n+' sectores.',$('#roMsg'),u));};
+roNuevo();
+
+/* reto de esquemas compositivos */
+const CR={orden:[],i:0,ok:0,fallos:[],activo:false};
+const cqPreg=()=>{const k=CR.orden[CR.i];CQK=k;$('#esqShow').checked=false;$$('[data-cq]').forEach(x=>x.classList.remove('on'));cqDraw();
+  $('#esqCap').innerHTML=`<b>Obra ${CR.i+1} de ${CR.orden.length}.</b> ¿Qué esquema o recurso compositivo organiza esta obra?`;
+  const ops=[k].concat(Object.keys(CQ).filter(x=>x!==k).sort(()=>Math.random()-.5).slice(0,3)).sort(()=>Math.random()-.5);
+  $('#cqQ').innerHTML=ops.map(o=>`<button class="btn" data-cqr="${o}">${CQ[o].t}</button>`).join('');$('#cqMsg').className='msg';$('#cqMsg').textContent='';
+  document.getElementById('esqSvg').scrollIntoView({block:'nearest',behavior:'smooth'});};
+$('#cqStart').onclick=()=>{CR.orden=Object.keys(CQ).sort(()=>Math.random()-.5);CR.i=0;CR.ok=0;CR.fallos=[];CR.activo=true;$('#cqStart').textContent='Empezar de nuevo';cqPreg();};
+$('#cqQ').addEventListener('click',e=>{const b=e.target.closest('[data-cqr]'),n=e.target.closest('[data-cqn]'),s=e.target.closest('[data-cqs]');
+  if(s){enviar('Composición · Reto de esquemas compositivos',`${CR.ok} de ${CR.orden.length} obras (${Math.round(CR.ok/CR.orden.length*100)} %)`,CR.fallos.length?'Falló '+CR.fallos.join(', '):'Sin fallos',$('#cqMsg'));return;}
+  if(n){CR.i++;if(CR.i<CR.orden.length)cqPreg();else{const pct=Math.round(CR.ok/CR.orden.length*100);$('#cqQ').innerHTML='<button class="btn primary" data-cqs="1">Entregar el resultado</button>';
+      msg($('#cqMsg'),pct>=70?'ok':'info',`Reto terminado. ${CR.ok} de ${CR.orden.length} aciertos (${pct} %).`);CR.activo=false;}return;}
+  if(!b||!CR.activo)return;const k=CR.orden[CR.i],bien=b.dataset.cqr===k;if(bien)CR.ok++;else CR.fallos.push(CQ[k].t.toLowerCase());
+  $$('#cqQ [data-cqr]').forEach(x=>{x.disabled=true;if(x.dataset.cqr===k)x.classList.add('primary');});
+  $('#esqShow').checked=true;$$('[data-cq]').forEach(x=>x.classList.toggle('on',x.dataset.cq===k));cqDraw();msg($('#cqMsg'),bien?'ok':'ko',(bien?'¡Correcto! ':'No es esa. Es <b>'+CQ[k].t.toLowerCase()+'</b>. ')+'Mira las líneas de la estructura.');
+  $('#cqQ').insertAdjacentHTML('beforeend',`<button class="btn primary" data-cqn="1">${CR.i+1<CR.orden.length?'Siguiente obra':'Ver el resultado'}</button>`);});
+
+/* balanza de Mondrian */
+const PESO={'#fffdf8':.05,'#d6302b':1,'#f2c21d':.55,'#2453a6':.8,'#1d1b18':1.1};
+function mondBal(){let m=0,t=0,col=0;MOND.rects.forEach(r=>{const w=PESO[MC[r.c]]*r.w*r.h;m+=w*((r.x+r.w/2)-200)/200;t+=w;if(r.c)col++;});
+  const b=t?m/t:0,pos=Math.max(-1,Math.min(1,b*2.2));$('#mondNeedle').style.left=(50+pos*46)+'%';MOND.b=b;MOND.col=col;
+  const eq=Math.abs(b)<.06;$('#mondNeedle').style.background=eq?'#2f7d5b':'#1d1b18';
+  msg($('#mondBal'),eq&&col>=3?'ok':'info',col<3?`Llevas ${col} ${col===1?'rectángulo':'rectángulos'} de color. Usa al menos tres.`:eq?'¡Equilibrada! Los pesos de los dos lados se compensan.':(b<0?'Pesa más la izquierda. Aligérala o añade peso a la derecha.':'Pesa más la derecha. Aligérala o añade peso a la izquierda.'));}
+const _md=mondDraw;mondDraw=function(){_md();mondBal();};mondDraw();
+$('#mondPng').onclick=()=>svgPng($('#mondSvg'),800,800,u=>u&&bajar(u,'mondrian.png'));
+$('#mondSend').onclick=()=>{const eq=Math.abs(MOND.b)<.06&&MOND.col>=3;svgPng($('#mondSvg'),600,600,u=>enviar('Composición · Mi Mondrian',eq?'Composición equilibrada, imagen adjunta':'Composición sin equilibrar del todo, imagen adjunta',`${MOND.col} rectángulos de color. Desvío de la balanza ${Math.round(Math.abs(MOND.b)*100)} %.`,$('#mondMsg'),u));};
+
+/* reto fotográfico */
+const FO={img:[null,null,null]};const FT=['Regla de los tercios','Simetría axial','Equilibrio asimétrico'];
+function foDraw(){const c=$('#foCv'),x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,1800,560);
+  FT.forEach((t,k)=>{const X=k*600+10,Y=10,W=580,H=480;x.fillStyle='#eee';x.fillRect(X,Y,W,H);const im=FO.img[k];
+    if(im){const s=Math.max(W/im.width,H/im.height),w=im.width*s,h=im.height*s;x.save();x.beginPath();x.rect(X,Y,W,H);x.clip();x.drawImage(im,X+(W-w)/2,Y+(H-h)/2,w,h);x.restore();}
+    else{x.fillStyle='#999';x.font='600 26px Inter,sans-serif';x.textAlign='center';x.fillText('Foto '+(k+1),X+W/2,Y+H/2);}
+    x.fillStyle='#1d1b18';x.font='700 28px Inter,sans-serif';x.textAlign='left';x.fillText((k+1)+' · '+t,X+4,540);});}
+$$('[data-fo]').forEach(inp=>inp.onchange=()=>{const f=inp.files[0];if(!f)return;const k=+inp.dataset.fo,r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{FO.img[k]=im;foDraw();};im.src=r.result;};r.readAsDataURL(f);});
+$('#foSend').onclick=()=>{const falta=FO.img.findIndex(i=>!i);if(falta>=0){msg($('#foMsg'),'ko','Falta la foto '+(falta+1)+' ('+FT[falta].toLowerCase()+').');return;}
+  const tx=$$('[data-ft]').map(t=>t.value.trim());if(tx.some(t=>!t)){msg($('#foMsg'),'ko','Explica cada foto antes de entregar.');return;}
+  enviar('Composición · Reto fotográfico','Tres fotografías adjuntas para valorar',FT.map((t,k)=>t+'. '+tx[k]).join(' | '),$('#foMsg'),$('#foCv').toDataURL('image/jpeg',.82));};
+foDraw();
+
+/* láminas para imprimir */
+const LAMC=[['Composicion_1A_Modulo_y_movimientos','El módulo y sus movimientos A','1.º ESO'],['Composicion_1B_Modulo_y_movimientos','El módulo y sus movimientos B','1.º ESO'],
+ ['Composicion_2_Completa_la_simetria','Completa la simetría','1.º ESO'],['Composicion_3_Movimientos_en_el_plano_I','Movimientos en el plano I · Traslación y giro','2.º ESO'],
+ ['Composicion_4_Movimientos_en_el_plano_II','Movimientos en el plano II · Simetrías','2.º ESO'],['Composicion_5_Composicion_con_movimientos','Composición con movimientos','2.º ESO'],
+ ['Composicion_6_Peso_visual_y_equilibrio','Peso visual y equilibrio','1.º y 2.º ESO'],['Composicion_7_Bodegon_I','Bodegón de sólidos I','1.º ESO'],['Composicion_8_Bodegon_II','Bodegón de sólidos II','2.º ESO']];
+$('#comLam').innerHTML=LAMC.map(([f,t,c],i)=>`<div class="mini" style="text-align:left"><span class="note">Lámina ${i<2?'1'+'AB'[i]:i} · ${c}</span><b style="display:block;margin:4px 0 10px">${t}</b><a class="btn" href="composicion/laminas/${f}.pdf" target="_blank" rel="noopener">Abrir e imprimir</a></div>`).join('');
+const sel=$('#leSheet');if(sel){const og=document.createElement('optgroup');og.label='La composición';og.innerHTML=LAMC.map(([f,t,c],i)=>`<option>Composición · Lámina ${i<2?'1'+'AB'[i]:i} · ${t}</option>`).join('');sel.insertBefore(og,sel.lastElementChild);}
+})();
 
 /* ===== Percepción con obras reales: Gestalt y espacio ===== */
 const ESI={"sup": {"s": "media/56ed32d8279a.webp", "w": 1000, "h": 731}, "tam": {"s": "media/cefec98e2a9a.webp", "w": 1000, "h": 738}, "lin": {"s": "media/24fbd067d20e.webp", "w": 1400, "h": 401}, "tex": {"s": "media/2692649d0b55.webp", "w": 1000, "h": 760}, "luz": {"s": "media/297d06a71842.webp", "w": 1000, "h": 540}, "pos": {"s": "media/135f8350d338.webp", "w": 1000, "h": 707}, "aer": {"s": "media/7907e290600f.webp", "w": 1100, "h": 602}, "prox": {"s": "media/2ce99fd58ff4.webp", "w": 640, "h": 359}, "cie": {"s": "media/35768dd0be8f.webp", "w": 640, "h": 424}, "sem": {"s": "media/6caa7bb3bbe8.webp", "w": 640, "h": 422}, "con": {"s": "media/aafb1aa8831e.webp", "w": 640, "h": 396}, "fig": {"s": "media/c7d78ef392ed.webp", "w": 400, "h": 579}, "pre": {"s": "media/c42d0d2568ac.webp", "w": 400, "h": 405}};
@@ -7833,7 +7989,7 @@ UDS.eso1=[
   ru:[['Precisión','Trazos imprecisos','Precisión irregular','Trazos precisos con algún error','Trazos exactos y finos'],['Procedimiento','No sigue los pasos','Sigue los pasos con ayuda','Sigue los pasos','Explica los pasos a un compañero'],['Presentación','Lámina sucia o incompleta','Limpieza irregular','Limpia y ordenada','Limpia, ordenada y cuidada']]},
  {n:6,t:2,s:7,ti:'Polígonos y simetría',
   ap:['Construir triángulos, cuadrados, pentágonos y hexágonos','Reconocer la simetría axial y la radial','Crear un diseño simétrico a partir de un polígono'],
-  r:[['Polígonos regulares y estrellados','#trazados/tra-estrella'],['Fichas de polígonos regulares','fichas/Fichas_Poligonos_regulares.pdf'],['La simetría axial','#composicion/com-axial'],['La simetría radial y el caleidoscopio','#composicion/com-radial']],
+  r:[['Polígonos regulares y estrellados','#trazados/tra-estrella'],['Fichas de polígonos regulares','fichas/Fichas_Poligonos_regulares.pdf'],['La simetría axial','#composicion/com-axial'],['La simetría radial y el caleidoscopio','#composicion/com-radial'],['Láminas de simetría y movimientos','#composicion/com-laminas']],
   fin:'Rosetón de diseño propio construido sobre un polígono regular y coloreado.',
   ce:[5,6],cr:['5.2','6.2'],sb:['A','C'],
   sa:['Un rosetón para la clase','El alumnado analiza rosetones y celosías, construye un polígono regular inscrito y diseña sobre él un rosetón simétrico para decorar la ventana del aula.'],
@@ -7842,7 +7998,7 @@ UDS.eso1=[
   ru:[['Construcción','Polígono irregular','Polígono con errores de cierre','Polígono correcto','Polígono exacto y bien explicado'],['Simetría','No es simétrico','Simetría con errores','Simetría correcta','Simetría correcta y rica'],['Color y presentación','Sin terminar','Color irregular','Color limpio','Color con intención y muy cuidado']]},
  {n:7,t:3,s:6,ti:'La composición',
   ap:['Reconocer el peso visual, el equilibrio y el ritmo','Ordenar los elementos dentro del formato','Componer con formas geométricas'],
-  r:[['Peso visual, equilibrio y ritmo','#composicion/com-elem'],['Composición con rectángulos al estilo de Mondrian','#composicion/com-mondrian'],['El bodegón en cinco pasos','#composicion/com-bodegon']],
+  r:[['Peso visual, equilibrio y ritmo','#composicion/com-elem'],['Composición con rectángulos al estilo de Mondrian','#composicion/com-mondrian'],['El bodegón en cinco pasos','#composicion/com-bodegon'],['Reto fotográfico','#composicion/com-foto'],['Láminas de composición y bodegón','#composicion/com-laminas']],
   fin:'Composición geométrica equilibrada en dos versiones, simétrica y asimétrica.',
   ce:[2,5],cr:['2.2','5.2'],sb:['B'],
   sa:['Mi habitación en equilibrio','El alumnado fotografía un rincón de su casa o del aula, analiza dónde pesa la imagen y lo recompone con formas geométricas buscando el equilibrio.'],
@@ -7881,7 +8037,7 @@ UDS.eso1=[
 UDS.eso4=[
  {n:1,t:1,s:10,ti:'Lenguaje visual, color y composición',
   ap:['Repasar los elementos del lenguaje visual y la percepción','Usar el color con intención','Componer una imagen con un objetivo expresivo'],
-  r:[['La Gestalt y la percepción de la forma','#percepcion/per-forma'],['Círculo cromático y armonías','#lenguaje/len-circulo'],['Cualidades del color','#lenguaje/len-cualidades'],['Peso visual, equilibrio y ritmo','#composicion/com-elem'],['El bodegón en cinco pasos','#composicion/com-bodegon']],
+  r:[['La Gestalt y la percepción de la forma','#percepcion/per-forma'],['Círculo cromático y armonías','#lenguaje/len-circulo'],['Cualidades del color','#lenguaje/len-cualidades'],['Peso visual, equilibrio y ritmo','#composicion/com-elem'],['El bodegón en cinco pasos','#composicion/com-bodegon'],['Reto fotográfico','#composicion/com-foto'],['Láminas de composición y bodegón','#composicion/com-laminas']],
   fin:'Bodegón pintado con una intención (calma, tensión, alegría) y su explicación.',
   ce:[1,2],cr:['1.1','2.2'],sb:['B'],
   sa:['Un bodegón con intención','El alumnado compone y fotografía un bodegón con objetos de casa, lo dibuja y lo pinta eligiendo la composición y la armonía de color según lo que quiere transmitir.'],
@@ -7983,7 +8139,7 @@ UDS.eso2=[
   ru:[['Construcción','Polígono irregular','Polígono con errores de cierre','Polígono correcto','Polígono exacto y bien explicado'],['Relación con el patrimonio','No relaciona','Relaciona con ayuda','Relaciona con el referente','Explica el valor del referente'],['Color y presentación','Sin terminar','Color irregular','Color limpio','Color con intención y muy cuidado']]},
  {n:3,t:1,s:5,ti:'Redes modulares y simetrías',
   ap:['Reconocer el módulo, la red y el ritmo','Diseñar sobre redes cuadradas, triangulares y hexagonales','Aplicar simetrías axiales y radiales'],
-  r:[['Módulo, red y ritmo','#modulares2d/mod-conc'],['Diseña sobre una red','#modulares2d/mod-redes'],['Embaldosados','#modulares2d/mod-emb'],['Mosaicos tipo Escher','#modulares2d/mod-escher'],['La simetría axial y radial','#composicion/com-axial']],
+  r:[['Módulo, red y ritmo','#modulares2d/mod-conc'],['Diseña sobre una red','#modulares2d/mod-redes'],['Embaldosados','#modulares2d/mod-emb'],['Mosaicos tipo Escher','#modulares2d/mod-escher'],['La simetría axial y radial','#composicion/com-axial'],['Láminas de movimientos en el plano','#composicion/com-laminas']],
   fin:'Diseño de un azulejo modular y su repetición formando un mosaico.',
   ce:[1,5,6],cr:['1.2','5.2','6.2'],sb:['A','C'],
   sa:['El azulejo del centro','El alumnado diseña un azulejo modular para decorar un espacio del instituto y comprueba cómo cambia al girarlo y repetirlo.'],
@@ -8019,7 +8175,7 @@ UDS.eso2=[
   ru:[['Mezclas y armonías','Mezclas incorrectas','Mezclas aceptables','Armonías correctas','Armonías ricas y con intención'],['Expresión','Sin intención','Intención poco clara','Intención clara','Intención clara y explicada'],['Técnica','Técnica descuidada','Técnica irregular','Técnica correcta','Técnica muy cuidada']]},
  {n:7,t:2,s:7,ti:'La composición',
   ap:['Reconocer el peso visual, el equilibrio y el ritmo','Componer con simetría y asimetría','Aplicar la regla de los tercios'],
-  r:[['Peso visual, equilibrio y ritmo','#composicion/com-elem'],['Composición al estilo de Mondrian','#composicion/com-mondrian'],['El bodegón en cinco pasos','#composicion/com-bodegon']],
+  r:[['Peso visual, equilibrio y ritmo','#composicion/com-elem'],['Composición al estilo de Mondrian','#composicion/com-mondrian'],['El bodegón en cinco pasos','#composicion/com-bodegon'],['Reto fotográfico','#composicion/com-foto'],['Láminas de composición y bodegón','#composicion/com-laminas']],
   fin:'Composición propia con una intención (calma o tensión) explicada.',
   ce:[2,5,7],cr:['2.2','5.2','7.1'],sb:['B','C'],
   sa:['Un Mondrian para el aula','Por grupos componen un gran panel con rectángulos y colores primarios para el aula, buscando el equilibrio asimétrico.'],
