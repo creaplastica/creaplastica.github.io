@@ -1132,12 +1132,23 @@ body.board .boardexit{display:block}
       <li>Si cambiamos su tamaño o separación, sugerimos <b>volumen y profundidad</b>.</li></ul>
       <p class="note">Haz clic en el lienzo para colocar puntos. Mantén pulsado y arrastra para dibujar con puntos.</p>
       <div class="controls"><button class="btn" id="dotClear">Borrar</button><label class="rng" style="flex:1">Tamaño <input type="range" id="dotSize" min="2" max="30" value="10"></label></div>
+      <div class="controls"><button class="btn" id="dotPng">Descargar imagen</button><button class="btn primary" id="dotSend">Entregar mi dibujo de puntos</button></div><div class="msg" id="dotMsg" role="status"></div>
     </div><div class="stage"><svg id="dotSvg" viewBox="0 0 420 300" style="cursor:crosshair;touch-action:none"></svg></div></div>
+    <div style="margin-top:24px"><h4 style="margin:0 0 8px">Reto · ¿Qué consigue el punto?</h4><p>Cada imagen está hecha solo con puntos. Elige qué efecto consigue. Son seis imágenes.</p>
+      <div class="controls"><button class="btn primary" id="rPunStart">Empezar el reto</button></div>
+      <div id="rPunStage" style="max-width:560px"></div><div id="rPunOps" class="controls"></div><div class="msg" id="rPunMsg" role="status"></div></div>
   </article>
 
   <article class="topic" id="len-linea"><span class="num">02</span><h3>La línea</h3>
     <p>La <b>línea</b> es un punto en movimiento. Define contornos, separa espacios, indica direcciones y transmite sensaciones.</p>
     <div class="mini-grid" id="lineGrid"></div>
+    <div style="margin-top:24px"><h4 style="margin:0 0 8px">Reto · ¿Qué expresa esta línea?</h4><p>Observa cada composición de líneas y elige qué sensación transmite. Son ocho.</p>
+      <div class="controls"><button class="btn primary" id="rLinStart">Empezar el reto</button></div>
+      <div id="rLinStage" style="max-width:560px"></div><div id="rLinOps" class="controls"></div><div class="msg" id="rLinMsg" role="status"></div></div>
+    <div style="margin-top:24px"><h4 style="margin:0 0 8px">Taller · Dibuja emociones con líneas</h4>
+      <p>Dibuja en cada recuadro solo con líneas, sin dibujar caras ni objetos, la emoción que se indica. Piensa en la dirección, el grosor, la curva y el ritmo.</p>
+      <div id="emoGrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px"></div>
+      <div class="controls"><label class="rng">Grosor <input type="range" id="emoW" min="1" max="14" value="4"></label><button class="btn" id="emoBorrar">Borrar todo</button><button class="btn" id="emoPng">Descargar imagen</button><button class="btn primary" id="emoSend">Entregar mis líneas</button></div><div class="msg" id="emoMsg" role="status"></div></div>
   </article>
 
   <article class="topic" id="len-plano"><span class="num">03</span><h3>El plano y la forma</h3>
@@ -1148,12 +1159,28 @@ body.board .boardexit{display:block}
       <li><b>Forma y contraforma.</b> La figura (forma positiva) y el espacio que la rodea (forma negativa) son igual de importantes.</li></ul>
       <p>Las tres formas básicas tienen asociaciones expresivas. El <b>cuadrado</b> sugiere estabilidad, el <b>triángulo</b> dirección y tensión, y el <b>círculo</b> continuidad y protección.</p>
     </div><div class="stage"><svg viewBox="0 0 420 280" id="formaSvg"></svg></div></div>
+    <div style="margin-top:24px"><h4 style="margin:0 0 8px">Reto · ¿Geométrica u orgánica?</h4><p>Clasifica cada silueta. Son diez.</p>
+      <div class="controls"><button class="btn primary" id="rForStart">Empezar el reto</button></div>
+      <div id="rForStage" style="max-width:560px"></div><div id="rForOps" class="controls"></div><div class="msg" id="rForMsg" role="status"></div></div>
+    <div style="margin-top:24px"><h4 style="margin:0 0 8px">Taller · Recorta como Matisse</h4>
+      <p>En sus últimos años Henri Matisse «dibujaba con tijeras», recortando formas orgánicas de papel pintado. Dibuja formas con un solo trazo y se recortarán y pegarán solas. Juega con la forma y la contraforma, el espacio que queda entre ellas.</p>
+      <div class="controls"><span class="note">Papel</span><input type="color" id="maCol" value="#2453a6"><span class="note">Fondo</span><input type="color" id="maBg" value="#f6f1e7"><button class="btn" id="maUndo">Deshacer</button><button class="btn" id="maBorrar">Empezar de nuevo</button></div>
+      <div class="stage" style="padding:8px"><canvas id="maCv" width="720" height="500" style="width:100%;max-width:620px;border-radius:10px;touch-action:none;cursor:crosshair"></canvas></div>
+      <div class="controls"><button class="btn" id="maPng">Descargar imagen</button><button class="btn primary" id="maSend">Entregar mi recortable</button></div><div class="msg" id="maMsg" role="status"></div></div>
   </article>
 
   <article class="topic" id="len-textura"><span class="num">04</span><h3>La textura</h3>
     <p>La <b>textura</b> es el aspecto de la superficie de los objetos. Las <b>texturas táctiles</b> se pueden tocar (relieve, rugosidad); las <b>visuales</b> solo se ven, porque están dibujadas o impresas. Además pueden ser naturales (corteza, piedra) o artificiales (tela, metal).</p>
     <p>Técnicas para crear texturas en el aula <b>frottage</b> (frotar un lápiz sobre un papel colocado encima de una superficie con relieve), <b>estarcido</b> (salpicar pintura con un cepillo), <b>grattage</b> (raspar una capa de cera) y <b>collage</b>.</p>
     <div class="mini-grid" id="texGrid"></div>
+    <div style="margin-top:24px"><h4 style="margin:0 0 8px">Reto · ¿Natural o artificial?</h4><p>Decide si cada textura es natural (la hace la naturaleza) o artificial (la fabrica el ser humano). Son ocho.</p>
+      <div class="controls"><button class="btn primary" id="rTexStart">Empezar el reto</button></div>
+      <div id="rTexStage" style="max-width:560px"></div><div id="rTexOps" class="controls"></div><div class="msg" id="rTexMsg" role="status"></div></div>
+    <div style="margin-top:24px"><h4 style="margin:0 0 8px">Proyecto · Coleccionista de texturas</h4>
+      <p>Busca seis texturas en tu casa, en la calle o en el patio. Haz un frottage de cada una (papel encima y lápiz blando de lado) o fotografíala de cerca. Escribe qué es y si es natural o artificial.</p>
+      <div id="colGrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px"></div>
+      <div class="stage" style="margin-top:12px;padding:8px;display:block"><canvas id="colCv" width="1500" height="1060" style="width:100%;height:auto;display:block;border-radius:10px;background:#f5f5f5"></canvas></div>
+      <div class="controls"><button class="btn primary" id="colSend">Entregar mi colección</button></div><div class="msg" id="colMsg" role="status"></div></div>
   </article>
 
   <article class="topic" id="len-color"><span class="num">05</span><h3>El color, luz y pigmento</h3>
@@ -1164,6 +1191,9 @@ body.board .boardexit{display:block}
       <div class="controls"><button class="chip on" data-syn="add">Aditiva (luz)</button><button class="chip" data-syn="sub">Sustractiva (pigmento)</button></div>
       <p class="note" style="margin-top:12px">Arrastra los círculos para mezclar.</p>
     </div><div class="stage" style="padding:0;overflow:hidden"><svg id="synSvg" viewBox="0 0 420 320" style="touch-action:none"></svg></div></div>
+    <div style="margin-top:24px"><h4 style="margin:0 0 8px">Reto · ¿Qué color sale?</h4><p>Mezclas de luz y de pigmento revueltas. Fíjate bien en si son luces o pinturas antes de contestar. Son ocho. Para practicar más, juega al mundo 1 del <a href="#juego">videojuego</a>.</p>
+      <div class="controls"><button class="btn primary" id="rMezStart">Empezar el reto</button></div>
+      <div id="rMezStage" style="max-width:560px"></div><div id="rMezOps" class="controls"></div><div class="msg" id="rMezMsg" role="status"></div></div>
     <div class="tools" data-tools="krita,gimp"></div>
   </article>
 
@@ -1174,6 +1204,11 @@ body.board .boardexit{display:block}
       <p class="note" id="wheelInfo" style="margin-top:12px">Elige un color de la rueda.</p>
       <div id="wheelSw" style="display:flex;gap:8px;flex-wrap:wrap"></div>
     </div><div class="stage"><svg id="wheel" viewBox="-160 -160 320 320" style="max-width:340px;width:100%"></svg></div></div>
+    <div class="cols" style="margin-top:24px"><div><h4 style="margin:0 0 8px">Reto · Encuentra la armonía</h4>
+      <p>El color del centro es el de partida. Pulsa en el círculo los colores que se piden y comprueba. Son seis rondas.</p>
+      <div class="controls"><button class="btn primary" id="arStart">Empezar el reto</button><button class="btn" id="arOk" disabled>Comprobar</button></div>
+      <div class="msg" id="arMsg" role="status"></div><div class="controls" id="arMas"></div></div>
+      <div class="stage"><svg id="arSvg" viewBox="-160 -160 320 320" style="max-width:340px;width:100%"></svg></div></div>
   </article>
 
   <article class="topic" id="len-cualidades"><span class="num">07</span><h3>Cualidades del color</h3>
@@ -1186,6 +1221,28 @@ body.board .boardexit{display:block}
       <label class="rng">Saturación <input type="range" id="hslS" min="0" max="100" value="75"></label>
       <label class="rng">Luminosidad <input type="range" id="hslL" min="0" max="100" value="50"></label>
     </div><div><div class="stage" style="flex-direction:column;gap:10px"><div id="hslBig" style="width:100%;height:150px;border-radius:10px;border:1.5px solid var(--ink)"></div><div id="hslScale" style="display:flex;width:100%;height:40px;border-radius:8px;overflow:hidden;border:1.5px solid var(--ink)"></div><div id="hslScale2" style="display:flex;width:100%;height:40px;border-radius:8px;overflow:hidden;border:1.5px solid var(--ink)"></div><span class="note" id="hslTxt"></span></div></div></div>
+    <div class="cols" style="margin-top:24px"><div><h4 style="margin:0 0 8px">Reto · Iguala el color</h4>
+      <p>Consigue el color de la izquierda moviendo el tono, la saturación y la luminosidad del de la derecha. Piensa primero el tono, después si es vivo o apagado y por último si es claro u oscuro. Son tres rondas.</p>
+      <label class="rng">Tono <input type="range" id="icH" min="0" max="359" value="180"></label>
+      <label class="rng">Saturación <input type="range" id="icS" min="0" max="100" value="50"></label>
+      <label class="rng">Luminosidad <input type="range" id="icL" min="0" max="100" value="50"></label>
+      <div class="controls"><button class="btn primary" id="icOk">Comprobar</button><button class="btn" id="icSend" hidden>Entregar el resultado</button></div><div class="msg" id="icMsg" role="status"></div></div>
+      <div class="stage" style="gap:12px"><div id="icA" style="flex:1;height:180px;border-radius:12px;border:1.5px solid var(--ink)"></div><div id="icB" style="flex:1;height:180px;border-radius:12px;border:1.5px solid var(--ink)"></div></div></div>
+  </article>
+
+  <article class="topic" id="len-proyecto"><span class="num">08</span><h3>Proyecto · El alfabeto visual de mi barrio</h3>
+    <p>Los elementos del lenguaje visual están por todas partes. Sal a buscarlos por tu barrio o tu pueblo y haz una página de fanzine con seis fotografías, una para cada elemento. Explica en una frase dónde está cada uno.</p>
+    <div id="alfGrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px"></div>
+    <div class="stage" style="margin-top:12px;padding:8px;display:block"><canvas id="alfCv" width="1240" height="1754" style="width:100%;max-width:520px;height:auto;display:block;margin:auto;border-radius:6px;background:#fff"></canvas></div>
+    <div class="controls"><button class="btn" id="alfPng">Descargar mi página</button><button class="btn primary" id="alfSend">Entregar mi página de fanzine</button></div><div class="msg" id="alfMsg" role="status"></div>
+    <p class="note">No fotografíes a personas sin su permiso.</p>
+  </article>
+
+  <article class="topic" id="len-laminas"><span class="num">09</span><h3>Láminas para imprimir</h3>
+    <p>Imprime la lámina a tamaño real, resuélvela, escanéala con el móvil y entrégala en <a href="#laminas/lam-entrega">Entregar una lámina</a>.</p>
+    <div id="lenLam" class="mini-grid" style="grid-template-columns:repeat(auto-fill,minmax(250px,1fr))"></div>
+    <div class="controls"><a class="btn" href="fichas/Fichas_Lenguaje_visual.pdf" target="_blank" rel="noopener">Descargar todas las láminas (PDF)</a></div>
+    <p class="note solo-profe">La solución de la lámina 4 (círculo cromático y mezclas) está en la carpeta de soluciones del profesorado (Tu aula → Soluciones de las fichas).</p>
   </article>
 </section>
 
@@ -3628,7 +3685,7 @@ const LINES=[
 $('#lineGrid').innerHTML=LINES.map(l=>`<div class="mini"><svg viewBox="0 0 180 105">${l[2]}</svg>${l[0]}<small>${l[1]}</small></div>`).join('');
 $('#formaSvg').innerHTML=`<g font-family="Inter" font-size="13" font-weight="600" fill="#1d1b18">
 <rect x="20" y="30" width="70" height="70" fill="#2453a6"/><polygon points="145,30 185,100 105,100" fill="#d6402b"/><circle cx="235" cy="65" r="36" fill="#f2b51d"/>
-<path d="M300 90 C 280 50 320 20 345 40 C 375 15 405 55 385 80 C 400 105 330 115 300 90Z" fill="#2f7d5b"/>
+<path d="M342 118 C 343 100 340 92 336 86 L 331 79 M 338 92 L 350 80 M 342 104 C 347 98 355 96 360 90" fill="none" stroke="#7a4a24" stroke-width="7" stroke-linecap="round"/><path d="M302 70 C 290 58 298 38 316 40 C 318 24 340 18 352 30 C 366 20 390 30 386 48 C 402 54 400 78 384 82 C 386 96 366 102 356 92 C 346 100 326 98 322 86 C 306 90 294 80 302 70Z" fill="#2f7d5b"/><circle cx="330" cy="60" r="3" fill="#9cc32b"/><circle cx="362" cy="54" r="2.5" fill="#9cc32b"/><circle cx="352" cy="76" r="3" fill="#9cc32b"/>
 <text x="20" y="125">Formas geométricas</text><text x="292" y="125">Forma orgánica</text>
 <rect x="20" y="150" width="180" height="95" fill="#1d1b18"/><path d="M110 165 C 150 165 150 230 110 230 C 70 230 70 165 110 165Z" fill="#f6f1e7"/>
 <rect x="220" y="150" width="180" height="95" fill="#f6f1e7" stroke="#1d1b18"/><path d="M310 165 C 350 165 350 230 310 230 C 270 230 270 165 310 165Z" fill="#1d1b18"/>
@@ -3679,6 +3736,171 @@ function hslDraw(){const h=+$('#hslH').value,s=+$('#hslS').value,l=+$('#hslL').v
   $('#hslScale2').innerHTML=Array.from({length:9},(_,i)=>`<div style="flex:1;background:hsl(${h} ${i*12.5}% ${l}%)"></div>`).join('');
   $('#hslTxt').innerHTML=`Arriba, escala de luminosidad del color. Abajo, escala de saturación, del gris al color puro.`;}
 ['#hslH','#hslS','#hslL'].forEach(id=>$(id).oninput=hslDraw);hslDraw();
+/* ===== Lenguaje visual · retos, talleres y proyecto ===== */
+(function(){if(!$('#v-lenguaje'))return;
+const mezcla=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]),R=(a,b)=>a+Math.random()*(b-a);
+const bajar=(u,n)=>{const a=document.createElement('a');a.href=u;a.download=n;document.body.appendChild(a);a.click();a.remove();};
+const adj=u=>({archivo:u.split(',')[1],mime:u.slice(5,u.indexOf(';'))});
+function svgPng(svg,w,h,cb){const cl=svg.cloneNode(true);cl.setAttribute('xmlns','http://www.w3.org/2000/svg');cl.setAttribute('width',w);cl.setAttribute('height',h);const im=new Image();
+  im.onload=()=>{const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,w,h);x.drawImage(im,0,0,w,h);cb(c.toDataURL('image/png'));};im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer().serializeToString(cl));}
+function Reto(o){const S={i:0,ok:0,items:[],fallos:[],activo:false};const E=id=>$('#'+o.id+id);
+  const ronda=()=>{const it=S.items[S.i];E('Stage').innerHTML=o.pinta(it,false);E('Ops').innerHTML=o.opciones(it).map(([k,t])=>`<button class="btn" data-rk="${k}">${t}</button>`).join('');msg(E('Msg'),'info',`${o.unidad||'Imagen'} ${S.i+1} de ${S.items.length}. ${o.pregunta(it)}`);};
+  E('Start').onclick=()=>{S.items=o.items();S.i=0;S.ok=0;S.fallos=[];S.activo=true;E('Start').textContent='Empezar de nuevo';ronda();};
+  E('Ops').addEventListener('click',e=>{const b=e.target.closest('[data-rk]'),n=e.target.closest('[data-rn]'),en=e.target.closest('[data-re]');
+    if(en){const p=Math.round(S.ok/S.items.length*100);entregar(o.actividad,`${S.ok} de ${S.items.length} aciertos (${p} %)`,S.fallos.length?'Falló '+S.fallos.join(', '):'Sin fallos','',E('Msg'));return;}
+    if(n){S.i++;if(S.i<S.items.length)ronda();else{const p=Math.round(S.ok/S.items.length*100);S.activo=false;E('Ops').innerHTML='<button class="btn primary" data-re="1">Entregar el resultado</button>';msg(E('Msg'),p>=70?'ok':'info',`Reto terminado. ${S.ok} de ${S.items.length} aciertos (${p} %).`);}return;}
+    if(!b||!S.activo||b.disabled)return;const it=S.items[S.i],k=b.dataset.rk,bien=o.correcta(it)===k;if(bien)S.ok++;else S.fallos.push(o.nombre(it));
+    $$('#'+o.id+'Ops [data-rk]').forEach(x=>{x.disabled=true;if(x.dataset.rk===o.correcta(it))x.classList.add('primary');});
+    E('Stage').innerHTML=o.pinta(it,true);msg(E('Msg'),bien?'ok':'ko',(bien?'¡Correcto! ':'No es esa. ')+o.explica(it));
+    E('Ops').insertAdjacentHTML('beforeend',`<button class="btn primary" data-rn="1">${S.i+1<S.items.length?'Siguiente':'Ver el resultado'}</button>`);});}
+const caja=(inner,vb)=>`<div class="stage" style="padding:8px"><svg viewBox="${vb||'0 0 420 240'}" style="width:100%;max-width:520px">${inner}</svg></div>`;
+
+/* 01 punto: descargar y entregar, reto */
+$('#dotPng').onclick=()=>svgPng($('#dotSvg'),840,600,u=>bajar(u,'puntos.png'));
+$('#dotSend').onclick=()=>svgPng($('#dotSvg'),840,600,u=>entregar('Lenguaje visual · Mi dibujo de puntos','Imagen adjunta para valorar','Dibujo hecho solo con puntos.','',$('#dotMsg'),adj(u)));
+const PUN={tension:['Tensión, un punto aislado atrae la mirada',()=>`<circle cx="${R(340,395)}" cy="${R(25,60)}" r="12" fill="#1d1b18"/>`],
+ concentracion:['Concentración, atrae la mirada a una zona',()=>{let o='';const cx=R(110,310),cy=R(80,160);for(let i=0;i<70;i++){const a=R(0,6.28),r=Math.pow(Math.random(),1.6)*60;o+=`<circle cx="${cx+r*Math.cos(a)}" cy="${cy+r*Math.sin(a)}" r="4" fill="#1d1b18"/>`;}for(let i=0;i<10;i++)o+=`<circle cx="${R(10,410)}" cy="${R(10,230)}" r="4" fill="#1d1b18"/>`;return o;}],
+ degradado:['Degradado de luz y sombra',()=>{let o='';for(let i=0;i<700;i++){const x=R(10,410),y=R(10,230);if(Math.random()<x/420)o+=`<circle cx="${x}" cy="${y}" r="2.6" fill="#1d1b18"/>`;}return o;}],
+ profundidad:['Profundidad, lo pequeño parece lejos',()=>{let o='';for(let i=0;i<10;i++){const t=i/9;o+=`<circle cx="${30+t*360}" cy="${200-t*150}" r="${24-t*20}" fill="#2453a6"/>`;}return o;}],
+ forma:['Forma, los puntos dibujan un contorno',()=>{let o='';const n=Math.random()<.5;for(let i=0;i<40;i++){const a=i/40*6.283;const x=n?210+16*Math.pow(Math.sin(a),3)*5.5:210+90*Math.cos(a),y=n?120-(13*Math.cos(a)-5*Math.cos(2*a)-2*Math.cos(3*a)-Math.cos(4*a))*5.5:120+90*Math.sin(a);o+=`<circle cx="${x}" cy="${y}" r="5" fill="#d6402b"/>`;}return o;}],
+ textura:['Textura, una superficie uniforme',()=>{let o='';for(let i=0;i<420;i++)o+=`<circle cx="${R(5,415)}" cy="${R(5,235)}" r="${R(1,2.4)}" fill="#1d1b18"/>`;return o;}]};
+Reto({id:'rPun',actividad:'Lenguaje visual · Reto qué consigue el punto',items:()=>mezcla(Object.keys(PUN)).map(k=>({k,svg:PUN[k][1]()})),
+  pinta:it=>caja(`<rect width="420" height="240" fill="#fff"/>${it.svg}`),pregunta:()=>'¿Qué consigue el punto aquí?',
+  opciones:it=>mezcla([it.k].concat(mezcla(Object.keys(PUN).filter(x=>x!==it.k)).slice(0,3))).map(k=>[k,PUN[k][0].split(',')[0]]),correcta:it=>it.k,nombre:it=>PUN[it.k][0].split(',')[0].toLowerCase(),explica:it=>PUN[it.k][0]+'.'});
+
+/* 02 línea: reto y taller */
+const LIN={hor:['Calma y reposo','Las líneas horizontales recuerdan al horizonte y a un cuerpo tumbado.',()=>{let o='';const n=3+Math.floor(R(0,3));for(let i=0;i<n;i++){const y=40+i*(160/n)+R(-6,6);o+=`<line x1="${R(20,60)}" y1="${y}" x2="${R(360,400)}" y2="${y}" stroke="#1d1b18" stroke-width="${R(3,8)}"/>`;}return o;}],
+ ver:['Estabilidad y elevación','Las verticales recuerdan a los árboles, las columnas y una persona de pie.',()=>{let o='';const n=4+Math.floor(R(0,4));for(let i=0;i<n;i++){const x=60+i*(300/n)+R(-8,8);o+=`<line x1="${x}" y1="${R(15,50)}" x2="${x}" y2="${R(200,230)}" stroke="#1d1b18" stroke-width="${R(3,8)}"/>`;}return o;}],
+ obl:['Movimiento y dinamismo','Las oblicuas parecen caer o avanzar, nunca están quietas.',()=>{let o='';const s=Math.random()<.5?1:-1;for(let i=0;i<4;i++){const x=40+i*90;o+=`<line x1="${x}" y1="${s>0?220:20}" x2="${x+R(70,110)}" y2="${s>0?20:220}" stroke="#1d1b18" stroke-width="6"/>`;}return o;}],
+ cur:['Suavidad y armonía','Las curvas suaves se asocian a lo natural, lo blando y lo agradable.',()=>{let o='';for(let i=0;i<3;i++){const y=60+i*60,a=R(20,40);o+=`<path d="M20 ${y} C 120 ${y-a} 200 ${y+a} 300 ${y} S 380 ${y-a} 400 ${y}" fill="none" stroke="#1d1b18" stroke-width="6"/>`;}return o;}],
+ que:['Tensión y agresividad','Los ángulos agudos y los cambios bruscos de dirección resultan violentos.',()=>{let o='';for(let k=0;k<2;k++){let d=`M20 ${90+k*80}`;for(let i=1;i<=9;i++)d+=` L${20+i*42} ${90+k*80+(i%2?-1:1)*R(30,55)}`;o+=`<path d="${d}" fill="none" stroke="#1d1b18" stroke-width="6" stroke-linejoin="miter"/>`;}return o;}]};
+Reto({id:'rLin',actividad:'Lenguaje visual · Reto qué expresa la línea',items:()=>{const L=mezcla(Object.keys(LIN).concat(mezcla(Object.keys(LIN)).slice(0,3)));return L.map(k=>({k,svg:LIN[k][2]()}));},
+  pinta:it=>caja(`<rect width="420" height="240" fill="#fff"/>${it.svg}`),pregunta:()=>'¿Qué sensación transmiten estas líneas?',
+  opciones:()=>Object.keys(LIN).map(k=>[k,LIN[k][0]]),correcta:it=>it.k,nombre:it=>LIN[it.k][0].toLowerCase(),explica:it=>LIN[it.k][1]});
+const EMO=['Calma','Alegría','Enfado','Tristeza'];
+$('#emoGrid').innerHTML=EMO.map((e,i)=>`<figure style="margin:0"><canvas data-emo="${i}" width="400" height="280" style="width:100%;background:#fff;border:1.5px solid #ddd;border-radius:10px;touch-action:none;cursor:crosshair"></canvas><figcaption class="note" style="text-align:center"><b>${e}</b></figcaption></figure>`).join('');
+$$('#emoGrid canvas').forEach(c=>{const x=c.getContext('2d');let d=false,l=null;const P=e=>{const r=c.getBoundingClientRect();return [(e.clientX-r.left)/r.width*400,(e.clientY-r.top)/r.height*280];};
+  c.addEventListener('pointerdown',e=>{d=true;c.setPointerCapture(e.pointerId);l=P(e);});c.addEventListener('pointerup',()=>d=false);
+  c.addEventListener('pointermove',e=>{if(!d)return;const p=P(e);x.strokeStyle='#1d1b18';x.lineWidth=+$('#emoW').value;x.lineCap='round';x.beginPath();x.moveTo(...l);x.lineTo(...p);x.stroke();l=p;});});
+$('#emoBorrar').onclick=()=>$$('#emoGrid canvas').forEach(c=>c.getContext('2d').clearRect(0,0,400,280));
+const emoImg=()=>{const c=document.createElement('canvas');c.width=840;c.height=660;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,840,660);x.font='700 22px Inter,sans-serif';x.fillStyle='#1d1b18';
+  $$('#emoGrid canvas').forEach((cv,i)=>{const X=20+(i%2)*410,Y=20+Math.floor(i/2)*320;x.strokeStyle='#bbb';x.strokeRect(X,Y,400,280);x.drawImage(cv,X,Y);x.fillText(EMO[i],X+4,Y+305);});return c.toDataURL('image/png');};
+$('#emoPng').onclick=()=>bajar(emoImg(),'emociones-con-lineas.png');
+$('#emoSend').onclick=()=>entregar('Lenguaje visual · Emociones con líneas','Imagen adjunta para valorar','Calma, alegría, enfado y tristeza dibujadas solo con líneas.','',$('#emoMsg'),adj(emoImg()));
+
+/* 03 forma: árbol, reto y Matisse */
+const ARBOL='<path d="M342 118 C 343 100 340 92 336 86 L 331 79 M 338 92 L 350 80 M 342 104 C 347 98 355 96 360 90" fill="none" stroke="#7a4a24" stroke-width="7" stroke-linecap="round"/>'+
+ '<path d="M302 70 C 290 58 298 38 316 40 C 318 24 340 18 352 30 C 366 20 390 30 386 48 C 402 54 400 78 384 82 C 386 96 366 102 356 92 C 346 100 326 98 322 86 C 306 90 294 80 302 70Z" fill="#2f7d5b"/>'+
+ '<circle cx="330" cy="60" r="3" fill="#9cc32b"/><circle cx="362" cy="54" r="2.5" fill="#9cc32b"/><circle cx="352" cy="76" r="3" fill="#9cc32b"/>';
+const ORG=[()=>`<g transform="translate(210 128) scale(2.3) translate(-345 -70)">${ARBOL}</g>`,
+ ()=>`<path d="M210 30 C 300 60 320 160 210 215 C 100 160 120 60 210 30Z" fill="#2f7d5b"/><path d="M210 40 L210 210" stroke="#1d5a3f" stroke-width="4"/>`,
+ ()=>`<path d="M110 160 C 80 160 70 120 105 112 C 100 80 150 70 165 95 C 180 60 250 60 255 100 C 290 90 320 120 300 150 C 315 175 280 190 260 175 C 240 195 190 195 175 175 C 150 190 115 185 110 160Z" fill="#9ab8d8"/>`,
+ ()=>`<path d="M100 120 C 120 70 220 60 270 105 L 330 70 L 320 120 L 330 170 L 270 135 C 220 180 120 170 100 120Z" fill="#d6402b"/><circle cx="135" cy="112" r="6" fill="#fff"/>`,
+ ()=>{let d='M';for(let i=0;i<=24;i++){const a=i/24*6.283,r=85+R(-22,22);d+=`${210+r*Math.cos(a)} ${120+r*.8*Math.sin(a)} `;}return `<path d="${d}Z" fill="#8a7a66" stroke-linejoin="round"/>`;},
+ ()=>`<path d="M210 220 C 150 200 150 140 180 110 C 185 140 200 140 200 140 C 190 90 220 50 250 30 C 240 80 280 100 270 150 C 290 140 290 120 285 110 C 310 150 300 210 210 220Z" fill="#f28c1d"/>`];
+const GEO=[()=>{const n=3+Math.floor(R(0,6));let p='';for(let i=0;i<n;i++){const a=i/n*6.283-1.57;p+=`${210+95*Math.cos(a)},${125+95*Math.sin(a)} `;}return `<polygon points="${p}" fill="#2453a6"/>`;},
+ ()=>`<rect x="${R(90,130)}" y="${R(40,60)}" width="${R(170,220)}" height="${R(120,150)}" fill="#d6402b"/>`,()=>`<circle cx="210" cy="120" r="${R(70,100)}" fill="#f2b51d"/>`,
+ ()=>{let p='';for(let i=0;i<10;i++){const a=i/10*6.283-1.57,r=i%2?40:100;p+=`${210+r*Math.cos(a)},${125+r*Math.sin(a)} `;}return `<polygon points="${p}" fill="#7a3a96"/>`;},
+ ()=>`<rect x="120" y="60" width="120" height="120" fill="#1d1b18"/><circle cx="270" cy="120" r="55" fill="#2453a6"/>`,()=>`<rect x="80" y="70" width="260" height="100" rx="50" fill="#2f7d5b"/>`];
+Reto({id:'rFor',actividad:'Lenguaje visual · Reto geométrica u orgánica',unidad:'Silueta',items:()=>{const L=[];mezcla(ORG).slice(0,5).forEach(f=>L.push({k:'org',svg:f()}));mezcla(GEO).slice(0,5).forEach(f=>L.push({k:'geo',svg:f()}));return mezcla(L);},
+  pinta:it=>caja(`<rect width="420" height="240" fill="#fff"/>${it.svg}`),pregunta:()=>'¿Es una forma geométrica u orgánica?',opciones:()=>[['geo','Geométrica'],['org','Orgánica']],correcta:it=>it.k,nombre:it=>it.k==='geo'?'una geométrica':'una orgánica',
+  explica:it=>it.k==='geo'?'Es geométrica. Tiene lados rectos o curvas exactas, como las que se trazan con regla y compás.':'Es orgánica. Su contorno es irregular, como las formas de la naturaleza.'});
+const MA={f:[],cur:null};const ma=$('#maCv'),mx=ma.getContext('2d');
+function maDraw(){mx.fillStyle=$('#maBg').value;mx.fillRect(0,0,720,500);MA.f.concat(MA.cur?[MA.cur]:[]).forEach(f=>{if(f.p.length<2)return;mx.beginPath();mx.moveTo(...f.p[0]);f.p.forEach(q=>mx.lineTo(...q));
+  if(f===MA.cur){mx.strokeStyle=f.c;mx.lineWidth=3;mx.stroke();}else{mx.closePath();mx.fillStyle=f.c;mx.fill();}});}
+const mP=e=>{const r=ma.getBoundingClientRect();return [(e.clientX-r.left)/r.width*720,(e.clientY-r.top)/r.height*500];};
+ma.addEventListener('pointerdown',e=>{ma.setPointerCapture(e.pointerId);MA.cur={c:$('#maCol').value,p:[mP(e)]};});
+ma.addEventListener('pointermove',e=>{if(!MA.cur)return;MA.cur.p.push(mP(e));maDraw();});
+ma.addEventListener('pointerup',()=>{if(MA.cur&&MA.cur.p.length>4)MA.f.push(MA.cur);MA.cur=null;maDraw();});
+$('#maUndo').onclick=()=>{MA.f.pop();maDraw();};$('#maBorrar').onclick=()=>{MA.f=[];maDraw();};$('#maBg').oninput=maDraw;
+(function(){const hoja=(cx,cy,s,c)=>{const p=[];for(let i=0;i<=40;i++){const t=i/40*6.283;p.push([cx+s*Math.sin(t)*(1+.25*Math.sin(5*t)),cy-s*1.4*Math.cos(t)*(1+.18*Math.cos(6*t))]);}MA.f.push({c,p});};hoja(220,250,70,'#2453a6');hoja(470,230,55,'#d6402b');maDraw();})();
+$('#maPng').onclick=()=>bajar(ma.toDataURL('image/png'),'recortable-matisse.png');
+$('#maSend').onclick=()=>entregar('Lenguaje visual · Recorta como Matisse','Imagen adjunta para valorar',`${MA.f.length} formas recortadas.`,'',$('#maMsg'),adj(ma.toDataURL('image/jpeg',.9)));
+
+/* 04 textura: reto y coleccionista */
+const TX=[['Vetas de madera','nat',()=>{let s='<rect width="420" height="240" fill="#d9a86b"/>';for(let i=0;i<22;i++)s+=`<path d="M0 ${i*11} C 140 ${i*11+R(-10,10)} 280 ${i*11+R(-14,14)} 420 ${i*11+R(-6,6)}" fill="none" stroke="#8a5a2b" stroke-width="${R(1,3)}"/>`;return s+`<ellipse cx="${R(120,300)}" cy="${R(60,180)}" rx="26" ry="12" fill="none" stroke="#6b3f1c" stroke-width="3"/>`;}],
+ ['Escamas de pez','nat',()=>{let s='<rect width="420" height="240" fill="#bcd6ea"/>';for(let j=0;j<14;j++)for(let i=0;i<25;i++)s+=`<path d="M${i*18+(j%2)*9-9} ${j*18} a9 9 0 0 0 18 0" fill="none" stroke="#2453a6" stroke-width="2"/>`;return s;}],
+ ['Piedras de un río','nat',()=>{let s='<rect width="420" height="240" fill="#6f6a60"/>';for(let i=0;i<70;i++)s+=`<ellipse cx="${R(0,420)}" cy="${R(0,240)}" rx="${R(14,30)}" ry="${R(10,20)}" transform="rotate(${R(-30,30)})" fill="hsl(${R(20,45)} ${R(5,20)}% ${R(45,75)}%)" stroke="#4a463f"/>`;return s;}],
+ ['Corteza de árbol','nat',()=>{let s='<rect width="420" height="240" fill="#6b4f37"/>';for(let i=0;i<34;i++){const x=i*13+R(-4,4);s+=`<path d="M${x} 0 C ${x+R(-8,8)} 60 ${x+R(-10,10)} 160 ${x+R(-6,6)} 240" fill="none" stroke="#3b2a1c" stroke-width="${R(2,5)}"/>`;}return s;}],
+ ['Ladrillo','art',()=>{let s='<rect width="420" height="240" fill="#b8492f"/>';for(let j=0;j<12;j++){s+=`<line x1="0" y1="${j*22}" x2="420" y2="${j*22}" stroke="#eee3d2" stroke-width="3"/>`;for(let i=0;i<10;i++){const x=i*50+(j%2)*25;s+=`<line x1="${x}" y1="${j*22}" x2="${x}" y2="${j*22+22}" stroke="#eee3d2" stroke-width="3"/>`;}}return s;}],
+ ['Tejido de tela','art',()=>{let s='<rect width="420" height="240" fill="#2f4f7a"/>';for(let j=0;j<30;j++)for(let i=0;i<53;i++)if((i+j)%4<2)s+=`<rect x="${i*8}" y="${j*8}" width="8" height="8" fill="#4a6fa0"/>`;return s;}],
+ ['Rejilla metálica','art',()=>{let s='<rect width="420" height="240" fill="#c9ced3"/>';for(let j=0;j<12;j++)for(let i=0;i<21;i++)s+=`<circle cx="${i*20+10+(j%2)*10}" cy="${j*20+10}" r="6" fill="#4b5258"/>`;return s;}],
+ ['Baldosas','art',()=>{let s='<rect width="420" height="240" fill="#f2ede2"/>';for(let j=0;j<6;j++)for(let i=0;i<11;i++)s+=`<rect x="${i*40+2}" y="${j*40+2}" width="36" height="36" fill="${(i+j)%2?'#2f7d5b':'#e8e0cf'}"/>`;return s;}]];
+Reto({id:'rTex',actividad:'Lenguaje visual · Reto natural o artificial',unidad:'Textura',items:()=>mezcla(TX).map(t=>({t,svg:t[2]()})),pinta:(it,res)=>caja(it.svg)+(res?`<p class="note">${it.t[0]}</p>`:''),
+  pregunta:()=>'¿Es una textura natural o artificial?',opciones:()=>[['nat','Natural'],['art','Artificial']],correcta:it=>it.t[1],nombre:it=>it.t[0].toLowerCase(),explica:it=>`Es ${it.t[0].toLowerCase()}, una textura ${it.t[1]==='nat'?'natural':'artificial'}.`});
+function fotoCollage(opts){const F={img:Array(opts.n).fill(null)};
+  opts.grid.innerHTML=opts.etq.map((t,i)=>`<div class="mini" style="text-align:left"><b>${i+1} · ${t}</b><input type="file" accept="image/*" capture="environment" data-fi="${i}" style="margin:8px 0;width:100%">${opts.campo(i)}</div>`).join('');
+  opts.grid.addEventListener('change',e=>{const f=e.target.closest('[data-fi]');if(!f||!f.files[0])return;const k=+f.dataset.fi,r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{F.img[k]=im;opts.draw(F);};im.src=r.result;};r.readAsDataURL(f.files[0]);});
+  opts.grid.addEventListener('input',()=>opts.draw(F));opts.draw(F);return F;}
+const pon=(x,im,X,Y,W,H)=>{x.fillStyle='#eee';x.fillRect(X,Y,W,H);if(!im)return;const s=Math.max(W/im.width,H/im.height),w=im.width*s,h=im.height*s;x.save();x.beginPath();x.rect(X,Y,W,H);x.clip();x.drawImage(im,X+(W-w)/2,Y+(H-h)/2,w,h);x.restore();};
+const COL=fotoCollage({n:6,grid:$('#colGrid'),etq:['Textura 1','Textura 2','Textura 3','Textura 4','Textura 5','Textura 6'],
+  campo:i=>`<input data-cn="${i}" placeholder="¿Qué es?" style="width:100%;font:inherit;padding:6px;border-radius:8px;border:1px solid #d9d9d9"><select data-ct="${i}" style="width:100%;margin-top:6px"><option value="">¿Natural o artificial?</option><option>Natural</option><option>Artificial</option></select>`,
+  draw:F=>{const x=$('#colCv').getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,1500,1060);x.font='700 34px Inter,sans-serif';x.fillStyle='#1d1b18';x.fillText('Mi colección de texturas',30,50);
+    for(let i=0;i<6;i++){const X=30+(i%3)*490,Y=80+Math.floor(i/3)*490;pon(x,F.img[i],X,Y,460,400);const n=($(`[data-cn="${i}"]`)||{}).value||'',t=($(`[data-ct="${i}"]`)||{}).value||'';x.fillStyle='#1d1b18';x.font='600 26px Inter,sans-serif';x.fillText(`${i+1}. ${n}${t?' · '+t.toLowerCase():''}`.slice(0,34),X,Y+440);}}});
+$('#colGrid').addEventListener('change',()=>{});
+$('#colSend').onclick=()=>{const f=COL.img.findIndex(i=>!i);if(f>=0){msg($('#colMsg'),'ko','Falta la textura '+(f+1)+'.');return;}const n=$$('[data-cn]').map(e=>e.value.trim()),t=$$('[data-ct]').map(e=>e.value);
+  if(n.some(v=>!v)||t.some(v=>!v)){msg($('#colMsg'),'ko','Escribe qué es cada textura y si es natural o artificial.');return;}
+  entregar('Lenguaje visual · Coleccionista de texturas','Seis texturas adjuntas para valorar',n.map((v,i)=>`${i+1}. ${v} (${t[i].toLowerCase()})`).join(' | '),'',$('#colMsg'),adj($('#colCv').toDataURL('image/jpeg',.82)));};
+
+/* 05 mezclas de luz y pigmento */
+const MZ=[['luz',['#ff0000','#00ff00'],'Amarillo','Rojo y verde de luz suman amarillo.'],['luz',['#00ff00','#0000ff'],'Cian','Verde y azul de luz suman cian.'],['luz',['#ff0000','#0000ff'],'Magenta','Rojo y azul de luz suman magenta.'],
+ ['luz',['#ff0000','#00ff00','#0000ff'],'Blanco','Los tres primarios luz juntos dan blanco.'],['pig',['#00a6e0','#e0007a'],'Azul violáceo','Cian y magenta de pigmento dan azul violáceo.'],
+ ['pig',['#e0007a','#ffe000'],'Rojo','Magenta y amarillo de pigmento dan rojo.'],['pig',['#00a6e0','#ffe000'],'Verde','Cian y amarillo de pigmento dan verde.'],['pig',['#00a6e0','#e0007a','#ffe000'],'Casi negro','Los tres primarios pigmento juntos absorben casi toda la luz y dan un color muy oscuro.']];
+const MZN=['Amarillo','Cian','Magenta','Blanco','Azul violáceo','Rojo','Verde','Casi negro'];
+const MZC={Amarillo:'#ffff00',Cian:'#00ffff',Magenta:'#ff00ff',Blanco:'#ffffff','Azul violáceo':'#3a3591',Rojo:'#d6302b',Verde:'#2f9a4a','Casi negro':'#1d1b18'};
+Reto({id:'rMez',actividad:'Lenguaje visual · Reto mezclas de color',unidad:'Mezcla',items:()=>mezcla(MZ.map((m,i)=>i)),
+  pinta:(i,res)=>{const m=MZ[i],L=m[0]==='luz',P=m[1].length===2?[[170,125],[250,125]]:[[175,100],[245,100],[210,160]];
+    return caja(`<rect width="420" height="240" fill="${L?'#000':'#fff'}"/><text x="14" y="26" font-size="16" font-weight="700" fill="${L?'#fff':'#1d1b18'}">${L?'Luces (pantalla, focos)':'Pinturas (pigmento)'}</text>`+P.map((p,k)=>`<circle cx="${p[0]}" cy="${p[1]}" r="62" fill="${m[1][k]}" style="mix-blend-mode:${L?'screen':'multiply'}"/>`).join('')+
+      `<g><circle cx="370" cy="200" r="26" fill="${res?MZC[m[2]]:L?'#222':'#eee'}" stroke="${L?'#fff':'#1d1b18'}" stroke-width="2"/>${res?'':`<text x="370" y="207" font-size="22" font-weight="800" text-anchor="middle" fill="${L?'#fff':'#1d1b18'}">?</text>`}</g>`);},
+  pregunta:i=>`¿Qué color sale donde se ${MZ[i][1].length===2?'juntan los dos':'juntan los tres'}?`,opciones:i=>mezcla([MZ[i][2]].concat(mezcla(MZN.filter(n=>n!==MZ[i][2])).slice(0,3))).map(n=>[n,n]),
+  correcta:i=>MZ[i][2],nombre:i=>(MZ[i][0]==='luz'?'luz ':'pigmento ')+MZ[i][2].toLowerCase(),explica:i=>MZ[i][3]});
+
+/* 06 encuentra la armonía */
+const AR={r:0,ok:0,sel:[],base:0,tipo:'comp',res:[]};const ART={comp:['su complementario',1,'El complementario'],anal:['sus dos análogos',2,'Los análogos'],tri:['los dos que forman tríada con él',2,'Los colores que forman tríada con']};
+function arSol(){const s=AR.base;return AR.tipo==='comp'?[(s+6)%12]:AR.tipo==='anal'?[(s+11)%12,(s+1)%12]:[(s+4)%12,(s+8)%12];}
+function arDraw(mos){let o='';CC.forEach((c,i)=>{const on=AR.sel.includes(i),sol=mos&&arSol().includes(i);o+=`<path d="${wArc(i,on||sol?60:68,on||sol?154:144)}" fill="${c}" stroke="${sol?'#2f7d5b':on?'#1d1b18':'#1d1b18'}" stroke-width="${sol?5:on?3:1}" data-ar="${i}" style="cursor:pointer"/>`;});
+  o+=`<circle r="50" fill="${CC[AR.base]}" stroke="#1d1b18" stroke-width="2"/>`;$('#arSvg').innerHTML=o;}
+function arRonda(){AR.base=Math.floor(Math.random()*12);AR.tipo=['comp','anal','tri'][Math.floor(Math.random()*3)];AR.sel=[];arDraw(false);$('#arOk').disabled=false;$('#arMas').innerHTML='';
+  msg($('#arMsg'),'info',`Ronda ${AR.r+1} de 6. El color del centro es <b>${CN[AR.base].toLowerCase()}</b>. Marca ${ART[AR.tipo][0]}.`);}
+$('#arSvg').addEventListener('click',e=>{const p=e.target.closest('[data-ar]');if(!p||$('#arOk').disabled)return;const i=+p.dataset.ar;if(i===AR.base)return;
+  AR.sel=AR.sel.includes(i)?AR.sel.filter(x=>x!==i):AR.sel.concat(i).slice(-ART[AR.tipo][1]);arDraw(false);});
+$('#arStart').onclick=()=>{AR.r=0;AR.ok=0;AR.res=[];$('#arStart').textContent='Empezar de nuevo';arRonda();};
+$('#arOk').onclick=()=>{const sol=arSol(),bien=AR.sel.length===sol.length&&sol.every(i=>AR.sel.includes(i));if(bien)AR.ok++;else AR.res.push(CN[AR.base].toLowerCase());$('#arOk').disabled=true;arDraw(true);
+  msg($('#arMsg'),bien?'ok':'ko',(bien?'¡Correcto! ':'No. ')+`${ART[AR.tipo][2]}${AR.tipo==='tri'?'':' de'} ${CN[AR.base].toLowerCase()} ${sol.length>1?'son':'es'} ${sol.map(i=>CN[i].toLowerCase()).join(' y ')}. Están marcados en verde.`);
+  AR.r++;$('#arMas').innerHTML=AR.r<6?'<button class="btn primary" id="arSig">Siguiente ronda</button>':'<button class="btn primary" id="arEnt">Entregar el resultado</button>';
+  if(AR.r>=6){const p=Math.round(AR.ok/6*100);msg($('#arMsg'),'ok',`Reto terminado. ${AR.ok} de 6 rondas bien (${p} %).`);}};
+$('#arMas').addEventListener('click',e=>{if(e.target.id==='arSig')arRonda();if(e.target.id==='arEnt'){const p=Math.round(AR.ok/6*100);entregar('Lenguaje visual · Reto encuentra la armonía',`${AR.ok} de 6 rondas (${p} %)`,AR.res.length?'Falló con '+AR.res.join(', '):'Sin fallos','',$('#arMsg'));}});
+AR.base=0;arDraw(false);
+
+/* 07 iguala el color */
+const IC={r:0,res:[]};
+function icNueva(){IC.t=[Math.floor(Math.random()*360),35+Math.floor(Math.random()*60),25+Math.floor(Math.random()*50)];$('#icA').style.background=`hsl(${IC.t[0]} ${IC.t[1]}% ${IC.t[2]}%)`;icB();$('#icOk').disabled=false;msg($('#icMsg'),'info',`Ronda ${IC.r+1} de 3.`);}
+function icB(){$('#icB').style.background=`hsl(${$('#icH').value} ${$('#icS').value}% ${$('#icL').value}%)`;}
+['#icH','#icS','#icL'].forEach(k=>$(k).oninput=icB);
+$('#icOk').onclick=()=>{const h=+$('#icH').value,s=+$('#icS').value,l=+$('#icL').value,[th,ts,tl]=IC.t;let dh=Math.abs(h-th);dh=Math.min(dh,360-dh)/180;
+  const err=Math.sqrt((dh*1.3*Math.min(1,ts/40))**2+((s-ts)/100)**2+((l-tl)/100*1.4)**2),p=Math.max(0,Math.round(100-err*170));IC.res.push(p);$('#icOk').disabled=true;
+  const pista=Math.abs(l-tl)>8?(l>tl?'Te ha quedado más claro.':'Te ha quedado más oscuro.'):Math.abs(s-ts)>12?(s>ts?'Te ha quedado más saturado.':'Te ha quedado más apagado.'):dh*180>12?'El tono no es exactamente el mismo.':'¡Muy cerca!';
+  const txt=`Precisión ${p} sobre 100. ${pista} El color era tono ${th}°, saturación ${ts} % y luminosidad ${tl} %.`;IC.r++;
+  if(IC.r<3){msg($('#icMsg'),p>=70?'ok':'ko',txt);setTimeout(icNueva,3200);}else{IC.m=Math.round(IC.res.reduce((a,b)=>a+b,0)/3);msg($('#icMsg'),'ok',txt+` Reto terminado. Precisión media ${IC.m} %.`);$('#icSend').hidden=false;}};
+$('#icSend').onclick=()=>entregar('Lenguaje visual · Reto iguala el color',`Precisión media (${IC.m} %)`,'Rondas '+IC.res.join(', '),'',$('#icMsg'));
+icNueva();
+
+/* 08 proyecto alfabeto visual */
+const ALF=['Un punto','Una línea','Un plano o una forma','Una textura','Un color cálido','Un color frío'];
+const AL=fotoCollage({n:6,grid:$('#alfGrid'),etq:ALF,campo:i=>`<input data-an="${i}" placeholder="¿Dónde está?" style="width:100%;font:inherit;padding:6px;border-radius:8px;border:1px solid #d9d9d9">`,
+  draw:F=>{const x=$('#alfCv').getContext('2d');x.fillStyle='#fffdf8';x.fillRect(0,0,1240,1754);x.fillStyle='#1d1b18';x.font='800 64px Inter,sans-serif';x.fillText('El alfabeto visual',60,110);x.font='500 34px Inter,sans-serif';x.fillText('de mi barrio',62,160);
+    for(let i=0;i<6;i++){const X=60+(i%2)*570,Y=220+Math.floor(i/2)*500;pon(x,F.img[i],X,Y,540,400);x.fillStyle='#d6402b';x.font='800 30px Inter,sans-serif';x.fillText(ALF[i],X,Y+440);
+      x.fillStyle='#1d1b18';x.font='500 24px Inter,sans-serif';x.fillText((($(`[data-an="${i}"]`)||{}).value||'').slice(0,40),X,Y+475);}}});
+$('#alfPng').onclick=()=>bajar($('#alfCv').toDataURL('image/png'),'alfabeto-visual.png');
+$('#alfSend').onclick=()=>{const f=AL.img.findIndex(i=>!i);if(f>=0){msg($('#alfMsg'),'ko','Falta la foto de «'+ALF[f].toLowerCase()+'».');return;}const t=$$('[data-an]').map(e=>e.value.trim());if(t.some(v=>!v)){msg($('#alfMsg'),'ko','Explica dónde está cada elemento.');return;}
+  entregar('Lenguaje visual · Proyecto alfabeto visual','Página de fanzine adjunta para valorar',ALF.map((a,i)=>a+'. '+t[i]).join(' | '),'',$('#alfMsg'),adj($('#alfCv').toDataURL('image/jpeg',.8)));};
+
+/* 09 láminas */
+const LAML=[['Lenguaje_1_Punto_y_linea','El punto y la línea','1.º ESO'],['Lenguaje_2_Texturas','Texturas','1.º ESO'],['Lenguaje_3_La_forma','La forma','1.º ESO'],
+ ['Lenguaje_4_Circulo_cromatico','Color I · Círculo cromático y mezclas','1.º ESO'],['Lenguaje_5_Cualidades_y_armonias','Color II · Cualidades y armonías','2.º ESO'],['Lenguaje_6_Composicion_abstracta','Proyecto · Composición abstracta','2.º ESO']];
+$('#lenLam').innerHTML=LAML.map(([f,t,c],i)=>`<div class="mini" style="text-align:left"><span class="note">Lámina ${i+1} · ${c}</span><b style="display:block;margin:4px 0 10px">${t}</b><a class="btn" href="lenguaje/laminas/${f}.pdf" target="_blank" rel="noopener">Abrir e imprimir</a></div>`).join('');
+setTimeout(()=>{const sel=$('#leSheet');if(sel){const og=document.createElement('optgroup');og.label='Elementos del lenguaje visual';og.innerHTML=LAML.map(([f,t],i)=>`<option>Lenguaje visual · Lámina ${i+1} · ${t}</option>`).join('');sel.insertBefore(og,sel.lastElementChild);}},0);
+})();
 
 /* ================== COMPOSICIÓN ================== */
 const ESQ={tercios:()=>`<rect width="420" height="280" fill="#e8f1fb"/><rect y="186" width="420" height="94" fill="#c9d9a6"/><circle cx="280" cy="93" r="30" fill="#f2b51d"/><rect x="128" y="120" width="16" height="66" fill="#6b4a2b"/><circle cx="136" cy="110" r="34" fill="#2f7d5b"/><g stroke="#d6402b" stroke-width="1.5" stroke-dasharray="6 5"><line x1="140" y1="0" x2="140" y2="280"/><line x1="280" y1="0" x2="280" y2="280"/><line x1="0" y1="93" x2="420" y2="93"/><line x1="0" y1="186" x2="420" y2="186"/></g><g fill="#d6402b"><circle cx="140" cy="93" r="5"/><circle cx="280" cy="93" r="5"/><circle cx="140" cy="186" r="5"/><circle cx="280" cy="186" r="5"/></g>`,
@@ -8364,7 +8586,7 @@ UDS.eso1=[
   ru:[['Comprensión','No reconoce el efecto','Reconoce el efecto con ayuda','Explica el efecto','Explica el efecto y la ley que usa'],['Ejecución','Trazado descuidado','Trazado irregular','Trazado limpio','Trazado exacto y muy cuidado'],['Creatividad','Copia un modelo','Cambia poco el modelo','Propuesta propia','Propuesta original y sorprendente']]},
  {n:2,t:1,s:9,ti:'El punto, la línea, el plano y la textura',
   ap:['Usar el punto y la línea para expresar','Distinguir formas planas, abiertas y cerradas','Crear texturas visuales y táctiles'],
-  r:[['El punto','#lenguaje/len-punto'],['La línea','#lenguaje/len-linea'],['El plano y la forma','#lenguaje/len-plano'],['La textura','#lenguaje/len-textura'],['Entrega tu lámina escaneada','#laminas/lam-entrega']],
+  r:[['El punto','#lenguaje/len-punto'],['La línea','#lenguaje/len-linea'],['El plano y la forma','#lenguaje/len-plano'],['La textura','#lenguaje/len-textura'],['Láminas de lenguaje visual','#lenguaje/len-laminas'],['Entrega tu lámina escaneada','#laminas/lam-entrega']],
   fin:'Paisaje hecho solo con puntos, líneas y texturas obtenidas por frottage.',
   ce:[4,5],cr:['4.1','4.2','5.1'],sb:['B','C'],
   sa:['Coleccionista de texturas','El alumnado recoge texturas del centro con la técnica del frottage, las clasifica y las usa para construir un paisaje junto con puntos y líneas.'],
@@ -8373,7 +8595,7 @@ UDS.eso1=[
   ru:[['Uso de los elementos','Usa un solo elemento','Usa varios sin intención','Usa todos con intención','Combina todos con intención expresiva clara'],['Técnica','Frottage poco visible','Frottage irregular','Frottage limpio','Texturas variadas y bien conseguidas'],['Presentación','Sin terminar','Limpieza irregular','Limpia y ordenada','Muy cuidada y original']]},
  {n:3,t:1,s:7,ti:'El color I, luz, pigmento y mezclas',
   ap:['Diferenciar el color luz y el color pigmento','Obtener secundarios y terciarios mezclando primarios','Construir el círculo cromático'],
-  r:[['El color, luz y pigmento','#lenguaje/len-color'],['Círculo cromático y armonías','#lenguaje/len-circulo'],['Percepción del color','#percepcion/per-color'],['Mundo 1 del videojuego, mezclas de color','#juego']],
+  r:[['El color, luz y pigmento','#lenguaje/len-color'],['Círculo cromático y armonías','#lenguaje/len-circulo'],['Percepción del color','#percepcion/per-color'],['Láminas de lenguaje visual','#lenguaje/len-laminas'],['Mundo 1 del videojuego, mezclas de color','#juego']],
   fin:'Círculo cromático de doce colores pintado con témperas a partir de los tres primarios.',
   ce:[4,5],cr:['4.1','5.1'],sb:['B','C'],
   sa:['Mezclando como en el taller','El alumnado prepara su propia paleta solo con cian, magenta, amarillo, blanco y negro, comprueba cuántos colores consigue y monta con ellos el círculo cromático.'],
@@ -8382,7 +8604,7 @@ UDS.eso1=[
   ru:[['Mezclas','Mezclas incorrectas','Algunas mezclas correctas','Mezclas correctas','Mezclas exactas y graduadas'],['Técnica pictórica','Manchas y grumos','Aplicación irregular','Color plano y limpio','Color plano, limpio y bordes precisos'],['Comprensión','No distingue luz y pigmento','Distingue con ayuda','Distingue y explica','Explica con ejemplos propios']]},
  {n:4,t:2,s:6,ti:'El color II, cualidades, armonías y emociones',
   ap:['Reconocer tono, valor y saturación','Usar colores cálidos, fríos y complementarios','Expresar emociones con el color'],
-  r:[['Cualidades del color','#lenguaje/len-cualidades'],['Círculo cromático y armonías','#lenguaje/len-circulo'],['Mundo 1 del videojuego, armonías y temperatura','#juego']],
+  r:[['Cualidades del color','#lenguaje/len-cualidades'],['Círculo cromático y armonías','#lenguaje/len-circulo'],['Proyecto · El alfabeto visual de mi barrio','#lenguaje/len-proyecto'],['Láminas de lenguaje visual','#lenguaje/len-laminas'],['Mundo 1 del videojuego, armonías y temperatura','#juego']],
   fin:'Dos versiones del mismo dibujo, una con colores cálidos y otra con fríos, comparando la emoción que transmiten.',
   ce:[2,5],cr:['2.2','5.2'],sb:['B'],
   sa:['El color de mis emociones','El alumnado elige una emoción, busca obras que la expresen con el color y pinta dos versiones de un mismo dibujo para comprobar cómo cambia el mensaje.'],
@@ -8568,7 +8790,7 @@ UDS.eso2=[
   ru:[['Vistas','Vistas incorrectas','Vistas con errores','Vistas correctas','Vistas correctas y bien colocadas'],['Perspectiva','Pieza deformada','Proporciones aproximadas','Perspectiva correcta','Perspectiva exacta y limpia'],['Trabajo en equipo','No colabora','Colabora poco','Colabora','Organiza y ayuda al equipo']]},
  {n:5,t:2,s:7,ti:'Percepción y elementos del lenguaje visual',
   ap:['Entender cómo percibimos las formas','Usar el punto, la línea, el plano y la textura con intención','Reconocer ilusiones ópticas'],
-  r:[['La Gestalt y la percepción de la forma','#percepcion/per-forma'],['Ilusiones ópticas','#percepcion/per-ilusiones'],['Percepción del color','#percepcion/per-color'],['Proyecto · Engaña al ojo','#percepcion/per-proyecto'],['Láminas de percepción','#percepcion/per-laminas'],['El punto','#lenguaje/len-punto'],['La línea','#lenguaje/len-linea'],['El plano y la forma','#lenguaje/len-plano'],['La textura','#lenguaje/len-textura']],
+  r:[['La Gestalt y la percepción de la forma','#percepcion/per-forma'],['Ilusiones ópticas','#percepcion/per-ilusiones'],['Percepción del color','#percepcion/per-color'],['Proyecto · Engaña al ojo','#percepcion/per-proyecto'],['Láminas de percepción','#percepcion/per-laminas'],['El punto','#lenguaje/len-punto'],['La línea','#lenguaje/len-linea'],['El plano y la forma','#lenguaje/len-plano'],['La textura','#lenguaje/len-textura'],['Láminas de lenguaje visual','#lenguaje/len-laminas']],
   fin:'Composición expresiva con punto, línea y textura.',
   ce:[3,4,5],cr:['3.1','4.2','5.1'],sb:['B'],
   sa:['El alfabeto visual de mi barrio','El alumnado fotografía puntos, líneas, planos y texturas de su barrio y los usa para crear una composición propia.'],
@@ -8577,7 +8799,7 @@ UDS.eso2=[
   ru:[['Uso de los elementos','No los reconoce','Los usa sin intención','Los usa con intención','Los combina de forma expresiva y original'],['Técnica','Técnica descuidada','Técnica irregular','Técnica correcta','Técnica muy cuidada'],['Explicación','No explica su obra','Explica con ayuda','Explica su obra','Explica y relaciona con referentes']]},
  {n:6,t:2,s:8,ti:'El color',
   ap:['Diferenciar el color luz y el color pigmento','Usar el círculo cromático y las armonías','Expresar emociones con el color'],
-  r:[['El color, luz y pigmento','#lenguaje/len-color'],['Círculo cromático y armonías','#lenguaje/len-circulo'],['Cualidades del color','#lenguaje/len-cualidades'],['Percepción del color','#percepcion/per-color']],
+  r:[['El color, luz y pigmento','#lenguaje/len-color'],['Círculo cromático y armonías','#lenguaje/len-circulo'],['Cualidades del color','#lenguaje/len-cualidades'],['Percepción del color','#percepcion/per-color'],['Proyecto · El alfabeto visual de mi barrio','#lenguaje/len-proyecto'],['Láminas de lenguaje visual','#lenguaje/len-laminas']],
   fin:'La misma imagen pintada con dos armonías que transmiten emociones distintas.',
   ce:[3,4,5],cr:['3.2','4.1','5.1'],sb:['B'],
   sa:['Paleta de emociones','El alumnado elige una escena sencilla y la pinta dos veces, con una armonía cálida y otra fría, y comenta qué cambia en lo que transmite.'],
