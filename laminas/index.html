@@ -788,7 +788,7 @@ body.board .boardexit{display:block}
     </div>
   </div>
   <div class="mega" id="mega"><div class="wrap cols3">
-    <div><h4>Lenguaje visual</h4><a href="#percepcion">Visión y percepción</a><a href="#lenguaje">Elementos del lenguaje visual</a><a href="#composicion">La composición</a></div>
+    <div><h4>Lenguaje visual</h4><a href="#percepcion">Visión y percepción</a><a href="#lenguaje">Elementos del lenguaje visual</a><a href="#composicion">La composición</a><a href="#claroscuro">La luz y el claroscuro</a></div>
     <div><h4>Diseño y comunicación visual</h4><a href="#diseno">Diseño gráfico</a><a href="#moda">Diseño de moda</a><a href="#producto">Diseño de producto</a><a href="#audiovisual">Imagen y audiovisual</a></div>
     <div><h4>Patrimonio y referentes</h4><a href="#patrimonio">Patrimonio artístico</a><a href="#referentes">Referentes</a></div>
     <div><h4>Geometría y forma</h4><a href="#trazados">Trazados geométricos</a><a href="#modulares2d">Estructuras modulares 2D</a><a href="#modulares3d">Estructuras modulares 3D</a></div>
@@ -797,7 +797,6 @@ body.board .boardexit{display:block}
   </div></div>
 </header>
 
-<div class="betabar" id="betaBar" role="note"><span><b>Versión de pruebas.</b><span class="btl"> CreaPlástica está en fase de prueba, así que puede haber errores o apartados sin terminar.</span></span><button type="button" class="betabtn" id="fbOpen">Enviar sugerencias</button><button type="button" class="betax" id="betaX" aria-label="Ocultar aviso">×</button></div>
 <main class="wrap" id="main" tabindex="-1">
 
 <!-- ================= INICIO ================= -->
@@ -918,13 +917,14 @@ body.board .boardexit{display:block}
   </div>
 </section>
 
-  <div class="home-sec" id="home-bloques"><p class="eyebrow">Contenidos</p><h2>Cinco bloques, diecinueve secciones</h2><p class="lead">Organizados como en el aula y como en el currículo, del lenguaje visual a la comunicación, el patrimonio, la geometría y el dibujo técnico.</p></div>
+  <div class="home-sec" id="home-bloques"><p class="eyebrow">Contenidos</p><h2>Cinco bloques, veinte secciones</h2><p class="lead">Organizados como en el aula y como en el currículo, del lenguaje visual a la comunicación, el patrimonio, la geometría y el dibujo técnico.</p></div>
   <div class="menu-table">
     <div class="menu-col">
       <h3><svg width="12" height="12"><circle cx="6" cy="6" r="6" fill="#000"/></svg>Lenguaje visual</h3>
       <a href="#percepcion">Visión y percepción <small>ojo · Gestalt · espacio</small></a>
       <a href="#lenguaje">Elementos del lenguaje visual <small>punto · línea · color</small></a>
       <a href="#composicion">La composición <small>peso visual · ritmo</small></a>
+      <a href="#claroscuro">La luz y el claroscuro <small>valor · volumen · sombra</small></a>
     </div>
     <div class="menu-col">
       <h3><svg width="12" height="12"><path d="M0 2h12v8H5l-3 2v-2H0z" fill="#000"/></svg>Diseño y comunicación visual</h3>
@@ -997,8 +997,8 @@ body.board .boardexit{display:block}
     <a class="btn primary" href="https://createescay.com" target="_blank" rel="noopener">Conoce más en createescay.com</a></div>
     <p style="margin-top:18px">Esta web es un recurso de elaboración propia. Los contenidos, interactivos y simuladores han sido diseñados y desarrollados específicamente para el aula. Los materiales pueden utilizarse y compartirse citando la autoría y sin fines comerciales, según la licencia Creative Commons BY-NC-SA 4.0.</p>
     <div class="apoyo"><p style="margin:0 0 8px"><b>¿Te resulta útil? Así puedes apoyar CreaPlástica</b></p>
-      <ul style="margin:0 0 12px"><li><b>Compártela</b> con tu departamento y con otros profes de Plástica y Dibujo.</li><li><b>Envía sugerencias</b> o avisa de errores, porque cada aviso la mejora.</li><li><b>Cuéntanos si la usas en clase</b> y cómo te ha funcionado.</li><li><b>Cítala</b> si usas sus materiales con este texto, «CreaPlástica · Rubén López Fernández · CC BY-NC-SA 4.0».</li></ul>
-      <div class="controls" style="margin:0"><button type="button" class="btn primary" data-share>Compartir CreaPlástica</button><button type="button" class="btn" data-sugg>Enviar sugerencias</button></div><div class="msg" data-shareout role="status"></div></div>
+      <ul style="margin:0 0 12px"><li><b>Compártela</b> con tu departamento y con otros profes de Plástica y Dibujo.</li><li><b>Cuéntanos si la usas en clase</b> y cómo te ha funcionado.</li><li><b>Cítala</b> si usas sus materiales con este texto, «CreaPlástica · Rubén López Fernández · CC BY-NC-SA 4.0».</li></ul>
+      <div class="controls" style="margin:0"><button type="button" class="btn primary" data-share>Compartir CreaPlástica</button></div><div class="msg" data-shareout role="status"></div></div>
   </div>
 
   <div class="strip">
@@ -1046,15 +1046,7 @@ body.board .boardexit{display:block}
     </div><div><div class="stage" style="display:block;padding:8px"><svg id="espSvg" viewBox="0 0 400 300" style="width:100%;height:auto;display:block;border-radius:12px"></svg></div><div class="msg info" id="espTxt" style="margin-top:10px"></div></div></div>
   </article>
 
-  <article class="topic" id="per-color"><span class="num">05</span><h3>Percepción del color</h3>
-    <div class="cols"><div>
-      <p>El color que percibimos no depende solo del objeto. También influyen la luz que lo ilumina y los colores que lo rodean. Es el <b>contraste simultáneo</b>.</p>
-      <p>Los dos cuadrados centrales son exactamente del mismo gris. Pulsa el botón para unirlos con una franja del mismo color.</p>
-      <div class="controls"><button class="btn" id="contrBtn">Unir los cuadrados</button></div>
-    </div><div class="stage"><svg id="contrSvg" viewBox="0 0 420 220"></svg></div></div>
-  </article>
-
-  <article class="topic" id="per-mov"><span class="num">06</span><h3>Percepción del movimiento</h3>
+  <article class="topic" id="per-mov"><span class="num">05</span><h3>Percepción del movimiento</h3>
     <div class="cols"><div>
       <p>Si vemos dos estímulos encenderse y apagarse alternativamente, con la velocidad adecuada, el cerebro "inventa" un movimiento entre ellos. Es el <b>movimiento aparente</b> (fenómeno phi), la base del cine, la animación y los letreros luminosos.</p>
       <p>Cambia la velocidad. Con un intervalo lento ves dos puntos que parpadean; en torno a 60–150 ms ves un único punto que salta de un lado a otro.</p>
@@ -1062,9 +1054,17 @@ body.board .boardexit{display:block}
     </div><div class="stage"><svg id="phiSvg" viewBox="0 0 420 200"></svg></div></div>
   </article>
 
-  <article class="topic" id="per-ilusiones"><span class="num">07</span><h3>Ilusiones ópticas</h3>
+  <article class="topic" id="per-ilusiones"><span class="num">06</span><h3>Ilusiones ópticas</h3>
     <p>Las ilusiones ópticas demuestran que la percepción se puede engañar. Pulsa cada imagen para comprobar la realidad.</p>
     <div class="mini-grid" id="ilusGrid" style="grid-template-columns:repeat(auto-fill,minmax(230px,1fr))"></div>
+  </article>
+
+  <article class="topic" id="per-color"><span class="num">07</span><h3>Percepción del color</h3>
+    <div class="cols"><div>
+      <p>El color que percibimos no depende solo del objeto. También influyen la luz que lo ilumina y los colores que lo rodean. Es el <b>contraste simultáneo</b>.</p>
+      <p>Los dos cuadrados centrales son exactamente del mismo gris. Pulsa el botón para unirlos con una franja del mismo color.</p>
+      <div class="controls"><button class="btn" id="contrBtn">Unir los cuadrados</button></div>
+    </div><div class="stage"><svg id="contrSvg" viewBox="0 0 420 220"></svg></div></div>
   </article>
 </section>
 
@@ -1147,7 +1147,41 @@ body.board .boardexit{display:block}
   <p class="lead">Componer es organizar los elementos dentro de un formato para que la imagen comunique lo que queremos, ya sea calma, tensión, movimiento u orden.</p>
   <div class="subnav"></div>
 
-  <article class="topic" id="com-elem"><span class="num">01</span><h3>Peso visual, equilibrio y ritmo</h3>
+  <article class="topic" id="com-axial"><span class="num">01</span><h3>La simetría axial</h3>
+    <div class="cols"><div>
+      <p>En la <b>simetría axial</b> cada punto tiene su pareja a la misma distancia del eje, al otro lado. Aparece en el cuerpo humano, en muchos animales, en la arquitectura y en el diseño de logotipos.</p>
+      <div class="controls"><button class="chip on" data-axm="libre">Dibujo libre</button><button class="chip" data-axm="reto">Reto · Completa la figura</button></div>
+      <div id="axLibre"><p>Pinta cuadros en la mitad izquierda y la derecha se completará sola de forma simétrica. Prueba a crear una máscara, un insecto imaginario o un robot.</p>
+      <div class="controls"><input type="color" id="axCol" value="#d6402b"><button class="btn" id="axClear">Borrar</button><label class="note"><input type="checkbox" id="axFree"> Desactivar simetría (para comparar)</label></div>
+      <div class="controls"><button class="btn" id="axPng">Descargar imagen</button></div></div>
+      <div id="axReto" hidden><p>La mitad izquierda ya está pintada. Pinta la derecha para que sea su <b>reflejo exacto</b> respecto al eje rojo. Elige el color en la paleta y pulsa los cuadros (pulsa otra vez para borrar).</p>
+      <div class="controls" id="axPal"></div>
+      <div class="controls"><button class="btn primary" id="axCheck">Comprobar</button><button class="btn" id="axNew">Otra figura</button><button class="btn" id="axSend">Entregar</button></div></div>
+      <div class="msg" id="axMsg" role="status"></div>
+    </div><div class="stage"><svg id="axSvg" viewBox="0 0 400 400" style="max-width:400px;width:100%;touch-action:none"></svg></div></div>
+    <div class="tools" data-tools="krita"></div>
+  </article>
+
+  <article class="topic" id="com-radial"><span class="num">02</span><h3>La simetría radial y el caleidoscopio</h3>
+    <div class="cols"><div>
+      <p>En la <b>simetría radial</b> los elementos se repiten girando alrededor de un centro, como en los rosetones góticos, las flores, los platos decorados o los mandalas.</p>
+      <p>Dibuja con el ratón o el dedo sobre el lienzo. Cada trazo se repetirá alrededor del centro.</p>
+      <label class="rng">Ejes <input type="range" id="kalN" min="3" max="16" value="8"> <span id="kalNv">8</span></label>
+      <div class="controls"><input type="color" id="kalCol" value="#2453a6"><label class="rng">Grosor <input type="range" id="kalW" min="1" max="14" value="4"></label><label class="note"><input type="checkbox" id="kalMir" checked> Espejo</label><button class="btn" id="kalClear">Borrar</button></div>
+      <div class="controls"><button class="btn" id="kalPng">Descargar imagen</button><button class="btn primary" id="kalSend">Entregar mi caleidoscopio</button></div><div class="msg" id="kalMsg" role="status"></div>
+    </div><div class="stage"><canvas id="kalCv" width="440" height="440" style="width:100%;max-width:440px;touch-action:none;cursor:crosshair"></canvas></div></div>
+    <div class="cols" style="margin-top:28px"><div>
+      <h4 style="margin:0 0 8px">Reto · Completa el rosetón</h4>
+      <p>El sector de arriba es el modelo. Repítelo en todos los sectores, girándolo alrededor del centro, para que el rosetón tenga simetría radial. Elige el color en la paleta y pulsa las piezas.</p>
+      <div class="controls"><button class="chip on" data-ron="6">6 sectores</button><button class="chip" data-ron="8">8 sectores</button><button class="chip" data-ron="12">12 sectores</button></div>
+      <div class="controls" id="roPal"></div>
+      <div class="controls"><button class="btn primary" id="roCheck">Comprobar</button><button class="btn" id="roNew">Otro rosetón</button><button class="btn" id="roSend">Entregar</button></div>
+      <div class="msg" id="roMsg" role="status"></div>
+    </div><div class="stage"><svg id="roSvg" viewBox="-210 -210 420 420" style="max-width:420px;width:100%"></svg></div></div>
+    <div class="tools" data-tools="krita,inkscape"></div>
+  </article>
+
+  <article class="topic" id="com-elem"><span class="num">03</span><h3>Peso visual, equilibrio y ritmo</h3>
     <div class="cols"><div>
       <p>Cada elemento de una imagen tiene un <b>peso visual</b>. Pesan más las formas grandes, oscuras, saturadas, irregulares o situadas lejos del centro y en la parte superior o derecha.</p>
       <ul><li><b>Equilibrio simétrico.</b> Los pesos se reparten igual a ambos lados de un eje. Transmite orden y estabilidad.</li>
@@ -1159,34 +1193,24 @@ body.board .boardexit{display:block}
       <div class="controls"><button class="chip on" data-cq="tercios">Regla de los tercios</button><button class="chip" data-cq="triang">Triangular</button><button class="chip" data-cq="diag">Diagonal</button><button class="chip" data-cq="sim">Simétrica</button><button class="chip" data-cq="aureo">Proporción áurea</button><button class="chip" data-cq="peso">Peso y equilibrio</button><button class="chip" data-cq="ritmo">Ritmo</button></div>
       <label class="note"><input type="checkbox" id="esqShow" checked> Mostrar estructura</label>
     </div><div><div class="stage" style="display:block;padding:8px"><svg id="esqSvg" viewBox="0 0 400 300" style="width:100%;height:auto;display:block;border-radius:12px"></svg></div><div class="msg info" id="esqCap" style="margin-top:10px"></div></div></div>
+    <div style="margin-top:22px"><h4 style="margin:0 0 8px">Reto · ¿Qué esquema tiene?</h4>
+      <p>Ahora al revés. Verás una obra sin las líneas de estructura. Analízala y elige qué esquema o recurso compositivo la organiza. Después se muestra la estructura para que compruebes por qué.</p>
+      <div class="controls"><button class="btn primary" id="cqStart">Empezar el reto</button></div>
+      <div id="cqQ" class="controls"></div><div class="msg" id="cqMsg" role="status"></div></div>
   </article>
 
-  <article class="topic" id="com-mondrian"><span class="num">02</span><h3>Composición con rectángulos al estilo de Mondrian</h3>
+  <article class="topic" id="com-mondrian"><span class="num">04</span><h3>Composición con rectángulos al estilo de Mondrian</h3>
     <div class="cols"><div>
       <p>Piet Mondrian redujo la pintura a lo esencial, con líneas negras horizontales y verticales, rectángulos y los tres colores primarios más el blanco. Con muy pocos elementos buscaba un <b>equilibrio asimétrico</b> perfecto.</p>
       <p>Genera una composición y pulsa los rectángulos para cambiar su color hasta conseguir una imagen equilibrada. Fíjate en cómo un pequeño rectángulo rojo puede compensar uno grande blanco.</p>
       <div class="controls"><button class="btn primary" id="mondNew">Nueva estructura</button><button class="btn" id="mondClear">Todo en blanco</button></div>
+      <p style="margin:18px 0 6px"><b>La balanza del peso visual.</b> Pesan más los rectángulos grandes y los colores intensos (negro y rojo más que azul, y azul más que amarillo). Consigue que la aguja quede en el centro usando al menos tres rectángulos de color.</p>
+      <div style="position:relative;height:34px;border-radius:999px;background:linear-gradient(90deg,#f6d7d2 0,#fff 35%,#e3f1e8 45%,#e3f1e8 55%,#fff 65%,#f6d7d2 100%);border:1px solid #d9d9d9" aria-hidden="true"><span style="position:absolute;left:50%;top:-6px;bottom:-6px;width:2px;background:#1d1b18;opacity:.25"></span><span id="mondNeedle" style="position:absolute;top:3px;width:26px;height:26px;margin-left:-13px;border-radius:50%;background:#1d1b18;left:50%;transition:left .35s"></span></div>
+      <div class="note" style="display:flex;justify-content:space-between;margin-top:4px"><span>pesa más la izquierda</span><span>equilibrio</span><span>pesa más la derecha</span></div>
+      <div class="msg" id="mondBal" role="status" style="margin-top:8px"></div>
+      <div class="controls"><button class="btn" id="mondPng">Descargar imagen</button><button class="btn primary" id="mondSend">Entregar mi composición</button></div><div class="msg" id="mondMsg" role="status"></div>
     </div><div class="stage"><svg id="mondSvg" viewBox="0 0 400 400" style="max-width:400px;width:100%"></svg></div></div>
     <div class="tools" data-tools="inkscape"></div>
-  </article>
-
-  <article class="topic" id="com-axial"><span class="num">03</span><h3>La simetría axial</h3>
-    <div class="cols"><div>
-      <p>En la <b>simetría axial</b> cada punto tiene su pareja a la misma distancia del eje, al otro lado. Aparece en el cuerpo humano, en muchos animales, en la arquitectura y en el diseño de logotipos.</p>
-      <p>Pinta cuadros en la mitad izquierda y la derecha se completará sola de forma simétrica. Prueba a crear una máscara, un insecto imaginario o un robot.</p>
-      <div class="controls"><input type="color" id="axCol" value="#d6402b"><button class="btn" id="axClear">Borrar</button><label class="note"><input type="checkbox" id="axFree"> Desactivar simetría (para comparar)</label></div>
-    </div><div class="stage"><svg id="axSvg" viewBox="0 0 400 400" style="max-width:400px;width:100%;touch-action:none"></svg></div></div>
-    <div class="tools" data-tools="krita"></div>
-  </article>
-
-  <article class="topic" id="com-radial"><span class="num">04</span><h3>La simetría radial y el caleidoscopio</h3>
-    <div class="cols"><div>
-      <p>En la <b>simetría radial</b> los elementos se repiten girando alrededor de un centro, como en los rosetones góticos, las flores, los platos decorados o los mandalas.</p>
-      <p>Dibuja con el ratón o el dedo sobre el lienzo. Cada trazo se repetirá alrededor del centro.</p>
-      <label class="rng">Ejes <input type="range" id="kalN" min="3" max="16" value="8"> <span id="kalNv">8</span></label>
-      <div class="controls"><input type="color" id="kalCol" value="#2453a6"><label class="rng">Grosor <input type="range" id="kalW" min="1" max="14" value="4"></label><label class="note"><input type="checkbox" id="kalMir" checked> Espejo</label><button class="btn" id="kalClear">Borrar</button></div>
-    </div><div class="stage"><canvas id="kalCv" width="440" height="440" style="width:100%;max-width:440px;touch-action:none;cursor:crosshair"></canvas></div></div>
-    <div class="tools" data-tools="krita,inkscape"></div>
   </article>
 
   <article class="topic" id="com-bodegon"><span class="num">05</span><h3>El bodegón en cinco pasos</h3>
@@ -1196,6 +1220,120 @@ body.board .boardexit{display:block}
     <li><b>Proporciones.</b> Comparar alturas y anchuras con el lápiz a brazo extendido.</li>
     <li><b>Luces y sombras.</b> Localizar el foco de luz y separar zonas claras, medias y oscuras, incluida la sombra arrojada.</li>
     <li><b>Color y detalle.</b> Aplicar el color por manchas, de lo general a lo particular, con una gama armónica.</li></ol>
+    <p>En esta unidad trabajas los tres primeros pasos, que son los de la composición: el encuadre, la colocación de los objetos y el encaje con sus proporciones. Hazlo con sólidos de escayola en las láminas <a href="composicion/laminas/Composicion_7_Bodegon_I.pdf" target="_blank" rel="noopener">Bodegón de sólidos I</a> (1.º ESO) y <a href="composicion/laminas/Composicion_8_Bodegon_II.pdf" target="_blank" rel="noopener">Bodegón de sólidos II</a> (2.º ESO, con aristas ocultas). El dibujo se queda en línea. Escanéalo y entrégalo en <a href="#laminas/lam-entrega">Entregar una lámina</a>, y guarda la lámina en papel, porque las luces y las sombras se harán sobre ese mismo dibujo en la unidad del claroscuro.</p>
+  </article>
+
+  <article class="topic" id="com-foto"><span class="num">06</span><h3>Proyecto · Reto fotográfico</h3>
+    <p>Sal a buscar la composición en la vida real. Haz <b>tres fotografías</b> con el móvil, en el instituto o en casa, y explica en cada una dónde está el peso visual y cómo está organizada.</p>
+    <div class="mini-grid" style="grid-template-columns:repeat(auto-fill,minmax(240px,1fr))">
+      <div class="mini" style="text-align:left"><b>1 · Regla de los tercios</b><small>Coloca lo importante en una de las intersecciones de la cuadrícula de 3 × 3, no en el centro.</small><input type="file" accept="image/*" capture="environment" data-fo="0" style="margin:10px 0;width:100%"><textarea data-ft="0" rows="3" style="width:100%;font:inherit;padding:8px;border-radius:10px;border:1px solid #d9d9d9" placeholder="¿Dónde está el centro de interés?"></textarea></div>
+      <div class="mini" style="text-align:left"><b>2 · Simetría axial</b><small>Busca una fachada, una puerta, un objeto o un reflejo con dos mitades iguales y centra bien el eje.</small><input type="file" accept="image/*" capture="environment" data-fo="1" style="margin:10px 0;width:100%"><textarea data-ft="1" rows="3" style="width:100%;font:inherit;padding:8px;border-radius:10px;border:1px solid #d9d9d9" placeholder="¿Dónde pasa el eje de simetría?"></textarea></div>
+      <div class="mini" style="text-align:left"><b>3 · Equilibrio asimétrico</b><small>Un elemento grande o claro compensado por otro pequeño y oscuro, o por varios elementos pequeños.</small><input type="file" accept="image/*" capture="environment" data-fo="2" style="margin:10px 0;width:100%"><textarea data-ft="2" rows="3" style="width:100%;font:inherit;padding:8px;border-radius:10px;border:1px solid #d9d9d9" placeholder="¿Qué pesa más y qué lo compensa?"></textarea></div>
+    </div>
+    <div class="stage" style="margin-top:14px;padding:8px;display:block"><canvas id="foCv" width="1800" height="560" style="width:100%;height:auto;display:block;border-radius:10px;background:#f5f5f5"></canvas></div>
+    <div class="controls"><button class="btn primary" id="foSend">Entregar las tres fotografías</button></div><div class="msg" id="foMsg" role="status"></div>
+    <p class="note">Las tres fotos se juntan en una sola imagen para la entrega. No fotografíes a personas sin su permiso.</p>
+  </article>
+
+  <article class="topic" id="com-laminas"><span class="num">07</span><h3>Láminas para imprimir</h3>
+    <p>Lo que has ensayado en pantalla, ahora en papel, con regla, escuadra, cartabón, compás y lápices de color. Imprime la lámina a tamaño real, resuélvela, escanéala con el móvil y entrégala en <a href="#laminas/lam-entrega">Entregar una lámina</a>.</p>
+    <div id="comLam" class="mini-grid" style="grid-template-columns:repeat(auto-fill,minmax(250px,1fr))"></div>
+    <div class="controls"><a class="btn" href="fichas/Fichas_Composicion.pdf" target="_blank" rel="noopener">Descargar todas las láminas (PDF)</a></div>
+    <p class="note solo-profe">Las soluciones de las láminas 1 a 4 están en la carpeta de soluciones del profesorado (Tu aula → Soluciones de las fichas).</p>
+  </article>
+</section>
+
+<!-- ================= LA LUZ Y EL CLAROSCURO ================= -->
+<section class="view" id="v-claroscuro">
+  <p class="eyebrow">Lenguaje visual</p>
+  <h2 class="title">La luz y el claroscuro</h2>
+  <p class="lead">El claroscuro es la forma de representar el volumen con luces y sombras. Con un lápiz y una buena escala de valores, una forma plana se convierte en un objeto que parece salir del papel.</p>
+  <div class="subnav"></div>
+
+  <article class="topic" id="cla-luz"><span class="num">01</span><h3>La luz modela el volumen</h3>
+    <div class="cols"><div>
+      <p>Sin luz no hay volumen. Cuando un foco ilumina un objeto aparecen siempre las mismas zonas.</p>
+      <ul><li><b>Brillo.</b> El punto más claro, donde la luz rebota hacia tus ojos.</li>
+      <li><b>Luz.</b> La parte que mira al foco.</li>
+      <li><b>Media tinta.</b> El paso suave de la luz a la sombra.</li>
+      <li><b>Sombra propia.</b> La parte del objeto que no recibe luz.</li>
+      <li><b>Luz reflejada.</b> Una claridad débil dentro de la sombra, que rebota desde la mesa.</li>
+      <li><b>Sombra arrojada.</b> La que el objeto proyecta, siempre en sentido contrario al foco. Es más oscura junto al objeto.</li></ul>
+      <p>La luz <b>directa</b> (un foco o el sol) da sombras nítidas. La luz <b>difusa</b> (un día nublado) da sombras suaves.</p>
+      <label class="rng">De dónde viene la luz <input type="range" id="clAng" min="15" max="165" value="135"></label>
+      <label class="rng">Luz de lado o de frente <input type="range" id="clFr" min="0" max="85" value="30"></label>
+      <div class="controls"><label class="note"><input type="checkbox" id="clZon" checked> Ver los nombres de las zonas</label><label class="note"><input type="checkbox" id="clVal"> Simplificar en cinco valores</label></div>
+    </div><div class="stage"><canvas id="clCv" width="520" height="440" style="width:100%;max-width:520px;border-radius:12px"></canvas></div></div>
+  </article>
+
+  <article class="topic" id="cla-valores"><span class="num">02</span><h3>La escala de valores</h3>
+    <div class="cols"><div>
+      <p>El <b>valor</b> es lo claro o lo oscuro que es un tono. Una escala de valores va del blanco al negro en pasos iguales. Los artistas la usan para decidir qué zonas son claras, medias u oscuras antes de sombrear.</p>
+      <p>Con el lápiz el valor depende de la <b>dureza de la mina</b> (H más dura y clara, B más blanda y oscura), de la <b>presión</b> y del <b>número de capas</b>. El blanco más puro es el del papel, así que las luces se reservan desde el principio.</p>
+      <p class="note">Truco de taller. Mira el modelo con los ojos entrecerrados. Los detalles desaparecen y solo ves grandes manchas de valor.</p>
+    </div><div>
+      <h4 style="margin:0 0 8px">Reto · Ordena los grises</h4>
+      <p class="note" style="margin-top:0">Pulsa dos casillas para cambiarlas de sitio hasta que vayan del blanco al negro.</p>
+      <div id="clOrd" style="display:grid;grid-template-columns:repeat(9,1fr);gap:4px;margin:10px 0"></div>
+      <div class="controls"><button class="btn primary" id="clOrdOk">Comprobar</button><button class="btn" id="clOrdNew">Otra escala</button><button class="btn" id="clOrdSend">Entregar</button></div>
+      <div class="msg" id="clOrdMsg" role="status"></div>
+    </div></div>
+  </article>
+
+  <article class="topic" id="cla-tecnicas"><span class="num">03</span><h3>Técnicas del claroscuro</h3>
+    <p>Hay muchas formas de conseguir los valores con el lápiz. Elige la que mejor encaje con lo que dibujas, pero mantén la misma en todo el dibujo.</p>
+    <ul><li><b>Rayado.</b> Líneas paralelas, más juntas y más marcadas cuanto más oscuro.</li>
+    <li><b>Cruzado.</b> Capas de rayado en distintas direcciones. Cada capa oscurece un poco más.</li>
+    <li><b>Punteado.</b> Puntos, más densos en las sombras. Es lento pero muy preciso.</li>
+    <li><b>Difuminado.</b> El grafito se extiende con un difumino o un trozo de papel, nunca con el dedo.</li></ul>
+    <div class="stage" style="display:block;padding:10px"><div id="clTec" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px"></div></div>
+    <div class="controls"><button class="btn" id="clTecLuz">Cambiar la luz</button></div>
+  </article>
+
+  <article class="topic" id="cla-sombra"><span class="num">04</span><h3>La sombra arrojada</h3>
+    <div class="cols"><div>
+      <p>La sombra arrojada se construye con <b>rayos de luz</b>. Cada rayo que pasa rozando el borde del objeto marca hasta dónde llega la sombra en el suelo.</p>
+      <ul><li><b>Foco cercano</b> (una bombilla o una vela). Los rayos salen de un punto y se abren. Cuanto más bajo está el foco, más larga es la sombra.</li>
+      <li><b>Luz solar.</b> El sol está tan lejos que sus rayos llegan paralelos. Todas las sombras tienen la misma dirección y, a mediodía, son cortas.</li></ul>
+      <div class="controls"><button class="chip on" data-clso="foco">Foco cercano</button><button class="chip" data-clso="sol">Luz solar</button></div>
+      <label class="rng" id="clSolR" hidden>Altura del sol <input type="range" id="clSolA" min="15" max="80" value="40"></label>
+      <p class="note" id="clSoTxt">Arrastra la bombilla y mira cómo cambian las sombras.</p>
+    </div><div class="stage"><svg id="clSo" viewBox="0 0 520 320" style="width:100%;max-width:520px;touch-action:none"></svg></div></div>
+  </article>
+
+  <article class="topic" id="cla-arte"><span class="num">05</span><h3>El claroscuro en el arte</h3>
+    <p>En el Renacimiento, <b>Leonardo da Vinci</b> pasaba de la luz a la sombra sin contornos, con un esfumado muy suave. En el Barroco, <b>Caravaggio</b> llevó el contraste al extremo con un fondo casi negro y un foco intenso que saca a las figuras de la oscuridad. Es el <b>tenebrismo</b>. Lo siguieron <b>Artemisia Gentileschi</b>, <b>José de Ribera</b> y <b>Francisco de Zurbarán</b>, cuyos bodegones de cacharros sobre fondo oscuro, en el Museo del Prado, son un ejemplo perfecto para estudiar el volumen. <b>Clara Peeters</b> pintó bodegones con la misma luz lateral.</p>
+    <div class="cols"><figure style="margin:0"><img loading="lazy" decoding="async" src="media/30ca4b15e4f7.webp" alt="Bodegón de sólidos blancos con luz difusa y sombras suaves" style="width:100%;border-radius:12px"><figcaption class="note">Luz difusa. Poco contraste y sombras suaves. Se ve todo, pero el volumen es más plano.</figcaption></figure>
+    <figure style="margin:0"><img loading="lazy" decoding="async" src="media/b1ab67271c27.webp" alt="El mismo bodegón con un foco lateral intenso y el fondo en negro" style="width:100%;border-radius:12px"><figcaption class="note">Tenebrismo. Un solo foco lateral y el fondo en negro. El contraste dramatiza la escena y el volumen se marca mucho.</figcaption></figure></div>
+    <figure style="margin:18px 0 0"><img loading="lazy" decoding="async" src="media/09adca0f319a.webp" alt="Francisco de Goya, El 3 de mayo de 1808 en Madrid" style="width:100%;border-radius:12px"><figcaption class="note">Francisco de Goya, <i>El 3 de mayo de 1808 en Madrid</i> (1814). Museo del Prado. El farol del suelo es el único foco. Ilumina al hombre de la camisa blanca y deja a los soldados de espaldas en la sombra.</figcaption></figure>
+  </article>
+
+  <article class="topic" id="cla-reto"><span class="num">06</span><h3>Reto · ¿De dónde viene la luz?</h3>
+    <div class="cols"><div>
+      <p>Observa la esfera y su sombra y elige de dónde viene la luz. Fíjate en dónde está el brillo y hacia dónde cae la sombra arrojada. Son ocho esferas.</p>
+      <div class="controls"><button class="btn primary" id="clRtStart">Empezar el reto</button></div>
+      <div id="clRtOps" class="controls"></div><div class="msg" id="clRtMsg" role="status"></div>
+    </div><div class="stage"><canvas id="clRtCv" width="520" height="440" style="width:100%;max-width:520px;border-radius:12px"></canvas></div></div>
+  </article>
+
+  <article class="topic" id="cla-proyecto"><span class="num">07</span><h3>Proyecto · Sombrea tu bodegón</h3>
+    <div class="cols"><div>
+      <p>Recupera la lámina del bodegón que dibujaste en línea en <a href="#composicion/com-bodegon">La composición</a>. Ahora le das volumen.</p>
+      <ol><li>Localiza el foco de luz y la dirección de las sombras.</li>
+      <li>Marca muy suave la línea que separa la luz de la sombra en cada sólido.</li>
+      <li>Reparte los valores con tu escala, tres en 1.º ESO y cinco en 2.º ESO.</li>
+      <li>Sombrea con una sola técnica en todo el dibujo.</li>
+      <li>Oscurece el fondo y la mesa para que los sólidos se separen.</li>
+      <li>Entrecierra los ojos y compáralo con el mapa de valores de la lámina.</li></ol>
+      <p>Las láminas <a href="claroscuro/laminas/Claroscuro_5_Sombrea_tu_bodegon_I.pdf" target="_blank" rel="noopener">Sombrea tu bodegón I</a> y <a href="claroscuro/laminas/Claroscuro_6_Sombrea_tu_bodegon_II.pdf" target="_blank" rel="noopener">Sombrea tu bodegón II</a> traen el modelo y su mapa de valores. Al terminar, escanea tu dibujo y entrégalo en <a href="#laminas/lam-entrega">Entregar una lámina</a>.</p>
+    </div><div><img loading="lazy" decoding="async" src="media/a685ecd92ad5.webp" alt="Bodegón de cubo, cilindro y esfera de escayola" style="width:100%;border-radius:12px"></div></div>
+  </article>
+
+  <article class="topic" id="cla-laminas"><span class="num">08</span><h3>Láminas para imprimir</h3>
+    <p>Imprime la lámina a tamaño real, resuélvela con lápices de distinta dureza, escanéala con el móvil y entrégala en <a href="#laminas/lam-entrega">Entregar una lámina</a>.</p>
+    <div id="claLam" class="mini-grid" style="grid-template-columns:repeat(auto-fill,minmax(250px,1fr))"></div>
+    <div class="controls"><a class="btn" href="fichas/Fichas_Claroscuro.pdf" target="_blank" rel="noopener">Descargar todas las láminas (PDF)</a></div>
+    <p class="note solo-profe">La solución de la lámina 4 está en la carpeta de soluciones del profesorado (Tu aula → Soluciones de las fichas).</p>
   </article>
 </section>
 
@@ -1499,51 +1637,7 @@ body.board .boardexit{display:block}
     </div><div class="mini-grid" style="grid-template-columns:1fr 1fr;margin-top:0" id="funcGrid"></div></div>
   </article>
 
-  <article class="topic" id="av-planos"><span class="num">02</span><h3>Planos y ángulos de cámara</h3>
-    <p>El <b>plano</b> indica cuánto espacio ocupa la figura dentro del encuadre; el <b>ángulo</b>, desde dónde mira la cámara. Ambos cambian lo que sentimos ante una misma escena. Pruébalo.</p>
-    <div class="cols wide" style="margin-top:6px"><div>
-      <p class="note" style="margin:0 0 6px">Plano</p><div class="controls" id="planoChips" style="margin-top:0"></div>
-      <p class="note" style="margin:16px 0 6px">Ángulo</p><div class="controls" id="anguloChips" style="margin-top:0"></div>
-      <div class="controls"><label class="note"><input type="checkbox" id="tercios"> Mostrar regla de los tercios</label></div>
-      <div class="msg info" id="planoTxt" style="display:block"></div>
-      <div class="stage" style="margin-top:12px;padding:8px"><svg id="angDiag" viewBox="0 0 300 170" style="width:100%"></svg></div>
-    </div><div><div class="stage" style="padding:0;overflow:hidden;perspective:900px"><svg id="camView" viewBox="0 0 1600 1000" style="width:100%;display:block;transition:transform .5s"></svg></div></div></div>
-  </article>
-
-  <article class="topic" id="av-foto"><span class="num">03</span><h3>La fotografía y la cámara oscura</h3>
-    <div class="cols"><div>
-      <p>La <b>cámara oscura</b> es el origen de la fotografía. Es una caja cerrada con un pequeño orificio. La luz que entra proyecta en la pared opuesta una imagen <b>invertida</b> del exterior. Los pintores la usaron durante siglos para dibujar con precisión.</p>
-      <p>En el siglo XIX se consiguió fijar esa imagen sobre un material sensible a la luz y así nació la fotografía. Hoy el sensor digital ocupa el lugar de aquel papel.</p>
-      <label class="rng">Profundidad de la caja <input type="range" id="phD" min="40" max="190" value="110"></label>
-      <label class="rng">Distancia al objeto <input type="range" id="phO" min="60" max="170" value="120"></label>
-      <p id="phTxt" class="note"></p>
-      <p class="note">En el aula se puede fabricar una cámara oscura con una caja de zapatos, papel vegetal y un alfiler. También son técnicas fotográficas analógicas el fotograma, la cianotipia y la antotipia.</p>
-    </div><div class="stage"><svg id="phSvg" viewBox="0 0 440 260"></svg></div></div>
-    <div class="tools" data-tools="gimp"></div>
-  </article>
-
-  <article class="topic" id="av-cine"><span class="num">04</span><h3>Los movimientos de cámara en el cine</h3>
-    <div class="cols"><div>
-      <p>Además de encuadrar, la cámara se mueve. Cada movimiento produce un efecto distinto.</p>
-      <ul><li><b>Panorámica.</b> La cámara gira sobre su eje sin desplazarse. Todo el paisaje se desliza a la vez.</li>
-      <li><b>Travelling.</b> La cámara se desplaza (sobre raíles, un coche, un dron). Lo cercano pasa más rápido que lo lejano, y es el efecto de <b>paralaje</b>, que da sensación de profundidad.</li>
-      <li><b>Zoom.</b> La cámara no se mueve; el objetivo amplía la imagen. No hay paralaje.</li></ul>
-      <div class="controls" id="movChips"></div>
-      <p class="note" style="margin-top:12px">Fíjate en el travelling. Niko y la hierba del primer plano pasan mucho más rápido que los árboles y las montañas del fondo. En la panorámica todo se desliza a la vez, y en el zoom la imagen solo se amplía, sin que nada cambie de sitio.</p>
-    </div><div class="stage" style="padding:0;overflow:hidden"><svg id="movSvg" viewBox="0 0 400 225" style="width:100%;display:block"></svg></div></div>
-    <div class="tools" data-tools="kdenlive,shotcut,audacity"></div>
-  </article>
-
-  <article class="topic" id="av-story"><span class="num">05</span><h3>Guion y storyboard</h3>
-    <p>Antes de rodar, se planifica. El <b>guion</b> describe lo que pasa y lo que se dice; el <b>storyboard</b> lo dibuja plano a plano, como un cómic, indicando el tipo de plano, el ángulo y la acción. Crea el tuyo.</p>
-    <div class="mini-grid" id="sbGrid" style="grid-template-columns:repeat(auto-fill,minmax(250px,1fr))"></div>
-    <div class="controls"><button class="btn primary" id="sbCopy">Copiar guion técnico</button><button class="btn" id="sbClear">Vaciar</button></div>
-    <div class="msg" id="sbMsg"></div>
-    <p class="note nikocred">Niko · personaje creado por <a href="https://createescay.com" target="_blank" rel="noopener">Rubén López Fernández</a>.</p>
-    <div class="tools" data-tools="krita"></div>
-  </article>
-
-  <article class="topic" id="av-comic"><span class="num">06</span><h3>El cómic</h3>
+  <article class="topic" id="av-comic"><span class="num">02</span><h3>El cómic</h3>
     <div class="cols"><div>
       <p>El cómic combina imagen y texto en <b>viñetas</b> ordenadas. Estos son sus recursos propios.</p>
       <ul><li><b>Bocadillos.</b> Su forma indica cómo se habla, ya sea normal, pensamiento, grito o susurro.</li>
@@ -1560,6 +1654,50 @@ body.board .boardexit{display:block}
     <div class="tools" data-tools="krita,inkscape"></div>
   </article>
 
+  <article class="topic" id="av-planos"><span class="num">03</span><h3>Planos y ángulos de cámara</h3>
+    <p>El <b>plano</b> indica cuánto espacio ocupa la figura dentro del encuadre; el <b>ángulo</b>, desde dónde mira la cámara. Ambos cambian lo que sentimos ante una misma escena. Pruébalo.</p>
+    <div class="cols wide" style="margin-top:6px"><div>
+      <p class="note" style="margin:0 0 6px">Plano</p><div class="controls" id="planoChips" style="margin-top:0"></div>
+      <p class="note" style="margin:16px 0 6px">Ángulo</p><div class="controls" id="anguloChips" style="margin-top:0"></div>
+      <div class="controls"><label class="note"><input type="checkbox" id="tercios"> Mostrar regla de los tercios</label></div>
+      <div class="msg info" id="planoTxt" style="display:block"></div>
+      <div class="stage" style="margin-top:12px;padding:8px"><svg id="angDiag" viewBox="0 0 300 170" style="width:100%"></svg></div>
+    </div><div><div class="stage" style="padding:0;overflow:hidden;perspective:900px"><svg id="camView" viewBox="0 0 1600 1000" style="width:100%;display:block;transition:transform .5s"></svg></div></div></div>
+  </article>
+
+  <article class="topic" id="av-foto"><span class="num">04</span><h3>La fotografía y la cámara oscura</h3>
+    <div class="cols"><div>
+      <p>La <b>cámara oscura</b> es el origen de la fotografía. Es una caja cerrada con un pequeño orificio. La luz que entra proyecta en la pared opuesta una imagen <b>invertida</b> del exterior. Los pintores la usaron durante siglos para dibujar con precisión.</p>
+      <p>En el siglo XIX se consiguió fijar esa imagen sobre un material sensible a la luz y así nació la fotografía. Hoy el sensor digital ocupa el lugar de aquel papel.</p>
+      <label class="rng">Profundidad de la caja <input type="range" id="phD" min="40" max="190" value="110"></label>
+      <label class="rng">Distancia al objeto <input type="range" id="phO" min="60" max="170" value="120"></label>
+      <p id="phTxt" class="note"></p>
+      <p class="note">En el aula se puede fabricar una cámara oscura con una caja de zapatos, papel vegetal y un alfiler. También son técnicas fotográficas analógicas el fotograma, la cianotipia y la antotipia.</p>
+    </div><div class="stage"><svg id="phSvg" viewBox="0 0 440 260"></svg></div></div>
+    <div class="tools" data-tools="gimp"></div>
+  </article>
+
+  <article class="topic" id="av-cine"><span class="num">05</span><h3>Los movimientos de cámara en el cine</h3>
+    <div class="cols"><div>
+      <p>Además de encuadrar, la cámara se mueve. Cada movimiento produce un efecto distinto.</p>
+      <ul><li><b>Panorámica.</b> La cámara gira sobre su eje sin desplazarse. Todo el paisaje se desliza a la vez.</li>
+      <li><b>Travelling.</b> La cámara se desplaza (sobre raíles, un coche, un dron). Lo cercano pasa más rápido que lo lejano, y es el efecto de <b>paralaje</b>, que da sensación de profundidad.</li>
+      <li><b>Zoom.</b> La cámara no se mueve; el objetivo amplía la imagen. No hay paralaje.</li></ul>
+      <div class="controls" id="movChips"></div>
+      <p class="note" style="margin-top:12px">Fíjate en el travelling. Niko y la hierba del primer plano pasan mucho más rápido que los árboles y las montañas del fondo. En la panorámica todo se desliza a la vez, y en el zoom la imagen solo se amplía, sin que nada cambie de sitio.</p>
+    </div><div class="stage" style="padding:0;overflow:hidden"><svg id="movSvg" viewBox="0 0 400 225" style="width:100%;display:block"></svg></div></div>
+    <div class="tools" data-tools="kdenlive,shotcut,audacity"></div>
+  </article>
+
+  <article class="topic" id="av-story"><span class="num">06</span><h3>Guion y storyboard</h3>
+    <p>Antes de rodar, se planifica. El <b>guion</b> describe lo que pasa y lo que se dice; el <b>storyboard</b> lo dibuja plano a plano, como un cómic, indicando el tipo de plano, el ángulo y la acción. Crea el tuyo.</p>
+    <div class="mini-grid" id="sbGrid" style="grid-template-columns:repeat(auto-fill,minmax(250px,1fr))"></div>
+    <div class="controls"><button class="btn primary" id="sbCopy">Copiar guion técnico</button><button class="btn" id="sbClear">Vaciar</button></div>
+    <div class="msg" id="sbMsg"></div>
+    <p class="note nikocred">Niko · personaje creado por <a href="https://createescay.com" target="_blank" rel="noopener">Rubén López Fernández</a>.</p>
+    <div class="tools" data-tools="krita"></div>
+  </article>
+
   <article class="topic" id="av-anim"><span class="num">07</span><h3>Animación con tu propio flipbook</h3>
     <div class="cols wide"><div>
       <p>La animación se basa en la <b>persistencia retiniana</b> y el movimiento aparente. Si vemos imágenes fijas que cambian poco a poco, a partir de unas 12 imágenes por segundo percibimos movimiento continuo. El cine usa 24 fotogramas por segundo.</p>
@@ -1573,7 +1711,7 @@ body.board .boardexit{display:block}
     <div class="tools" data-tools="cpvr,opentoonz,krita"></div>
   </article>
 
-  <article class="topic" id="av-corto3d"><span class="num">09</span><h3>Proyecto · Nuestro corto en 3D</h3>
+  <article class="topic" id="av-corto3d"><span class="num">08</span><h3>Proyecto · Nuestro corto en 3D</h3>
     <p class="lead" style="font-size:17px">Por equipos, vais a crear un <b>corto animado de 20 a 40 segundos pintado en el espacio</b> con <a href="vr/" target="_blank" rel="noopener">CreaPlástica VR · Pinta y anima</a>. El tema es <b>una leyenda o un rincón de Aragón</b>, como el dragón de San Jorge, la leyenda del Moncayo o vuestra plaza del barrio.</p>
     <div class="cols"><div>
       <h4 style="margin:6px 0">Elige tu nivel</h4>
@@ -1610,7 +1748,7 @@ body.board .boardexit{display:block}
     <div class="solo-profe msg info" style="display:block;margin-top:14px"><b>Solo profesorado.</b> Vinculación curricular EPVA 5.1, 7.1 y 8.2 (CE.EPVA.5, 7 y 8) y EA 3.1 y 3.2 (CE.EA.3), saberes de imagen en movimiento y técnicas básicas de animación. Atención a la diversidad con los tres niveles, el tutorial guiado y los roles rotativos. El visor no se usa como premio, sino por turnos para todo el grupo. Pide autorización a las familias, consulta la edad mínima que marca el fabricante del visor y usa tu cuenta o el modo invitado, sin cuentas del alumnado. Para que la clase vea lo que pinta quien lleva el visor, usa la función de transmitir del propio visor al proyector o al ordenador.</div>
   </article>
 
-  <article class="topic" id="av-publi"><span class="num">08</span><h3>Publicidad y estereotipos</h3>
+  <article class="topic" id="av-publi"><span class="num">09</span><h3>Publicidad y estereotipos</h3>
     <p>La publicidad usa todos los recursos del lenguaje visual para convencernos. Analizar anuncios con mirada crítica ayuda a detectar mensajes ocultos y <b>estereotipos</b> (de género, de belleza, de edad, culturales). Guía para analizar un anuncio</p>
     <ol><li><b>¿Qué vende?</b> Producto, marca y público al que se dirige.</li>
     <li><b>¿Qué vemos?</b> Personajes, escenario, colores, tipografía, plano y ángulo.</li>
@@ -1691,27 +1829,15 @@ body.board .boardexit{display:block}
     </div><div class="stage"><svg id="pnSvg" viewBox="0 0 400 320" style="touch-action:none"></svg></div></div>
   </article>
 
-  <article class="topic" id="tra-hazlo"><span class="num">03</span><h3>Hazlo tú en la mesa de trazado</h3>
-    <p>Construye tú mismo con <b>regla y compás virtuales</b>. Los instrumentos tienen <b>imán</b>. Se pegan a los puntos y a los cortes entre líneas. Cuando termines, pulsa <b>Comprobar</b>. Después, repite la construcción a mano en tu lámina.</p>
-    <div class="hzwrap">
-      <div class="hzside"><div class="hzhead"><b>Ejercicios</b><span class="note" id="hzProg"></span></div><div id="hzList"></div></div>
-      <div class="hzmain">
-        <div class="hztop"><div><h4 id="hzTitle" style="margin:0 0 4px;font-size:1.15rem"></h4><p id="hzGoal" style="margin:0"></p></div>
-          <div class="controls" style="margin:0"><button class="btn" id="hzHintB">💡 Pista</button><button class="btn" id="hzSolB">Ver paso a paso</button><button class="btn primary" id="hzChk">✓ Comprobar</button></div></div>
-        <div class="hztools" id="hzTools">
-          <button data-ht="punto"><span>●</span>Punto</button><button data-ht="regla" title="Recta completa que pasa por dos puntos"><span>📏</span>Recta</button><button data-ht="segmento" title="Solo el tramo entre dos puntos"><span>╱</span>Segmento</button><button data-ht="compas" title="Circunferencia completa"><span>◯</span>Compás</button><button data-ht="arco" title="Solo un arco para cortar"><span>◠</span>Arco</button><button data-ht="medida"><span>↔</span>Medida</button><button data-ht="paralela"><span>∥</span>Paralela</button><button data-ht="perp"><span>⊥</span>Perpendicular</button>
-          <span class="hzrad"><span id="hzRad">Radio libre</span><button class="chip" id="hzFix">Fijar radio</button></span>
-          <button data-ht="mano" title="Mover el dibujo"><span>✋</span>Mover</button><button data-ht="zin" title="Acercar"><span>＋</span>Acercar</button><button data-ht="zout" title="Alejar"><span>－</span>Alejar</button><button data-ht="fit" title="Ver toda la construcción"><span>⤢</span>Encuadrar</button><button data-ht="undo"><span>↶</span>Deshacer</button><button data-ht="clear"><span>⌫</span>Limpiar</button>
-        </div>
-        <div class="hzboard"><svg id="hzSvg" viewBox="0 0 640 420" style="touch-action:none"></svg><div class="hztip" id="hzTip"></div></div>
-        <div class="msg" id="hzHint" hidden style="margin-top:10px;background:#fff8e1;color:#5c3d00"></div>
-        <div class="msg" id="hzMsg" role="status"></div>
-        <div class="controls"><button class="btn" id="hzEnt" hidden>Entregar al profesor</button></div>
-      </div>
-    </div>
+  <article class="topic" id="tra-estrella"><span class="num">03</span><h3>Polígonos regulares y estrellados</h3>
+    <div class="cols"><div>
+      <p>Un <b>polígono regular</b> tiene todos sus lados y ángulos iguales y se puede inscribir en una circunferencia. Si unimos sus vértices <b>saltando</b> de k en k, obtenemos un <b>polígono estrellado</b> {n/k}.</p>
+      <p>Solo hay estrella "de un trazo" cuando n y k no tienen divisores comunes. Si los tienen, la figura se descompone en varios polígonos (por ejemplo {6/2} son dos triángulos).</p>
+      <label class="rng">Vértices n <input type="range" id="stN" min="3" max="16" value="5"> <span id="stNv">5</span></label>
+      <label class="rng">Salto k <input type="range" id="stK" min="1" max="7" value="2"> <span id="stKv">2</span></label>
+      <p id="stTxt" style="font-weight:600"></p>
+    </div><div class="stage"><svg id="stSvg" viewBox="-160 -160 320 320" style="max-width:340px;width:100%"></svg></div></div>
   </article>
-
-
 
   <article class="topic" id="tra-circ"><span class="num">04</span><h3>La circunferencia, las tangencias y los enlaces</h3>
     <div class="cols"><div>
@@ -1733,17 +1859,7 @@ body.board .boardexit{display:block}
     </div><div class="stage"><div style="width:100%;display:flex;flex-direction:column;gap:6px"><svg id="posSvg" viewBox="0 0 400 300" style="width:100%;height:auto"></svg><label class="rng">Distancia de la recta al centro <input type="range" id="posR" min="0" max="160" value="60"></label><p id="posTxt" style="font-weight:600;margin:0;font-size:15px;line-height:1.4"></p></div></div></div>
   </article>
 
-  <article class="topic" id="tra-estrella"><span class="num">05</span><h3>Polígonos regulares y estrellados</h3>
-    <div class="cols"><div>
-      <p>Un <b>polígono regular</b> tiene todos sus lados y ángulos iguales y se puede inscribir en una circunferencia. Si unimos sus vértices <b>saltando</b> de k en k, obtenemos un <b>polígono estrellado</b> {n/k}.</p>
-      <p>Solo hay estrella "de un trazo" cuando n y k no tienen divisores comunes. Si los tienen, la figura se descompone en varios polígonos (por ejemplo {6/2} son dos triángulos).</p>
-      <label class="rng">Vértices n <input type="range" id="stN" min="3" max="16" value="5"> <span id="stNv">5</span></label>
-      <label class="rng">Salto k <input type="range" id="stK" min="1" max="7" value="2"> <span id="stKv">2</span></label>
-      <p id="stTxt" style="font-weight:600"></p>
-    </div><div class="stage"><svg id="stSvg" viewBox="-160 -160 320 320" style="max-width:340px;width:100%"></svg></div></div>
-  </article>
-
-  <article class="topic" id="tra-transf"><span class="num">06</span><h3>Transformaciones en el plano</h3>
+  <article class="topic" id="tra-transf"><span class="num">05</span><h3>Transformaciones en el plano</h3>
     <div class="cols"><div>
       <p>Una transformación convierte una figura en otra. Las <b>isométricas</b> conservan forma y tamaño (traslación, giro y simetría); la <b>homotecia</b> conserva la forma pero cambia el tamaño.</p>
       <div class="controls" id="trChips" style="margin-top:0"></div>
@@ -1752,7 +1868,7 @@ body.board .boardexit{display:block}
     </div><div class="stage"><svg id="trSvg" viewBox="0 0 400 300"></svg></div></div>
   </article>
 
-  <article class="topic" id="tra-conicas"><span class="num">07</span><h3>Curvas cónicas, la elipse</h3>
+  <article class="topic" id="tra-conicas"><span class="num">06</span><h3>Curvas cónicas, la elipse</h3>
     <div class="cols"><div>
       <p>Las <b>cónicas</b> (elipse, parábola e hipérbola) se obtienen al cortar un cono con un plano. La <b>elipse</b> es el lugar de los puntos cuya suma de distancias a dos puntos fijos, los <b>focos</b>, es constante e igual al eje mayor (2a).</p>
       <p>Es el "método del jardinero". Se clavan dos estacas en los focos, se atan los extremos de una cuerda y se dibuja manteniéndola tensa.</p>
@@ -1763,7 +1879,7 @@ body.board .boardexit{display:block}
     </div><div class="stage"><svg id="elSvg" viewBox="0 0 400 260"></svg></div></div>
   </article>
 
-  <article class="topic" id="tra-conicas2"><span class="num">08</span><h3>Parábola e hipérbola</h3>
+  <article class="topic" id="tra-conicas2"><span class="num">07</span><h3>Parábola e hipérbola</h3>
     <div class="cols"><div>
       <p>Las otras dos cónicas también se definen por distancias.</p>
       <ul><li><b>Parábola.</b> Lugar de los puntos que están a la misma distancia de un punto fijo, el <b>foco</b>, y de una recta, la <b>directriz</b>. Es la forma de las antenas parabólicas y de la trayectoria de un balón.</li>
@@ -1774,7 +1890,7 @@ body.board .boardexit{display:block}
     </div><div class="stage"><svg id="cnSvg" viewBox="0 0 400 260"></svg></div></div>
   </article>
 
-  <article class="topic" id="tra-ciclicas"><span class="num">09</span><h3>Curvas cíclicas</h3>
+  <article class="topic" id="tra-ciclicas"><span class="num">08</span><h3>Curvas cíclicas</h3>
     <div class="cols"><div>
       <p>Las curvas cíclicas son las que describe un punto de una circunferencia que <b>rueda sin deslizar</b>.</p>
       <ul><li><b>Cicloide.</b> Rueda sobre una recta (la válvula de la rueda de una bici).</li>
@@ -1783,6 +1899,27 @@ body.board .boardexit{display:block}
       <div class="controls"><button class="chip on" data-cy="ciclo">Cicloide</button><button class="chip" data-cy="epi">Epicicloide</button><button class="chip" data-cy="hipo">Hipocicloide</button><button class="btn" id="cyPlay">▶ Animar</button></div>
     </div><div class="stage"><svg id="cySvg" viewBox="0 0 400 260"></svg></div></div>
   </article>
+
+  <article class="topic" id="tra-hazlo"><span class="num">09</span><h3>Hazlo tú en la mesa de trazado</h3>
+    <p>Construye tú mismo con <b>regla y compás virtuales</b>. Los instrumentos tienen <b>imán</b>. Se pegan a los puntos y a los cortes entre líneas. Cuando termines, pulsa <b>Comprobar</b>. Después, repite la construcción a mano en tu lámina.</p>
+    <div class="hzwrap">
+      <div class="hzside"><div class="hzhead"><b>Ejercicios</b><span class="note" id="hzProg"></span></div><div id="hzList"></div></div>
+      <div class="hzmain">
+        <div class="hztop"><div><h4 id="hzTitle" style="margin:0 0 4px;font-size:1.15rem"></h4><p id="hzGoal" style="margin:0"></p></div>
+          <div class="controls" style="margin:0"><button class="btn" id="hzHintB">💡 Pista</button><button class="btn" id="hzSolB">Ver paso a paso</button><button class="btn primary" id="hzChk">✓ Comprobar</button></div></div>
+        <div class="hztools" id="hzTools">
+          <button data-ht="punto"><span>●</span>Punto</button><button data-ht="regla" title="Recta completa que pasa por dos puntos"><span>📏</span>Recta</button><button data-ht="segmento" title="Solo el tramo entre dos puntos"><span>╱</span>Segmento</button><button data-ht="compas" title="Circunferencia completa"><span>◯</span>Compás</button><button data-ht="arco" title="Solo un arco para cortar"><span>◠</span>Arco</button><button data-ht="medida"><span>↔</span>Medida</button><button data-ht="paralela"><span>∥</span>Paralela</button><button data-ht="perp"><span>⊥</span>Perpendicular</button>
+          <span class="hzrad"><span id="hzRad">Radio libre</span><button class="chip" id="hzFix">Fijar radio</button></span>
+          <button data-ht="mano" title="Mover el dibujo"><span>✋</span>Mover</button><button data-ht="zin" title="Acercar"><span>＋</span>Acercar</button><button data-ht="zout" title="Alejar"><span>－</span>Alejar</button><button data-ht="fit" title="Ver toda la construcción"><span>⤢</span>Encuadrar</button><button data-ht="undo"><span>↶</span>Deshacer</button><button data-ht="clear"><span>⌫</span>Limpiar</button>
+        </div>
+        <div class="hzboard"><svg id="hzSvg" viewBox="0 0 640 420" style="touch-action:none"></svg><div class="hztip" id="hzTip"></div></div>
+        <div class="msg" id="hzHint" hidden style="margin-top:10px;background:#fff8e1;color:#5c3d00"></div>
+        <div class="msg" id="hzMsg" role="status"></div>
+        <div class="controls"><button class="btn" id="hzEnt" hidden>Entregar al profesor</button></div>
+      </div>
+    </div>
+  </article>
+
   <article class="topic" id="tra-proyecto"><span class="num">10</span><h3>Proyecto de composición geométrica abstracta</h3>
     <p>Crea una composición abstracta en una lámina A4 (marco de 180 × 260 mm) usando <b>solo formas construidas</b> con regla, escuadra, cartabón y compás. Tiene que parecer una obra, no un ejercicio.</p>
     <div class="cols"><div>
@@ -2524,7 +2661,7 @@ body.board .boardexit{display:block}
 <section class="view" id="v-juego">
   <p class="eyebrow">Zona alumnado · Versión de prueba</p>
   <h2 class="title">El videojuego de CreaPlástica</h2>
-  <p class="lead">Cinco mundos, uno por cada bloque de la web. Supera las fases, consigue estrellas y abre el mundo siguiente. Tus resultados le llegan a tu profesor.</p>
+  <p class="lead">Un calendario del curso con cinco bloques, uno por cada parte de la web. Tu profesor o profesora te dará el código del bloque que estáis trabajando. Supera sus fases, consigue estrellas y tus resultados le llegarán.</p>
   <article class="topic" id="jg-jugar"><span class="num">01</span><h3>Jugar</h3>
     <div id="jgMarco" style="position:relative;width:min(100%,calc((100vh - 150px) * 16 / 9));aspect-ratio:16/9;margin:0 auto;background:#f7f7f7;border:1px solid var(--line);border-radius:18px;overflow:hidden">
       <iframe id="jgFrame" title="Videojuego de CreaPlástica" allow="fullscreen; autoplay" allowfullscreen style="position:absolute;inset:0;width:100%;height:100%;border:0;display:block"></iframe>
@@ -2534,7 +2671,7 @@ body.board .boardexit{display:block}
     <p class="note">Funciona en ordenador y tableta con Chrome, Edge, Firefox o Safari. La primera vez tarda un poco en cargar.</p>
   </article>
   <article class="topic" id="jg-como"><span class="num">02</span><h3>Cómo funciona</h3>
-    <p>Al empezar escribes tu nombre, tu grupo y el código de clase, igual que al entregar un ejercicio. Cada vez que superas una fase se envían a tu profesor tu puntuación, tus aciertos, tus fallos y el tiempo. No se guarda nada más.</p>
+    <p>Al empezar escribes tu nombre, tu grupo y el código de clase, igual que al entregar un ejercicio. Después, en el calendario, pulsa «Tengo un código» y escribe el código del bloque que te hayan dado. Cada vez que superas una fase se envían a tu profesor tu puntuación, tus aciertos, tus fallos y el tiempo. No se guarda nada más.</p>
     <p>Para que le lleguen tus resultados abre antes el enlace de clase que te haya dado. Si juegas sin él, tu progreso se queda guardado en este dispositivo.</p>
   </article>
 </section>
@@ -2632,7 +2769,6 @@ body.board .boardexit{display:block}
   <p class="eyebrow">Información</p>
   <h2 class="title">Novedades</h2>
   <p class="lead">CreaPlástica se actualiza con frecuencia con nuevos apartados, actividades y herramientas para el aula, y cada mejora se publica en cuanto está lista.</p>
-  <p>Si encuentras un error o tienes una idea, usa el botón «Avisar de un error» que hay al final de cada sección o «Enviar sugerencias» en el aviso de la parte de abajo. Todas las propuestas se leen.</p>
 </section>
 
 <!-- ================= AVISO LEGAL ================= -->
@@ -2804,6 +2940,15 @@ body.board .boardexit{display:block}
     <div class="dlist" style="margin-top:10px"><div class="dl"><div><b>Fichas · Tangencias, enlaces y curvas técnicas</b><span>Soluciones de las 5 fichas, con la guitarra. Trazados, DT I.</span></div><a class="btn primary" href="https://drive.google.com/drive/folders/10ekV9n5VbFO6xKDOFWi2ftUNLklX9rNM" target="_blank" rel="noopener">Abrir en Drive</a></div></div>
     <p class="note" style="margin-top:10px">¿No puedes abrirla? Pide acceso desde la propia página de Drive con tu cuenta del centro y el autor te dará permiso.</p>
   </article>
+
+  <article class="topic" id="pro-juego"><span class="num">08</span><h3>Los códigos del videojuego</h3>
+    <p>El videojuego empieza con un calendario del curso y tiene un bloque por cada parte de la web. Cada bloque se abre con su propio código, así tu alumnado solo hace el bloque que estáis trabajando.</p>
+    <ul><li><b>Elige tus dos semanas.</b> Cuando trabajes un bloque en clase, reserva unas dos semanas para su juego y da el código ese día, en la pizarra o por Classroom.</li>
+    <li><b>El alumnado lo escribe</b> en «Tengo un código», en el calendario del juego. El bloque queda pegado en su calendario el día en que lo empezó.</li>
+    <li><b>Te llegan los resultados</b> de cada fase y, al terminar el bloque, un resumen final con sus estrellas. Llegan a la pestaña «Juego» de tu hoja, como el resto de entregas.</li></ul>
+    <div class="dlist" id="jgCodigos" style="margin-top:10px"></div>
+    <p class="note" style="margin-top:10px">No hay un orden fijo. Puedes dar los códigos en el orden que siga tu programación. No compartas esta lista con el alumnado, solo el código del bloque que toca.</p>
+  </article>
 </section>
 
 <section class="view" id="v-profesorado">
@@ -2840,16 +2985,7 @@ body.board .boardexit{display:block}
   <article class="topic" id="pro-dua"><span class="num">04</span><h3>Atención a la diversidad y accesibilidad</h3>
     <p>Siguiendo los principios del Diseño Universal para el Aprendizaje, cada contenido se presenta por varias vías (texto breve, imagen e interacción). Los ejercicios tienen niveles de dificultad graduados y se pueden repetir sin límite. La web funciona en ordenador, tableta y móvil sin necesidad de registro.</p>
   </article>
-  <article class="topic" id="pro-sobre"><span class="num">05</span><h3>Sobre esta web</h3>
-    <p><b>Diseño didáctico y contenidos.</b> Rubén López Fernández. <b>Desarrollo.</b> Realizado con el apoyo de herramientas de inteligencia artificial, bajo su dirección y revisión.</p>
-    <p>La selección de contenidos, su adecuación al currículo de Aragón, las situaciones de aprendizaje, los niveles de dificultad, las convenciones de representación y la revisión de cada apartado son decisiones docentes. La inteligencia artificial se ha utilizado como herramienta de programación y redacción, del mismo modo que se utiliza un programa de diseño o de dibujo asistido.</p>
-    <p><b>Niko</b>, el personaje de la sección de imagen y audiovisual, es un diseño original del autor, modelado y renderizado en 3D por él.</p>
-    <p>Hacerlo explícito es coherente con lo que la web enseña, que es leer las imágenes con espíritu crítico, distinguir lo real de lo generado y respetar la autoría. También es un ejemplo de uso responsable de la IA en el aula, una parte de la competencia digital que el alumnado necesita.</p>
-      <div class="apoyo"><p style="margin:0 0 8px"><b>¿Te resulta útil? Así puedes apoyar CreaPlástica</b></p>
-      <ul style="margin:0 0 12px"><li><b>Compártela</b> con tu departamento y con otros profes de Plástica y Dibujo.</li><li><b>Envía sugerencias</b> o avisa de errores, porque cada aviso la mejora.</li><li><b>Cuéntanos si la usas en clase</b> y cómo te ha funcionado.</li><li><b>Cítala</b> si usas sus materiales con este texto, «CreaPlástica · Rubén López Fernández · CC BY-NC-SA 4.0».</li></ul>
-      <div class="controls" style="margin:0"><button type="button" class="btn primary" data-share>Compartir CreaPlástica</button><button type="button" class="btn" data-sugg>Enviar sugerencias</button></div><div class="msg" data-shareout role="status"></div></div>
-  </article>
-  <article class="topic" id="pro-brecha"><span class="num">06</span><h3>Equidad y brecha digital</h3>
+  <article class="topic" id="pro-brecha"><span class="num">05</span><h3>Equidad y brecha digital</h3>
     <p>La web está diseñada para que ningún alumno quede atrás por no disponer de dispositivos o de conexión.</p>
     <ul><li><b>Cualquier dispositivo.</b> Funciona en ordenadores, tabletas y móviles sencillos, sin instalar nada y sin cuentas ni registro.</li>
     <li><b>Sin conexión.</b> Puedes <a href="https://github.com/creaplastica/creaplastica.github.io/archive/refs/heads/main.zip">descargar la web completa</a> (un archivo .zip de unos 25 MB), descomprimirla y abrir <code>index.html</code> en los equipos del aula o desde un USB. Solo las entregas y el videojuego necesitan internet.</li>
@@ -2857,6 +2993,19 @@ body.board .boardexit{display:block}
     <li><b>Siempre hay alternativa en papel.</b> Las láminas se pueden imprimir en el centro y entregar en mano; el trabajo con instrumentos de dibujo sigue siendo el eje de la materia.</li>
     <li><b>Diseño Universal para el Aprendizaje y accesibilidad.</b> Cada contenido se presenta por varias vías, los ejercicios tienen niveles graduados y la web es compatible con teclado, lectores de pantalla y la opción de reducir el movimiento.</li>
     <li><b>Reduce la brecha en lugar de ampliarla.</b> Todo el alumnado practica destrezas digitales útiles (escanear y enviar documentos, analizar imágenes y publicidad, usar la IA con criterio), también quien no las aprende en casa.</li></ul>
+  </article>
+  <article class="topic" id="pro-sug"><span class="num">06</span><h3>Sugerencias y avisos de errores</h3>
+    <p>Si al usar CreaPlástica en clase encuentras algo que no funciona, un dato que corregir o una idea para mejorarla, puedes enviarlo desde aquí. Se abrirá tu correo con el mensaje preparado y el apartado en el que estabas.</p>
+    <div class="controls" style="margin:0"><button type="button" class="btn primary" id="fbOpen">Enviar una sugerencia</button></div>
+  </article>
+  <article class="topic" id="pro-sobre"><span class="num">07</span><h3>Sobre esta web</h3>
+    <p><b>Diseño didáctico y contenidos.</b> Rubén López Fernández. <b>Desarrollo.</b> Realizado con el apoyo de herramientas de inteligencia artificial, bajo su dirección y revisión.</p>
+    <p>La selección de contenidos, su adecuación al currículo de Aragón, las situaciones de aprendizaje, los niveles de dificultad, las convenciones de representación y la revisión de cada apartado son decisiones docentes. La inteligencia artificial se ha utilizado como herramienta de programación y redacción, del mismo modo que se utiliza un programa de diseño o de dibujo asistido.</p>
+    <p><b>Niko</b>, el personaje de la sección de imagen y audiovisual, es un diseño original del autor, modelado y renderizado en 3D por él.</p>
+    <p>Hacerlo explícito es coherente con lo que la web enseña, que es leer las imágenes con espíritu crítico, distinguir lo real de lo generado y respetar la autoría. También es un ejemplo de uso responsable de la IA en el aula, una parte de la competencia digital que el alumnado necesita.</p>
+      <div class="apoyo"><p style="margin:0 0 8px"><b>¿Te resulta útil? Así puedes apoyar CreaPlástica</b></p>
+      <ul style="margin:0 0 12px"><li><b>Compártela</b> con tu departamento y con otros profes de Plástica y Dibujo.</li><li><b>Envía sugerencias</b> o avisa de errores, porque cada aviso la mejora.</li><li><b>Cuéntanos si la usas en clase</b> y cómo te ha funcionado.</li><li><b>Cítala</b> si usas sus materiales con este texto, «CreaPlástica · Rubén López Fernández · CC BY-NC-SA 4.0».</li></ul>
+      <div class="controls" style="margin:0"><button type="button" class="btn primary" data-share>Compartir CreaPlástica</button><button type="button" class="btn" data-sugg>Enviar sugerencias</button></div><div class="msg" data-shareout role="status"></div></div>
   </article>
 
 
@@ -2880,7 +3029,7 @@ body.board .boardexit{display:block}
 <input type="text" id="rqCen" placeholder="Centro educativo y localidad" maxlength="90" style="width:100%;margin:4px 0">
 <input type="text" id="rqEsp" placeholder="Especialidad o materia que impartes" maxlength="70" style="width:100%;margin:4px 0">
 <div class="controls" style="margin-top:8px"><a class="btn primary" id="rqSend" href="#">Preparar el correo</a></div><div class="msg" id="rqMsg" role="status"></div><div id="rqWays"></div></details></div></div></div>
-<div id="fbModal" class="pinmodal" role="dialog" aria-modal="true" aria-labelledby="fbTitle" hidden><div class="mdbox"><h3 id="fbTitle">Enviar sugerencias</h3><p class="note">Gracias por probar CreaPlástica. Cuéntanos qué falla, qué mejorarías o qué echas en falta. Y si te gusta, compártela con tu departamento.</p>
+<div id="fbModal" class="pinmodal" role="dialog" aria-modal="true" aria-labelledby="fbTitle" hidden><div class="mdbox"><h3 id="fbTitle">Enviar sugerencias</h3><p class="note">Gracias por usar CreaPlástica en tus clases. Cuéntanos qué falla, qué mejorarías o qué echas en falta. Y si te gusta, compártela con tu departamento.</p>
 <label class="note">Tipo</label><div class="controls" id="fbType" style="margin:4px 0 10px"><button class="chip on" data-fb="Error">Algo no funciona</button><button class="chip" data-fb="Mejora">Mejora</button><button class="chip" data-fb="Contenido">Contenido nuevo</button></div>
 <label class="note">Apartado</label><input type="text" id="fbSec" maxlength="80" style="width:100%;margin:4px 0 10px">
 <label class="note">Tu mensaje</label><textarea id="fbMsg" rows="5" maxlength="2000" style="width:100%;margin:4px 0 10px;padding:10px 14px;border:1px solid #d9d9d9;border-radius:14px;font:inherit;resize:vertical"></textarea>
@@ -2892,7 +3041,7 @@ body.board .boardexit{display:block}
 <div id="srchRes" class="srch-res" role="listbox"></div></div></div>
 <footer><div class="wrap">
   <span>© 2026 Rubén López Fernández · CreaPlástica · Materiales bajo licencia <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a><br><a href="#novedades" class="verlbl" id="verLbl"></a></span>
-  <span><a href="https://createescay.com" target="_blank" rel="noopener">createescay.com</a> · <span class="solo-profe"><a href="#profesorado">Profesorado</a> · </span><a href="#descargas">Descargas</a> · <a href="#indice">Índice</a> · <a href="#novedades">Novedades</a> · <a href="#legal">Aviso legal</a> · <button type="button" class="lockbtn" id="fbFoot">Sugerencias</button> · <button type="button" class="lockbtn" data-share>Compartir</button> · <button type="button" id="profeBtn" class="lockbtn">🔒 Profesorado</button></span>
+  <span><a href="https://createescay.com" target="_blank" rel="noopener">createescay.com</a> · <span class="solo-profe"><a href="#profesorado">Profesorado</a> · </span><a href="#descargas">Descargas</a> · <a href="#indice">Índice</a> · <a href="#novedades">Novedades</a> · <a href="#legal">Aviso legal</a> · <button type="button" class="lockbtn" data-share>Compartir</button> · <button type="button" id="profeBtn" class="lockbtn">🔒 Profesorado</button></span>
 </div></footer>
 <script>
 /* ================== UTILIDADES ================== */
@@ -3328,7 +3477,7 @@ const AR_URL=['https://es.wikipedia.org/wiki/Especial:Buscar?search=Arquitectura
 $('#arGrid').innerHTML=AR.map((a,i)=>`<div class="mini" style="text-align:left">${AR_IMG[i]?`<figure class="arfig"><img loading="lazy" decoding="async" src="${AR_IMG[i].s}" alt="${AR_IMG[i].c}" loading="lazy" width="800" height="500"><figcaption>${AR_IMG[i].c} <a href="${AR_IMG[i].u}" target="_blank" rel="noopener">${AR_IMG[i].l?"Foto de Wikimedia Commons · "+AR_IMG[i].l:"Autor y licencia de la foto en Wikimedia Commons ↗"}</a></figcaption></figure>`:`<svg viewBox="0 0 180 105">${a[4]}</svg>`}<span class="ctag ep">${a[1]}</span><div style="font-size:16px;margin:6px 0 4px">${a[0]}</div><small style="font-size:13px">${a[2]}</small><small style="margin-top:8px;color:#0b4fa8">${a[3]}</small><a href="${AR_URL[i]}" target="_blank" rel="noopener" style="display:inline-block;margin-top:10px;font-size:13px;font-weight:500;color:var(--blue);text-decoration:none">Saber más ↗</a></div>`).join('');
 const REF=[['Kandinsky','Punto y línea sobre el plano','lenguaje'],['Seurat','El punto de color en el puntillismo','lenguaje'],['Josef Albers','Interacción del color','lenguaje'],['Mondrian','Equilibrio asimétrico','composicion'],['Morandi','El bodegón','composicion'],['Vasarely y Bridget Riley','Op-art e ilusiones','percepcion'],['M. C. Escher','Mosaicos y teselaciones','modulares2d'],['Alhambra y mudéjar','Lacerías geométricas','trazados'],['Saul Bass','Diseño gráfico y cartel','diseno'],['Muybridge','La imagen en movimiento','audiovisual'],['Hitchcock y Buñuel','Planos y montaje','audiovisual'],['Gargallo','El hueco en la escultura','modulares3d']];
 const REF_URL=['https://es.wikipedia.org/wiki/Especial:Buscar?search=Kandinsky', 'https://es.wikipedia.org/wiki/Georges_Seurat', 'https://es.wikipedia.org/wiki/Josef_Albers', 'https://es.wikipedia.org/wiki/Piet_Mondrian', 'https://es.wikipedia.org/wiki/Giorgio_Morandi', 'https://es.wikipedia.org/wiki/Victor_Vasarely', 'https://es.wikipedia.org/wiki/M._C._Escher', 'https://es.wikipedia.org/wiki/Alhambra', 'https://es.wikipedia.org/wiki/Saul_Bass', 'https://es.wikipedia.org/wiki/Eadweard_Muybridge', 'https://es.wikipedia.org/wiki/Luis_Buñuel', 'https://es.wikipedia.org/wiki/Pablo_Gargallo'];
-if($('#refGrid'))$('#refGrid').innerHTML=REF.map((r,i)=>`<div class="mini" style="text-align:left"><div style="font-size:16px">${r[0]}</div><small>${r[1]}</small><div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:10px;font-size:13px;font-weight:500"><a href="#${r[2]}" style="color:var(--blue);text-decoration:none">${(SECN_EXTRA[r[2]]||({percepcion:'Visión y percepción',lenguaje:'Lenguaje visual',composicion:'La composición',diseno:'Diseño gráfico',trazados:'Trazados',modulares2d:'Modulares 2D',modulares3d:'Modulares 3D'})[r[2]])} →</a><a href="${REF_URL[i]}" target="_blank" rel="noopener" style="color:#636363;text-decoration:none">Wikipedia ↗</a></div></div>`).join('');
+if($('#refGrid'))$('#refGrid').innerHTML=REF.map((r,i)=>`<div class="mini" style="text-align:left"><div style="font-size:16px">${r[0]}</div><small>${r[1]}</small><div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:10px;font-size:13px;font-weight:500"><a href="#${r[2]}" style="color:var(--blue);text-decoration:none">${(SECN_EXTRA[r[2]]||({percepcion:'Visión y percepción',lenguaje:'Lenguaje visual',composicion:'La composición',claroscuro:'La luz y el claroscuro',diseno:'Diseño gráfico',trazados:'Trazados',modulares2d:'Modulares 2D',modulares3d:'Modulares 3D'})[r[2]])} →</a><a href="${REF_URL[i]}" target="_blank" rel="noopener" style="color:#636363;text-decoration:none">Wikipedia ↗</a></div></div>`).join('');
 const AN=[['Ficha','Título, autor, fecha, técnica, dimensiones y lugar donde se conserva.'],['Lectura denotativa','Describe lo que ves, sin interpretar, con personajes, objetos, espacio, colores.'],['Análisis formal','Elementos del lenguaje visual, como línea, color, luz, textura, composición, plano y punto de vista.'],['Lectura connotativa','¿Qué transmite? Emociones, símbolos, intención del autor.'],['Contexto','Época, estilo o movimiento, función de la obra y relación con su tiempo.'],['Valoración personal','¿Qué te parece y por qué? ¿Con qué obra actual la relacionarías?']];
 const ANS=store('ap.an')||AN.map(()=>'');
 $('#anSteps').innerHTML=AN.map((a,i)=>`<div style="display:grid;grid-template-columns:40px 1fr;gap:12px;margin-bottom:14px"><span class="mono" style="width:36px;height:36px;font-size:15px">${i+1}</span><div><b>${a[0]}</b><p class="note" style="margin:2px 0 6px">${a[1]}</p><textarea data-ana="${i}" rows="2" style="width:100%;font:inherit;font-size:14px;padding:10px;border:1px solid #d9d9d9;border-radius:12px;resize:vertical">${ANS[i].replace(/</g,'&lt;')}</textarea></div></div>`).join('');
@@ -3497,19 +3646,37 @@ function mondDraw(){$('#mondSvg').innerHTML=MOND.rects.map((r,i)=>`<rect data-m=
 $('#mondSvg').addEventListener('click',e=>{const i=e.target.dataset.m;if(i===undefined)return;MOND.rects[i].c=(MOND.rects[i].c+1)%MC.length;mondDraw();});
 $('#mondNew').onclick=mondNew;$('#mondClear').onclick=()=>{MOND.rects.forEach(r=>r.c=0);mondDraw();};mondNew();
 
-const AX={N:16,cells:{}};
-function axDraw(){const s=400/AX.N;let o='';for(let i=0;i<AX.N;i++)for(let j=0;j<AX.N;j++){const c=AX.cells[i+'_'+j];o+=`<rect data-ax="${i}_${j}" x="${i*s}" y="${j*s}" width="${s}" height="${s}" fill="${c||'#fff'}" stroke="#f0f0f0"/>`;}
+const AX={N:16,cells:{},mode:'libre',meta:{},col:null,marcas:{}};
+function axDraw(){const s=400/AX.N,R=AX.mode==='reto';let o='';for(let i=0;i<AX.N;i++)for(let j=0;j<AX.N;j++){const k=i+'_'+j;const c=R&&i<AX.N/2?AX.meta[k]:AX.cells[k];
+    o+=`<rect data-ax="${k}" x="${i*s}" y="${j*s}" width="${s}" height="${s}" fill="${c||'#fff'}" stroke="${R?'#e2e2e2':'#f0f0f0'}"/>`;}
+  if(R)Object.keys(AX.marcas).forEach(k=>{const[i,j]=k.split('_').map(Number);o+=`<rect x="${i*s+2}" y="${j*s+2}" width="${s-4}" height="${s-4}" fill="none" stroke="${AX.marcas[k]}" stroke-width="3" pointer-events="none"/>`;});
   o+='<line x1="200" y1="0" x2="200" y2="400" stroke="#d6402b" stroke-width="2.5" stroke-dasharray="8 5" pointer-events="none"/>';$('#axSvg').innerHTML=o;}
+function axNuevaMeta(){const P=[['#2453a6','#f2b51d','#1d1b18'],['#2f7d5b','#d6402b','#1d1b18'],['#7b3fa0','#f2b51d','#2453a6'],['#d6402b','#2453a6','#f2b51d']][Math.floor(Math.random()*4)],M={};
+  const j0=2+Math.floor(Math.random()*2),j1=12+Math.floor(Math.random()*2);let w=2+Math.floor(Math.random()*3);
+  for(let j=j0;j<=j1;j++){w=Math.max(1,Math.min(7,w+[-1,0,0,1][Math.floor(Math.random()*4)]));for(let i=8-w;i<8;i++)M[i+'_'+j]=P[0];}
+  const ej=j0+2+Math.floor(Math.random()*3),ei=4+Math.floor(Math.random()*3);M[ei+'_'+ej]=P[2];M[(ei+1)+'_'+ej]=P[1];
+  const cuerpo=Object.keys(M).filter(k=>M[k]===P[0]);for(let k=0;k<6;k++){const c=cuerpo[Math.floor(Math.random()*cuerpo.length)];M[c]=P[1];}
+  M['7_'+(j1+1)]=P[2];M['6_'+(j0-1)]=P[1];
+  AX.meta=M;AX.cells={};AX.marcas={};AX.pal=P;AX.col=P[0];axPal();axDraw();msg($('#axMsg'),'info','Pinta la mitad derecha. Cuando acabes, pulsa «Comprobar».');}
+function axPal(){$('#axPal').innerHTML=AX.pal.map(c=>`<button class="chip${c===AX.col?' on':''}" data-axc="${c}" style="background:${c};width:38px;height:32px;border:3px solid ${c===AX.col?'#1d1b18':'transparent'}" aria-label="Color ${c}"></button>`).join('');}
+function axComprobar(){let ok=0,tot=0;AX.marcas={};for(let i=8;i<16;i++)for(let j=0;j<16;j++){const k=i+'_'+j,e=AX.meta[(15-i)+'_'+j]||'',v=AX.cells[k]||'';if(!e&&!v)continue;tot++;if(e===v)ok++;else AX.marcas[k]=v?'#d6402b':'#f2b51d';}
+  axDraw();const pct=tot?Math.round(ok/tot*100):0;AX.res={ok,tot,pct};
+  msg($('#axMsg'),pct===100?'ok':'ko',pct===100?`¡Perfecto! Los ${tot} cuadros son el reflejo exacto (100 %).`:`${ok} de ${tot} cuadros correctos (${pct} %). En rojo, los cuadros mal pintados; en amarillo, los que faltan.`);}
 (function(){let down=false,paint=true;const svg=$('#axSvg');
   const act=(e,first)=>{const t=document.elementFromPoint(e.clientX,e.clientY);if(!t||!t.dataset||!t.dataset.ax)return;let[i,j]=t.dataset.ax.split('_').map(Number);
+    if(AX.mode==='reto'){if(i<AX.N/2)return;const k=i+'_'+j;if(first)paint=AX.cells[k]!==AX.col;if(paint)AX.cells[k]=AX.col;else delete AX.cells[k];delete AX.marcas[k];axDraw();return;}
     const free=$('#axFree').checked;if(!free&&i>=AX.N/2)i=AX.N-1-i;const k=i+'_'+j,m=(AX.N-1-i)+'_'+j;
     if(first)paint=AX.cells[k]!==$('#axCol').value;
     if(paint){AX.cells[k]=$('#axCol').value;if(!free)AX.cells[m]=$('#axCol').value;}else{delete AX.cells[k];if(!free)delete AX.cells[m];}axDraw();};
   svg.addEventListener('pointerdown',e=>{down=true;svg.setPointerCapture(e.pointerId);act(e,true);});
   svg.addEventListener('pointermove',e=>{if(down)act(e,false);});svg.addEventListener('pointerup',()=>down=false);
   $('#axClear').onclick=()=>{AX.cells={};axDraw();};
-  [[7,3],[6,4],[7,4],[5,5],[6,5],[7,5],[7,6],[6,7],[4,8],[5,8],[6,8],[7,8],[7,9],[6,10],[7,10],[5,11],[7,12],[4,13]].forEach(([i,j])=>{AX.cells[i+'_'+j]='#1d1b18';AX.cells[(15-i)+'_'+j]='#1d1b18';});
-  AX.cells['6_6']=AX.cells['9_6']='#d6402b';axDraw();})();
+  const ejemplo=()=>{AX.cells={};[[7,3],[6,4],[7,4],[5,5],[6,5],[7,5],[7,6],[6,7],[4,8],[5,8],[6,8],[7,8],[7,9],[6,10],[7,10],[5,11],[7,12],[4,13]].forEach(([i,j])=>{AX.cells[i+'_'+j]='#1d1b18';AX.cells[(15-i)+'_'+j]='#1d1b18';});
+    AX.cells['6_6']=AX.cells['9_6']='#d6402b';};ejemplo();axDraw();
+  $$('[data-axm]').forEach(b=>b.onclick=()=>{AX.mode=b.dataset.axm;$$('[data-axm]').forEach(x=>x.classList.toggle('on',x===b));$('#axLibre').hidden=AX.mode!=='libre';$('#axReto').hidden=AX.mode!=='reto';
+    $('#axMsg').className='msg';$('#axMsg').textContent='';if(AX.mode==='reto')axNuevaMeta();else{ejemplo();axDraw();}});
+  $('#axPal').addEventListener('click',e=>{const b=e.target.closest('[data-axc]');if(!b)return;AX.col=b.dataset.axc;axPal();});
+  $('#axCheck').onclick=axComprobar;$('#axNew').onclick=axNuevaMeta;})();
 
 (function(){const cv=$('#kalCv'),ctx=cv.getContext('2d');let down=false,last=null;
   const clear=()=>{ctx.fillStyle='#fff';ctx.fillRect(0,0,440,440);ctx.save();ctx.translate(220,220);ctx.strokeStyle='rgba(214,64,43,.25)';ctx.setLineDash([4,5]);
@@ -4469,6 +4636,8 @@ const CURR={
   sda:['El alfabeto visual de mi barrio','El alumnado recoge texturas por frottage, fotografía líneas y colores de su barrio o pueblo y los organiza según los elementos del lenguaje visual.','Producto final. Fanzine colectivo del barrio, con una página por alumno.']},
  composicion:{c:['ep1','ep2','ea4'],ce:['CE.EPVA.5','CE.EPVA.7','CE.EA.2'],cr:['EPVA 5.2','EPVA 7.1','EA 2.2'],s:['EPVA B · La composición (equilibrio, proporción y ritmo)','EA B · Color y composición'],
   sda:['Un Mondrian para el aula','Tras estudiar el peso visual y el equilibrio, la clase diseña por equipos una composición neoplasticista y la traslada a un mural de gran formato.','Producto final. Mural colectivo y presentación oral que justifica sus decisiones compositivas.']},
+ claroscuro:{c:['ep1','ep2','ea4'],ce:['CE.EPVA.4','CE.EPVA.5','CE.EA.2'],cr:['EPVA 4.1','EPVA 5.1','EA 2.1'],s:['EPVA B · Elementos visuales (forma, luz y volumen)','EPVA B · Técnicas gráfico-plásticas secas','EA A · Técnicas de dibujo y pintura secas y húmedas'],
+  sda:['La luz que cuenta historias','El alumnado ilumina un objeto cotidiano con una linterna desde distintos lados, lo fotografía y lo dibuja en claroscuro, primero con luz difusa y después con un foco lateral como en el tenebrismo.','Producto final. Díptico de dos dibujos del mismo objeto con luz distinta y una cartela que explica el cambio.']},
  diseno:{c:['ep2','ea4'],ce:['CE.EPVA.8','CE.EA.4'],cr:['EPVA 8.2','EPVA 8.3','EA 4.3'],s:['EPVA D · El lenguaje y la comunicación visual (finalidades y funciones)','EA B · Campos del diseño','EA B · Publicidad, estereotipos y sociedad de consumo'],
   sda:['Una marca para una causa','Cada equipo crea la identidad visual de una actividad real del centro (semana cultural, huerto escolar, campaña solidaria) siguiendo el proceso de diseño completo.','Producto final. Logotipo, cartel y una aplicación (camiseta, chapa o etiqueta) presentados al claustro.']},
  trazados:{c:['ep1','ep2','ea4','dt'],ce:['CE.EPVA.1','CE.EPVA.5','CE.DT.2'],cr:['EPVA 1.2','EPVA 5.2','DT 2.1','DT 2.2','DT 2.3'],s:['EPVA C · Geometría plana y trazados geométricos básicos','EPVA A · Formas geométricas en el arte y el entorno','DT A · Fundamentos geométricos'],
@@ -4499,14 +4668,14 @@ Object.entries(CURR).forEach(([id,d])=>{const sec=document.getElementById('v-'+i
   <div class="sda"><p class="eyebrow" style="margin:0 0 8px">Situación de aprendizaje sugerida</p><h6>${d.sda[0]}</h6><p>${d.sda[1]}</p><p><b>${d.sda[2]}</b></p></div></div>`;
   nav.after(el);});
 $('#ceTable').innerHTML='<table class="t"><tr><th>Competencia</th><th>Resumen</th></tr>'+Object.entries(CEL).map(([k,v])=>`<tr><td><b>${k}</b></td><td>${v}</td></tr>`).join('')+'</table>';
-const SECN={percepcion:'Visión y percepción',lenguaje:'Elementos del lenguaje visual',composicion:'La composición',diseno:'Diseño gráfico',trazados:'Trazados geométricos',modulares2d:'Estructuras modulares 2D',modulares3d:'Estructuras modulares 3D',diedrico:'Sistema diédrico',vistas:'Vistas de piezas',perspectivas:'Perspectivas',normalizacion:'Normalización',...SECN_EXTRA};
+const SECN={percepcion:'Visión y percepción',lenguaje:'Elementos del lenguaje visual',composicion:'La composición',claroscuro:'La luz y el claroscuro',diseno:'Diseño gráfico',trazados:'Trazados geométricos',modulares2d:'Estructuras modulares 2D',modulares3d:'Estructuras modulares 3D',diedrico:'Sistema diédrico',vistas:'Vistas de piezas',perspectivas:'Perspectivas',normalizacion:'Normalización',...SECN_EXTRA};
 $('#sdaList').innerHTML=Object.entries(CURR).map(([id,d])=>`<a href="#${id}" class="dl" style="text-decoration:none;color:inherit"><div><b>${d.sda[0]}</b><span>${SECN[id]} · ${d.c.map(k=>CURSO[k][1]).join(' · ')}</span></div><span style="color:var(--blue);font-weight:500">Ver →</span></a>`).join('');
 
 /* ================== FIRMA EN CADA SECCIÓN ================== */
 $$('section.view').forEach(sec=>{if(sec.id==='v-inicio'||sec.id==='v-profesorado')return;const d=document.createElement('div');d.className='byline';
   d.innerHTML='<span class="mono">RLF</span><div class="who"><b>Rubén López Fernández</b>Docente de Secundaria y Artes · CreaPlástica</div><a class="more" href="https://createescay.com" target="_blank" rel="noopener">Más sobre el autor →</a>';sec.appendChild(d);});
 /* ================== NAVEGACIÓN ================== */
-const VIEWS=['inicio','ud','acotados','percepcion','lenguaje','composicion','diseno','moda','producto','audiovisual','patrimonio','trazados','modulares2d','modulares3d','diedrico','vistas','laminas','perspectivas','normalizacion','cad','referentes','galeria','descargas','profesorado','aula','progreso','juego','legal','indice','novedades','panel'];
+const VIEWS=['inicio','ud','acotados','percepcion','lenguaje','composicion','claroscuro','diseno','moda','producto','audiovisual','patrimonio','trazados','modulares2d','modulares3d','diedrico','vistas','laminas','perspectivas','normalizacion','cad','referentes','galeria','descargas','profesorado','aula','progreso','juego','legal','indice','novedades','panel'];
 $$('section.view').forEach(sec=>{const nav=sec.querySelector('.subnav');if(!nav)return;nav.innerHTML=[...sec.querySelectorAll('.topic')].map(t=>`<button data-go="${t.id}">${t.querySelector('h3').textContent}</button>`).join('');});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b){document.getElementById(b.dataset.go).scrollIntoView({behavior:'smooth'});}
   const a=e.target.closest('a[data-scroll]');if(a){setTimeout(()=>document.getElementById(a.dataset.scroll).scrollIntoView({behavior:'smooth'}),60);}});
@@ -4524,7 +4693,7 @@ function route(){let h=(location.hash||'#inicio').slice(1);let tp=null;{const sl
   if(piece){genFromCode(piece);useCustom(piece);setTimeout(()=>document.getElementById('vis-sim').scrollIntoView(),50);}
   if(tp)setTimeout(()=>{const el=document.getElementById(tp);if(el&&el.offsetParent)el.scrollIntoView({behavior:'smooth',block:'start'});},90);
 }
-function juegoAbrir(){const f=$('#jgFrame');if(f&&!f.getAttribute('src'))f.setAttribute('src','juego/index.html');
+function juegoAbrir(){const f=$('#jgFrame');if(f&&!f.getAttribute('src'))f.setAttribute('src','juego/index.html?v=202612181800');
   setTimeout(()=>{const t=$('#jgMarco');if(t)window.scrollTo({top:t.getBoundingClientRect().top+window.scrollY-90,behavior:'smooth'});},350);
   const CL=claseGet(),m=$('#jgClase');if(m){if(CL){m.className='msg ok';m.textContent='Estás conectado a la clase de '+(CL.p||'tu profesor')+'. Tus resultados le llegarán directamente.';}
   else{m.className='msg info';m.textContent='Todavía no estás conectado a ninguna clase. Abre el enlace que te haya dado tu profesor para que le lleguen tus resultados.';}}}
@@ -4903,6 +5072,7 @@ const QZ={
  percepcion:[['¿Qué células de la retina nos permiten ver los colores?',['Los conos','Los bastones','El cristalino','La córnea']],['La ley de la Gestalt por la que agrupamos los elementos cercanos es la de…',['Proximidad','Semejanza','Cierre','Continuidad']],['Dos grises iguales parecen distintos según el fondo por…',['El contraste simultáneo','La perspectiva aérea','El movimiento aparente','La ley de cierre']],['¿Qué indicador de profundidad hace que lo lejano se vea más azulado y difuso?',['La perspectiva aérea','La superposición','El tamaño relativo','La perspectiva lineal']]],
  lenguaje:[['Los primarios de la síntesis sustractiva (pigmento) son…',['Cian, magenta y amarillo','Rojo, verde y azul','Rojo, amarillo y verde','Naranja, verde y violeta']],['En el círculo cromático, el complementario del azul es el…',['Naranja','Verde','Rojo','Violeta']],['La cualidad del color que indica su pureza o intensidad es la…',['Saturación','Tonalidad','Luminosidad','Temperatura']],['Frotar un lápiz sobre un papel colocado encima de una superficie con relieve es…',['Frottage','Estarcido','Grattage','Collage']],['Una línea horizontal suele transmitir…',['Calma y reposo','Tensión','Dinamismo','Agresividad']]],
  composicion:[['En la regla de los tercios, los puntos de interés se colocan…',['En las intersecciones de una cuadrícula de 3×3','En el centro exacto','En las esquinas','En el borde inferior']],['Un elemento grande y claro compensado con uno pequeño y oscuro forma un equilibrio…',['Asimétrico','Simétrico','Radial','Inexistente']],['La repetición ordenada de elementos que guía la mirada es el…',['Ritmo','Peso visual','Formato','Contraste']],['¿Qué colores usaba Mondrian en sus composiciones?',['Primarios, blanco y negro','Secundarios','Tierras y ocres','Solo grises']]],
+ claroscuro:[['La parte del objeto que no recibe luz se llama…',['Sombra propia','Sombra arrojada','Brillo','Media tinta']],['La sombra arrojada cae siempre…',['En sentido contrario al foco de luz','Hacia el foco de luz','Debajo del brillo','Hacia arriba']],['¿Qué pintor barroco es el gran ejemplo del tenebrismo?',['Caravaggio','Mondrian','Monet','Kandinsky']],['Con luz solar las sombras de varios objetos son…',['Paralelas','Convergentes en un punto','Siempre muy largas','Invisibles']]],
  diseno:[['Una marca formada solo por un símbolo, sin texto, es un…',['Isotipo','Logotipo','Imagotipo','Isologo']],['Las tipografías sin remates se llaman…',['Sans serif o de palo seco','Serif','Manuscritas','Monoespaciadas']],['El primer paso del proceso de diseño es…',['El briefing','El arte final','Los bocetos','La impresión']],['El documento con los colores, tipografías y usos correctos de una marca es…',['El manual de identidad','El storyboard','El briefing','El guion']]],
  moda:[['¿Cuántas cabezas suele medir la figura estilizada de un figurín de moda?',['Unas 9 cabezas','Unas 5 cabezas','Unas 7 cabezas','Unas 12 cabezas']],['Las piezas planas de papel que sirven para cortar la tela de una prenda son el…',['Patrón','Figurín','Boceto','Moodboard']],['El panel que reúne imágenes, colores y tejidos para inspirar una colección es el…',['Moodboard o panel de tendencias','Ficha técnica','Patrón base','Rapport']],['¿Para qué se usan programas como CLO 3D o Marvelous Designer?',['Para simular prendas en 3D a partir de sus patrones','Para retocar fotografías','Para maquetar revistas','Para editar vídeo']],['El módulo que se repite para formar un estampado se llama…',['Rapport','Figurín','Pinza','Hilo recto']]],
  producto:[['¿Qué estudia la ergonomía?',['Cómo adaptar los objetos al cuerpo de las personas','La historia de los objetos','El precio de los materiales','El color de los productos']],['¿Cuál es la primera fase del pensamiento de diseño (design thinking)?',['Empatizar con las personas usuarias','Prototipar','Fabricar en serie','Hacer publicidad']],['Una maqueta o versión rápida para probar una idea es un…',['Prototipo','Logotipo','Figurín','Rapport']],['En la economía circular, al final de su vida un producto…',['Se repara, se reutiliza o se recicla','Se tira siempre al vertedero','Se quema para obtener energía','Se guarda sin usar']],['La impresión 3D es una fabricación…',['Aditiva, construye la pieza capa a capa','Sustractiva, quita material de un bloque','Por moldeo de metal fundido','Manual sin máquinas']]],
@@ -4956,7 +5126,7 @@ function progRender(){const p=perfil();$('#pfName').value=p.n;$('#pfGroup').valu
   const got=store('ap.badges')||[];$('#prBadges').innerHTML=BADGES.map(b=>`<div class="mini badge ${got.includes(b[0])?'':'off'}"><div class="bi" aria-hidden="true">${b[1]}</div>${b[2]}<small>${b[3]}</small></div>`).join('');
   trRender();}
 /* --- Mis trabajos --- */
-const BLQ=[['Lenguaje visual',['percepcion','lenguaje','composicion']],['Diseño y comunicación visual',['diseno','moda','producto','audiovisual','vr']],['Patrimonio y referentes',['patrimonio','referentes']],['Geometría y forma',['trazados','modulares2d','modulares3d']],['Dibujo técnico',['diedrico','vistas','laminas','perspectivas','normalizacion','cad']]];
+const BLQ=[['Lenguaje visual',['percepcion','lenguaje','composicion','claroscuro']],['Diseño y comunicación visual',['diseno','moda','producto','audiovisual','vr']],['Patrimonio y referentes',['patrimonio','referentes']],['Geometría y forma',['trazados','modulares2d','modulares3d']],['Dibujo técnico',['diedrico','vistas','laminas','perspectivas','normalizacion','cad']]];
 const TRF={f:'all'},TRT={lamina:['Lámina','📄'],cad:['CAD','📐'],vr:['VR','🎬'],test:['Test','✅'],ejercicio:['Ejercicio','✏️']};
 function trCorr(){const c=store('ap.corr');return c&&c.items?c.items:{};}
 function trEstado(e){const c=e.id?trCorr()[e.id]:null;if(c&&(c.nota||c.comentario)){return /repet|rehac|corrig|mejor/i.test(c.nota||'')?['rep','Para repetir',c]:['rev','Revisado',c];}return e.enviada?['env','Enviado',null]:['gua','Guardado',null];}
@@ -5211,7 +5381,7 @@ if(location.hash==='#laminas')lamRender();
 
 /* ================== MODO PRESENTACIÓN ================== */
 const PRES={sec:null,slides:[],i:0,holders:[]};
-const PRES_SECS=['percepcion','lenguaje','composicion','diseno','audiovisual','patrimonio','trazados','modulares2d','modulares3d','diedrico','vistas','laminas','perspectivas','normalizacion'];
+const PRES_SECS=['percepcion','lenguaje','composicion','claroscuro','diseno','audiovisual','patrimonio','trazados','modulares2d','modulares3d','diedrico','vistas','laminas','perspectivas','normalizacion'];
 (function(){const ov=document.createElement('div');ov.id='pres';ov.hidden=true;ov.setAttribute('role','dialog');ov.setAttribute('aria-label','Modo presentación');
   ov.innerHTML=`<div class="pres-top"><span class="pres-brand"><span class="mono" style="width:28px;height:28px;font-size:11px">RLF</span><b id="presTitle"></b></span><span class="pres-nav"><span id="presCount" class="note"></span><button class="chip" id="presPrev" aria-label="Diapositiva anterior">←</button><button class="chip" id="presNext" aria-label="Diapositiva siguiente">→</button><button class="chip" id="presClose">Salir ✕</button></span></div><div id="presStage"></div><div class="pres-bar"><span id="presProg"></span></div>`;
   document.body.appendChild(ov);})();
@@ -5246,7 +5416,7 @@ document.addEventListener('keydown',e=>{if($('#pres').hidden)return;const tag=(e
   else if(e.key==='Home'){PRES.i=0;presShow();}else if(e.key==='End'){PRES.i=PRES.slides.length-1;presShow();}});
 document.addEventListener('fullscreenchange',()=>{});
 
-(function(){const names={percepcion:'Visión y percepción',lenguaje:'Elementos del lenguaje visual',composicion:'La composición',diseno:'Diseño gráfico',audiovisual:'Imagen y audiovisual',patrimonio:'Patrimonio artístico',trazados:'Trazados geométricos',modulares2d:'Estructuras modulares 2D',modulares3d:'Estructuras modulares 3D',diedrico:'Sistema diédrico',vistas:'Vistas de piezas',laminas:'Láminas de vistas',perspectivas:'Perspectivas',normalizacion:'Normalización'};
+(function(){const names={percepcion:'Visión y percepción',lenguaje:'Elementos del lenguaje visual',composicion:'La composición',claroscuro:'La luz y el claroscuro',diseno:'Diseño gráfico',audiovisual:'Imagen y audiovisual',patrimonio:'Patrimonio artístico',trazados:'Trazados geométricos',modulares2d:'Estructuras modulares 2D',modulares3d:'Estructuras modulares 3D',diedrico:'Sistema diédrico',vistas:'Vistas de piezas',laminas:'Láminas de vistas',perspectivas:'Perspectivas',normalizacion:'Normalización'};
   $('#presList').innerHTML=PRES_SECS.map((id,i)=>{const f=`presentaciones/CreaPlastica-${String(i+1).padStart(2,'0')}-${id}.pptx`;return `<div class="dl"><div><b>${names[id]}</b><span>PowerPoint · ${f.split('/')[1]}</span></div><span style="display:flex;gap:8px"><button class="chip" data-presgo="${id}">▶ Presentar</button><a class="btn" href="${f}" download>Descargar .pptx</a></span></div>`;}).join('')+'<p class="note" style="margin-top:12px">Las descargas funcionan cuando la web está publicada en su dominio junto a la carpeta «presentaciones». Dentro de la vista previa de Claude el navegador las bloquea.</p>';
   $('#presList').addEventListener('click',e=>{const b=e.target.closest('[data-presgo]');if(b){location.hash='#'+b.dataset.presgo;setTimeout(()=>presOpen(b.dataset.presgo),80);}});})();
 
@@ -5263,7 +5433,7 @@ function isProfe(){try{const v=localStorage.getItem('ap.profe');return v===pinH(
 let PIN_NEXT='';
 function setProfe(on,hh){try{if(on){if(hh)localStorage.setItem('ap.profe',hh);}else localStorage.removeItem('ap.profe');}catch(e){}
   document.body.classList.toggle('profe',on);$('#profeBtn').textContent=on?'🔓 Salir del modo profesorado':'🔒 Profesorado';
-  $('#profeTop .lt-txt').textContent=on?'Modo profesor':'Profesorado';$('#profeTop').title=on?'Salir del modo profesorado':'Entrar en el modo profesorado';$('#profeTop').setAttribute('aria-pressed',on);if(typeof alumnoMark==='function')alumnoMark();}
+  $('#profeTop .lt-txt').textContent=on?'Modo profesor':'Profesorado';$('#profeTop').title=on?'Salir del modo profesorado':'Entrar en el modo profesorado';$('#profeTop').setAttribute('aria-pressed',on);if(typeof alumnoMark==='function')alumnoMark();if(on&&typeof jgCodigos==='function')setTimeout(jgCodigos,0);}
 /* dispositivo del alumnado: el navegador se conectó a una clase con el enlace del profesor */
 function pinAlumno(){try{return !!claseGet()&&!isProfe();}catch(e){return false;}}
 function alumnoMark(){document.body.classList.toggle('alumno',pinAlumno());}
@@ -5290,6 +5460,14 @@ $('#pinModal').addEventListener('keydown',e=>{if(e.key==='Enter'&&!$('#pinNorm')
 $('#profeBtn').onclick=$('#profeTop').onclick=()=>{if(isProfe()){setProfe(false);if(/^#(profesorado|aula)/.test(location.hash||''))location.hash='#inicio';}else openPin('');};
 setProfe(isProfe());
 
+/* --- códigos del videojuego (se descifran con la huella del PIN, solo en modo profesorado) --- */
+const JG_COD=[['1','El taller de la mirada','Lenguaje visual','32372c367615040b53'],['2','El estudio de diseño','Diseño y comunicación visual','212330367c741a065054'],['3','El museo','Patrimonio y referentes','2f37312776150e0755'],['4','La obra geométrica','Geometría y forma','212d2f32786b1a015456'],['5','La oficina técnica','Dibujo técnico','322e232c7615000257']];
+function jgCodigos(){const box=document.getElementById('jgCodigos');if(!box||!isProfe())return;const k='bbbb9873';
+  const dec=h=>{let o='';for(let i=0;i<h.length;i+=2)o+=String.fromCharCode(parseInt(h.substr(i,2),16)^k.charCodeAt((i/2)%8));return o;};
+  box.innerHTML=JG_COD.map(([n,t,b,c])=>`<div class="dl"><div><b>Bloque ${n} · ${t}</b><span>${b}</span></div><span style="display:flex;gap:8px;align-items:center"><code style="font-size:1.05rem;font-weight:700;letter-spacing:.04em">${dec(c)}</code><button class="btn" data-jgcopy="${dec(c)}">Copiar</button></span></div>`).join('');}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-jgcopy]');if(!b)return;const v=b.dataset.jgcopy;(navigator.clipboard?navigator.clipboard.writeText(v):Promise.reject()).then(()=>{b.textContent='Copiado';setTimeout(()=>b.textContent='Copiar',1500);}).catch(()=>{b.textContent=v;});});
+window.addEventListener('hashchange',()=>{if(/^#aula/.test(location.hash))jgCodigos();});
+setTimeout(jgCodigos,0);
 /* --- solicitar acceso --- */
 const CONTACTO='createescay@gmail.com';
 $('#rqSend').onclick=e=>{const n=$('#rqNom').value.trim(),c=$('#rqCen').value.trim(),s=$('#rqEsp').value.trim();
@@ -5480,10 +5658,10 @@ cv2();cv3();
 
 /* ===== Versión de pruebas y sugerencias ===== */
 (function(){try{if(sessionStorage.getItem('ap.betahide'))document.body.classList.add('betahide');}catch(e){}
-  $('#betaX').onclick=()=>{document.body.classList.add('betahide');try{sessionStorage.setItem('ap.betahide','1');}catch(e){}};
+  
   let T='Error';const secName=()=>{const v=document.querySelector('section.view.show');const t=v&&(v.querySelector('h2.title')||v.querySelector('h1'));return t?t.textContent.trim():'Inicio';};
   const open=()=>{$('#fbSec').value=secName();$('#fbMsg').value='';$('#fbMsgOut').className='msg';$('#fbMsgOut').textContent='';$('#fbModal').hidden=false;setTimeout(()=>$('#fbMsg').focus(),30);};
-  $('#fbOpen').onclick=open;$('#fbFoot').onclick=open;$('#fbCancel').onclick=()=>$('#fbModal').hidden=true;
+  [$('#fbOpen'),$('#fbFoot')].forEach(x=>{if(x)x.onclick=open;});$('#fbCancel').onclick=()=>$('#fbModal').hidden=true;
   $('#fbModal').addEventListener('keydown',e=>{if(e.key==='Escape')$('#fbModal').hidden=true;});
   $$('#fbType [data-fb]').forEach(b=>b.onclick=()=>{T=b.dataset.fb;$$('#fbType [data-fb]').forEach(x=>x.classList.toggle('on',x===b));});
   $('#fbSend').onclick=e=>{const m=$('#fbMsg').value.trim();if(!m){e.preventDefault();msg($('#fbMsgOut'),'ko','Escribe tu mensaje.');return;}
@@ -5902,6 +6080,222 @@ function cqDraw(){const c=CQ[CQK],I=CQI[CQK],W=I.w,H=I.h,k=W/400,show=$('#esqSho
   sv.innerHTML=st+`<image href="${I.s}" width="${W}" height="${H}"/>`+(show?c.ov(W,H):'');
   $('#esqCap').innerHTML=`<b>${c.t}.</b> ${c.txt}<br><span class="note">${c.cap}</span>`;}
 (function(){if(!$('#esqShow'))return;$$('[data-cq]').forEach(b=>b.onclick=()=>{CQK=b.dataset.cq;$$('[data-cq]').forEach(x=>x.classList.toggle('on',x===b));cqDraw();});$('#esqShow').onchange=cqDraw;cqDraw();})();
+/* ===== Composición · retos guiados, descargas y entregas ===== */
+(function(){if(!$('#v-composicion'))return;
+const bajar=(url,nombre)=>{const a=document.createElement('a');a.href=url;a.download=nombre;document.body.appendChild(a);a.click();a.remove();};
+const b64=u=>u.split(',')[1];
+function svgPng(svg,w,h,cb){const cl=svg.cloneNode(true);cl.setAttribute('xmlns','http://www.w3.org/2000/svg');cl.setAttribute('width',w);cl.setAttribute('height',h);
+  const img=new Image();img.onload=()=>{const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,w,h);x.drawImage(img,0,0,w,h);cb(c.toDataURL('image/png'));};
+  img.onerror=()=>cb(null);img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer().serializeToString(cl));}
+const enviar=(act,res,det,el,url)=>entregar(act,res,det,'',el,url?{archivo:b64(url),mime:url.slice(5,url.indexOf(';'))}:undefined);
+
+/* simetría axial: descargar y entregar el reto */
+$('#axPng').onclick=()=>svgPng($('#axSvg'),800,800,u=>u&&bajar(u,'simetria-axial.png'));
+$('#axSend').onclick=()=>{axComprobar();const r=AX.res;if(!r||!r.tot)return;
+  svgPng($('#axSvg'),600,600,u=>enviar('Composición · Reto simetría axial',`${r.ok} de ${r.tot} cuadros correctos (${r.pct} %)`,'Completar la mitad derecha de una figura como reflejo de la izquierda.',$('#axMsg'),u));};
+
+/* caleidoscopio: descargar y entregar */
+$('#kalPng').onclick=()=>bajar($('#kalCv').toDataURL('image/png'),'caleidoscopio.png');
+$('#kalSend').onclick=()=>enviar('Composición · Mi caleidoscopio','Imagen adjunta para valorar','Simetría radial de '+$('#kalN').value+' ejes'+($('#kalMir').checked?' con espejo':''),$('#kalMsg'),$('#kalCv').toDataURL('image/png'));
+
+/* reto del rosetón: completar la simetría radial */
+const RO={n:6,meta:[],est:{},col:null,pal:[],res:null};const RR=[[34,80],[80,130],[130,185]];
+function roPieza(k,a,h){const n=RO.n,da=360/n,c=-90+k*da,a0=(h?c:c-da/2)*Math.PI/180,a1=(h?c+da/2:c)*Math.PI/180,[r0,r1]=RR[a];
+  const P=(r,t)=>`${(r*Math.cos(t)).toFixed(2)} ${(r*Math.sin(t)).toFixed(2)}`;
+  return `M${P(r0,a0)} L${P(r1,a0)} A${r1} ${r1} 0 0 1 ${P(r1,a1)} L${P(r0,a1)} A${r0} ${r0} 0 0 0 ${P(r0,a0)}Z`;}
+function roNuevo(){const P=[['#2453a6','#f2b51d','#d6402b'],['#2f7d5b','#f2b51d','#7b3fa0'],['#d6402b','#2453a6','#1d1b18']][Math.floor(Math.random()*3)];
+  RO.pal=P;RO.col=P[0];RO.meta=[];let pint=0;
+  for(let a=0;a<3;a++)for(let h=0;h<2;h++){const c=Math.random()<.22?'':P[Math.floor(Math.random()*3)];RO.meta.push(c);if(c)pint++;}
+  if(pint<4){RO.meta[0]=P[0];RO.meta[3]=P[1];RO.meta[5]=P[2];}
+  RO.est={};RO.res=null;RO.marcas={};roPal();roDraw();msg($('#roMsg'),'info','Copia el sector de arriba en todos los demás.');}
+function roPal(){$('#roPal').innerHTML=RO.pal.concat(['#ffffff']).map(c=>`<button class="chip${c===RO.col?' on':''}" data-roc="${c}" style="background:${c};width:38px;height:32px;border:3px solid ${c===RO.col?'#1d1b18':'#ddd'}" aria-label="${c==='#ffffff'?'Borrar':'Color '+c}"></button>`).join('');}
+function roDraw(){let o='';for(let k=0;k<RO.n;k++)for(let a=0;a<3;a++)for(let h=0;h<2;h++){const i=a*2+h,key=k+'_'+i,c=k===0?RO.meta[i]:RO.est[key];
+    const m=RO.marcas&&RO.marcas[key];o+=`<path d="${roPieza(k,a,h)}" data-ro="${key}" fill="${c||'#fff'}" stroke="${m||'#1d1b18'}" stroke-width="${m?3.5:1}" style="cursor:${k?'pointer':'default'}"/>`;}
+  o+=`<path d="${roPieza(0,0,0)}" fill="none"/>`;for(let k=0;k<RO.n;k++){const t=(-90+k*360/RO.n-180/RO.n)*Math.PI/180;o+=`<line x1="0" y1="0" x2="${200*Math.cos(t)}" y2="${200*Math.sin(t)}" stroke="#d6402b" stroke-width="1" stroke-dasharray="5 4" pointer-events="none"/>`;}
+  o+=`<circle r="34" fill="#fff" stroke="#1d1b18"/><circle r="4" fill="#1d1b18"/>`;
+  const da=360/RO.n,t0=(-90-da/2)*Math.PI/180,t1=(-90+da/2)*Math.PI/180;o+=`<path d="M0 0 L${190*Math.cos(t0)} ${190*Math.sin(t0)} A190 190 0 0 1 ${190*Math.cos(t1)} ${190*Math.sin(t1)}Z" fill="none" stroke="#f2b51d" stroke-width="5" pointer-events="none"/>`;
+  $('#roSvg').innerHTML=o;}
+$('#roSvg').addEventListener('click',e=>{const p=e.target.closest('[data-ro]');if(!p)return;const[k]=p.dataset.ro.split('_').map(Number);if(k===0)return;
+  if(RO.col==='#ffffff'||RO.est[p.dataset.ro]===RO.col)delete RO.est[p.dataset.ro];else RO.est[p.dataset.ro]=RO.col;if(RO.marcas)delete RO.marcas[p.dataset.ro];roDraw();});
+$('#roPal').addEventListener('click',e=>{const b=e.target.closest('[data-roc]');if(!b)return;RO.col=b.dataset.roc;roPal();});
+$$('[data-ron]').forEach(b=>b.onclick=()=>{RO.n=+b.dataset.ron;$$('[data-ron]').forEach(x=>x.classList.toggle('on',x===b));RO.est={};RO.marcas={};RO.res=null;roDraw();});
+function roComprobar(){let ok=0,tot=0;RO.marcas={};for(let k=1;k<RO.n;k++)for(let i=0;i<6;i++){const key=k+'_'+i,e=RO.meta[i]||'',v=RO.est[key]||'';tot++;if(e===v)ok++;else RO.marcas[key]=v?'#d6402b':'#f2b51d';}
+  roDraw();const pct=Math.round(ok/tot*100);RO.res={ok,tot,pct};
+  msg($('#roMsg'),pct===100?'ok':'ko',pct===100?`¡Rosetón perfecto! Las ${tot} piezas están bien (100 %).`:`${ok} de ${tot} piezas correctas (${pct} %). En rojo, las mal pintadas; en amarillo, las que faltan.`);}
+$('#roCheck').onclick=roComprobar;$('#roNew').onclick=roNuevo;
+$('#roSend').onclick=()=>{roComprobar();const r=RO.res;svgPng($('#roSvg'),600,600,u=>enviar('Composición · Reto del rosetón',`${r.ok} de ${r.tot} piezas correctas (${r.pct} %)`,'Simetría radial de '+RO.n+' sectores.',$('#roMsg'),u));};
+roNuevo();
+
+/* reto de esquemas compositivos */
+const CR={orden:[],i:0,ok:0,fallos:[],activo:false};
+const cqPreg=()=>{const k=CR.orden[CR.i];CQK=k;$('#esqShow').checked=false;$$('[data-cq]').forEach(x=>x.classList.remove('on'));cqDraw();
+  $('#esqCap').innerHTML=`<b>Obra ${CR.i+1} de ${CR.orden.length}.</b> ¿Qué esquema o recurso compositivo organiza esta obra?`;
+  const ops=[k].concat(Object.keys(CQ).filter(x=>x!==k).sort(()=>Math.random()-.5).slice(0,3)).sort(()=>Math.random()-.5);
+  $('#cqQ').innerHTML=ops.map(o=>`<button class="btn" data-cqr="${o}">${CQ[o].t}</button>`).join('');$('#cqMsg').className='msg';$('#cqMsg').textContent='';
+  document.getElementById('esqSvg').scrollIntoView({block:'nearest',behavior:'smooth'});};
+$('#cqStart').onclick=()=>{CR.orden=Object.keys(CQ).sort(()=>Math.random()-.5);CR.i=0;CR.ok=0;CR.fallos=[];CR.activo=true;$('#cqStart').textContent='Empezar de nuevo';cqPreg();};
+$('#cqQ').addEventListener('click',e=>{const b=e.target.closest('[data-cqr]'),n=e.target.closest('[data-cqn]'),s=e.target.closest('[data-cqs]');
+  if(s){enviar('Composición · Reto de esquemas compositivos',`${CR.ok} de ${CR.orden.length} obras (${Math.round(CR.ok/CR.orden.length*100)} %)`,CR.fallos.length?'Falló '+CR.fallos.join(', '):'Sin fallos',$('#cqMsg'));return;}
+  if(n){CR.i++;if(CR.i<CR.orden.length)cqPreg();else{const pct=Math.round(CR.ok/CR.orden.length*100);$('#cqQ').innerHTML='<button class="btn primary" data-cqs="1">Entregar el resultado</button>';
+      msg($('#cqMsg'),pct>=70?'ok':'info',`Reto terminado. ${CR.ok} de ${CR.orden.length} aciertos (${pct} %).`);CR.activo=false;}return;}
+  if(!b||!CR.activo)return;const k=CR.orden[CR.i],bien=b.dataset.cqr===k;if(bien)CR.ok++;else CR.fallos.push(CQ[k].t.toLowerCase());
+  $$('#cqQ [data-cqr]').forEach(x=>{x.disabled=true;if(x.dataset.cqr===k)x.classList.add('primary');});
+  $('#esqShow').checked=true;$$('[data-cq]').forEach(x=>x.classList.toggle('on',x.dataset.cq===k));cqDraw();msg($('#cqMsg'),bien?'ok':'ko',(bien?'¡Correcto! ':'No es esa. Es <b>'+CQ[k].t.toLowerCase()+'</b>. ')+'Mira las líneas de la estructura.');
+  $('#cqQ').insertAdjacentHTML('beforeend',`<button class="btn primary" data-cqn="1">${CR.i+1<CR.orden.length?'Siguiente obra':'Ver el resultado'}</button>`);});
+
+/* balanza de Mondrian */
+const PESO={'#fffdf8':.05,'#d6302b':1,'#f2c21d':.55,'#2453a6':.8,'#1d1b18':1.1};
+function mondBal(){let m=0,t=0,col=0;MOND.rects.forEach(r=>{const w=PESO[MC[r.c]]*r.w*r.h;m+=w*((r.x+r.w/2)-200)/200;t+=w;if(r.c)col++;});
+  const b=t?m/t:0,pos=Math.max(-1,Math.min(1,b*2.2));$('#mondNeedle').style.left=(50+pos*46)+'%';MOND.b=b;MOND.col=col;
+  const eq=Math.abs(b)<.06;$('#mondNeedle').style.background=eq?'#2f7d5b':'#1d1b18';
+  msg($('#mondBal'),eq&&col>=3?'ok':'info',col<3?`Llevas ${col} ${col===1?'rectángulo':'rectángulos'} de color. Usa al menos tres.`:eq?'¡Equilibrada! Los pesos de los dos lados se compensan.':(b<0?'Pesa más la izquierda. Aligérala o añade peso a la derecha.':'Pesa más la derecha. Aligérala o añade peso a la izquierda.'));}
+const _md=mondDraw;mondDraw=function(){_md();mondBal();};mondDraw();
+$('#mondPng').onclick=()=>svgPng($('#mondSvg'),800,800,u=>u&&bajar(u,'mondrian.png'));
+$('#mondSend').onclick=()=>{const eq=Math.abs(MOND.b)<.06&&MOND.col>=3;svgPng($('#mondSvg'),600,600,u=>enviar('Composición · Mi Mondrian',eq?'Composición equilibrada, imagen adjunta':'Composición sin equilibrar del todo, imagen adjunta',`${MOND.col} rectángulos de color. Desvío de la balanza ${Math.round(Math.abs(MOND.b)*100)} %.`,$('#mondMsg'),u));};
+
+/* reto fotográfico */
+const FO={img:[null,null,null]};const FT=['Regla de los tercios','Simetría axial','Equilibrio asimétrico'];
+function foDraw(){const c=$('#foCv'),x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,1800,560);
+  FT.forEach((t,k)=>{const X=k*600+10,Y=10,W=580,H=480;x.fillStyle='#eee';x.fillRect(X,Y,W,H);const im=FO.img[k];
+    if(im){const s=Math.max(W/im.width,H/im.height),w=im.width*s,h=im.height*s;x.save();x.beginPath();x.rect(X,Y,W,H);x.clip();x.drawImage(im,X+(W-w)/2,Y+(H-h)/2,w,h);x.restore();}
+    else{x.fillStyle='#999';x.font='600 26px Inter,sans-serif';x.textAlign='center';x.fillText('Foto '+(k+1),X+W/2,Y+H/2);}
+    x.fillStyle='#1d1b18';x.font='700 28px Inter,sans-serif';x.textAlign='left';x.fillText((k+1)+' · '+t,X+4,540);});}
+$$('[data-fo]').forEach(inp=>inp.onchange=()=>{const f=inp.files[0];if(!f)return;const k=+inp.dataset.fo,r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{FO.img[k]=im;foDraw();};im.src=r.result;};r.readAsDataURL(f);});
+$('#foSend').onclick=()=>{const falta=FO.img.findIndex(i=>!i);if(falta>=0){msg($('#foMsg'),'ko','Falta la foto '+(falta+1)+' ('+FT[falta].toLowerCase()+').');return;}
+  const tx=$$('[data-ft]').map(t=>t.value.trim());if(tx.some(t=>!t)){msg($('#foMsg'),'ko','Explica cada foto antes de entregar.');return;}
+  enviar('Composición · Reto fotográfico','Tres fotografías adjuntas para valorar',FT.map((t,k)=>t+'. '+tx[k]).join(' | '),$('#foMsg'),$('#foCv').toDataURL('image/jpeg',.82));};
+foDraw();
+
+/* láminas para imprimir */
+const LAMC=[['Composicion_1A_Modulo_y_movimientos','El módulo y sus movimientos A','1.º ESO'],['Composicion_1B_Modulo_y_movimientos','El módulo y sus movimientos B','1.º ESO'],
+ ['Composicion_2_Completa_la_simetria','Completa la simetría','1.º ESO'],['Composicion_3_Movimientos_en_el_plano_I','Movimientos en el plano I · Traslación y giro','2.º ESO'],
+ ['Composicion_4_Movimientos_en_el_plano_II','Movimientos en el plano II · Simetrías','2.º ESO'],['Composicion_5_Composicion_con_movimientos','Composición con movimientos','2.º ESO'],
+ ['Composicion_6_Peso_visual_y_equilibrio','Peso visual y equilibrio','1.º y 2.º ESO'],['Composicion_7_Bodegon_I','Bodegón de sólidos I','1.º ESO'],['Composicion_8_Bodegon_II','Bodegón de sólidos II','2.º ESO']];
+$('#comLam').innerHTML=LAMC.map(([f,t,c],i)=>`<div class="mini" style="text-align:left"><span class="note">Lámina ${i<2?'1'+'AB'[i]:i} · ${c}</span><b style="display:block;margin:4px 0 10px">${t}</b><a class="btn" href="composicion/laminas/${f}.pdf" target="_blank" rel="noopener">Abrir e imprimir</a></div>`).join('');
+const sel=$('#leSheet');if(sel){const og=document.createElement('optgroup');og.label='La composición';og.innerHTML=LAMC.map(([f,t,c],i)=>`<option>Composición · Lámina ${i<2?'1'+'AB'[i]:i} · ${t}</option>`).join('');sel.insertBefore(og,sel.lastElementChild);}
+})();
+
+/* ===== La luz y el claroscuro ===== */
+(function(){if(!$('#v-claroscuro'))return;
+const rad=a=>a*Math.PI/180;
+function luzVec(az,fr){const c=Math.cos(rad(fr));return [c*Math.cos(rad(az)),c*Math.sin(rad(az)),Math.sin(rad(fr))];}
+/* valor (0 negro, 1 blanco) de la esfera en el punto (nx,ny) del disco */
+function valEsfera(nx,ny,L){const d=nx*nx+ny*ny;if(d>1)return null;const nz=Math.sqrt(1-d),dl=nx*L[0]+ny*L[1]+nz*L[2];
+  const dif=Math.max(0,dl),refl=Math.max(0,-dl)*Math.max(0,-ny)*.32,rz=2*dl*nz-L[2],spec=Math.pow(Math.max(0,rz),38);
+  return Math.min(1,.08+.78*dif+refl+.4*spec);}
+function sombraGeo(L,cx,cy,r){const up=Math.max(.18,L[1]),k=Math.min(1.6,Math.abs(L[0])/(up+.25));
+  const rx=r*(.8+k*.9);return {x:cx-Math.sign(L[0]||1)*(rx-r*.25)*(k>.08?1:0),y:cy+r*.93-L[2]*r*.32,rx,ry:r*.27};}
+function pintar(cv,o){const x=cv.getContext('2d'),W=cv.width,H=cv.height,{cx,cy,r,L}=o;
+  const hor=cy-r*.15;let g=x.createLinearGradient(0,0,0,hor);g.addColorStop(0,o.tene?'#0b0b0b':'#57575b');g.addColorStop(1,o.tene?'#151515':'#6d6d72');x.fillStyle=g;x.fillRect(0,0,W,hor);
+  g=x.createLinearGradient(0,hor,0,H);g.addColorStop(0,'#9a9a9d');g.addColorStop(1,'#c4c4c6');x.fillStyle=g;x.fillRect(0,hor,W,H-hor);
+  const s=sombraGeo(L,cx,cy,r);x.save();x.translate(s.x,s.y);x.scale(1,s.ry/s.rx);const sg=x.createRadialGradient(0,0,0,0,0,s.rx);sg.addColorStop(0,'rgba(20,20,22,.82)');sg.addColorStop(.75,'rgba(20,20,22,.6)');sg.addColorStop(1,'rgba(20,20,22,0)');
+  x.fillStyle=sg;x.beginPath();x.arc(0,0,s.rx,0,7);x.fill();x.restore();
+  const cg=x.createRadialGradient(cx,cy+r*.98,0,cx,cy+r*.98,r*.45);cg.addColorStop(0,'rgba(0,0,0,.55)');cg.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=cg;x.beginPath();x.ellipse(cx,cy+r*.98,r*.45,r*.12,0,0,7);x.fill();
+  const x0=Math.floor(cx-r),y0=Math.floor(cy-r),n=Math.ceil(2*r)+1,im=x.getImageData(x0,y0,n,n),D=im.data;
+  for(let j=0;j<n;j++)for(let i=0;i<n;i++){const nx=(x0+i+.5-cx)/r,ny=-(y0+j+.5-cy)/r;let v=valEsfera(nx,ny,L);if(v===null)continue;
+    if(o.post)v=Math.round(v*(o.post-1))/(o.post-1);const e=Math.sqrt(nx*nx+ny*ny),a=e>.985?Math.max(0,(1-e)/.015):1,gv=30+220*v,p=(j*n+i)*4;
+    D[p]=D[p]*(1-a)+gv*a;D[p+1]=D[p+1]*(1-a)+gv*a;D[p+2]=D[p+2]*(1-a)+(gv+2)*a;}
+  x.putImageData(im,x0,y0);return s;}
+/* 01 la luz modela el volumen */
+const CL={cv:$('#clCv')};
+function clDraw(){const az=+$('#clAng').value,fr=+$('#clFr').value,L=luzVec(az,fr),cx=230,cy=205,r=120,x=CL.cv.getContext('2d');
+  const s=pintar(CL.cv,{cx,cy,r,L,post:$('#clVal').checked?5:0});
+  const bx=cx+Math.cos(rad(az))*(r+70),by=cy-Math.sin(rad(az))*(r+70);x.fillStyle='#f2c21d';x.strokeStyle='#1d1b18';x.lineWidth=1.5;x.beginPath();x.arc(bx,by,13,0,7);x.fill();x.stroke();
+  for(let k=0;k<8;k++){const a=k*Math.PI/4;x.beginPath();x.moveTo(bx+17*Math.cos(a),by+17*Math.sin(a));x.lineTo(bx+24*Math.cos(a),by+24*Math.sin(a));x.stroke();}
+  if(!$('#clZon').checked)return;
+  let u=[L[0],L[1]];const m=Math.hypot(...u);u=m>.05?[u[0]/m,u[1]/m]:[0,1];
+  const pt=t=>[cx+u[0]*t*r,cy-u[1]*t*r],nl=t=>{const nx=u[0]*t,ny=u[1]*t,nz=Math.sqrt(Math.max(0,1-t*t));return nx*L[0]+ny*L[1]+nz*L[2];};
+  const busca=obj=>{let b=0,bd=9;for(let t=-.97;t<=.97;t+=.01){const d=Math.abs(nl(t)-obj);if(d<bd){bd=d;b=t;}}return b;};
+  const H=[L[0],L[1],L[2]+1],hm=Math.hypot(...H),Hp=[cx+H[0]/hm*r,cy-H[1]/hm*r];
+  const Z=[['Brillo',Hp],['Luz',pt(busca(.75))],['Media tinta',pt(busca(.25))],['Sombra propia',pt(busca(-.35))]];
+  if(L[2]<.7)Z.push(['Luz reflejada',pt(-.9)]);Z.push(['Sombra arrojada',[s.x-Math.sign(L[0]||1)*s.rx*.4,s.y+s.ry*.1]]);
+  x.font='600 13px Inter,sans-serif';
+  const pos=Z.map(([t,p])=>({t,p,der:p[0]>=cx,ly:Math.max(18,Math.min(430,p[1]))}));
+  [true,false].forEach(lado=>{const g=pos.filter(q=>q.der===lado).sort((a,b)=>a.ly-b.ly);for(let k=1;k<g.length;k++)if(g[k].ly-g[k-1].ly<24)g[k].ly=g[k-1].ly+24;
+    for(let k=g.length-1;k>=0;k--){if(g[k].ly>430)g[k].ly=430;if(k<g.length-1&&g[k+1].ly-g[k].ly<24)g[k].ly=g[k+1].ly-24;}});
+  pos.forEach(({t,p,der,ly})=>{const lx=der?Math.min(510-x.measureText(t).width,cx+r+28):Math.max(10,cx-r-28-x.measureText(t).width);
+    x.strokeStyle='#1d1b18';x.lineWidth=1;x.beginPath();x.moveTo(p[0],p[1]);x.lineTo(der?lx-4:lx+x.measureText(t).width+4,ly-4);x.stroke();
+    x.fillStyle='#d6402b';x.beginPath();x.arc(p[0],p[1],3.5,0,7);x.fill();
+    x.fillStyle='rgba(255,255,255,.88)';x.fillRect(lx-3,ly-15,x.measureText(t).width+6,19);x.fillStyle='#1d1b18';x.fillText(t,lx,ly);});}
+['#clAng','#clFr'].forEach(s=>$(s).oninput=clDraw);['#clZon','#clVal'].forEach(s=>$(s).onchange=clDraw);clDraw();
+
+/* 02 ordenar grises */
+const OR={v:[],sel:-1};
+function orNew(){OR.v=[...Array(9).keys()];do{OR.v.sort(()=>Math.random()-.5);}while(OR.v.every((g,i)=>g===i));OR.sel=-1;orDraw();$('#clOrdMsg').className='msg';$('#clOrdMsg').textContent='';OR.res=null;}
+function orDraw(m){$('#clOrd').innerHTML=OR.v.map((g,i)=>{const c=Math.round(255-g*(255-18)/8);const bad=m&&g!==i;
+  return `<button data-or="${i}" aria-label="Gris ${i+1}" style="aspect-ratio:1/1.6;border-radius:8px;border:${OR.sel===i?'4px solid #2453a6':bad?'3px solid #d6402b':'1px solid #ccc'};background:rgb(${c},${c},${c});cursor:pointer"></button>`;}).join('');}
+$('#clOrd').addEventListener('click',e=>{const b=e.target.closest('[data-or]');if(!b)return;const i=+b.dataset.or;if(OR.sel<0){OR.sel=i;}else{[OR.v[OR.sel],OR.v[i]]=[OR.v[i],OR.v[OR.sel]];OR.sel=-1;}orDraw();});
+$('#clOrdOk').onclick=()=>{const ok=OR.v.filter((g,i)=>g===i).length,pct=Math.round(ok/9*100);OR.res={ok,pct};orDraw(true);
+  msg($('#clOrdMsg'),ok===9?'ok':'ko',ok===9?'¡Perfecto! Escala ordenada del blanco al negro (100 %).':`${ok} de 9 grises en su sitio (${pct} %). Los marcados en rojo no están en su lugar.`);};
+$('#clOrdNew').onclick=orNew;
+$('#clOrdSend').onclick=()=>{$('#clOrdOk').onclick();entregar('Claroscuro · Reto ordena los grises',`${OR.res.ok} de 9 grises en su sitio (${OR.res.pct} %)`,'Escala de nueve valores del blanco al negro.','',$('#clOrdMsg'));};
+orNew();
+
+/* 03 técnicas */
+const TEC=[['Rayado'],['Cruzado'],['Punteado'],['Difuminado']];let TA=135;
+const hash=(i,j)=>{let h=(i*374761393+j*668265263)|0;h=(h^(h>>>13))*1274126177|0;return ((h^(h>>>16))>>>0)/4294967295;};
+function tecDraw(){const L=luzVec(TA,25);$('#clTec').innerHTML=TEC.map((t,k)=>`<figure style="margin:0;text-align:center"><canvas data-tec="${k}" width="220" height="200" style="width:100%;background:#fff;border-radius:10px"></canvas><figcaption class="note"><b>${t[0]}</b></figcaption></figure>`).join('');
+  $$('#clTec canvas').forEach(cv=>{const k=+cv.dataset.tec,x=cv.getContext('2d'),W=220,H=200,cx=105,cy=90,r=62,im=x.createImageData(W,H),D=im.data,s=sombraGeo(L,cx,cy,r);
+    for(let j=0;j<H;j++)for(let i=0;i<W;i++){let v=1;const nx=(i-cx)/r,ny=-(j-cy)/r,e=valEsfera(nx,ny,L);
+      if(e!==null)v=e;else{const q=((i-s.x)/s.rx)**2+((j-s.y)/s.ry)**2;if(q<1)v=.18+.55*q;}
+      let tinta=0;
+      if(k===0){const f=((i-j)/5)%1;tinta=((f+1)%1)<(1-v)*.85?1:0;}
+      else if(k===1){const f1=(((i-j)/5)%1+1)%1,f2=(((i+j)/5)%1+1)%1,f3=((j/5)%1),f4=((i/5)%1);tinta=(v<.88&&f1<.28)||(v<.62&&f2<.28)||(v<.38&&f3<.3)||(v<.18&&f4<.35)?1:0;}
+      else if(k===2){tinta=hash(i,j)<(1-v)*.55?1:0;}
+      const g=k===3?255*(.12+.88*v)-hash(i,j)*10:(tinta?55:252);const p=(j*W+i)*4;D[p]=D[p+1]=D[p+2]=g;D[p+3]=255;}
+    x.putImageData(im,0,0);x.strokeStyle='#1d1b18';x.lineWidth=1;x.beginPath();x.arc(cx,cy,r,0,7);x.stroke();});}
+$('#clTecLuz').onclick=()=>{TA=TA>90?45:135;tecDraw();};tecDraw();
+
+/* 04 sombra arrojada */
+const SO={m:'foco',L:[110,70],drag:false};const FL=262;
+function soDraw(){const sv=$('#clSo'),pal={a:[190,FL],b:[190,170]},caja=[310,195,60,FL-195];let o=`<rect x="0" y="0" width="520" height="${FL}" fill="#f4f1ea"/><rect x="0" y="${FL}" width="520" height="${320-FL}" fill="#d9d2c3"/><line x1="0" y1="${FL}" x2="520" y2="${FL}" stroke="#1d1b18" stroke-width="1.5"/>`;
+  const rayo=(p,q,col)=>`<line x1="${p[0]}" y1="${p[1]}" x2="${q[0]}" y2="${q[1]}" stroke="${col||'#d6a400'}" stroke-width="1.4" stroke-dasharray="6 4"/>`;
+  let S1,S2;const top2=[caja[0],caja[1]],top3=[caja[0]+caja[2],caja[1]];
+  if(SO.m==='foco'){const L=SO.L;const hit=B=>{if(L[1]>=B[1]-2)return [B[0]+(B[0]>L[0]?600:-600),FL];const t=(FL-L[1])/(B[1]-L[1]);return [L[0]+t*(B[0]-L[0]),FL];};
+    S1=hit(pal.b);const cor=L[0]<caja[0]+caja[2]/2?top3:top2;S2=hit(cor);
+    o+=rayo(L,S1)+rayo(L,S2)+`<line x1="${L[0]}" y1="${L[1]}" x2="${L[0]}" y2="${FL}" stroke="#999" stroke-dasharray="2 3"/><circle cx="${L[0]}" cy="${FL}" r="3" fill="#999"/><text x="${L[0]+6}" y="${FL+16}" font-size="12" fill="#666">pie del foco</text>`;
+    var sh2=[cor===top3?caja[0]+caja[2]:caja[0],S2[0]];
+    o+=`<line x1="${pal.a[0]}" y1="${FL}" x2="${S1[0]}" y2="${FL}" stroke="#1d1b18" stroke-width="7" opacity=".75"/><line x1="${sh2[0]}" y1="${FL}" x2="${sh2[1]}" y2="${FL}" stroke="#1d1b18" stroke-width="7" opacity=".75"/>`;
+    o+=`<g style="cursor:grab" data-foco="1"><circle cx="${L[0]}" cy="${L[1]}" r="16" fill="#f2c21d" stroke="#1d1b18" stroke-width="1.5"/>${[0,1,2,3,4,5,6,7].map(k=>{const a=k*Math.PI/4;return `<line x1="${L[0]+20*Math.cos(a)}" y1="${L[1]+20*Math.sin(a)}" x2="${L[0]+27*Math.cos(a)}" y2="${L[1]+27*Math.sin(a)}" stroke="#1d1b18" stroke-width="1.5"/>`;}).join('')}</g>`;
+    $('#clSoTxt').textContent=`Sombra del palo ${Math.round(Math.abs(S1[0]-pal.a[0])/90*100)/100} veces su altura. Baja la bombilla y la sombra se alarga.`;}
+  else{const a=rad(+$('#clSolA').value),dx=1/Math.tan(a);S1=[pal.a[0]+(FL-pal.b[1])*dx,FL];S2=[caja[0]+caja[2]+(FL-caja[1])*dx,FL];
+    for(let k=-3;k<9;k++){const x0=k*70;o+=rayo([x0,0],[x0+FL*dx,FL],'#f0c64a');}
+    o+=rayo(pal.b,S1,'#d6a400')+rayo(top3,S2,'#d6a400')+`<line x1="${pal.a[0]}" y1="${FL}" x2="${S1[0]}" y2="${FL}" stroke="#1d1b18" stroke-width="7" opacity=".75"/><line x1="${caja[0]+caja[2]}" y1="${FL}" x2="${S2[0]}" y2="${FL}" stroke="#1d1b18" stroke-width="7" opacity=".75"/>`;
+    o+=`<circle cx="30" cy="30" r="18" fill="#f2c21d" stroke="#1d1b18"/>`;
+    $('#clSoTxt').textContent=`Sol a ${$('#clSolA').value}°. Las dos sombras son paralelas y miden ${Math.round(dx*100)/100} veces la altura de cada objeto.`;}
+  o+=`<line x1="${pal.a[0]}" y1="${pal.a[1]}" x2="${pal.b[0]}" y2="${pal.b[1]}" stroke="#1d1b18" stroke-width="6" stroke-linecap="round"/><rect x="${caja[0]}" y="${caja[1]}" width="${caja[2]}" height="${caja[3]}" fill="#e9e4da" stroke="#1d1b18" stroke-width="2"/>`;
+  o+=`<text x="${pal.a[0]-14}" y="${pal.b[1]-10}" font-size="12" fill="#1d1b18">palo</text><text x="${caja[0]+12}" y="${caja[1]-8}" font-size="12" fill="#1d1b18">caja</text>`;
+  sv.innerHTML=o;}
+(function(){const sv=$('#clSo');const P=e=>{const p=sv.createSVGPoint();p.x=e.clientX;p.y=e.clientY;const q=p.matrixTransform(sv.getScreenCTM().inverse());return [Math.max(20,Math.min(500,q.x)),Math.max(20,Math.min(FL-30,q.y))];};
+  sv.addEventListener('pointerdown',e=>{if(SO.m!=='foco')return;SO.drag=true;sv.setPointerCapture(e.pointerId);SO.L=P(e);soDraw();});
+  sv.addEventListener('pointermove',e=>{if(SO.drag){SO.L=P(e);soDraw();}});sv.addEventListener('pointerup',()=>SO.drag=false);
+  $$('[data-clso]').forEach(b=>b.onclick=()=>{SO.m=b.dataset.clso;$$('[data-clso]').forEach(x=>x.classList.toggle('on',x===b));$('#clSolR').hidden=SO.m!=='sol';soDraw();});
+  $('#clSolA').oninput=soDraw;soDraw();})();
+
+/* 06 reto ¿de dónde viene la luz? */
+const DIRS=[['izq','Desde la izquierda',172,25,'de la izquierda'],['ai','Arriba a la izquierda',135,25,'de arriba a la izquierda'],['ar','Desde arriba',90,15,'de arriba'],['ad','Arriba a la derecha',45,25,'de arriba a la derecha'],['der','Desde la derecha',8,25,'de la derecha'],['fr','De frente',90,72,'de frente'],['cl','A contraluz (desde detrás)',90,-35,'de detrás, a contraluz']];
+const RT={i:0,n:8,ok:0,seq:[],activo:false};
+function rtRonda(){const d=RT.seq[RT.i];const L=luzVec(d[2]+(Math.random()*12-6),d[3]+(d[3]>60||d[3]<0?0:Math.random()*10-5));
+  pintar($('#clRtCv'),{cx:260,cy:205,r:115,L,tene:d[0]==='cl'});RT.act=d[0];
+  $('#clRtOps').innerHTML=DIRS.map(x=>`<button class="btn" data-rt="${x[0]}">${x[1]}</button>`).join('');
+  msg($('#clRtMsg'),'info',`Esfera ${RT.i+1} de ${RT.n}. ¿De dónde viene la luz?`);}
+$('#clRtStart').onclick=()=>{RT.seq=Array.from({length:RT.n},()=>DIRS[Math.floor(Math.random()*DIRS.length)]);RT.i=0;RT.ok=0;RT.activo=true;$('#clRtStart').textContent='Empezar de nuevo';rtRonda();};
+$('#clRtOps').addEventListener('click',e=>{const b=e.target.closest('[data-rt]'),nx=e.target.closest('[data-rtn]'),se=e.target.closest('[data-rts]');
+  if(se){const pct=Math.round(RT.ok/RT.n*100);entregar('Claroscuro · Reto de dónde viene la luz',`${RT.ok} de ${RT.n} aciertos (${pct} %)`,'Identificar la dirección de la luz por el brillo, la sombra propia y la sombra arrojada.','',$('#clRtMsg'));return;}
+  if(nx){RT.i++;if(RT.i<RT.n)rtRonda();else{const pct=Math.round(RT.ok/RT.n*100);$('#clRtOps').innerHTML='<button class="btn primary" data-rts="1">Entregar el resultado</button>';msg($('#clRtMsg'),pct>=70?'ok':'info',`Reto terminado. ${RT.ok} de ${RT.n} aciertos (${pct} %).`);RT.activo=false;}return;}
+  if(!b||!RT.activo||b.disabled)return;const bien=b.dataset.rt===RT.act;if(bien)RT.ok++;const d=DIRS.find(x=>x[0]===RT.act);
+  $$('#clRtOps [data-rt]').forEach(x=>{x.disabled=true;if(x.dataset.rt===RT.act)x.classList.add('primary');});
+  msg($('#clRtMsg'),bien?'ok':'ko',(bien?'¡Correcto! ':'No. ')+`La luz viene ${d[4]}. `+(d[0]==='cl'?'Solo se iluminan los bordes y la sombra viene hacia ti.':d[0]==='fr'?'Casi toda la esfera está iluminada y la sombra queda detrás.':'El brillo mira al foco y la sombra arrojada cae al lado contrario.'));
+  $('#clRtOps').insertAdjacentHTML('beforeend',`<button class="btn primary" data-rtn="1">${RT.i+1<RT.n?'Siguiente esfera':'Ver el resultado'}</button>`);});
+pintar($('#clRtCv'),{cx:260,cy:205,r:115,L:luzVec(135,25)});
+
+/* 08 láminas */
+const LAMCL=[['Claroscuro_1_Escala_de_valores','La escala de valores','1.º ESO'],['Claroscuro_2_Tecnicas_del_claroscuro','Técnicas del claroscuro','1.º y 2.º ESO'],
+ ['Claroscuro_3_La_luz_modela_el_volumen','La luz modela el volumen','1.º ESO'],['Claroscuro_4_Luz_volumen_y_sombra_arrojada','Luz, volumen y sombra arrojada','2.º ESO'],
+ ['Claroscuro_5_Sombrea_tu_bodegon_I','Proyecto · Sombrea tu bodegón I','1.º ESO'],['Claroscuro_6_Sombrea_tu_bodegon_II','Proyecto · Sombrea tu bodegón II','2.º ESO']];
+$('#claLam').innerHTML=LAMCL.map(([f,t,c],i)=>`<div class="mini" style="text-align:left"><span class="note">Lámina ${i+1} · ${c}</span><b style="display:block;margin:4px 0 10px">${t}</b><a class="btn" href="claroscuro/laminas/${f}.pdf" target="_blank" rel="noopener">Abrir e imprimir</a></div>`).join('');
+const sel=$('#leSheet');if(sel){const og=document.createElement('optgroup');og.label='La luz y el claroscuro';og.innerHTML=LAMCL.map(([f,t],i)=>`<option>Claroscuro · Lámina ${i+1} · ${t}</option>`).join('');sel.insertBefore(og,sel.lastElementChild);}
+})();
 
 /* ===== Percepción con obras reales: Gestalt y espacio ===== */
 const ESI={"sup": {"s": "media/56ed32d8279a.webp", "w": 1000, "h": 731}, "tam": {"s": "media/cefec98e2a9a.webp", "w": 1000, "h": 738}, "lin": {"s": "media/24fbd067d20e.webp", "w": 1400, "h": 401}, "tex": {"s": "media/2692649d0b55.webp", "w": 1000, "h": 760}, "luz": {"s": "media/297d06a71842.webp", "w": 1000, "h": 540}, "pos": {"s": "media/135f8350d338.webp", "w": 1000, "h": 707}, "aer": {"s": "media/7907e290600f.webp", "w": 1100, "h": 602}, "prox": {"s": "media/2ce99fd58ff4.webp", "w": 640, "h": 359}, "cie": {"s": "media/35768dd0be8f.webp", "w": 640, "h": 424}, "sem": {"s": "media/6caa7bb3bbe8.webp", "w": 640, "h": 422}, "con": {"s": "media/aafb1aa8831e.webp", "w": 640, "h": 396}, "fig": {"s": "media/c7d78ef392ed.webp", "w": 400, "h": 579}, "pre": {"s": "media/c42d0d2568ac.webp", "w": 400, "h": 405}};
@@ -5946,7 +6340,7 @@ function espShow2(k){const I=ESI[k],W=I.w,H=I.h,s=W/400,show=$('#espShow').check
 let ESPK='sup';chipGroup('[data-esp]','esp',k=>{ESPK=k;espShow2(k);});$('#espShow').onchange=()=>espShow2(ESPK);espShow2('sup');
 
 /* ===== Referentes: mujeres artistas y artistas con discapacidad ===== */
-const RSEC={percepcion:'Visión y percepción',lenguaje:'Elementos del lenguaje visual',composicion:'La composición',diseno:'Diseño gráfico',moda:'Diseño de moda',producto:'Diseño de producto',cad:'Diseño asistido por ordenador',audiovisual:'Imagen y audiovisual',patrimonio:'Patrimonio artístico',trazados:'Trazados geométricos',modulares2d:'Estructuras modulares 2D',modulares3d:'Estructuras modulares 3D',diedrico:'Sistema diédrico',vistas:'Vistas de piezas',perspectivas:'Perspectivas',normalizacion:'Normalización'};
+const RSEC={percepcion:'Visión y percepción',lenguaje:'Elementos del lenguaje visual',composicion:'La composición',claroscuro:'La luz y el claroscuro',diseno:'Diseño gráfico',moda:'Diseño de moda',producto:'Diseño de producto',cad:'Diseño asistido por ordenador',audiovisual:'Imagen y audiovisual',patrimonio:'Patrimonio artístico',trazados:'Trazados geométricos',modulares2d:'Estructuras modulares 2D',modulares3d:'Estructuras modulares 3D',diedrico:'Sistema diédrico',vistas:'Vistas de piezas',perspectivas:'Perspectivas',normalizacion:'Normalización'};
 const RWK='https://es.wikipedia.org/wiki/',RWE='https://en.wikipedia.org/wiki/';
 const REFS=[
  
@@ -5979,7 +6373,7 @@ const REFS=[
  {id:'klint',n:'Hilma af Klint',d:'1862-1944',t:['mujer'],dis:'Pintura',ep:'Abstracción',b:['lenguaje','trazados'],obra:'Los diez mayores (1907)',por:'Pintó cuadros abstractos, con espirales, círculos y formas geométricas, años antes que Kandinsky o Mondrian. Pidió que su obra no se mostrara hasta veinte años después de su muerte, y hoy se reconoce como pionera.',act:'Busca en su obra formas geométricas que sepas trazar (espirales, círculos, ovoides) y reprodúcelas.',url:RWK+'Hilma_af_Klint'},
  {id:'matisse',n:'Henri Matisse',d:'1869-1954',t:['hombre','disc'],dis:'Pintura y collage',ep:'Fauvismo',b:['lenguaje','composicion'],obra:'Jazz (1947) y los papeles recortados',por:'Tras una operación en 1941 pasó gran parte de su vida en la cama o en silla de ruedas. En lugar de dejar el arte inventó una técnica nueva, recortar formas en papel pintado con gouache y componer con ellas.',act:'Recorta formas orgánicas en papeles de colores y crea una composición con ritmo.',url:RWK+'Henri_Matisse'},
  {id:'potter',n:'Beatrix Potter',d:'1866-1943',t:['mujer'],dis:'Ilustración',ep:'Siglo XIX-XX',b:['lenguaje'],obra:'El cuento de Perico, el conejo travieso (1902)',por:'Además de sus famosos cuentos ilustrados, hizo dibujos científicos muy precisos de hongos y plantas. Es un ejemplo de observación del natural, textura y color.',act:'Dibuja del natural una hoja o una seta y aplica color con acuarela, cuidando la textura.',url:RWK+'Beatrix_Potter'},
- {id:'artemisia',n:'Artemisia Gentileschi',d:'1593-h. 1653',t:['mujer'],dis:'Pintura',ep:'Barroco',b:['composicion'],obra:'Judit decapitando a Holofernes (h. 1620)',por:'Fue la primera mujer admitida en la Academia de las Artes del Dibujo de Florencia. Sus composiciones diagonales y su claroscuro tenebrista son de las más intensas del Barroco.',act:'Localiza las diagonales principales de Judit y Holofernes y explica qué sensación transmiten.',url:RWK+'Artemisia_Gentileschi'},
+ {id:'artemisia',n:'Artemisia Gentileschi',d:'1593-h. 1653',t:['mujer'],dis:'Pintura',ep:'Barroco',b:['composicion','claroscuro'],obra:'Judit decapitando a Holofernes (h. 1620)',por:'Fue la primera mujer admitida en la Academia de las Artes del Dibujo de Florencia. Sus composiciones diagonales y su claroscuro tenebrista son de las más intensas del Barroco.',act:'Localiza las diagonales principales de Judit y Holofernes y explica qué sensación transmiten.',url:RWK+'Artemisia_Gentileschi'},
  {id:'sofonisba',n:'Sofonisba Anguissola',d:'h. 1535-1625',t:['mujer'],dis:'Pintura',ep:'Renacimiento',b:['composicion','patrimonio'],obra:'Retrato de Felipe II (Museo del Prado)',por:'Fue pintora de la corte de Felipe II en Madrid y una gran retratista. Durante siglos varias de sus obras se atribuyeron a pintores hombres.',act:'Analiza un retrato suyo. ¿Qué tipo de plano usa?, ¿dónde sitúa la mirada y las manos?',url:RWK+'Sofonisba_Anguissola'},
  {id:'frida',n:'Frida Kahlo',d:'1907-1954',t:['mujer','disc'],dis:'Pintura',ep:'Siglo XX',b:['composicion'],obra:'Las dos Fridas (1939)',por:'Tuvo poliomielitis de niña y a los 18 años sufrió un grave accidente. Empezó a pintar en la cama, con un espejo en el techo, y el autorretrato se convirtió en su forma de contar quién era.',act:'Haz un autorretrato simbólico que incluya tres objetos o elementos que cuenten algo de ti.',url:RWK+'Frida_Kahlo'},
  {id:'perriand',n:'Charlotte Perriand',d:'1903-1999',t:['mujer'],dis:'Diseño y arquitectura',ep:'Movimiento moderno',b:['diseno','vistas'],obra:'Chaise longue LC4 (1928)',por:'Diseñó, con Le Corbusier y Pierre Jeanneret, algunos de los muebles más famosos del siglo XX, como la chaise longue LC4, de tubo de acero. Defendía un diseño funcional para la vida cotidiana.',act:'Dibuja el alzado y el perfil de una silla o una tumbona y acótalos.',url:RWK+'Charlotte_Perriand'},
@@ -5990,8 +6384,8 @@ const REFS=[
  {id:'lange',n:'Dorothea Lange',d:'1895-1965',t:['mujer','disc'],dis:'Fotografía',ep:'Fotografía documental',b:['audiovisual'],obra:'Madre migrante (1936)',por:'Retrató la Gran Depresión en Estados Unidos. Tuvo poliomielitis a los siete años y cojeaba; decía que eso la ayudó a pasar desapercibida y a acercarse a la gente que fotografiaba.',act:'Analiza Madre migrante, su tipo de plano, ángulo, dirección de las miradas y composición.',url:RWK+'Dorothea_Lange'},
  {id:'taro',n:'Gerda Taro',d:'1910-1937',t:['mujer'],dis:'Fotografía',ep:'Fotoperiodismo',b:['audiovisual'],obra:'Fotografías de la Guerra Civil española',por:'Fue una de las primeras mujeres fotoperiodistas de guerra. Murió en 1937 cubriendo la batalla de Brunete. Muchas de sus fotos se publicaron durante años con el nombre de Robert Capa.',act:'Busca una de sus fotografías y explica cómo el encuadre y el ángulo transmiten el momento.',url:RWK+'Gerda_Taro'},
  {id:'odriozola',n:'Elena Odriozola',d:'1967',t:['mujer'],dis:'Ilustración',ep:'Ilustración actual',b:['audiovisual'],obra:'Ilustraciones de álbumes y libros infantiles',por:'Ilustradora de San Sebastián, una de las más reconocidas de la ilustración española actual. Sus imágenes, con mucho espacio en blanco y figuras delicadas, son un buen ejemplo de narrativa visual.',act:'Ilustra una frase de un cuento dejando al menos la mitad de la página en blanco.',url:RWK+'Elena_Odriozola'},
- {id:'goya',n:'Francisco de Goya',d:'1746-1828',t:['hombre','disc'],dis:'Pintura y grabado',ep:'Siglos XVIII-XIX',b:['patrimonio'],obra:'Pinturas negras (1819-1823)',por:'Nació en Fuendetodos (Zaragoza). Tras una grave enfermedad hacia 1793 se quedó sordo, y su obra se volvió más libre e inquietante, como en los Caprichos y las Pinturas negras, pintadas en las paredes de la Quinta del Sordo.',act:'Compara un cartón para tapiz con una Pintura negra en color, luz y tema.',url:RWK+'Francisco_de_Goya'},
- {id:'peeters',n:'Clara Peeters',d:'h. 1594-después de 1621',t:['mujer'],dis:'Pintura',ep:'Barroco flamenco',b:['patrimonio','percepcion'],obra:'Bodegones del Museo del Prado',por:'Pionera del bodegón en Flandes. En 2016 fue la primera mujer a la que el Museo del Prado dedicó una exposición individual. Se autorretrataba reflejada en las copas y jarras de sus bodegones.',act:'Busca su autorretrato reflejado en una copa. ¿Cómo representa el brillo y el reflejo?',url:RWK+'Clara_Peeters'},
+ {id:'goya',n:'Francisco de Goya',d:'1746-1828',t:['hombre','disc'],dis:'Pintura y grabado',ep:'Siglos XVIII-XIX',b:['patrimonio','claroscuro'],obra:'Pinturas negras (1819-1823)',por:'Nació en Fuendetodos (Zaragoza). Tras una grave enfermedad hacia 1793 se quedó sordo, y su obra se volvió más libre e inquietante, como en los Caprichos y las Pinturas negras, pintadas en las paredes de la Quinta del Sordo.',act:'Compara un cartón para tapiz con una Pintura negra en color, luz y tema.',url:RWK+'Francisco_de_Goya'},
+ {id:'peeters',n:'Clara Peeters',d:'h. 1594-después de 1621',t:['mujer'],dis:'Pintura',ep:'Barroco flamenco',b:['patrimonio','percepcion','claroscuro'],obra:'Bodegones del Museo del Prado',por:'Pionera del bodegón en Flandes. En 2016 fue la primera mujer a la que el Museo del Prado dedicó una exposición individual. Se autorretrataba reflejada en las copas y jarras de sus bodegones.',act:'Busca su autorretrato reflejado en una copa. ¿Cómo representa el brillo y el reflejo?',url:RWK+'Clara_Peeters'},
  {id:'mallo',n:'Maruja Mallo',d:'1902-1995',t:['mujer'],dis:'Pintura',ep:'Generación del 27',b:['patrimonio'],obra:'La verbena (1927)',por:'Una de las «Sinsombrero», las artistas de la Generación del 27 que la historia dejó en segundo plano. Pintó verbenas, escenas populares y, más tarde, composiciones geométricas basadas en el número áureo.',act:'Investiga a otra de las Sinsombrero y prepara su ficha para la galería de la clase.',url:RWK+'Maruja_Mallo'},
  {id:'varo',n:'Remedios Varo',d:'1908-1963',t:['mujer'],dis:'Pintura',ep:'Surrealismo',b:['patrimonio'],obra:'Bordando el manto terrestre (1961)',por:'Pintora surrealista nacida en Anglès (Girona) que se exilió en México. Sus cuadros, muy minuciosos, mezclan máquinas imposibles, arquitectura y personajes fantásticos.',act:'Dibuja una máquina imaginaria que haga una tarea cotidiana, con perspectiva y detalle.',url:RWK+'Remedios_Varo'},
  {id:'taeuber',n:'Sophie Taeuber-Arp',d:'1889-1943',t:['mujer'],dis:'Pintura, diseño y textil',ep:'Dadá y abstracción geométrica',b:['trazados','modulares2d'],obra:'Composiciones de círculos y rectángulos',por:'Pionera de la abstracción geométrica. Compuso con círculos, cuadrados y rectángulos trazados con precisión, y llevó esas formas al textil, las marionetas y la arquitectura interior.',act:'Haz una composición solo con círculos tangentes y rectángulos, trazados con compás y escuadra.',url:RWK+'Sophie_Taeuber-Arp'},
@@ -6006,7 +6400,7 @@ const REFS=[
  {id:'kandinsky',n:'Vasili Kandinsky',d:'1866-1944',t:['hombre'],dis:'Pintura',ep:'Abstracción',b:['lenguaje'],obra:'Composición VIII (1923) y el libro Punto y línea sobre el plano (1926)',por:'Pionero de la abstracción y profesor de la Bauhaus. Estudió qué expresan el punto, la línea, el plano y el color por sí mismos, sin representar nada.',act:'Crea una composición abstracta que exprese una música usando solo puntos, líneas y planos.',url:RWK+'Vasili_Kandinski'},
  {id:'jalbers',n:'Josef Albers',d:'1888-1976',t:['hombre'],dis:'Pintura y teoría del color',ep:'Bauhaus',b:['lenguaje'],obra:'Serie Homenaje al cuadrado y el libro La interacción del color (1963)',por:'Profesor de la Bauhaus. Con cuadrados de color superpuestos demostró que un mismo color cambia según los colores que lo rodean, el contraste simultáneo.',act:'Consigue que un mismo color parezca dos distintos colocándolo sobre dos fondos diferentes.',url:RWK+'Josef_Albers'},
  {id:'mondrian',n:'Piet Mondrian',d:'1872-1944',t:['hombre'],dis:'Pintura',ep:'Neoplasticismo',b:['composicion'],obra:'Composición con rojo, amarillo y azul (1930)',por:'Redujo la pintura a líneas negras horizontales y verticales y a los colores primarios. Sus cuadros son un ejemplo perfecto de equilibrio asimétrico y peso visual.',act:'Haz una composición equilibrada pero no simétrica solo con rectángulos, líneas negras y colores primarios.',url:RWK+'Piet_Mondrian'},
- {id:'velazquez',n:'Diego Velázquez',d:'1599-1660',t:['hombre'],dis:'Pintura',ep:'Barroco',b:['composicion','patrimonio'],obra:'Las Meninas (1656). Museo del Prado',por:'Pintor de cámara de Felipe IV. En Las Meninas organiza muchas figuras en planos sucesivos y usa la luz y la perspectiva aérea para crear el espacio de la sala.',act:'Localiza en Las Meninas tres planos de profundidad y explica cómo cambia la luz en cada uno.',url:RWK+'Las_Meninas'},
+ {id:'velazquez',n:'Diego Velázquez',d:'1599-1660',t:['hombre'],dis:'Pintura',ep:'Barroco',b:['composicion','patrimonio','claroscuro'],obra:'Las Meninas (1656). Museo del Prado',por:'Pintor de cámara de Felipe IV. En Las Meninas organiza muchas figuras en planos sucesivos y usa la luz y la perspectiva aérea para crear el espacio de la sala.',act:'Localiza en Las Meninas tres planos de profundidad y explica cómo cambia la luz en cada uno.',url:RWK+'Las_Meninas'},
  {id:'bass',n:'Saul Bass',d:'1920-1996',t:['hombre'],dis:'Diseño gráfico',ep:'Diseño de posguerra',b:['diseno','audiovisual'],obra:'Carteles y títulos de crédito de Vértigo (1958) y Psicosis (1960)',por:'Revolucionó los carteles de cine y los títulos de crédito con formas planas, recortadas y muy pocos colores. También diseñó logotipos de grandes empresas.',act:'Diseña el cartel de tu película favorita con tres colores y formas recortadas.',url:RWK+'Saul_Bass'},
  {id:'vignelli',n:'Massimo Vignelli',d:'1931-2014',t:['hombre'],dis:'Diseño gráfico',ep:'Diseño moderno',b:['diseno'],obra:'Mapa del metro de Nueva York (1972)',por:'Su mapa del metro simplificó la ciudad en líneas rectas, ángulos de 45° y colores. Es un ejemplo de cómo el diseño gráfico ordena la información.',act:'Dibuja el plano de tu barrio o de tu instituto como un esquema de metro.',url:RWK+'Massimo_Vignelli'},
  {id:'muybridge',n:'Eadweard Muybridge',d:'1830-1904',t:['hombre'],dis:'Fotografía',ep:'Siglo XIX',b:['audiovisual'],obra:'El caballo en movimiento (1878)',por:'Con una fila de cámaras fotografió el galope de un caballo y demostró que hay un instante en que no toca el suelo. Sus secuencias son un antecedente directo del cine.',act:'Fotografía un movimiento en 8 imágenes seguidas y móntalas como una secuencia.',url:RWK+'Eadweard_Muybridge'},
@@ -6046,7 +6440,7 @@ function refGo(){if(!RFT||RFT==='__inv')return;const el=document.getElementById(
 window.addEventListener('hashchange',()=>{if(location.hash==='#referentes')refGo();});
 
 /* Capa 3: trabajo de investigación guiado */
-const INVH={percepcion:'¿Qué recursos de la percepción usa? (leyes de la Gestalt, ilusiones, indicadores de profundidad, color)',lenguaje:'¿Cómo usa el punto, la línea, el plano, el color y la textura?',composicion:'¿Qué esquema compositivo tiene? ¿Dónde está el centro de interés, el peso visual y el ritmo?',diseno:'¿Para qué sirve? ¿Qué forma, materiales y colores tiene y para quién está pensado?',cad:'¿Qué herramientas digitales usó? ¿Qué formas habría sido imposible dibujar o fabricar sin el ordenador?',producto:'¿Para qué sirve el objeto? ¿Qué forma, materiales y proceso de fabricación tiene? ¿Es cómodo, sostenible y fácil de usar para todas las personas?',moda:'¿Qué prendas, siluetas, materiales y colores usa? ¿Qué idea o innovación aporta y para quién diseña?',audiovisual:'¿Qué tipo de plano, ángulo, encuadre y luz utiliza? ¿Qué cuenta la imagen?',patrimonio:'¿En qué época y estilo se sitúa? ¿Qué técnica usa y dónde se conserva hoy?',trazados:'¿Qué formas geométricas reconoces y cómo podrías trazarlas?',modulares2d:'¿Cuál es el módulo, qué red usa y qué movimientos (traslación, giro, simetría) lo repiten?',modulares3d:'¿Qué volúmenes, módulos y materiales usa? ¿Cómo juega con la luz y el vacío?',diedrico:'¿Cómo se representa el proyecto? (plantas, alzados, secciones, escalas)',vistas:'¿Cómo serían su alzado, su planta y su perfil?',perspectivas:'¿Qué sistema de representación o perspectiva se aprecia?',normalizacion:'¿Qué normas de dibujo técnico (escala, acotación, formatos) se ven en sus planos?'};
+const INVH={percepcion:'¿Qué recursos de la percepción usa? (leyes de la Gestalt, ilusiones, indicadores de profundidad, color)',lenguaje:'¿Cómo usa el punto, la línea, el plano, el color y la textura?',claroscuro:'¿Cómo usa la luz? ¿De dónde viene, qué zonas son claras y cuáles oscuras, y cuánto contraste hay?',composicion:'¿Qué esquema compositivo tiene? ¿Dónde está el centro de interés, el peso visual y el ritmo?',diseno:'¿Para qué sirve? ¿Qué forma, materiales y colores tiene y para quién está pensado?',cad:'¿Qué herramientas digitales usó? ¿Qué formas habría sido imposible dibujar o fabricar sin el ordenador?',producto:'¿Para qué sirve el objeto? ¿Qué forma, materiales y proceso de fabricación tiene? ¿Es cómodo, sostenible y fácil de usar para todas las personas?',moda:'¿Qué prendas, siluetas, materiales y colores usa? ¿Qué idea o innovación aporta y para quién diseña?',audiovisual:'¿Qué tipo de plano, ángulo, encuadre y luz utiliza? ¿Qué cuenta la imagen?',patrimonio:'¿En qué época y estilo se sitúa? ¿Qué técnica usa y dónde se conserva hoy?',trazados:'¿Qué formas geométricas reconoces y cómo podrías trazarlas?',modulares2d:'¿Cuál es el módulo, qué red usa y qué movimientos (traslación, giro, simetría) lo repiten?',modulares3d:'¿Qué volúmenes, módulos y materiales usa? ¿Cómo juega con la luz y el vacío?',diedrico:'¿Cómo se representa el proyecto? (plantas, alzados, secciones, escalas)',vistas:'¿Cómo serían su alzado, su planta y su perfil?',perspectivas:'¿Qué sistema de representación o perspectiva se aprecia?',normalizacion:'¿Qué normas de dibujo técnico (escala, acotación, formatos) se ven en sus planos?'};
 const INVF=[['bio','1. ¿Quién es?','Dónde y cuándo nació, su formación y cómo llegó al arte o al diseño.'],['ctx','2. Contexto','La época, el movimiento o estilo y las dificultades que encontró (por ser mujer, por su discapacidad, por la época…).'],['obra','3. La obra elegida','Título, fecha, técnica, medidas y dónde se conserva.'],['ana','4. Análisis de la obra',''],['por','5. ¿Por qué es importante?','Qué aportó y por qué la seguimos estudiando hoy.'],['cre','6. Mi creación','Describe la pieza que vas a crear inspirada en su obra, con técnica, materiales y qué quieres transmitir.'],['ref','7. Reflexión','Qué has aprendido y qué te ha sorprendido. ¿Conocías a esta persona antes?'],['fue','8. Fuentes consultadas','Al menos tres, entre libros, webs de museos, enciclopedias, vídeos… Indica título y dirección.']];
 const INV=store('ap.inv')||{};let INVK=null,INVB=null;
 function invRender(){const box=$('#invForm');if(!box)return;const sel=$('#invWho');const r=REFS.find(x=>x.id===sel.value)||REFS[0];INVK=r.id;const blk=INVB&&r.b.includes(INVB)?INVB:r.b[0];const d=INV[r.id]||{};
@@ -6093,6 +6487,10 @@ const EVD={
   ad:['Trabajar solo simetría y asimetría con recortes que se pueden mover sobre el papel.','Analizar obras con esquemas compositivos complejos (diagonal, áurea) y justificar decisiones.','Plantillas con la retícula de tercios, recortes de colores y obras impresas para calcar esquemas.'],
   proy:'Un Mondrian para el aula (mural colectivo)',crit:[['Aplica el equilibrio y el peso visual en la composición','EPVA 5.2'],['Ajusta el proyecto al objetivo y planifica las fases','EPVA 7.1'],['Ejecución técnica y acabado del mural','EA 2.2'],['Justifica oralmente las decisiones compositivas','EPVA 5.2']],
   auto:['Sé explicar qué es el peso visual.','Distingo una composición simétrica de una asimétrica.','Sé aplicar la regla de los tercios.','Puedo crear ritmo repitiendo formas o colores.']},
+ claroscuro:{ess:['El valor es lo claro o lo oscuro que es un tono.','La luz crea zonas de brillo, luz, media tinta, sombra propia, luz reflejada y sombra arrojada.','La sombra arrojada cae siempre al lado contrario del foco.','Con el lápiz, el valor depende de la dureza de la mina, la presión y las capas.','El tenebrismo usa un foco intenso sobre un fondo oscuro.'],
+  ad:['Trabajar solo tres valores (luz, sombra propia y sombra arrojada) con una linterna y objetos reales.','Estudiar la luz reflejada, el esfumado de Leonardo y la construcción geométrica de sombras.','Escalas de valores ya impresas para comparar, lápices de distinta dureza y difuminos.'],
+  proy:'Sombrea tu bodegón de sólidos',crit:[['Representa el volumen con una escala de valores coherente','EPVA 4.1'],['Aplica con limpieza una técnica de claroscuro','EPVA 5.1'],['Sitúa la sombra arrojada según el foco de luz','EPVA 4.1'],['Acabado y presentación de la lámina','EA 2.1']],
+  auto:['Sé hacer una escala de nueve valores.','Distingo sombra propia y sombra arrojada.','Sé de dónde viene la luz mirando un dibujo.','Uso al menos dos técnicas de claroscuro.']},
  diseno:{ess:['El diseño busca resolver un problema, que algo sea útil y además atractivo.','Hay diseño gráfico, de producto, de moda, de interiores…','Un logotipo debe ser sencillo, fácil de recordar y funcionar en blanco y negro.','El proceso de diseño tiene varias fases, que son idea, bocetos, prueba y versión final.','Un buen diseño piensa en todas las personas que lo van a usar.'],
   ad:['Rediseñar una etiqueta o un cartel existente siguiendo una plantilla de pasos.','Crear un manual de identidad básico (colores, tipografía, usos del logotipo).','Plantillas de bocetos, banco de tipografías impresas y ejemplos de logotipos analizados.'],
   proy:'Una marca para una causa (identidad visual)',crit:[['Sigue el proceso de diseño con bocetos, pruebas y versión final','EPVA 8.2'],['El diseño responde a la función y al público','EPVA 8.2'],['Calidad y coherencia de logotipo, cartel y aplicación','EA 4.3'],['Expone el proceso, reconoce errores y propone mejoras','EPVA 8.3']],
@@ -6620,7 +7018,7 @@ async function shareSite(btn){const url=shareURL(),title='CreaPlástica · Educa
   try{await navigator.clipboard.writeText(title+'\n'+text+'\n'+url);if(out)msg(out,'ok','Enlace copiado. Pégalo en el correo o en el grupo de tu departamento.');else btn.textContent='¡Enlace copiado!';}
   catch(e){if(out)msg(out,'info','Copia esta dirección. <b>'+url+'</b>');else prompt('Copia esta dirección:',url);}}
 $$('[data-share]').forEach(b=>b.addEventListener('click',()=>shareSite(b)));
-$$('[data-sugg]').forEach(b=>b.addEventListener('click',()=>$('#fbFoot').click()));
+$$('[data-sugg]').forEach(b=>b.addEventListener('click',()=>{const o=$('#fbOpen');if(o)o.click();}));
 
 /* ===== Versión, novedades, índice, buscador y avisos de error ===== */
 const NOVEDADES=[];
@@ -6643,11 +7041,6 @@ function idxRender(){const el=$('#idxList');if(!el)return;
     return `<div class="is"><a href="#${v}">${cpSecTitle(v)}</a>${tp.length?`<ol>${tp.map(t=>`<li><a href="#${v}/${t.id}">${t.querySelector('h3').textContent.trim()}</a></li>`).join('')}</ol>`:''}</div>`;}).join('')}</div>`).join('');}
 window.addEventListener('hashchange',()=>{if(location.hash==='#indice')idxRender();});
 idxRender();
-
-/* --- avisar de un error en cada sección --- */
-(function(){$$('section.view').forEach(s=>{if(['v-inicio','v-novedades','v-legal'].includes(s.id))return;
-  const d=document.createElement('div');d.className='errbar';d.innerHTML='<span>¿Has encontrado un error o algo que no funciona en esta sección?</span><button type="button" class="btn" data-errsec>Avisar de un error</button>';s.appendChild(d);});
-  document.addEventListener('click',e=>{if(!e.target.closest('[data-errsec]'))return;$('#fbOpen').click();const b=$('#fbType [data-fb="Error"]');if(b)b.click();});})();
 
 /* --- buscador --- */
 let CPIDX=null;
@@ -7822,7 +8215,7 @@ UDS.eso1=[
   ru:[['Precisión','Trazos imprecisos','Precisión irregular','Trazos precisos con algún error','Trazos exactos y finos'],['Procedimiento','No sigue los pasos','Sigue los pasos con ayuda','Sigue los pasos','Explica los pasos a un compañero'],['Presentación','Lámina sucia o incompleta','Limpieza irregular','Limpia y ordenada','Limpia, ordenada y cuidada']]},
  {n:6,t:2,s:7,ti:'Polígonos y simetría',
   ap:['Construir triángulos, cuadrados, pentágonos y hexágonos','Reconocer la simetría axial y la radial','Crear un diseño simétrico a partir de un polígono'],
-  r:[['Polígonos regulares y estrellados','#trazados/tra-estrella'],['Fichas de polígonos regulares','fichas/Fichas_Poligonos_regulares.pdf'],['La simetría axial','#composicion/com-axial'],['La simetría radial y el caleidoscopio','#composicion/com-radial']],
+  r:[['Polígonos regulares y estrellados','#trazados/tra-estrella'],['Fichas de polígonos regulares','fichas/Fichas_Poligonos_regulares.pdf'],['La simetría axial','#composicion/com-axial'],['La simetría radial y el caleidoscopio','#composicion/com-radial'],['Láminas de simetría y movimientos','#composicion/com-laminas']],
   fin:'Rosetón de diseño propio construido sobre un polígono regular y coloreado.',
   ce:[5,6],cr:['5.2','6.2'],sb:['A','C'],
   sa:['Un rosetón para la clase','El alumnado analiza rosetones y celosías, construye un polígono regular inscrito y diseña sobre él un rosetón simétrico para decorar la ventana del aula.'],
@@ -7831,7 +8224,7 @@ UDS.eso1=[
   ru:[['Construcción','Polígono irregular','Polígono con errores de cierre','Polígono correcto','Polígono exacto y bien explicado'],['Simetría','No es simétrico','Simetría con errores','Simetría correcta','Simetría correcta y rica'],['Color y presentación','Sin terminar','Color irregular','Color limpio','Color con intención y muy cuidado']]},
  {n:7,t:3,s:6,ti:'La composición',
   ap:['Reconocer el peso visual, el equilibrio y el ritmo','Ordenar los elementos dentro del formato','Componer con formas geométricas'],
-  r:[['Peso visual, equilibrio y ritmo','#composicion/com-elem'],['Composición con rectángulos al estilo de Mondrian','#composicion/com-mondrian'],['El bodegón en cinco pasos','#composicion/com-bodegon']],
+  r:[['Peso visual, equilibrio y ritmo','#composicion/com-elem'],['Composición con rectángulos al estilo de Mondrian','#composicion/com-mondrian'],['El bodegón en cinco pasos','#composicion/com-bodegon'],['Reto fotográfico','#composicion/com-foto'],['Láminas de composición y bodegón','#composicion/com-laminas'],['La luz modela el volumen','#claroscuro/cla-luz'],['La escala de valores','#claroscuro/cla-valores'],['Técnicas del claroscuro','#claroscuro/cla-tecnicas'],['Proyecto · Sombrea tu bodegón','#claroscuro/cla-proyecto']],
   fin:'Composición geométrica equilibrada en dos versiones, simétrica y asimétrica.',
   ce:[2,5],cr:['2.2','5.2'],sb:['B'],
   sa:['Mi habitación en equilibrio','El alumnado fotografía un rincón de su casa o del aula, analiza dónde pesa la imagen y lo recompone con formas geométricas buscando el equilibrio.'],
@@ -7870,7 +8263,7 @@ UDS.eso1=[
 UDS.eso4=[
  {n:1,t:1,s:10,ti:'Lenguaje visual, color y composición',
   ap:['Repasar los elementos del lenguaje visual y la percepción','Usar el color con intención','Componer una imagen con un objetivo expresivo'],
-  r:[['La Gestalt y la percepción de la forma','#percepcion/per-forma'],['Círculo cromático y armonías','#lenguaje/len-circulo'],['Cualidades del color','#lenguaje/len-cualidades'],['Peso visual, equilibrio y ritmo','#composicion/com-elem'],['El bodegón en cinco pasos','#composicion/com-bodegon']],
+  r:[['La Gestalt y la percepción de la forma','#percepcion/per-forma'],['Círculo cromático y armonías','#lenguaje/len-circulo'],['Cualidades del color','#lenguaje/len-cualidades'],['Peso visual, equilibrio y ritmo','#composicion/com-elem'],['El bodegón en cinco pasos','#composicion/com-bodegon'],['Reto fotográfico','#composicion/com-foto'],['Láminas de composición y bodegón','#composicion/com-laminas']],
   fin:'Bodegón pintado con una intención (calma, tensión, alegría) y su explicación.',
   ce:[1,2],cr:['1.1','2.2'],sb:['B'],
   sa:['Un bodegón con intención','El alumnado compone y fotografía un bodegón con objetos de casa, lo dibuja y lo pinta eligiendo la composición y la armonía de color según lo que quiere transmitir.'],
@@ -7879,7 +8272,7 @@ UDS.eso4=[
   ru:[['Composición','Sin intención','Intención poco clara','Composición con intención','Composición expresiva y muy pensada'],['Color','Color sin criterio','Armonía mejorable','Armonía adecuada','Armonía rica y expresiva'],['Explicación','No explica','Explica con ayuda','Explica sus decisiones','Explica y lo relaciona con referentes']]},
  {n:2,t:1,s:14,ti:'Dibujo y pintura, técnicas secas y húmedas',
   ap:['Experimentar con grafito, carboncillo, lápices de color y rotuladores','Pintar con acuarela, témpera y acrílico','Representar el volumen con luz y sombra'],
-  r:[['En preparación · técnicas secas y húmedas y claroscuro',''],['La textura','#lenguaje/len-textura'],['El color, luz y pigmento','#lenguaje/len-color'],['Referentes','#referentes']],
+  r:[['En preparación · técnicas secas y húmedas',''],['Técnicas del claroscuro','#claroscuro/cla-tecnicas'],['El claroscuro en el arte','#claroscuro/cla-arte'],['Proyecto · Sombrea tu bodegón','#claroscuro/cla-proyecto'],['La textura','#lenguaje/len-textura'],['El color, luz y pigmento','#lenguaje/len-color'],['Referentes','#referentes']],
   fin:'Autorretrato resuelto con tres técnicas distintas.',
   ce:[1,2],cr:['1.2','2.1','2.2'],sb:['A'],
   sa:['Autorretrato en tres técnicas','El alumnado se fotografía con luz lateral y hace tres versiones de su autorretrato (carboncillo, acuarela y una técnica mixta), comparando lo que aporta cada una.'],
@@ -7906,7 +8299,7 @@ UDS.eso4=[
   ru:[['Construcción','Piezas que no encajan','Encaje con errores','Construcción correcta','Construcción precisa y cuidada'],['Diseño','Sin idea propia','Idea poco desarrollada','Idea clara','Idea original y funcional'],['Trabajo en equipo','No colabora','Colabora poco','Colabora','Organiza y ayuda al equipo']]},
  {n:5,t:2,s:12,ti:'Fotografía',
   ap:['Entender cómo funciona una cámara y la cámara oscura','Usar el encuadre, la luz y el punto de vista','Hacer un fotomontaje y una fotografía sin cámara'],
-  r:[['La fotografía y la cámara oscura','#audiovisual/av-foto'],['Planos y ángulos de cámara','#audiovisual/av-planos'],['La imagen fija y en movimiento','#audiovisual/av-imagen'],['En preparación · exposición, edición, fotomontaje y cianotipia','']],
+  r:[['La imagen fija y en movimiento','#audiovisual/av-imagen'],['Planos y ángulos de cámara','#audiovisual/av-planos'],['La fotografía y la cámara oscura','#audiovisual/av-foto'],['En preparación · exposición, edición, fotomontaje y cianotipia','']],
   fin:'Serie de seis fotografías sobre un tema y una cianotipia o fotograma.',
   ce:[1,3],cr:['1.1','3.1','3.2'],sb:['B'],
   sa:['Mi barrio en seis fotos','El alumnado cuenta una historia de su barrio en seis fotografías con distintos planos y ángulos, y hace un fotograma o cianotipia con objetos cotidianos.'],
@@ -7924,7 +8317,7 @@ UDS.eso4=[
   ru:[['Proceso','Sin proceso','Proceso incompleto','Proceso completo','Proceso completo y bien argumentado'],['Adecuación al encargo','No responde al encargo','Responde en parte','Responde al encargo','Responde y mejora el encargo'],['Presentación','No presenta','Presenta con dificultad','Presenta con claridad','Presenta y defiende sus decisiones']]},
  {n:7,t:3,s:14,ti:'Lenguaje audiovisual, animación y cómic',
   ap:['Leer y escribir con el lenguaje del cine','Planificar con guion y storyboard','Animar fotograma a fotograma'],
-  r:[['Los movimientos de cámara','#audiovisual/av-cine'],['Guion y storyboard','#audiovisual/av-story'],['El cómic','#audiovisual/av-comic'],['Animación con tu propio flipbook','#audiovisual/av-anim'],['Publicidad y estereotipos','#audiovisual/av-publi']],
+  r:[['El cómic','#audiovisual/av-comic'],['Los movimientos de cámara','#audiovisual/av-cine'],['Guion y storyboard','#audiovisual/av-story'],['Animación con tu propio flipbook','#audiovisual/av-anim'],['Publicidad y estereotipos','#audiovisual/av-publi']],
   fin:'Spot de 30 segundos o animación corta contra un estereotipo.',
   ce:[3],cr:['3.1','3.2'],sb:['B'],
   sa:['Un spot contra un estereotipo','Por grupos analizan anuncios con estereotipos y crean un spot o una animación que los cuestione, con guion, storyboard y montaje.'],
@@ -7942,7 +8335,7 @@ UDS.eso4=[
   ru:[['Idea','Sin concepto','Concepto poco claro','Concepto claro','Concepto original y bien relacionado con el espacio'],['Realización','Inacabada','Realización irregular','Realización correcta','Realización cuidada y sostenible'],['Argumentación','No argumenta','Argumenta poco','Argumenta','Argumenta con referentes']]},
  {n:9,t:3,s:14,ti:'Proyecto final, nuestro corto en 3D',
   ap:['Planificar un proyecto artístico en equipo','Dibujar y animar en 3D con CreaPlástica VR','Presentar y valorar el resultado'],
-  r:[['Proyecto · Nuestro corto en 3D','#audiovisual/av-corto3d'],['Abrir CreaPlástica VR','vr/'],['Guion y storyboard','#audiovisual/av-story'],['Galería de clase','#galeria']],
+  r:[['Guion y storyboard','#audiovisual/av-story'],['Abrir CreaPlástica VR','vr/'],['Proyecto · Nuestro corto en 3D','#audiovisual/av-corto3d'],['Galería de clase','#galeria']],
   fin:'Corto de animación en 3D presentado en la muestra de fin de curso.',
   ce:[3,4],cr:['3.2','4.1','4.2','4.3'],sb:['A','B'],
   sa:['Muestra de fin de curso','Cada equipo produce un corto en 3D con CreaPlástica VR, desde la idea y el storyboard hasta el montaje, y lo presenta en una muestra abierta a las familias.'],
@@ -7972,7 +8365,7 @@ UDS.eso2=[
   ru:[['Construcción','Polígono irregular','Polígono con errores de cierre','Polígono correcto','Polígono exacto y bien explicado'],['Relación con el patrimonio','No relaciona','Relaciona con ayuda','Relaciona con el referente','Explica el valor del referente'],['Color y presentación','Sin terminar','Color irregular','Color limpio','Color con intención y muy cuidado']]},
  {n:3,t:1,s:5,ti:'Redes modulares y simetrías',
   ap:['Reconocer el módulo, la red y el ritmo','Diseñar sobre redes cuadradas, triangulares y hexagonales','Aplicar simetrías axiales y radiales'],
-  r:[['Módulo, red y ritmo','#modulares2d/mod-conc'],['Diseña sobre una red','#modulares2d/mod-redes'],['Embaldosados','#modulares2d/mod-emb'],['Mosaicos tipo Escher','#modulares2d/mod-escher'],['La simetría axial y radial','#composicion/com-axial']],
+  r:[['Módulo, red y ritmo','#modulares2d/mod-conc'],['Diseña sobre una red','#modulares2d/mod-redes'],['Embaldosados','#modulares2d/mod-emb'],['Mosaicos tipo Escher','#modulares2d/mod-escher'],['La simetría axial y radial','#composicion/com-axial'],['Láminas de movimientos en el plano','#composicion/com-laminas']],
   fin:'Diseño de un azulejo modular y su repetición formando un mosaico.',
   ce:[1,5,6],cr:['1.2','5.2','6.2'],sb:['A','C'],
   sa:['El azulejo del centro','El alumnado diseña un azulejo modular para decorar un espacio del instituto y comprueba cómo cambia al girarlo y repetirlo.'],
@@ -8008,7 +8401,7 @@ UDS.eso2=[
   ru:[['Mezclas y armonías','Mezclas incorrectas','Mezclas aceptables','Armonías correctas','Armonías ricas y con intención'],['Expresión','Sin intención','Intención poco clara','Intención clara','Intención clara y explicada'],['Técnica','Técnica descuidada','Técnica irregular','Técnica correcta','Técnica muy cuidada']]},
  {n:7,t:2,s:7,ti:'La composición',
   ap:['Reconocer el peso visual, el equilibrio y el ritmo','Componer con simetría y asimetría','Aplicar la regla de los tercios'],
-  r:[['Peso visual, equilibrio y ritmo','#composicion/com-elem'],['Composición al estilo de Mondrian','#composicion/com-mondrian'],['El bodegón en cinco pasos','#composicion/com-bodegon']],
+  r:[['Peso visual, equilibrio y ritmo','#composicion/com-elem'],['Composición al estilo de Mondrian','#composicion/com-mondrian'],['El bodegón en cinco pasos','#composicion/com-bodegon'],['Reto fotográfico','#composicion/com-foto'],['Láminas de composición y bodegón','#composicion/com-laminas'],['La luz modela el volumen','#claroscuro/cla-luz'],['La escala de valores','#claroscuro/cla-valores'],['Técnicas del claroscuro','#claroscuro/cla-tecnicas'],['Proyecto · Sombrea tu bodegón','#claroscuro/cla-proyecto']],
   fin:'Composición propia con una intención (calma o tensión) explicada.',
   ce:[2,5,7],cr:['2.2','5.2','7.1'],sb:['B','C'],
   sa:['Un Mondrian para el aula','Por grupos componen un gran panel con rectángulos y colores primarios para el aula, buscando el equilibrio asimétrico.'],
@@ -8026,7 +8419,7 @@ UDS.eso2=[
   ru:[['Idea','Sin idea propia','Idea poco clara','Idea clara','Idea original y adecuada al público'],['Diseño','Diseño confuso','Diseño mejorable','Diseño legible','Diseño legible, sintético y cuidado'],['Presentación','No presenta','Presenta con dificultad','Presenta con claridad','Presenta y argumenta sus decisiones']]},
  {n:9,t:3,s:8,ti:'Imagen, fotografía, cine y cómic',
   ap:['Leer imágenes fijas y en movimiento','Usar los planos y ángulos de cámara','Contar una historia con un storyboard o un cómic'],
-  r:[['La imagen fija y en movimiento','#audiovisual/av-imagen'],['Planos y ángulos de cámara','#audiovisual/av-planos'],['La fotografía y la cámara oscura','#audiovisual/av-foto'],['Los movimientos de cámara','#audiovisual/av-cine'],['Guion y storyboard','#audiovisual/av-story'],['El cómic','#audiovisual/av-comic']],
+  r:[['La imagen fija y en movimiento','#audiovisual/av-imagen'],['El cómic','#audiovisual/av-comic'],['Planos y ángulos de cámara','#audiovisual/av-planos'],['La fotografía y la cámara oscura','#audiovisual/av-foto'],['Los movimientos de cámara','#audiovisual/av-cine'],['Guion y storyboard','#audiovisual/av-story']],
   fin:'Storyboard o cómic de una historia corta con distintos planos.',
   ce:[4,7,8],cr:['4.2','7.1','8.2'],sb:['D'],
   sa:['Mi primera historia','El alumnado escribe una historia de seis viñetas con Niko, elige el plano y el ángulo de cada una y la convierte en cómic o en storyboard.'],
