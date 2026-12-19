@@ -1021,6 +1021,9 @@ body.board .boardexit{display:block}
     </div><div><div class="stage" style="display:block;padding:8px"><svg id="eyeSvg" viewBox="-60 0 600 270" style="width:100%;height:auto"></svg></div>
       <div class="controls" style="margin-top:10px"><label class="rng" style="flex:1;margin:0">Despiece del ojo <input type="range" id="eyEx" min="0" max="100" value="0"></label><label class="note"><input type="checkbox" id="eyLab" checked> Marcas</label></div>
       <div class="msg info" id="eyInfo" style="margin-top:8px"></div></div></div>
+    <div style="margin-top:24px"><h4 style="margin:0 0 8px">Reto · ¿Qué parte del ojo es?</h4><p>Lee qué hace cada parte y elige cuál es. Son seis preguntas.</p>
+      <div class="controls"><button class="btn primary" id="rOjoStart">Empezar el reto</button></div>
+      <div id="rOjoStage" style="max-width:560px"></div><div id="rOjoOps" class="controls"></div><div class="msg" id="rOjoMsg" role="status"></div></div>
   </article>
 
   <article class="topic" id="per-campo"><span class="num">02</span><h3>El campo visual</h3>
@@ -1029,11 +1032,20 @@ body.board .boardexit{display:block}
       <p>La parte central, donde se solapan los campos de ambos ojos, es la <b>visión binocular</b>. Gracias a ella calculamos distancias y percibimos la profundidad. La <b>visión periférica</b> es poco nítida, pero detecta muy bien el movimiento.</p>
       <p class="note">Prueba a tapar un ojo e intenta tocar con el dedo la punta de un lápiz que sujeta un compañero. ¿Por qué es más difícil?</p>
     </div><div class="stage"><svg viewBox="0 0 420 250" id="campoSvg"></svg></div></div>
+    <div style="margin-top:24px"><h4 style="margin:0 0 8px">Experimento · Encuentra tu punto ciego</h4>
+      <p>En la retina hay un punto sin células, donde sale el nervio óptico. Tápate el ojo izquierdo y mira fijamente la cruz con el ojo derecho. Acércate y aléjate despacio de la pantalla. A unos 30 o 40 cm el círculo rojo desaparece, porque su imagen cae justo en el punto ciego.</p>
+      <div class="stage" style="padding:20px"><svg viewBox="0 0 520 120" style="width:100%;max-width:520px"><line x1="90" y1="45" x2="90" y2="75" stroke="#1d1b18" stroke-width="5"/><line x1="75" y1="60" x2="105" y2="60" stroke="#1d1b18" stroke-width="5"/><circle cx="390" cy="60" r="18" fill="#d6402b"/></svg></div></div>
+    <div style="margin-top:24px"><h4 style="margin:0 0 8px">Reto · Comprueba lo que sabes</h4><p>Después del experimento, responde a cinco preguntas sobre el campo visual.</p>
+      <div class="controls"><button class="btn primary" id="rCampoStart">Empezar el reto</button></div>
+      <div id="rCampoStage" style="max-width:560px"></div><div id="rCampoOps" class="controls"></div><div class="msg" id="rCampoMsg" role="status"></div></div>
   </article>
 
   <article class="topic" id="per-forma"><span class="num">03</span><h3>La Gestalt y la percepción de la forma</h3>
     <p>La psicología de la Gestalt estudió cómo el cerebro organiza lo que ve en conjuntos con sentido. Tendemos a ver <b>totalidades</b> antes que partes sueltas, y lo hacemos siguiendo unas leyes.</p>
     <div class="mini-grid" id="gestaltGrid" style="grid-template-columns:repeat(auto-fill,minmax(250px,1fr))"></div>
+    <div style="margin-top:24px"><h4 style="margin:0 0 8px">Reto · ¿Qué ley es?</h4><p>Ahora sin pistas. Observa cada imagen y elige qué ley de la Gestalt explica cómo la vemos. Son diez imágenes, entre figuras y obras.</p>
+      <div class="controls"><button class="btn primary" id="rGesStart">Empezar el reto</button></div>
+      <div id="rGesStage" style="max-width:560px"></div><div id="rGesOps" class="controls"></div><div class="msg" id="rGesMsg" role="status"></div></div>
   </article>
 
   <article class="topic" id="per-espacio"><span class="num">04</span><h3>Percepción del espacio</h3>
@@ -1042,6 +1054,9 @@ body.board .boardexit{display:block}
       <div class="controls" id="espChips" style="margin-top:0"></div>
       <label class="note" style="display:block;margin-top:12px"><input type="checkbox" id="espShow" checked> Ver esquema sobre la obra</label>
     </div><div><div class="stage" style="display:block;padding:8px"><svg id="espSvg" viewBox="0 0 400 300" style="width:100%;height:auto;display:block;border-radius:12px"></svg></div><div class="msg info" id="espTxt" style="margin-top:10px"></div></div></div>
+    <div style="margin-top:24px"><h4 style="margin:0 0 8px">Reto · ¿Qué indicador de profundidad es?</h4><p>Verás cada obra sin el esquema. Busca qué recurso usa el artista para crear la sensación de espacio. Después se muestra el esquema.</p>
+      <div class="controls"><button class="btn primary" id="rEspStart">Empezar el reto</button></div>
+      <div id="rEspStage" style="max-width:560px"></div><div id="rEspOps" class="controls"></div><div class="msg" id="rEspMsg" role="status"></div></div>
   </article>
 
   <article class="topic" id="per-mov"><span class="num">05</span><h3>Percepción del movimiento</h3>
@@ -1050,11 +1065,20 @@ body.board .boardexit{display:block}
       <p>Cambia la velocidad. Con un intervalo lento ves dos puntos que parpadean; en torno a 60–150 ms ves un único punto que salta de un lado a otro.</p>
       <label class="rng">Intervalo <input type="range" id="phiRange" min="40" max="900" value="120"> <span id="phiVal">120 ms</span></label>
     </div><div class="stage"><svg id="phiSvg" viewBox="0 0 420 200"></svg></div></div>
+    <div style="margin-top:24px"><h4 style="margin:0 0 8px">Taller · Tu fenaquistiscopio</h4>
+      <p>El fenaquistiscopio (1832) es un disco con dibujos que, al girar frente a un espejo, se mueven. Dibuja una animación de ocho fotogramas. Cada dibujo cambia un poco respecto al anterior. Con el papel cebolla ves el fotograma anterior en gris para guiarte.</p>
+      <div class="controls"><input type="color" id="fqCol" value="#1d1b18"><label class="rng">Grosor <input type="range" id="fqW" min="2" max="12" value="5"></label><label class="note"><input type="checkbox" id="fqOn" checked> Papel cebolla</label><button class="btn" id="fqBorrar">Borrar el fotograma</button><button class="btn" id="fqEj">Ver un ejemplo</button></div>
+      <div class="cols"><div id="fqFrames" style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px"></div>
+      <div class="stage" style="flex-direction:column;gap:8px"><canvas id="fqPrev" width="240" height="240" style="width:240px;border-radius:12px;background:#fff"></canvas><label class="rng">Velocidad <input type="range" id="fqFps" min="2" max="16" value="8"></label></div></div>
+      <div class="controls"><button class="btn" id="fqPng">Descargar el disco para imprimir</button><button class="btn primary" id="fqSend">Entregar mi animación</button></div><div class="msg" id="fqMsg" role="status"></div></div>
   </article>
 
   <article class="topic" id="per-ilusiones"><span class="num">06</span><h3>Ilusiones ópticas</h3>
     <p>Las ilusiones ópticas demuestran que la percepción se puede engañar. Pulsa cada imagen para comprobar la realidad.</p>
     <div class="mini-grid" id="ilusGrid" style="grid-template-columns:repeat(auto-fill,minmax(230px,1fr))"></div>
+    <div style="margin-top:24px"><h4 style="margin:0 0 8px">Reto · ¿Verdad o ilusión?</h4><p>Ocho pruebas. A veces las figuras son iguales y a veces de verdad son distintas. Decide antes de medir. Después se comprueba con la regla.</p>
+      <div class="controls"><button class="btn primary" id="rIluStart">Empezar el reto</button></div>
+      <div id="rIluStage" style="max-width:560px"></div><div id="rIluOps" class="controls"></div><div class="msg" id="rIluMsg" role="status"></div></div>
   </article>
 
   <article class="topic" id="per-color"><span class="num">07</span><h3>Percepción del color</h3>
@@ -1063,6 +1087,31 @@ body.board .boardexit{display:block}
       <p>Los dos cuadrados centrales son exactamente del mismo gris. Pulsa el botón para unirlos con una franja del mismo color.</p>
       <div class="controls"><button class="btn" id="contrBtn">Unir los cuadrados</button></div>
     </div><div class="stage"><svg id="contrSvg" viewBox="0 0 420 220"></svg></div></div>
+    <div style="margin-top:24px"><h4 style="margin:0 0 8px">Reto · Iguala el gris</h4>
+      <p>Mueve el deslizador hasta que el cuadrado de la derecha te parezca <b>igual</b> que el de la izquierda. Fíate solo de tus ojos. Son tres rondas con fondos distintos.</p>
+      <div class="stage" style="display:block;padding:8px;max-width:560px"><svg id="igSvg" viewBox="0 0 520 220" style="width:100%"></svg></div>
+      <label class="rng">Gris de la derecha <input type="range" id="igR" min="40" max="220" value="130"></label>
+      <div class="controls"><button class="btn primary" id="igOk">Ya me parecen iguales</button><button class="btn" id="igSend" hidden>Entregar el resultado</button></div><div class="msg" id="igMsg" role="status"></div></div>
+  </article>
+
+  <article class="topic" id="per-proyecto"><span class="num">08</span><h3>Proyecto · Engaña al ojo</h3>
+    <div class="cols"><div>
+      <p>El <b>op art</b> (arte óptico) usa formas geométricas y contrastes fuertes para que una imagen plana parezca moverse, vibrar o hincharse. Lo cultivaron <b>Bridget Riley</b>, <b>Victor Vasarely</b> y, en España, <b>Eusebio Sempere</b>.</p>
+      <p>Crea tu propia ilusión. Elige un patrón, ajústalo hasta que «se mueva» y explica qué efecto consigues y por qué funciona. Después puedes pasarla a papel con la lámina «Ilusión geométrica».</p>
+      <div class="controls"><button class="chip on" data-op="ondas">Ondas</button><button class="chip" data-op="tablero">Tablero que se hincha</button><button class="chip" data-op="circulos">Círculos que vibran</button></div>
+      <label class="rng">Tamaño <input type="range" id="opA" min="6" max="40" value="16"></label>
+      <label class="rng">Deformación <input type="range" id="opB" min="0" max="100" value="55"></label>
+      <div class="controls"><input type="color" id="opC1" value="#1d1b18"><input type="color" id="opC2" value="#ffffff"><button class="btn" id="opPng">Descargar imagen</button></div>
+      <textarea id="opTxt" rows="3" style="width:100%;font:inherit;padding:8px;border-radius:10px;border:1px solid #d9d9d9" placeholder="¿Qué efecto ves y por qué crees que se produce?"></textarea>
+      <div class="controls"><button class="btn primary" id="opSend">Entregar mi ilusión</button></div><div class="msg" id="opMsg" role="status"></div>
+    </div><div class="stage"><canvas id="opCv" width="600" height="600" style="width:100%;max-width:460px;border-radius:12px"></canvas></div></div>
+  </article>
+
+  <article class="topic" id="per-laminas"><span class="num">09</span><h3>Láminas para imprimir</h3>
+    <p>Imprime la lámina a tamaño real, resuélvela, escanéala con el móvil y entrégala en <a href="#laminas/lam-entrega">Entregar una lámina</a>.</p>
+    <div id="perLam" class="mini-grid" style="grid-template-columns:repeat(auto-fill,minmax(250px,1fr))"></div>
+    <div class="controls"><a class="btn" href="fichas/Fichas_Percepcion.pdf" target="_blank" rel="noopener">Descargar todas las láminas (PDF)</a></div>
+    <p class="note solo-profe">Las soluciones de las láminas 1, 2 y 3 están en la carpeta de soluciones del profesorado (Tu aula → Soluciones de las fichas).</p>
   </article>
 </section>
 
@@ -6336,6 +6385,140 @@ function espShow2(k){const I=ESI[k],W=I.w,H=I.h,s=W/400,show=$('#espShow').check
   sv.innerHTML=st+`<image href="${I.s}" width="${W}" height="${H}"/>`+(show?r.ov(W,H,e):'');
   $('#espTxt').innerHTML=`<b>${ESP[k][0]}.</b> ${ESP[k][1]} ${r.ap}<br><span class="gcr">${r.cr} · <a href="${r.url}" target="_blank" rel="noopener">Saber más</a></span>`;}
 let ESPK='sup';chipGroup('[data-esp]','esp',k=>{ESPK=k;espShow2(k);});$('#espShow').onchange=()=>espShow2(ESPK);espShow2('sup');
+/* ===== Percepción · retos, taller y proyecto ===== */
+(function(){if(!$('#v-percepcion'))return;
+const mezcla=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);
+const bajar=(url,n)=>{const a=document.createElement('a');a.href=url;a.download=n;document.body.appendChild(a);a.click();a.remove();};
+/* motor común de retos de elegir respuesta */
+function Reto(o){const R={i:0,ok:0,items:[],fallos:[],activo:false};const $o=id=>$('#'+o.id+id);
+  const ronda=()=>{const it=R.items[R.i];$o('Stage').innerHTML=o.pinta(it,false);const ops=o.opciones(it);
+    $o('Ops').innerHTML=ops.map(([k,t])=>`<button class="btn" data-rk="${k}">${t}</button>`).join('');msg($o('Msg'),'info',`${o.unidad||'Pregunta'} ${R.i+1} de ${R.items.length}. ${o.pregunta(it)}`);};
+  $o('Start').onclick=()=>{R.items=o.items();R.i=0;R.ok=0;R.fallos=[];R.activo=true;$o('Start').textContent='Empezar de nuevo';ronda();};
+  $o('Ops').addEventListener('click',e=>{const b=e.target.closest('[data-rk]'),n=e.target.closest('[data-rn]'),en=e.target.closest('[data-re]');
+    if(en){const pct=Math.round(R.ok/R.items.length*100);entregar(o.actividad,`${R.ok} de ${R.items.length} aciertos (${pct} %)`,R.fallos.length?'Falló '+R.fallos.join(', '):'Sin fallos','',$o('Msg'));return;}
+    if(n){R.i++;if(R.i<R.items.length)ronda();else{const pct=Math.round(R.ok/R.items.length*100);R.activo=false;$o('Ops').innerHTML='<button class="btn primary" data-re="1">Entregar el resultado</button>';
+      msg($o('Msg'),pct>=70?'ok':'info',`Reto terminado. ${R.ok} de ${R.items.length} aciertos (${pct} %).`);}return;}
+    if(!b||!R.activo||b.disabled)return;const it=R.items[R.i],k=b.dataset.rk,bien=o.correcta(it)===k;if(bien)R.ok++;else R.fallos.push(o.nombre(it));
+    $$('#'+o.id+'Ops [data-rk]').forEach(x=>{x.disabled=true;if(x.dataset.rk===o.correcta(it))x.classList.add('primary');});
+    $o('Stage').innerHTML=o.pinta(it,true);msg($o('Msg'),bien?'ok':'ko',(bien?'¡Correcto! ':'No es esa. ')+o.explica(it));
+    $o('Ops').insertAdjacentHTML('beforeend',`<button class="btn primary" data-rn="1">${R.i+1<R.items.length?'Siguiente':'Ver el resultado'}</button>`);});}
+
+/* 01 ¿qué parte del ojo es? */
+Reto({id:'rOjo',actividad:'Percepción · Reto partes del ojo',items:()=>mezcla(EYE.map((e,i)=>i)),
+  pinta:(i,res)=>`<div class="msg info" style="margin:0">${EYE[i].t.split(' ').filter(w=>w.length>3).reduce((f,w)=>f.replace(new RegExp(w,'gi'),'…'),EYE[i].f)}</div>`,
+  pregunta:()=>'¿Qué parte del ojo hace esto?',opciones:i=>mezcla([i].concat(mezcla(EYE.map((e,k)=>k).filter(k=>k!==i)).slice(0,3))).map(k=>[String(k),EYE[k].t]),
+  correcta:i=>String(i),nombre:i=>EYE[i].t.toLowerCase(),explica:i=>`Es ${EYE[i].t.toLowerCase()}.`});
+
+/* 02 campo visual */
+const CQZ=[['¿Cuántos grados abarcamos en horizontal con los dos ojos, sin mover la cabeza?',['Casi 180°','Unos 45°','360°'],'Con los dos ojos cubrimos casi 180°, aunque solo vemos nítida una zona muy pequeña.'],
+ ['¿Para qué sirve sobre todo la visión binocular?',['Para calcular distancias y ver la profundidad','Para ver los colores','Para ver de noche'],'Cada ojo ve la escena desde un punto algo distinto y el cerebro calcula la distancia comparando las dos imágenes.'],
+ ['¿Qué detecta muy bien la visión periférica?',['El movimiento','Los detalles pequeños','Los colores'],'La periferia es poco nítida, pero avisa enseguida de cualquier cosa que se mueve.'],
+ ['¿Por qué tenemos un punto ciego en cada ojo?',['Porque ahí sale el nervio óptico y no hay células sensibles a la luz','Porque el párpado lo tapa','Porque el cristalino no enfoca ahí'],'Donde sale el nervio óptico no hay conos ni bastones. El cerebro rellena el hueco y por eso no lo notamos.'],
+ ['¿Por qué cuesta tocar la punta de un lápiz con un ojo tapado?',['Porque con un solo ojo perdemos la visión binocular y calculamos peor la distancia','Porque vemos peor los colores','Porque el campo visual se hace más grande'],'Sin la visión binocular el cerebro tiene menos datos para calcular la profundidad.']];
+Reto({id:'rCampo',actividad:'Percepción · Reto campo visual',items:()=>mezcla(CQZ.map((q,i)=>i)),pinta:()=>'',
+  pregunta:i=>CQZ[i][0],opciones:i=>mezcla(CQZ[i][1].map((t,k)=>[String(k),t])),correcta:()=> '0',nombre:i=>'pregunta '+(i+1),explica:i=>CQZ[i][2]});
+
+/* 03 ¿qué ley de la Gestalt es? */
+const GV={Proximidad:()=>{let o='';const g=2+Math.floor(Math.random()*2);for(let a=0;a<g;a++)for(let i=0;i<3;i++)for(let j=0;j<3;j++)o+=`<circle cx="${30+a*(180/g+10)+i*16}" cy="${30+j*22}" r="6" fill="#1d1b18"/>`;return o;},
+ Semejanza:()=>{let o='';for(let i=0;i<6;i++)for(let j=0;j<4;j++)o+=i%2?`<rect x="${12+i*28}" y="${10+j*22}" width="13" height="13" fill="#d6402b"/>`:`<circle cx="${18+i*28}" cy="${17+j*22}" r="7" fill="#2453a6"/>`;return o;},
+ Cierre:()=>{let o='';const n=[3,4,6][Math.floor(Math.random()*3)];for(let k=0;k<n;k++){const a=k/n*6.283-1.57,b=(k+1)/n*6.283-1.57,x1=90+40*Math.cos(a),y1=52+40*Math.sin(a),x2=90+40*Math.cos(b),y2=52+40*Math.sin(b);o+=`<line x1="${x1+(x2-x1)*.18}" y1="${y1+(y2-y1)*.18}" x2="${x1+(x2-x1)*.72}" y2="${y1+(y2-y1)*.72}" stroke="#1d1b18" stroke-width="6" stroke-linecap="round"/>`;}return o;},
+ Continuidad:()=>`<path d="M8 20 C 70 20 110 90 172 90" fill="none" stroke="#2453a6" stroke-width="6"/><path d="M8 92 C 70 92 110 18 172 18" fill="none" stroke="#d6402b" stroke-width="6"/>`};
+function gesItems(){const L=[];GEST.forEach(g=>L.push({ley:g[0],tipo:'sym',f:g[2]}));Object.keys(GREAL).forEach(k=>L.push({ley:k,tipo:'img'}));Object.keys(GV).forEach(k=>L.push({ley:k,tipo:'sym',f:GV[k]}));return mezcla(L).slice(0,10);}
+Reto({id:'rGes',actividad:'Percepción · Reto leyes de la Gestalt',unidad:'Imagen',items:gesItems,
+  pinta:(it,res)=>{if(it.tipo==='img'){const r=GREAL[it.ley],I=ESI[r.k];return `<img src="${I.s}" alt="Imagen para analizar" style="width:100%;max-height:330px;object-fit:contain;border-radius:12px;background:#f4f4f4">${res?`<p class="note">${r.cr}</p>`:''}`;}
+    if(!it.svg)it.svg=it.f();return `<div class="stage" style="padding:10px"><svg viewBox="0 0 180 105" style="width:100%;max-width:420px">${it.svg}</svg></div>`;},
+  pregunta:()=>'¿Qué ley de la Gestalt explica cómo lo ves?',opciones:it=>mezcla(GEST.map(g=>[g[0],g[0]])),correcta:it=>it.ley,nombre:it=>it.ley.toLowerCase(),
+  explica:it=>{const g=GEST.find(x=>x[0]===it.ley);return `Es la ley de ${it.ley.toLowerCase()}. ${g?g[1]:''} ${it.tipo==='img'?GREAL[it.ley].ap:''}`;}});
+
+/* 04 ¿qué indicador de profundidad es? */
+function espSvgTxt(k,show){const I=ESI[k],W=I.w,H=I.h,s=W/400,r=ESR[k];
+  const e={l:(a,b,c,d,cl)=>`<line x1="${a*W}" y1="${b*H}" x2="${c*W}" y2="${d*H}" class="${cl}"/>`,el:(x,y,rx,ry,cl)=>`<ellipse cx="${x*W}" cy="${y*H}" rx="${rx*W}" ry="${ry*W}" class="${cl}"/>`,t:(x,y,tx)=>`<text x="${x*W}" y="${y*H}" class="eqt">${tx}</text>`};
+  const st=`<style>#rEspSvg .eq,#rEspSvg .eq2{fill:none;stroke-linecap:round}#rEspSvg .eq{stroke:#fff;stroke-width:${2.6*s}px;filter:drop-shadow(0 0 ${2*s}px rgba(0,0,0,.85))}#rEspSvg .eq2{stroke:#f2b51d;stroke-width:${2.2*s}px;stroke-dasharray:${7*s} ${5*s}}#rEspSvg .eqp{fill:#f2b51d;stroke:#1d1b18}#rEspSvg .eqt{font:700 ${13*s}px Inter,sans-serif;fill:#fff;paint-order:stroke;stroke:#1d1b18;stroke-width:${3*s}px}</style>`;
+  return `<svg id="rEspSvg" viewBox="0 0 ${W} ${H}" style="width:100%;border-radius:12px;display:block">${st}<image href="${I.s}" width="${W}" height="${H}"/>${show?r.ov(W,H,e):''}</svg>`;}
+Reto({id:'rEsp',actividad:'Percepción · Reto indicadores de profundidad',unidad:'Obra',items:()=>mezcla(Object.keys(ESR).filter(k=>ESI[k]&&ESP[k])),
+  pinta:(k,res)=>espSvgTxt(k,res)+(res?`<p class="note">${ESR[k].cr}</p>`:''),pregunta:()=>'¿Qué indicador crea la sensación de profundidad?',
+  opciones:k=>mezcla([k].concat(mezcla(Object.keys(ESP).filter(x=>x!==k)).slice(0,3))).map(x=>[x,ESP[x][0]]),correcta:k=>k,nombre:k=>ESP[k][0].toLowerCase(),explica:k=>`Es ${ESP[k][0].toLowerCase()}. ${ESR[k].ap}`});
+
+/* 06 ¿verdad o ilusión? */
+const ILT=['ml','eb','po','gr'];
+function iluItem(){const t=ILT[Math.floor(Math.random()*4)],d=Math.random()<.5?0:(Math.random()<.5?-1:1)*(t==='gr'?22:.1);return {t,d,flip:Math.random()<.5};}
+function iluSvg(it,res){const N='#1d1b18',R='#d6402b';let o='<rect width="520" height="230" fill="#fff"/>';
+  if(it.t==='ml'){const L1=220,L2=L1*(1+it.d),x1=260-L1/2,x2=260-L2/2;const fl=(x,y,dir)=>`<path d="M${x+dir*22} ${y-18} L${x} ${y} L${x+dir*22} ${y+18}" fill="none" stroke="${N}" stroke-width="4"/>`;
+    const a=it.flip?-1:1;o+=`<line x1="${x1}" y1="70" x2="${x1+L1}" y2="70" stroke="${N}" stroke-width="4"/>`+fl(x1,70,a)+fl(x1+L1,70,-a)+`<line x1="${x2}" y1="165" x2="${x2+L2}" y2="165" stroke="${N}" stroke-width="4"/>`+fl(x2,165,-a)+fl(x2+L2,165,a);
+    if(res)o+=`<g stroke="${R}" stroke-width="1.5" stroke-dasharray="5 4"><line x1="${x1}" y1="30" x2="${x1}" y2="200"/><line x1="${x1+L1}" y1="30" x2="${x1+L1}" y2="200"/></g><text x="${x1+L1+8}" y="74" font-size="14" fill="${R}">${Math.round(L1/4)} mm</text><text x="${x2+L2+8}" y="169" font-size="14" fill="${R}">${Math.round(L2/4)} mm</text>`;
+    it.k=it.d===0?'i':(it.d>0?'b':'a');it.preg='¿Qué línea es más larga?';it.ops=[['a','La de arriba'],['b','La de abajo'],['i','Son iguales']];return o;}
+  if(it.t==='eb'){const r1=26,r2=r1*(1+it.d);const izq=it.flip;const big=(cx,cy)=>{let s='';for(let i=0;i<6;i++){const a=i*Math.PI/3;s+=`<circle cx="${cx+70*Math.cos(a)}" cy="${cy+70*Math.sin(a)}" r="34" fill="#2453a6"/>`;}return s;};
+    const sm=(cx,cy)=>{let s='';for(let i=0;i<8;i++){const a=i*Math.PI/4;s+=`<circle cx="${cx+44*Math.cos(a)}" cy="${cy+44*Math.sin(a)}" r="10" fill="#2453a6"/>`;}return s;};
+    o+=(izq?big(130,115)+sm(390,115):sm(130,115)+big(390,115))+`<circle cx="130" cy="115" r="${r1}" fill="#f28c1d"/><circle cx="390" cy="115" r="${r2}" fill="#f28c1d"/>`;
+    if(res)o+=`<text x="130" y="222" font-size="14" fill="${R}" text-anchor="middle">${Math.round(r1*2/4)} mm</text><text x="390" y="222" font-size="14" fill="${R}" text-anchor="middle">${Math.round(r2*2/4)} mm</text>`;
+    it.k=it.d===0?'i':(it.d>0?'b':'a');it.preg='¿Qué círculo naranja es más grande?';it.ops=[['a','El de la izquierda'],['b','El de la derecha'],['i','Son iguales']];return o;}
+  if(it.t==='po'){const L1=120,L2=L1*(1+it.d);o+=`<line x1="150" y1="225" x2="250" y2="10" stroke="${N}" stroke-width="4"/><line x1="370" y1="225" x2="270" y2="10" stroke="${N}" stroke-width="4"/>`;
+    o+=`<line x1="${260-L1/2}" y1="60" x2="${260+L1/2}" y2="60" stroke="#d6a400" stroke-width="9"/><line x1="${260-L2/2}" y1="185" x2="${260+L2/2}" y2="185" stroke="#d6a400" stroke-width="9"/>`;
+    if(res)o+=`<text x="${260+L1/2+8}" y="64" font-size="14" fill="${R}">${Math.round(L1/4)} mm</text><text x="${260+L2/2+8}" y="189" font-size="14" fill="${R}">${Math.round(L2/4)} mm</text><g stroke="${R}" stroke-dasharray="5 4"><line x1="${260-L1/2}" y1="40" x2="${260-L1/2}" y2="200"/><line x1="${260+L1/2}" y1="40" x2="${260+L1/2}" y2="200"/></g>`;
+    it.k=it.d===0?'i':(it.d>0?'b':'a');it.preg='¿Qué barra amarilla es más larga?';it.ops=[['a','La de arriba'],['b','La de abajo'],['i','Son iguales']];return o;}
+  const g1=128,g2=128+it.d,c=v=>`rgb(${v},${v},${v})`;o+=`<rect x="0" y="0" width="260" height="230" fill="${it.flip?'#f2f2f2':'#1d1b18'}"/><rect x="260" y="0" width="260" height="230" fill="${it.flip?'#1d1b18':'#f2f2f2'}"/><rect x="95" y="80" width="70" height="70" fill="${c(g1)}"/><rect x="355" y="80" width="70" height="70" fill="${c(g2)}"/>`;
+  if(res)o+=`<rect x="165" y="105" width="190" height="20" fill="${c(g1)}"/><rect x="${355-0}" y="105" width="70" height="20" fill="${c(g2)}" opacity="0"/>`+`<text x="260" y="200" font-size="14" fill="${R}" text-anchor="middle" style="paint-order:stroke;stroke:#fff;stroke-width:4px">${it.d===0?'el mismo gris':'grises distintos'}</text>`;
+  it.k=it.d===0?'i':(it.d>0?'b':'a');it.preg='¿Qué cuadrado gris es más claro?';it.ops=[['a','El de la izquierda'],['b','El de la derecha'],['i','Son iguales']];return o;}
+Reto({id:'rIlu',actividad:'Percepción · Reto verdad o ilusión',unidad:'Prueba',items:()=>{const L=[];for(let i=0;i<8;i++)L.push(iluItem());return L;},
+  pinta:(it,res)=>`<div class="stage" style="padding:8px"><svg viewBox="0 0 520 230" style="width:100%">${iluSvg(it,res)}</svg></div>`,
+  pregunta:it=>{iluSvg(it,false);return it.preg;},opciones:it=>it.ops,correcta:it=>it.k,nombre:it=>({ml:'Müller-Lyer',eb:'Ebbinghaus',po:'Ponzo',gr:'contraste del gris'})[it.t],
+  explica:it=>it.d===0?'Eran iguales. Lo que las rodea engaña al cerebro.':'Esta vez sí eran distintas. Por eso hay que medir antes de fiarse de los ojos.'});
+
+/* 07 iguala el gris */
+const IG={r:0,res:[],F:[['#1d1b18','#eeeeee'],['#d6402b','#2f7d5b'],['#2453a6','#f2c21d']]};
+function igNueva(){IG.t=100+Math.floor(Math.random()*60);$('#igR').value=String(60+Math.floor(Math.random()*140));igDraw(false);$('#igOk').disabled=false;msg($('#igMsg'),'info',`Ronda ${IG.r+1} de 3.`);}
+function igDraw(res){const f=IG.F[IG.r],c=v=>`rgb(${v},${v},${v})`,v=+$('#igR').value;
+  $('#igSvg').innerHTML=`<rect width="260" height="220" fill="${f[0]}"/><rect x="260" width="260" height="220" fill="${f[1]}"/><rect x="95" y="75" width="70" height="70" fill="${c(IG.t)}"/><rect x="355" y="75" width="70" height="70" fill="${c(v)}"/>`+
+   (res?`<rect x="95" y="160" width="70" height="40" fill="${c(IG.t)}" stroke="#fff"/><rect x="355" y="160" width="70" height="40" fill="${c(IG.t)}" stroke="#fff"/><text x="390" y="215" font-size="12" text-anchor="middle" fill="#fff" style="paint-order:stroke;stroke:#1d1b18;stroke-width:3px">el gris correcto</text>`:'');}
+$('#igR').oninput=()=>igDraw(false);
+$('#igOk').onclick=()=>{const v=+$('#igR').value,err=Math.abs(v-IG.t),p=Math.max(0,100-err*2);IG.res.push(p);igDraw(true);$('#igOk').disabled=true;
+  const txt=`Te has desviado ${err} puntos de gris (${p} sobre 100). ${v>IG.t?'Lo has puesto más claro de lo que es':v<IG.t?'Lo has puesto más oscuro de lo que es':'¡Exacto!'}${v!==IG.t?', porque el fondo engaña al ojo.':''}`;
+  IG.r++;if(IG.r<3){msg($('#igMsg'),p>=70?'ok':'ko',txt);setTimeout(igNueva,2600);}else{const m=Math.round(IG.res.reduce((a,b)=>a+b,0)/3);msg($('#igMsg'),'ok',txt+` Reto terminado. Precisión media ${m} %.`);$('#igSend').hidden=false;IG.media=m;}};
+$('#igSend').onclick=()=>entregar('Percepción · Reto iguala el gris',`Precisión media (${IG.media} %)`,'Rondas '+IG.res.join(', '),'',$('#igMsg'));
+igNueva();
+
+/* 05 fenaquistiscopio */
+const FQ={n:8,cur:0,cv:[],down:false};
+$('#fqFrames').innerHTML=Array.from({length:8},(_,i)=>`<div style="position:relative;aspect-ratio:1"><img data-fqo="${i}" alt="" style="position:absolute;inset:0;width:100%;height:100%;opacity:.22;pointer-events:none"><canvas data-fq="${i}" width="200" height="200" style="position:absolute;inset:0;width:100%;height:100%;border:2px solid ${i?'#ddd':'#2453a6'};border-radius:10px;touch-action:none;cursor:crosshair"></canvas><span class="note" style="position:absolute;left:6px;top:2px">${i+1}</span></div>`).join('');
+FQ.cv=$$('#fqFrames canvas');
+const fqSel=i=>{FQ.cur=i;FQ.cv.forEach((c,k)=>c.style.borderColor=k===i?'#2453a6':'#ddd');};
+const fqCebolla=()=>{$$('#fqFrames img').forEach((im,i)=>{im.src=$('#fqOn').checked&&i>0?FQ.cv[i-1].toDataURL():'';if(!im.src||!$('#fqOn').checked)im.removeAttribute('src');});};
+FQ.cv.forEach((c,i)=>{const x=c.getContext('2d');let last=null;const P=e=>{const r=c.getBoundingClientRect();return [(e.clientX-r.left)/r.width*200,(e.clientY-r.top)/r.height*200];};
+  c.addEventListener('pointerdown',e=>{fqSel(i);FQ.down=true;c.setPointerCapture(e.pointerId);last=P(e);});
+  c.addEventListener('pointermove',e=>{if(!FQ.down||FQ.cur!==i)return;const p=P(e);x.strokeStyle=$('#fqCol').value;x.lineWidth=+$('#fqW').value;x.lineCap='round';x.beginPath();x.moveTo(...last);x.lineTo(...p);x.stroke();last=p;});
+  c.addEventListener('pointerup',()=>{FQ.down=false;fqCebolla();});});
+$('#fqOn').onchange=fqCebolla;$('#fqBorrar').onclick=()=>{FQ.cv[FQ.cur].getContext('2d').clearRect(0,0,200,200);fqCebolla();};
+$('#fqEj').onclick=()=>{FQ.cv.forEach((c,i)=>{const x=c.getContext('2d');x.clearRect(0,0,200,200);const t=i/8,h=Math.abs(Math.sin(t*Math.PI)),y=165-h*120,sq=h<.2?1.25:1;
+  x.strokeStyle='#1d1b18';x.lineWidth=4;x.beginPath();x.moveTo(20,186);x.lineTo(180,186);x.stroke();x.fillStyle='#d6402b';x.beginPath();x.ellipse(100,y+(sq>1?6:0),20*sq,20/sq,0,0,7);x.fill();});fqCebolla();};
+let fqT=0;(function anim(){const c=$('#fqPrev');if(c&&c.offsetParent){const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,240,240);x.drawImage(FQ.cv[fqT%8],20,20,200,200);fqT++;}setTimeout(anim,1000/(+$('#fqFps').value||8));})();
+function fqDisco(){const S=1600,c=document.createElement('canvas');c.width=c.height=S;const x=c.getContext('2d'),C=S/2;x.fillStyle='#fff';x.fillRect(0,0,S,S);
+  x.strokeStyle='#1d1b18';x.lineWidth=4;x.beginPath();x.arc(C,C,C-20,0,7);x.stroke();
+  for(let i=0;i<8;i++){const a=i*Math.PI/4;x.save();x.translate(C,C);x.rotate(a);x.drawImage(FQ.cv[i],-150,-(C-20)+170,300,300);
+    x.fillStyle='#1d1b18';x.fillRect(Math.tan(Math.PI/8)*0-12,-(C-20),24,150);x.restore();}
+  x.fillStyle='#1d1b18';x.beginPath();x.arc(C,C,14,0,7);x.fill();x.font='600 26px Inter,sans-serif';x.textAlign='center';x.fillText('Recorta el disco y las ranuras negras. Clávalo en un lápiz y gíralo frente a un espejo.',C,S-6);
+  return c;}
+$('#fqPng').onclick=()=>bajar(fqDisco().toDataURL('image/png'),'fenaquistiscopio.png');
+$('#fqSend').onclick=()=>{const u=fqDisco().toDataURL('image/jpeg',.85);entregar('Percepción · Mi fenaquistiscopio','Animación adjunta para valorar','Ocho fotogramas en disco.','',$('#fqMsg'),{archivo:u.split(',')[1],mime:'image/jpeg'});};
+
+/* 08 proyecto engaña al ojo */
+const OP={m:'ondas'};
+function opDraw(){const c=$('#opCv'),x=c.getContext('2d'),S=600,a=+$('#opA').value,b=+$('#opB').value/100,c1=$('#opC1').value,c2=$('#opC2').value;x.fillStyle=c2;x.fillRect(0,0,S,S);x.fillStyle=c1;
+  if(OP.m==='ondas'){for(let y=-a;y<S+a;y+=a*2){x.beginPath();for(let X=0;X<=S;X+=4){const off=Math.sin(X/S*Math.PI*4+y/S*6)*b*a*1.6;x.lineTo(X,y+off);}for(let X=S;X>=0;X-=4){const off=Math.sin(X/S*Math.PI*4+(y+a)/S*6)*b*a*1.6;x.lineTo(X,y+a+off);}x.closePath();x.fill();}}
+  else if(OP.m==='tablero'){const im=x.getImageData(0,0,S,S),D=im.data,h=t=>[parseInt(t.slice(1,3),16),parseInt(t.slice(3,5),16),parseInt(t.slice(5,7),16)],A=h(c1),B=h(c2);
+    for(let j=0;j<S;j++)for(let i=0;i<S;i++){let u=(i-S/2)/(S/2),v=(j-S/2)/(S/2);const r=Math.hypot(u,v),k=r<1?Math.pow(r,1+b*1.6)/Math.max(r,1e-6):1;u*=k;v*=k;
+      const q=(Math.floor((u+1)*S/2/(a*2))+Math.floor((v+1)*S/2/(a*2)))%2,col=q?A:B,p=(j*S+i)*4;D[p]=col[0];D[p+1]=col[1];D[p+2]=col[2];D[p+3]=255;}x.putImageData(im,0,0);}
+  else{const d=b*a*1.2;for(let r=S*.75;r>0;r-=a*2){x.beginPath();x.arc(S/2+d*Math.sin(r/a),S/2,r,0,7);x.fillStyle=c1;x.fill();x.beginPath();x.arc(S/2-d*Math.sin(r/a),S/2,Math.max(0,r-a),0,7);x.fillStyle=c2;x.fill();}}}
+$$('[data-op]').forEach(bt=>bt.onclick=()=>{OP.m=bt.dataset.op;$$('[data-op]').forEach(z=>z.classList.toggle('on',z===bt));opDraw();});
+['#opA','#opB','#opC1','#opC2'].forEach(k=>$(k).oninput=opDraw);opDraw();
+$('#opPng').onclick=()=>bajar($('#opCv').toDataURL('image/png'),'enga\u00f1a-al-ojo.png');
+$('#opSend').onclick=()=>{const t=$('#opTxt').value.trim();if(!t){msg($('#opMsg'),'ko','Explica qué efecto consigues antes de entregar.');return;}const u=$('#opCv').toDataURL('image/jpeg',.88);entregar('Percepción · Proyecto Engaña al ojo','Imagen adjunta para valorar',t,'',$('#opMsg'),{archivo:u.split(',')[1],mime:'image/jpeg'});};
+
+/* 09 láminas */
+const LAMP=[['Percepcion_1_Las_partes_del_ojo','Las partes del ojo','1.º ESO'],['Percepcion_2_Leyes_de_la_Gestalt','Leyes de la Gestalt','1.º ESO'],['Percepcion_3_Indicadores_de_profundidad','Indicadores de profundidad','1.º y 2.º ESO'],
+ ['Percepcion_4_Fenaquistiscopio','Fenaquistiscopio recortable','1.º y 2.º ESO'],['Percepcion_5_Ilusion_geometrica','Proyecto · Ilusión geométrica','2.º ESO'],['Percepcion_6_Figura_y_fondo','Figura y fondo','2.º ESO']];
+$('#perLam').innerHTML=LAMP.map(([f,t,c],i)=>`<div class="mini" style="text-align:left"><span class="note">Lámina ${i+1} · ${c}</span><b style="display:block;margin:4px 0 10px">${t}</b><a class="btn" href="percepcion/laminas/${f}.pdf" target="_blank" rel="noopener">Abrir e imprimir</a></div>`).join('');
+const sel=$('#leSheet');if(sel){const og=document.createElement('optgroup');og.label='Visión y percepción';og.innerHTML=LAMP.map(([f,t],i)=>`<option>Percepción · Lámina ${i+1} · ${t}</option>`).join('');sel.insertBefore(og,sel.lastElementChild);}
+})();
 
 /* ===== Referentes: mujeres artistas y artistas con discapacidad ===== */
 const RSEC={percepcion:'Visión y percepción',lenguaje:'Elementos del lenguaje visual',composicion:'La composición',claroscuro:'La luz y el claroscuro',diseno:'Diseño gráfico',moda:'Diseño de moda',producto:'Diseño de producto',cad:'Diseño asistido por ordenador',audiovisual:'Imagen y audiovisual',patrimonio:'Patrimonio artístico',trazados:'Trazados geométricos',modulares2d:'Estructuras modulares 2D',modulares3d:'Estructuras modulares 3D',diedrico:'Sistema diédrico',vistas:'Vistas de piezas',perspectivas:'Perspectivas',normalizacion:'Normalización'};
@@ -8168,7 +8351,7 @@ const UD={c:'bach1'};
 UDS.eso1=[
  {n:1,t:1,s:6,ti:'Ver y mirar, la percepción visual',
   ap:['Entender cómo vemos y cómo el cerebro interpreta lo que mira','Reconocer las leyes de la Gestalt','Experimentar con ilusiones ópticas'],
-  r:[['La visión','#percepcion/per-vision'],['La Gestalt y la percepción de la forma','#percepcion/per-forma'],['Percepción del espacio','#percepcion/per-espacio'],['Ilusiones ópticas','#percepcion/per-ilusiones']],
+  r:[['La visión','#percepcion/per-vision'],['El campo visual y el punto ciego','#percepcion/per-campo'],['La Gestalt y la percepción de la forma','#percepcion/per-forma'],['Percepción del espacio','#percepcion/per-espacio'],['Tu fenaquistiscopio','#percepcion/per-mov'],['Ilusiones ópticas','#percepcion/per-ilusiones'],['Proyecto · Engaña al ojo','#percepcion/per-proyecto'],['Láminas de percepción','#percepcion/per-laminas']],
   fin:'Ilusión óptica propia dibujada en blanco y negro, con una explicación de por qué engaña al ojo.',
   ce:[3,4],cr:['3.1','4.2'],sb:['B'],
   sa:['Engaña al ojo','El alumnado descubre ilusiones ópticas famosas, explica qué ley de la percepción usan y diseña la suya para exponerla en el pasillo.'],
@@ -8381,7 +8564,7 @@ UDS.eso2=[
   ru:[['Vistas','Vistas incorrectas','Vistas con errores','Vistas correctas','Vistas correctas y bien colocadas'],['Perspectiva','Pieza deformada','Proporciones aproximadas','Perspectiva correcta','Perspectiva exacta y limpia'],['Trabajo en equipo','No colabora','Colabora poco','Colabora','Organiza y ayuda al equipo']]},
  {n:5,t:2,s:7,ti:'Percepción y elementos del lenguaje visual',
   ap:['Entender cómo percibimos las formas','Usar el punto, la línea, el plano y la textura con intención','Reconocer ilusiones ópticas'],
-  r:[['La Gestalt y la percepción de la forma','#percepcion/per-forma'],['Ilusiones ópticas','#percepcion/per-ilusiones'],['El punto','#lenguaje/len-punto'],['La línea','#lenguaje/len-linea'],['El plano y la forma','#lenguaje/len-plano'],['La textura','#lenguaje/len-textura']],
+  r:[['La Gestalt y la percepción de la forma','#percepcion/per-forma'],['Ilusiones ópticas','#percepcion/per-ilusiones'],['Percepción del color','#percepcion/per-color'],['Proyecto · Engaña al ojo','#percepcion/per-proyecto'],['Láminas de percepción','#percepcion/per-laminas'],['El punto','#lenguaje/len-punto'],['La línea','#lenguaje/len-linea'],['El plano y la forma','#lenguaje/len-plano'],['La textura','#lenguaje/len-textura']],
   fin:'Composición expresiva con punto, línea y textura.',
   ce:[3,4,5],cr:['3.1','4.2','5.1'],sb:['B'],
   sa:['El alfabeto visual de mi barrio','El alumnado fotografía puntos, líneas, planos y texturas de su barrio y los usa para crear una composición propia.'],
