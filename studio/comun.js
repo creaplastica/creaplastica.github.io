@@ -135,7 +135,7 @@
     op = op || {};
     const el = document.createElement('header'); el.className = 'cps-bar';
     const nav = [['inicio', 'Inicio'], ['cad2d', 'CAD 2D'], ['cad3d', 'CAD 3D'], ['sculpt', 'Sculpt 3D'], ['moldes', 'Moldes 3D'], ['moda', 'Moda 3D'], ['vr', 'VR']];
-    el.innerHTML = `<a class="cps-b cps-back" href="/" title="Volver a la web CreaPlástica"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 6l-6 6 6 6M4 12h16"/></svg><span class="t">Web</span></a><a class="cps-logo" href="/studio/" title="CreaPlástica Studio">${LOGO}<span>CreaPlástica <b>Studio</b></span></a>
+    el.innerHTML = `<a class="cps-b cps-back" href="/" title="Volver a la web CreaPlástica"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 6l-6 6 6 6M4 12h16"/></svg><span class="t">Web</span></a><a class="cps-logo" href="/studio/" title="Studio Crea">${LOGO}<span><b>Studio</b> Crea</span></a>
 <nav class="cps-nav" aria-label="Herramientas del Studio">${nav.map(([k, t]) => `<a href="${URLS[k]}"${k === activa ? ' aria-current="page"' : ''}>${t}</a>`).join('')}</nav>
 <div class="cps-acts"><span class="cps-st" id="cpsEstado">${esc(op.estado || '')}</span>
 ${op.ayuda ? `<button class="cps-b" id="cpsAyuda" aria-label="Ayuda y atajos">${IC.help}</button>` : ''}

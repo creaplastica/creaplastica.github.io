@@ -727,13 +727,13 @@ body.profe .udhint{display:none}.udprep{color:var(--muted,#777);font-style:itali
 @keyframes stxPulse{50%{box-shadow:0 0 0 8px rgba(216,176,74,.18)}}
 .stx h2{margin:0;font:600 clamp(30px,3.6vw,46px)/1.08 Lexend,Inter,sans-serif;letter-spacing:-.01em;color:#fff}
 .stx-p{margin:16px 0 22px;font-size:16.5px;line-height:1.55;color:#D6DCE8;max-width:560px}
-.stx-steps{list-style:none;margin:0 0 26px;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;counter-reset:none}
+.stx-steps{list-style:none;margin:0 0 26px;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;counter-reset:none}
 .stx-steps a{display:flex;flex-direction:column;gap:8px;padding:12px 10px;border-radius:14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);color:#fff;text-decoration:none;transition:background .3s,border-color .3s,transform .3s;height:100%;box-sizing:border-box}
 .stx-steps a:hover,.stx-steps a:focus-visible{background:rgba(255,255,255,.14);transform:translateY(-2px)}
 .stx-steps i{font-style:normal;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:700;background:rgba(255,255,255,.12);color:#fff;transition:background .3s,color .3s}
 .stx-steps b{display:block;font:600 15px Lexend,Inter,sans-serif;color:#fff}.stx-steps small{display:block;font-size:11.5px;color:#C9D2E3;margin-top:2px}
-.stx[data-s="0"] [data-s="0"],.stx[data-s="1"] [data-s="1"],.stx[data-s="2"] [data-s="2"],.stx[data-s="3"] [data-s="3"],.stx[data-s="4"] [data-s="4"]{background:rgba(216,176,74,.16);border-color:#D8B04A}
-.stx[data-s="0"] [data-s="0"] i,.stx[data-s="1"] [data-s="1"] i,.stx[data-s="2"] [data-s="2"] i,.stx[data-s="3"] [data-s="3"] i,.stx[data-s="4"] [data-s="4"] i{background:#D8B04A;color:#1F2433}
+.stx[data-s="0"] [data-s="0"],.stx[data-s="1"] [data-s="1"],.stx[data-s="2"] [data-s="2"],.stx[data-s="3"] [data-s="3"],.stx[data-s="4"] [data-s="4"],.stx[data-s="5"] [data-s="5"]{background:rgba(216,176,74,.16);border-color:#D8B04A}
+.stx[data-s="0"] [data-s="0"] i,.stx[data-s="1"] [data-s="1"] i,.stx[data-s="2"] [data-s="2"] i,.stx[data-s="3"] [data-s="3"] i,.stx[data-s="4"] [data-s="4"] i,.stx[data-s="5"] [data-s="5"] i{background:#D8B04A;color:#1F2433}
 .stx-cta{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
 .stx-go{display:inline-flex;align-items:center;gap:10px;background:#D8B04A;color:#1F2433;font:700 16px Inter,sans-serif;text-decoration:none;padding:14px 24px;border-radius:999px;box-shadow:0 10px 30px rgba(216,176,74,.35);transition:transform .2s,box-shadow .2s}
 .stx-go:hover{transform:translateY(-2px);box-shadow:0 14px 36px rgba(216,176,74,.5)}
@@ -742,7 +742,9 @@ body.profe .udhint{display:none}.udprep{color:var(--muted,#777);font-style:itali
 .stx-stage{position:relative}
 .stx-svg{width:100%;height:auto;display:block;filter:drop-shadow(0 24px 40px rgba(0,0,0,.35))}
 .stx-svg .sx{opacity:0;transform:translateY(14px) scale(.96);transform-origin:260px 210px;transition:opacity .7s ease,transform .7s ease}
-.stx[data-s="0"] .s0,.stx[data-s="1"] .s1,.stx[data-s="2"] .s2,.stx[data-s="3"] .s3,.stx[data-s="4"] .s4{opacity:1;transform:none}
+.stx[data-s="0"] .s0,.stx[data-s="1"] .s1,.stx[data-s="2"] .s2,.stx[data-s="3"] .s3,.stx[data-s="4"] .s4,.stx[data-s="5"] .s5{opacity:1;transform:none}
+.stx-svg .sx-pl,.stx-svg .sx-pr{transition:transform 1s cubic-bezier(.2,.8,.2,1),opacity .6s .7s}.stx[data-s="5"] .sx-pl{transform:translateX(70px);opacity:0}.stx[data-s="5"] .sx-pr{transform:translateX(-70px);opacity:0}
+.stx-svg .sx-dress{opacity:0;transition:opacity .6s .9s}.stx[data-s="5"] .sx-dress{opacity:1}
 .stx-svg .sx-draw{stroke-dasharray:var(--l);stroke-dashoffset:var(--l)}
 .stx[data-s="0"] .sx-draw{animation:sxDraw 2.2s .2s ease forwards}
 @keyframes sxDraw{to{stroke-dashoffset:0}}
@@ -760,9 +762,22 @@ body.profe .udhint{display:none}.udprep{color:var(--muted,#777);font-style:itali
 @keyframes sxSpark{from{opacity:.3}to{opacity:1}}
 .stx-cap{margin:6px 0 0;text-align:center;font-size:13px;color:#C9D2E3;height:20px;position:relative}
 .stx-cap span{position:absolute;left:0;right:0;opacity:0;transition:opacity .5s}
-.stx[data-s="0"] [data-c="0"],.stx[data-s="1"] [data-c="1"],.stx[data-s="2"] [data-c="2"],.stx[data-s="3"] [data-c="3"],.stx[data-s="4"] [data-c="4"]{opacity:1}
-@media (max-width:900px){.stx-in{grid-template-columns:1fr}.stx-stage{order:-1;max-width:420px;margin:0 auto;width:100%}.stx-steps{grid-template-columns:repeat(5,minmax(0,1fr))}.stx-steps small{display:none}}
+.stx[data-s="0"] [data-c="0"],.stx[data-s="1"] [data-c="1"],.stx[data-s="2"] [data-c="2"],.stx[data-s="3"] [data-c="3"],.stx[data-s="4"] [data-c="4"],.stx[data-s="5"] [data-c="5"]{opacity:1}
+@media (max-width:900px){.stx-in{grid-template-columns:1fr}.stx-stage{order:-1;max-width:420px;margin:0 auto;width:100%}.stx-steps{grid-template-columns:repeat(6,minmax(0,1fr))}.stx-steps small{display:none}}
 @media (max-width:560px){.stx{border-radius:20px}.stx-steps{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.gm{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:36px;align-items:center;max-width:1200px;box-sizing:border-box;margin:48px auto;padding:40px clamp(20px,4vw,48px);background:#fff;border:1px solid var(--line,#e3e0d8);border-radius:28px}
+.gm h2{margin:6px 0 0;font:600 clamp(28px,3.2vw,40px)/1.1 Lexend,Inter,sans-serif}
+.gm-p{margin:14px 0 18px;font-size:16px;line-height:1.55;color:var(--muted,#555)}
+.gm-list{list-style:none;margin:0 0 22px;padding:0;display:grid;gap:10px}
+.gm-list li{display:grid;grid-template-columns:150px 1fr;gap:12px;font-size:14.5px;line-height:1.45;padding-left:14px;border-left:4px solid #d6402b}
+.gm-list li:nth-child(2){border-color:#f2b51d}.gm-list li:nth-child(3){border-color:#2453a6}
+.gm-list span{color:var(--muted,#555)}
+.gm-cta{display:flex;gap:10px;flex-wrap:wrap}
+.gm-pics{position:relative;display:block;aspect-ratio:16/12}
+.gm-pics img{position:absolute;width:82%;height:auto;border-radius:16px;box-shadow:0 18px 40px rgba(31,36,51,.18);transition:transform .4s}
+.gm-a{left:0;top:0}.gm-b{right:0;bottom:0;border:4px solid #fff}
+.gm-pics:hover .gm-a{transform:translate(-6px,-6px)}.gm-pics:hover .gm-b{transform:translate(6px,6px)}
+@media (max-width:860px){.gm{grid-template-columns:1fr}.gm-list li{grid-template-columns:1fr;gap:2px}}
 @media (prefers-reduced-motion:reduce){.stx *,.stx-svg .sx{animation:none!important;transition:none!important}.stx-svg .sx-draw{stroke-dashoffset:0}}
 .mega .mbtn{display:block;width:100%;text-align:left;background:none;border:0;padding:6px 0;font-size:15px;font-weight:500;font-family:inherit;color:#000;cursor:pointer}
 .mega .mbtn:hover{color:var(--blue)}
@@ -778,7 +793,7 @@ body.board .boardexit{display:block}
     <div class="topnav">
       <a href="#inicio" class="hide-m">Inicio</a>
       <a href="#ud" class="navud" title="Unidades didácticas"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z"/></svg><span class="hide-s">Unidades didácticas</span><span class="show-s">Unidades</span></a>
-      <a href="/studio/" class="navstu" title="CreaPlástica Studio, con CAD 2D y 3D, escultura, moldes y realidad virtual"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M15 10a3.5 3.5 0 1 0 0 4"/></svg><span class="stt">Studio</span></a>
+      <a href="/studio/" class="navstu" title="Studio Crea, con CAD 2D y 3D, escultura, moldes, moda 3D y realidad virtual"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M15 10a3.5 3.5 0 1 0 0 4"/></svg><span class="stt">Studio</span></a>
       <a href="#aula" class="solo-profe aulabtn">Tu aula</a>
       <button class="menu-btn locktop" id="profeTop" title="Entrar en el modo profesorado"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path class="sh-c" d="M8 11V7a4 4 0 0 1 8 0v4"/><path class="sh-o" d="M8 11V7a4 4 0 0 1 7.6-1.8"/></svg><span class="lt-txt">Profesorado</span></button>
       <button class="menu-btn ghostb srchbtn" id="srchBtn" title="Buscar en CreaPlástica (tecla /)" aria-label="Buscar"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg><span class="hide-s">Buscar</span></button>
@@ -819,17 +834,18 @@ body.board .boardexit{display:block}
   <section class="stx" id="home-studio" aria-labelledby="stx-t">
   <div class="stx-in">
     <div class="stx-txt">
-      <p class="stx-eye"><span class="stx-new">Nuevo</span> CreaPlástica Studio</p>
+      <p class="stx-eye"><span class="stx-new">Nuevo</span> Studio Crea</p>
       <h2 id="stx-t">Del primer trazo<br>a la sala de exposición</h2>
-      <p class="stx-p">Dibuja el perfil en 2D, levántalo en 3D, esculpe los detalles, diseña su molde y exponlo en realidad virtual. Cinco herramientas conectadas que guardan en la misma biblioteca, gratis y sin instalar nada.</p>
-      <ol class="stx-steps" aria-label="Las cinco herramientas del Studio">
+      <p class="stx-p">Dibuja el perfil en 2D, levántalo en 3D, esculpe los detalles, diseña su molde, crea la ropa de tus personajes y exponlo todo en realidad virtual. Seis herramientas conectadas que guardan en la misma biblioteca, gratis y sin instalar nada.</p>
+      <ol class="stx-steps" aria-label="Las seis herramientas de Studio Crea">
         <li><a href="/3d/#2d" data-s="0"><i>1</i><span><b>Dibuja</b><small>CAD 2D</small></span></a></li>
         <li><a href="/3d/" data-s="1"><i>2</i><span><b>Modela</b><small>CAD 3D</small></span></a></li>
         <li><a href="/studio/sculpt/" data-s="2"><i>3</i><span><b>Esculpe</b><small>Sculpt 3D</small></span></a></li>
         <li><a href="/studio/moldes/" data-s="3"><i>4</i><span><b>Moldea</b><small>Moldes 3D</small></span></a></li>
-        <li><a href="/vr/" data-s="4"><i>5</i><span><b>Expón</b><small>Realidad virtual</small></span></a></li>
+        <li><a href="/studio/moda/" data-s="5"><i>5</i><span><b>Viste</b><small>Moda 3D</small></span></a></li>
+        <li><a href="/vr/" data-s="4"><i>6</i><span><b>Expón</b><small>Realidad virtual</small></span></a></li>
       </ol>
-      <div class="stx-cta"><a class="stx-go" href="/studio/">Entrar en el Studio <span aria-hidden="true">→</span></a><span class="stx-for">ESO · Bachillerato · Escuelas de Arte</span></div>
+      <div class="stx-cta"><a class="stx-go" href="/studio/">Entrar en Studio Crea <span aria-hidden="true">→</span></a><span class="stx-for">ESO · Bachillerato · Escuelas de Arte</span></div>
     </div>
     <div class="stx-stage" aria-hidden="true">
       <svg viewBox="0 0 520 420" class="stx-svg">
@@ -885,6 +901,15 @@ body.board .boardexit{display:block}
           </g>
           <path d="M236 40H284L268 70H252Z" fill="url(#sxGold)" stroke="#272c43" stroke-width="2"/>
         </g>
+        <!-- 6 · Moda -->
+        <g class="sx s5">
+          <path d="M260 92c-14 0-22 10-22 22v8c-30 6-52 20-56 46l-6 60c18 10 38 14 58 16l-4 80h60l-4-80c20-2 40-6 58-16l-6-60c-4-26-26-40-56-46v-8c0-12-8-22-22-22z" fill="#3A4057" opacity=".55"/>
+          <path d="M260 352v26M226 384h68" stroke="#8FA6C4" stroke-width="4" stroke-linecap="round"/>
+          <g class="sx-pl"><path d="M120 120h70l8 60-14 70h-56l-14-70z" fill="#F3D98C" stroke="#B08A2E" stroke-width="2" stroke-dasharray="6 4"/><path d="M134 150h42M128 200h54" stroke="#B08A2E" stroke-opacity=".6"/></g>
+          <g class="sx-pr"><path d="M330 120h70l6 70-14 60h-56l-14-60z" fill="#F3D98C" stroke="#B08A2E" stroke-width="2" stroke-dasharray="6 4"/><path d="M344 150h42M338 200h54" stroke="#B08A2E" stroke-opacity=".6"/></g>
+          <path class="sx-dress" d="M236 126c8 8 40 8 48 0l26 18-10 34 8 10-6 16 30 108c-40 14-104 14-144 0l30-108-6-16 8-10-10-34z" fill="url(#sxGold)" stroke="#272c43" stroke-width="2.5" stroke-linejoin="round"/>
+          <path class="sx-dress" d="M216 204c30 8 58 8 88 0" fill="none" stroke="#272c43" stroke-width="2" stroke-dasharray="5 4"/>
+        </g>
         <!-- 5 · VR -->
         <g class="sx s4">
           <g clip-path="url(#sxLens)">
@@ -901,18 +926,26 @@ body.board .boardexit{display:block}
           <g class="sx-spark" fill="#F3D98C"><path d="M110 90l4 10 10 4-10 4-4 10-4-10-10-4 10-4z"/><path d="M420 110l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/><path d="M400 320l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/></g>
         </g>
       </svg>
-      <p class="stx-cap"><span data-c="0">Perfil con compás y cotas</span><span data-c="1">Sólido de revolución</span><span data-c="2">Detalles en arcilla digital</span><span data-c="3">Molde de dos taceles</span><span data-c="4">En la sala de exposición VR</span></p>
+      <p class="stx-cap"><span data-c="0">Perfil con compás y cotas</span><span data-c="1">Sólido de revolución</span><span data-c="2">Detalles en arcilla digital</span><span data-c="3">Molde de dos taceles</span><span data-c="5">Prenda cosida sobre el maniquí</span><span data-c="4">En la sala de exposición VR</span></p>
     </div>
   </div>
   </section>
-  <section class="stars" aria-labelledby="st-t">
-  <div class="st-head"><p class="eyebrow">Pruébalo ya, sin registrarte</p><h2 id="st-t">Cuatro herramientas para llevar al aula</h2><p>Lo que más sorprende al alumnado, listo para usar en clase desde el navegador.</p></div>
-  <div class="st-grid">
-    <a class="st-card" href="https://creaplastica.es/3d/" target="_blank" rel="noopener"><span class="st-pic"><img loading="lazy" decoding="async" src="media/2aa6889387f3.webp" alt="Piezas en 3D girando en CreaPlástica CAD" loading="lazy" width="640" height="400"></span><span class="st-tag">Dibujo técnico · 2D y 3D</span><b>CreaPlástica CAD</b><span class="st-p">El alumnado dibuja con regla, compás, escuadra y cartabón en pantalla, modela la pieza en 3D y la exporta para la impresora 3D. Gratis y sin instalar nada.</span><span class="st-go">Abrir CreaPlástica CAD →</span></a>
-    <a class="st-card" href="#vistas/vis-sim"><span class="st-pic"><img loading="lazy" decoding="async" src="media/d67df2123fb5.webp" alt="Pieza girando y sus tres vistas dibujadas en el simulador" loading="lazy" width="640" height="400"></span><span class="st-tag">Dibujo técnico · Se corrige solo</span><b>Simulador de vistas</b><span class="st-p">Una pieza en 3D que se gira con el ratón o el dedo. El alumnado dibuja alzado, planta y perfil y la web le dice al momento qué falta y qué sobra.</span><span class="st-go">Probar el simulador →</span></a>
-    <a class="st-card" href="https://creaplastica.es/vr/" target="_blank" rel="noopener"><span class="st-pic"><img loading="lazy" decoding="async" src="media/fe94d2f1bb58.webp" alt="Trazos de colores pintados en el espacio y vistos desde otro ángulo" loading="lazy" width="640" height="400"></span><span class="st-tag">Ordenador, móvil o visor VR</span><b>CreaPlástica VR</b><span class="st-p">Pintar en el aire y animar fotograma a fotograma. Funciona en el ordenador y en el móvil, y con un visor de realidad virtual se pinta dentro de la escena.</span><span class="st-go">Abrir CreaPlástica VR →</span></a>
-    <a class="st-card" href="#juego"><span class="st-pic"><img loading="lazy" decoding="async" src="media/9fd204746cfc.webp" alt="Pantallas del videojuego, del mapa de mundos a un reto de mezcla de colores" loading="lazy" width="640" height="400"></span><span class="st-tag">Alumnado · Retos por bloques</span><b>El videojuego</b><span class="st-p">Mundos con retos de color, diseño, patrimonio, geometría y dibujo técnico. Cada fase superada le llega al docente con aciertos, fallos y tiempo.</span><span class="st-go">Jugar ahora →</span></a>
+  <section class="gm" aria-labelledby="gm-t">
+  <div class="gm-txt">
+    <p class="eyebrow">Alumnado · Para jugar en clase y en casa</p>
+    <h2 id="gm-t">El videojuego de CreaPlástica</h2>
+    <p class="gm-p">Un calendario del curso con cinco bloques, uno por cada parte de la web. El profesorado da el código del bloque que se está trabajando y el alumnado supera sus fases mezclando colores, componiendo, diseñando, reconociendo obras y trazando con regla y compás.</p>
+    <ul class="gm-list">
+      <li><b>Cinco bloques</b><span>El taller de la mirada, el estudio de diseño, el museo, la obra geométrica y la oficina técnica.</span></li>
+      <li><b>Se abre con un código</b><span>Cada grupo juega el bloque que toca, al ritmo de la clase.</span></li>
+      <li><b>Resultados al docente</b><span>Cada fase superada llega a tu panel con aciertos, fallos y tiempo.</span></li>
+    </ul>
+    <div class="gm-cta"><a class="btn primary" href="#juego">Jugar ahora →</a><a class="btn" href="#aula">Ver los resultados de mis grupos</a></div>
   </div>
+  <a class="gm-pics" href="#juego" aria-label="Abrir el videojuego">
+    <img class="gm-a" loading="lazy" decoding="async" src="media/756305a51622.webp" alt="Calendario del curso del videojuego, con el primer bloque abierto" width="960" height="600">
+    <img class="gm-b" loading="lazy" decoding="async" src="media/8e5c310300f1.webp" alt="Fase de mezcla de colores con gotas de cian, magenta y amarillo" width="960" height="600">
+  </a>
 </section>
 
   <div class="home-sec" id="home-bloques"><p class="eyebrow">Contenidos</p><h2>Cinco bloques, veinte secciones</h2><p class="lead">Organizados como en el aula y como en el currículo, del lenguaje visual a la comunicación, el patrimonio, la geometría y el dibujo técnico.</p></div>
@@ -9260,7 +9293,7 @@ setTimeout(sxRuta,50);
 <script>
 (function(){var S=document.getElementById('home-studio');if(!S)return;var n=0,t=null,paused=false,red=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
 function show(i){n=i;S.setAttribute('data-s',String(i));}
-function run(){clearInterval(t);if(red)return;t=setInterval(function(){if(!paused)show((n+1)%5);},3400);}
+function run(){clearInterval(t);if(red)return;var O=[0,1,2,3,5,4];t=setInterval(function(){if(!paused)show(O[(O.indexOf(n)+1)%6]);},3400);}
 show(0);
 S.querySelectorAll('.stx-steps a').forEach(function(a){a.addEventListener('mouseenter',function(){paused=true;show(+a.dataset.s);});a.addEventListener('focus',function(){paused=true;show(+a.dataset.s);});a.addEventListener('mouseleave',function(){paused=false;});a.addEventListener('blur',function(){paused=false;});});
 if('IntersectionObserver' in window){new IntersectionObserver(function(e){if(e[0].isIntersecting){show(0);run();}else clearInterval(t);},{threshold:.25}).observe(S);}else run();
