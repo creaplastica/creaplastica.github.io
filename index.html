@@ -795,7 +795,6 @@ body.board .boardexit{display:block}
   </div></div>
 </header>
 
-<div class="betabar" id="betaBar" role="note"><span><b>Versión de pruebas.</b><span class="btl"> CreaPlástica está en fase de prueba, así que puede haber errores o apartados sin terminar.</span></span><button type="button" class="betabtn" id="fbOpen">Enviar sugerencias</button><button type="button" class="betax" id="betaX" aria-label="Ocultar aviso">×</button></div>
 <main class="wrap" id="main" tabindex="-1">
 
 <!-- ================= INICIO ================= -->
@@ -995,8 +994,8 @@ body.board .boardexit{display:block}
     <a class="btn primary" href="https://createescay.com" target="_blank" rel="noopener">Conoce más en createescay.com</a></div>
     <p style="margin-top:18px">Esta web es un recurso de elaboración propia. Los contenidos, interactivos y simuladores han sido diseñados y desarrollados específicamente para el aula. Los materiales pueden utilizarse y compartirse citando la autoría y sin fines comerciales, según la licencia Creative Commons BY-NC-SA 4.0.</p>
     <div class="apoyo"><p style="margin:0 0 8px"><b>¿Te resulta útil? Así puedes apoyar CreaPlástica</b></p>
-      <ul style="margin:0 0 12px"><li><b>Compártela</b> con tu departamento y con otros profes de Plástica y Dibujo.</li><li><b>Envía sugerencias</b> o avisa de errores, porque cada aviso la mejora.</li><li><b>Cuéntanos si la usas en clase</b> y cómo te ha funcionado.</li><li><b>Cítala</b> si usas sus materiales con este texto, «CreaPlástica · Rubén López Fernández · CC BY-NC-SA 4.0».</li></ul>
-      <div class="controls" style="margin:0"><button type="button" class="btn primary" data-share>Compartir CreaPlástica</button><button type="button" class="btn" data-sugg>Enviar sugerencias</button></div><div class="msg" data-shareout role="status"></div></div>
+      <ul style="margin:0 0 12px"><li><b>Compártela</b> con tu departamento y con otros profes de Plástica y Dibujo.</li><li><b>Cuéntanos si la usas en clase</b> y cómo te ha funcionado.</li><li><b>Cítala</b> si usas sus materiales con este texto, «CreaPlástica · Rubén López Fernández · CC BY-NC-SA 4.0».</li></ul>
+      <div class="controls" style="margin:0"><button type="button" class="btn primary" data-share>Compartir CreaPlástica</button></div><div class="msg" data-shareout role="status"></div></div>
   </div>
 
   <div class="strip">
@@ -1044,15 +1043,7 @@ body.board .boardexit{display:block}
     </div><div><div class="stage" style="display:block;padding:8px"><svg id="espSvg" viewBox="0 0 400 300" style="width:100%;height:auto;display:block;border-radius:12px"></svg></div><div class="msg info" id="espTxt" style="margin-top:10px"></div></div></div>
   </article>
 
-  <article class="topic" id="per-color"><span class="num">05</span><h3>Percepción del color</h3>
-    <div class="cols"><div>
-      <p>El color que percibimos no depende solo del objeto. También influyen la luz que lo ilumina y los colores que lo rodean. Es el <b>contraste simultáneo</b>.</p>
-      <p>Los dos cuadrados centrales son exactamente del mismo gris. Pulsa el botón para unirlos con una franja del mismo color.</p>
-      <div class="controls"><button class="btn" id="contrBtn">Unir los cuadrados</button></div>
-    </div><div class="stage"><svg id="contrSvg" viewBox="0 0 420 220"></svg></div></div>
-  </article>
-
-  <article class="topic" id="per-mov"><span class="num">06</span><h3>Percepción del movimiento</h3>
+  <article class="topic" id="per-mov"><span class="num">05</span><h3>Percepción del movimiento</h3>
     <div class="cols"><div>
       <p>Si vemos dos estímulos encenderse y apagarse alternativamente, con la velocidad adecuada, el cerebro "inventa" un movimiento entre ellos. Es el <b>movimiento aparente</b> (fenómeno phi), la base del cine, la animación y los letreros luminosos.</p>
       <p>Cambia la velocidad. Con un intervalo lento ves dos puntos que parpadean; en torno a 60–150 ms ves un único punto que salta de un lado a otro.</p>
@@ -1060,9 +1051,17 @@ body.board .boardexit{display:block}
     </div><div class="stage"><svg id="phiSvg" viewBox="0 0 420 200"></svg></div></div>
   </article>
 
-  <article class="topic" id="per-ilusiones"><span class="num">07</span><h3>Ilusiones ópticas</h3>
+  <article class="topic" id="per-ilusiones"><span class="num">06</span><h3>Ilusiones ópticas</h3>
     <p>Las ilusiones ópticas demuestran que la percepción se puede engañar. Pulsa cada imagen para comprobar la realidad.</p>
     <div class="mini-grid" id="ilusGrid" style="grid-template-columns:repeat(auto-fill,minmax(230px,1fr))"></div>
+  </article>
+
+  <article class="topic" id="per-color"><span class="num">07</span><h3>Percepción del color</h3>
+    <div class="cols"><div>
+      <p>El color que percibimos no depende solo del objeto. También influyen la luz que lo ilumina y los colores que lo rodean. Es el <b>contraste simultáneo</b>.</p>
+      <p>Los dos cuadrados centrales son exactamente del mismo gris. Pulsa el botón para unirlos con una franja del mismo color.</p>
+      <div class="controls"><button class="btn" id="contrBtn">Unir los cuadrados</button></div>
+    </div><div class="stage"><svg id="contrSvg" viewBox="0 0 420 220"></svg></div></div>
   </article>
 </section>
 
@@ -1145,7 +1144,26 @@ body.board .boardexit{display:block}
   <p class="lead">Componer es organizar los elementos dentro de un formato para que la imagen comunique lo que queremos, ya sea calma, tensión, movimiento u orden.</p>
   <div class="subnav"></div>
 
-  <article class="topic" id="com-elem"><span class="num">01</span><h3>Peso visual, equilibrio y ritmo</h3>
+  <article class="topic" id="com-axial"><span class="num">01</span><h3>La simetría axial</h3>
+    <div class="cols"><div>
+      <p>En la <b>simetría axial</b> cada punto tiene su pareja a la misma distancia del eje, al otro lado. Aparece en el cuerpo humano, en muchos animales, en la arquitectura y en el diseño de logotipos.</p>
+      <p>Pinta cuadros en la mitad izquierda y la derecha se completará sola de forma simétrica. Prueba a crear una máscara, un insecto imaginario o un robot.</p>
+      <div class="controls"><input type="color" id="axCol" value="#d6402b"><button class="btn" id="axClear">Borrar</button><label class="note"><input type="checkbox" id="axFree"> Desactivar simetría (para comparar)</label></div>
+    </div><div class="stage"><svg id="axSvg" viewBox="0 0 400 400" style="max-width:400px;width:100%;touch-action:none"></svg></div></div>
+    <div class="tools" data-tools="krita"></div>
+  </article>
+
+  <article class="topic" id="com-radial"><span class="num">02</span><h3>La simetría radial y el caleidoscopio</h3>
+    <div class="cols"><div>
+      <p>En la <b>simetría radial</b> los elementos se repiten girando alrededor de un centro, como en los rosetones góticos, las flores, los platos decorados o los mandalas.</p>
+      <p>Dibuja con el ratón o el dedo sobre el lienzo. Cada trazo se repetirá alrededor del centro.</p>
+      <label class="rng">Ejes <input type="range" id="kalN" min="3" max="16" value="8"> <span id="kalNv">8</span></label>
+      <div class="controls"><input type="color" id="kalCol" value="#2453a6"><label class="rng">Grosor <input type="range" id="kalW" min="1" max="14" value="4"></label><label class="note"><input type="checkbox" id="kalMir" checked> Espejo</label><button class="btn" id="kalClear">Borrar</button></div>
+    </div><div class="stage"><canvas id="kalCv" width="440" height="440" style="width:100%;max-width:440px;touch-action:none;cursor:crosshair"></canvas></div></div>
+    <div class="tools" data-tools="krita,inkscape"></div>
+  </article>
+
+  <article class="topic" id="com-elem"><span class="num">03</span><h3>Peso visual, equilibrio y ritmo</h3>
     <div class="cols"><div>
       <p>Cada elemento de una imagen tiene un <b>peso visual</b>. Pesan más las formas grandes, oscuras, saturadas, irregulares o situadas lejos del centro y en la parte superior o derecha.</p>
       <ul><li><b>Equilibrio simétrico.</b> Los pesos se reparten igual a ambos lados de un eje. Transmite orden y estabilidad.</li>
@@ -1159,32 +1177,13 @@ body.board .boardexit{display:block}
     </div><div><div class="stage" style="display:block;padding:8px"><svg id="esqSvg" viewBox="0 0 400 300" style="width:100%;height:auto;display:block;border-radius:12px"></svg></div><div class="msg info" id="esqCap" style="margin-top:10px"></div></div></div>
   </article>
 
-  <article class="topic" id="com-mondrian"><span class="num">02</span><h3>Composición con rectángulos al estilo de Mondrian</h3>
+  <article class="topic" id="com-mondrian"><span class="num">04</span><h3>Composición con rectángulos al estilo de Mondrian</h3>
     <div class="cols"><div>
       <p>Piet Mondrian redujo la pintura a lo esencial, con líneas negras horizontales y verticales, rectángulos y los tres colores primarios más el blanco. Con muy pocos elementos buscaba un <b>equilibrio asimétrico</b> perfecto.</p>
       <p>Genera una composición y pulsa los rectángulos para cambiar su color hasta conseguir una imagen equilibrada. Fíjate en cómo un pequeño rectángulo rojo puede compensar uno grande blanco.</p>
       <div class="controls"><button class="btn primary" id="mondNew">Nueva estructura</button><button class="btn" id="mondClear">Todo en blanco</button></div>
     </div><div class="stage"><svg id="mondSvg" viewBox="0 0 400 400" style="max-width:400px;width:100%"></svg></div></div>
     <div class="tools" data-tools="inkscape"></div>
-  </article>
-
-  <article class="topic" id="com-axial"><span class="num">03</span><h3>La simetría axial</h3>
-    <div class="cols"><div>
-      <p>En la <b>simetría axial</b> cada punto tiene su pareja a la misma distancia del eje, al otro lado. Aparece en el cuerpo humano, en muchos animales, en la arquitectura y en el diseño de logotipos.</p>
-      <p>Pinta cuadros en la mitad izquierda y la derecha se completará sola de forma simétrica. Prueba a crear una máscara, un insecto imaginario o un robot.</p>
-      <div class="controls"><input type="color" id="axCol" value="#d6402b"><button class="btn" id="axClear">Borrar</button><label class="note"><input type="checkbox" id="axFree"> Desactivar simetría (para comparar)</label></div>
-    </div><div class="stage"><svg id="axSvg" viewBox="0 0 400 400" style="max-width:400px;width:100%;touch-action:none"></svg></div></div>
-    <div class="tools" data-tools="krita"></div>
-  </article>
-
-  <article class="topic" id="com-radial"><span class="num">04</span><h3>La simetría radial y el caleidoscopio</h3>
-    <div class="cols"><div>
-      <p>En la <b>simetría radial</b> los elementos se repiten girando alrededor de un centro, como en los rosetones góticos, las flores, los platos decorados o los mandalas.</p>
-      <p>Dibuja con el ratón o el dedo sobre el lienzo. Cada trazo se repetirá alrededor del centro.</p>
-      <label class="rng">Ejes <input type="range" id="kalN" min="3" max="16" value="8"> <span id="kalNv">8</span></label>
-      <div class="controls"><input type="color" id="kalCol" value="#2453a6"><label class="rng">Grosor <input type="range" id="kalW" min="1" max="14" value="4"></label><label class="note"><input type="checkbox" id="kalMir" checked> Espejo</label><button class="btn" id="kalClear">Borrar</button></div>
-    </div><div class="stage"><canvas id="kalCv" width="440" height="440" style="width:100%;max-width:440px;touch-action:none;cursor:crosshair"></canvas></div></div>
-    <div class="tools" data-tools="krita,inkscape"></div>
   </article>
 
   <article class="topic" id="com-bodegon"><span class="num">05</span><h3>El bodegón en cinco pasos</h3>
@@ -1497,51 +1496,7 @@ body.board .boardexit{display:block}
     </div><div class="mini-grid" style="grid-template-columns:1fr 1fr;margin-top:0" id="funcGrid"></div></div>
   </article>
 
-  <article class="topic" id="av-planos"><span class="num">02</span><h3>Planos y ángulos de cámara</h3>
-    <p>El <b>plano</b> indica cuánto espacio ocupa la figura dentro del encuadre; el <b>ángulo</b>, desde dónde mira la cámara. Ambos cambian lo que sentimos ante una misma escena. Pruébalo.</p>
-    <div class="cols wide" style="margin-top:6px"><div>
-      <p class="note" style="margin:0 0 6px">Plano</p><div class="controls" id="planoChips" style="margin-top:0"></div>
-      <p class="note" style="margin:16px 0 6px">Ángulo</p><div class="controls" id="anguloChips" style="margin-top:0"></div>
-      <div class="controls"><label class="note"><input type="checkbox" id="tercios"> Mostrar regla de los tercios</label></div>
-      <div class="msg info" id="planoTxt" style="display:block"></div>
-      <div class="stage" style="margin-top:12px;padding:8px"><svg id="angDiag" viewBox="0 0 300 170" style="width:100%"></svg></div>
-    </div><div><div class="stage" style="padding:0;overflow:hidden;perspective:900px"><svg id="camView" viewBox="0 0 1600 1000" style="width:100%;display:block;transition:transform .5s"></svg></div></div></div>
-  </article>
-
-  <article class="topic" id="av-foto"><span class="num">03</span><h3>La fotografía y la cámara oscura</h3>
-    <div class="cols"><div>
-      <p>La <b>cámara oscura</b> es el origen de la fotografía. Es una caja cerrada con un pequeño orificio. La luz que entra proyecta en la pared opuesta una imagen <b>invertida</b> del exterior. Los pintores la usaron durante siglos para dibujar con precisión.</p>
-      <p>En el siglo XIX se consiguió fijar esa imagen sobre un material sensible a la luz y así nació la fotografía. Hoy el sensor digital ocupa el lugar de aquel papel.</p>
-      <label class="rng">Profundidad de la caja <input type="range" id="phD" min="40" max="190" value="110"></label>
-      <label class="rng">Distancia al objeto <input type="range" id="phO" min="60" max="170" value="120"></label>
-      <p id="phTxt" class="note"></p>
-      <p class="note">En el aula se puede fabricar una cámara oscura con una caja de zapatos, papel vegetal y un alfiler. También son técnicas fotográficas analógicas el fotograma, la cianotipia y la antotipia.</p>
-    </div><div class="stage"><svg id="phSvg" viewBox="0 0 440 260"></svg></div></div>
-    <div class="tools" data-tools="gimp"></div>
-  </article>
-
-  <article class="topic" id="av-cine"><span class="num">04</span><h3>Los movimientos de cámara en el cine</h3>
-    <div class="cols"><div>
-      <p>Además de encuadrar, la cámara se mueve. Cada movimiento produce un efecto distinto.</p>
-      <ul><li><b>Panorámica.</b> La cámara gira sobre su eje sin desplazarse. Todo el paisaje se desliza a la vez.</li>
-      <li><b>Travelling.</b> La cámara se desplaza (sobre raíles, un coche, un dron). Lo cercano pasa más rápido que lo lejano, y es el efecto de <b>paralaje</b>, que da sensación de profundidad.</li>
-      <li><b>Zoom.</b> La cámara no se mueve; el objetivo amplía la imagen. No hay paralaje.</li></ul>
-      <div class="controls" id="movChips"></div>
-      <p class="note" style="margin-top:12px">Fíjate en el travelling. Niko y la hierba del primer plano pasan mucho más rápido que los árboles y las montañas del fondo. En la panorámica todo se desliza a la vez, y en el zoom la imagen solo se amplía, sin que nada cambie de sitio.</p>
-    </div><div class="stage" style="padding:0;overflow:hidden"><svg id="movSvg" viewBox="0 0 400 225" style="width:100%;display:block"></svg></div></div>
-    <div class="tools" data-tools="kdenlive,shotcut,audacity"></div>
-  </article>
-
-  <article class="topic" id="av-story"><span class="num">05</span><h3>Guion y storyboard</h3>
-    <p>Antes de rodar, se planifica. El <b>guion</b> describe lo que pasa y lo que se dice; el <b>storyboard</b> lo dibuja plano a plano, como un cómic, indicando el tipo de plano, el ángulo y la acción. Crea el tuyo.</p>
-    <div class="mini-grid" id="sbGrid" style="grid-template-columns:repeat(auto-fill,minmax(250px,1fr))"></div>
-    <div class="controls"><button class="btn primary" id="sbCopy">Copiar guion técnico</button><button class="btn" id="sbClear">Vaciar</button></div>
-    <div class="msg" id="sbMsg"></div>
-    <p class="note nikocred">Niko · personaje creado por <a href="https://createescay.com" target="_blank" rel="noopener">Rubén López Fernández</a>.</p>
-    <div class="tools" data-tools="krita"></div>
-  </article>
-
-  <article class="topic" id="av-comic"><span class="num">06</span><h3>El cómic</h3>
+  <article class="topic" id="av-comic"><span class="num">02</span><h3>El cómic</h3>
     <div class="cols"><div>
       <p>El cómic combina imagen y texto en <b>viñetas</b> ordenadas. Estos son sus recursos propios.</p>
       <ul><li><b>Bocadillos.</b> Su forma indica cómo se habla, ya sea normal, pensamiento, grito o susurro.</li>
@@ -1558,6 +1513,50 @@ body.board .boardexit{display:block}
     <div class="tools" data-tools="krita,inkscape"></div>
   </article>
 
+  <article class="topic" id="av-planos"><span class="num">03</span><h3>Planos y ángulos de cámara</h3>
+    <p>El <b>plano</b> indica cuánto espacio ocupa la figura dentro del encuadre; el <b>ángulo</b>, desde dónde mira la cámara. Ambos cambian lo que sentimos ante una misma escena. Pruébalo.</p>
+    <div class="cols wide" style="margin-top:6px"><div>
+      <p class="note" style="margin:0 0 6px">Plano</p><div class="controls" id="planoChips" style="margin-top:0"></div>
+      <p class="note" style="margin:16px 0 6px">Ángulo</p><div class="controls" id="anguloChips" style="margin-top:0"></div>
+      <div class="controls"><label class="note"><input type="checkbox" id="tercios"> Mostrar regla de los tercios</label></div>
+      <div class="msg info" id="planoTxt" style="display:block"></div>
+      <div class="stage" style="margin-top:12px;padding:8px"><svg id="angDiag" viewBox="0 0 300 170" style="width:100%"></svg></div>
+    </div><div><div class="stage" style="padding:0;overflow:hidden;perspective:900px"><svg id="camView" viewBox="0 0 1600 1000" style="width:100%;display:block;transition:transform .5s"></svg></div></div></div>
+  </article>
+
+  <article class="topic" id="av-foto"><span class="num">04</span><h3>La fotografía y la cámara oscura</h3>
+    <div class="cols"><div>
+      <p>La <b>cámara oscura</b> es el origen de la fotografía. Es una caja cerrada con un pequeño orificio. La luz que entra proyecta en la pared opuesta una imagen <b>invertida</b> del exterior. Los pintores la usaron durante siglos para dibujar con precisión.</p>
+      <p>En el siglo XIX se consiguió fijar esa imagen sobre un material sensible a la luz y así nació la fotografía. Hoy el sensor digital ocupa el lugar de aquel papel.</p>
+      <label class="rng">Profundidad de la caja <input type="range" id="phD" min="40" max="190" value="110"></label>
+      <label class="rng">Distancia al objeto <input type="range" id="phO" min="60" max="170" value="120"></label>
+      <p id="phTxt" class="note"></p>
+      <p class="note">En el aula se puede fabricar una cámara oscura con una caja de zapatos, papel vegetal y un alfiler. También son técnicas fotográficas analógicas el fotograma, la cianotipia y la antotipia.</p>
+    </div><div class="stage"><svg id="phSvg" viewBox="0 0 440 260"></svg></div></div>
+    <div class="tools" data-tools="gimp"></div>
+  </article>
+
+  <article class="topic" id="av-cine"><span class="num">05</span><h3>Los movimientos de cámara en el cine</h3>
+    <div class="cols"><div>
+      <p>Además de encuadrar, la cámara se mueve. Cada movimiento produce un efecto distinto.</p>
+      <ul><li><b>Panorámica.</b> La cámara gira sobre su eje sin desplazarse. Todo el paisaje se desliza a la vez.</li>
+      <li><b>Travelling.</b> La cámara se desplaza (sobre raíles, un coche, un dron). Lo cercano pasa más rápido que lo lejano, y es el efecto de <b>paralaje</b>, que da sensación de profundidad.</li>
+      <li><b>Zoom.</b> La cámara no se mueve; el objetivo amplía la imagen. No hay paralaje.</li></ul>
+      <div class="controls" id="movChips"></div>
+      <p class="note" style="margin-top:12px">Fíjate en el travelling. Niko y la hierba del primer plano pasan mucho más rápido que los árboles y las montañas del fondo. En la panorámica todo se desliza a la vez, y en el zoom la imagen solo se amplía, sin que nada cambie de sitio.</p>
+    </div><div class="stage" style="padding:0;overflow:hidden"><svg id="movSvg" viewBox="0 0 400 225" style="width:100%;display:block"></svg></div></div>
+    <div class="tools" data-tools="kdenlive,shotcut,audacity"></div>
+  </article>
+
+  <article class="topic" id="av-story"><span class="num">06</span><h3>Guion y storyboard</h3>
+    <p>Antes de rodar, se planifica. El <b>guion</b> describe lo que pasa y lo que se dice; el <b>storyboard</b> lo dibuja plano a plano, como un cómic, indicando el tipo de plano, el ángulo y la acción. Crea el tuyo.</p>
+    <div class="mini-grid" id="sbGrid" style="grid-template-columns:repeat(auto-fill,minmax(250px,1fr))"></div>
+    <div class="controls"><button class="btn primary" id="sbCopy">Copiar guion técnico</button><button class="btn" id="sbClear">Vaciar</button></div>
+    <div class="msg" id="sbMsg"></div>
+    <p class="note nikocred">Niko · personaje creado por <a href="https://createescay.com" target="_blank" rel="noopener">Rubén López Fernández</a>.</p>
+    <div class="tools" data-tools="krita"></div>
+  </article>
+
   <article class="topic" id="av-anim"><span class="num">07</span><h3>Animación con tu propio flipbook</h3>
     <div class="cols wide"><div>
       <p>La animación se basa en la <b>persistencia retiniana</b> y el movimiento aparente. Si vemos imágenes fijas que cambian poco a poco, a partir de unas 12 imágenes por segundo percibimos movimiento continuo. El cine usa 24 fotogramas por segundo.</p>
@@ -1571,7 +1570,7 @@ body.board .boardexit{display:block}
     <div class="tools" data-tools="cpvr,opentoonz,krita"></div>
   </article>
 
-  <article class="topic" id="av-corto3d"><span class="num">09</span><h3>Proyecto · Nuestro corto en 3D</h3>
+  <article class="topic" id="av-corto3d"><span class="num">08</span><h3>Proyecto · Nuestro corto en 3D</h3>
     <p class="lead" style="font-size:17px">Por equipos, vais a crear un <b>corto animado de 20 a 40 segundos pintado en el espacio</b> con <a href="vr/" target="_blank" rel="noopener">CreaPlástica VR · Pinta y anima</a>. El tema es <b>una leyenda o un rincón de Aragón</b>, como el dragón de San Jorge, la leyenda del Moncayo o vuestra plaza del barrio.</p>
     <div class="cols"><div>
       <h4 style="margin:6px 0">Elige tu nivel</h4>
@@ -1608,7 +1607,7 @@ body.board .boardexit{display:block}
     <div class="solo-profe msg info" style="display:block;margin-top:14px"><b>Solo profesorado.</b> Vinculación curricular EPVA 5.1, 7.1 y 8.2 (CE.EPVA.5, 7 y 8) y EA 3.1 y 3.2 (CE.EA.3), saberes de imagen en movimiento y técnicas básicas de animación. Atención a la diversidad con los tres niveles, el tutorial guiado y los roles rotativos. El visor no se usa como premio, sino por turnos para todo el grupo. Pide autorización a las familias, consulta la edad mínima que marca el fabricante del visor y usa tu cuenta o el modo invitado, sin cuentas del alumnado. Para que la clase vea lo que pinta quien lleva el visor, usa la función de transmitir del propio visor al proyector o al ordenador.</div>
   </article>
 
-  <article class="topic" id="av-publi"><span class="num">08</span><h3>Publicidad y estereotipos</h3>
+  <article class="topic" id="av-publi"><span class="num">09</span><h3>Publicidad y estereotipos</h3>
     <p>La publicidad usa todos los recursos del lenguaje visual para convencernos. Analizar anuncios con mirada crítica ayuda a detectar mensajes ocultos y <b>estereotipos</b> (de género, de belleza, de edad, culturales). Guía para analizar un anuncio</p>
     <ol><li><b>¿Qué vende?</b> Producto, marca y público al que se dirige.</li>
     <li><b>¿Qué vemos?</b> Personajes, escenario, colores, tipografía, plano y ángulo.</li>
@@ -1689,27 +1688,15 @@ body.board .boardexit{display:block}
     </div><div class="stage"><svg id="pnSvg" viewBox="0 0 400 320" style="touch-action:none"></svg></div></div>
   </article>
 
-  <article class="topic" id="tra-hazlo"><span class="num">03</span><h3>Hazlo tú en la mesa de trazado</h3>
-    <p>Construye tú mismo con <b>regla y compás virtuales</b>. Los instrumentos tienen <b>imán</b>. Se pegan a los puntos y a los cortes entre líneas. Cuando termines, pulsa <b>Comprobar</b>. Después, repite la construcción a mano en tu lámina.</p>
-    <div class="hzwrap">
-      <div class="hzside"><div class="hzhead"><b>Ejercicios</b><span class="note" id="hzProg"></span></div><div id="hzList"></div></div>
-      <div class="hzmain">
-        <div class="hztop"><div><h4 id="hzTitle" style="margin:0 0 4px;font-size:1.15rem"></h4><p id="hzGoal" style="margin:0"></p></div>
-          <div class="controls" style="margin:0"><button class="btn" id="hzHintB">💡 Pista</button><button class="btn" id="hzSolB">Ver paso a paso</button><button class="btn primary" id="hzChk">✓ Comprobar</button></div></div>
-        <div class="hztools" id="hzTools">
-          <button data-ht="punto"><span>●</span>Punto</button><button data-ht="regla" title="Recta completa que pasa por dos puntos"><span>📏</span>Recta</button><button data-ht="segmento" title="Solo el tramo entre dos puntos"><span>╱</span>Segmento</button><button data-ht="compas" title="Circunferencia completa"><span>◯</span>Compás</button><button data-ht="arco" title="Solo un arco para cortar"><span>◠</span>Arco</button><button data-ht="medida"><span>↔</span>Medida</button><button data-ht="paralela"><span>∥</span>Paralela</button><button data-ht="perp"><span>⊥</span>Perpendicular</button>
-          <span class="hzrad"><span id="hzRad">Radio libre</span><button class="chip" id="hzFix">Fijar radio</button></span>
-          <button data-ht="mano" title="Mover el dibujo"><span>✋</span>Mover</button><button data-ht="zin" title="Acercar"><span>＋</span>Acercar</button><button data-ht="zout" title="Alejar"><span>－</span>Alejar</button><button data-ht="fit" title="Ver toda la construcción"><span>⤢</span>Encuadrar</button><button data-ht="undo"><span>↶</span>Deshacer</button><button data-ht="clear"><span>⌫</span>Limpiar</button>
-        </div>
-        <div class="hzboard"><svg id="hzSvg" viewBox="0 0 640 420" style="touch-action:none"></svg><div class="hztip" id="hzTip"></div></div>
-        <div class="msg" id="hzHint" hidden style="margin-top:10px;background:#fff8e1;color:#5c3d00"></div>
-        <div class="msg" id="hzMsg" role="status"></div>
-        <div class="controls"><button class="btn" id="hzEnt" hidden>Entregar al profesor</button></div>
-      </div>
-    </div>
+  <article class="topic" id="tra-estrella"><span class="num">03</span><h3>Polígonos regulares y estrellados</h3>
+    <div class="cols"><div>
+      <p>Un <b>polígono regular</b> tiene todos sus lados y ángulos iguales y se puede inscribir en una circunferencia. Si unimos sus vértices <b>saltando</b> de k en k, obtenemos un <b>polígono estrellado</b> {n/k}.</p>
+      <p>Solo hay estrella "de un trazo" cuando n y k no tienen divisores comunes. Si los tienen, la figura se descompone en varios polígonos (por ejemplo {6/2} son dos triángulos).</p>
+      <label class="rng">Vértices n <input type="range" id="stN" min="3" max="16" value="5"> <span id="stNv">5</span></label>
+      <label class="rng">Salto k <input type="range" id="stK" min="1" max="7" value="2"> <span id="stKv">2</span></label>
+      <p id="stTxt" style="font-weight:600"></p>
+    </div><div class="stage"><svg id="stSvg" viewBox="-160 -160 320 320" style="max-width:340px;width:100%"></svg></div></div>
   </article>
-
-
 
   <article class="topic" id="tra-circ"><span class="num">04</span><h3>La circunferencia, las tangencias y los enlaces</h3>
     <div class="cols"><div>
@@ -1731,17 +1718,7 @@ body.board .boardexit{display:block}
     </div><div class="stage"><div style="width:100%;display:flex;flex-direction:column;gap:6px"><svg id="posSvg" viewBox="0 0 400 300" style="width:100%;height:auto"></svg><label class="rng">Distancia de la recta al centro <input type="range" id="posR" min="0" max="160" value="60"></label><p id="posTxt" style="font-weight:600;margin:0;font-size:15px;line-height:1.4"></p></div></div></div>
   </article>
 
-  <article class="topic" id="tra-estrella"><span class="num">05</span><h3>Polígonos regulares y estrellados</h3>
-    <div class="cols"><div>
-      <p>Un <b>polígono regular</b> tiene todos sus lados y ángulos iguales y se puede inscribir en una circunferencia. Si unimos sus vértices <b>saltando</b> de k en k, obtenemos un <b>polígono estrellado</b> {n/k}.</p>
-      <p>Solo hay estrella "de un trazo" cuando n y k no tienen divisores comunes. Si los tienen, la figura se descompone en varios polígonos (por ejemplo {6/2} son dos triángulos).</p>
-      <label class="rng">Vértices n <input type="range" id="stN" min="3" max="16" value="5"> <span id="stNv">5</span></label>
-      <label class="rng">Salto k <input type="range" id="stK" min="1" max="7" value="2"> <span id="stKv">2</span></label>
-      <p id="stTxt" style="font-weight:600"></p>
-    </div><div class="stage"><svg id="stSvg" viewBox="-160 -160 320 320" style="max-width:340px;width:100%"></svg></div></div>
-  </article>
-
-  <article class="topic" id="tra-transf"><span class="num">06</span><h3>Transformaciones en el plano</h3>
+  <article class="topic" id="tra-transf"><span class="num">05</span><h3>Transformaciones en el plano</h3>
     <div class="cols"><div>
       <p>Una transformación convierte una figura en otra. Las <b>isométricas</b> conservan forma y tamaño (traslación, giro y simetría); la <b>homotecia</b> conserva la forma pero cambia el tamaño.</p>
       <div class="controls" id="trChips" style="margin-top:0"></div>
@@ -1750,7 +1727,7 @@ body.board .boardexit{display:block}
     </div><div class="stage"><svg id="trSvg" viewBox="0 0 400 300"></svg></div></div>
   </article>
 
-  <article class="topic" id="tra-conicas"><span class="num">07</span><h3>Curvas cónicas, la elipse</h3>
+  <article class="topic" id="tra-conicas"><span class="num">06</span><h3>Curvas cónicas, la elipse</h3>
     <div class="cols"><div>
       <p>Las <b>cónicas</b> (elipse, parábola e hipérbola) se obtienen al cortar un cono con un plano. La <b>elipse</b> es el lugar de los puntos cuya suma de distancias a dos puntos fijos, los <b>focos</b>, es constante e igual al eje mayor (2a).</p>
       <p>Es el "método del jardinero". Se clavan dos estacas en los focos, se atan los extremos de una cuerda y se dibuja manteniéndola tensa.</p>
@@ -1761,7 +1738,7 @@ body.board .boardexit{display:block}
     </div><div class="stage"><svg id="elSvg" viewBox="0 0 400 260"></svg></div></div>
   </article>
 
-  <article class="topic" id="tra-conicas2"><span class="num">08</span><h3>Parábola e hipérbola</h3>
+  <article class="topic" id="tra-conicas2"><span class="num">07</span><h3>Parábola e hipérbola</h3>
     <div class="cols"><div>
       <p>Las otras dos cónicas también se definen por distancias.</p>
       <ul><li><b>Parábola.</b> Lugar de los puntos que están a la misma distancia de un punto fijo, el <b>foco</b>, y de una recta, la <b>directriz</b>. Es la forma de las antenas parabólicas y de la trayectoria de un balón.</li>
@@ -1772,7 +1749,7 @@ body.board .boardexit{display:block}
     </div><div class="stage"><svg id="cnSvg" viewBox="0 0 400 260"></svg></div></div>
   </article>
 
-  <article class="topic" id="tra-ciclicas"><span class="num">09</span><h3>Curvas cíclicas</h3>
+  <article class="topic" id="tra-ciclicas"><span class="num">08</span><h3>Curvas cíclicas</h3>
     <div class="cols"><div>
       <p>Las curvas cíclicas son las que describe un punto de una circunferencia que <b>rueda sin deslizar</b>.</p>
       <ul><li><b>Cicloide.</b> Rueda sobre una recta (la válvula de la rueda de una bici).</li>
@@ -1781,6 +1758,27 @@ body.board .boardexit{display:block}
       <div class="controls"><button class="chip on" data-cy="ciclo">Cicloide</button><button class="chip" data-cy="epi">Epicicloide</button><button class="chip" data-cy="hipo">Hipocicloide</button><button class="btn" id="cyPlay">▶ Animar</button></div>
     </div><div class="stage"><svg id="cySvg" viewBox="0 0 400 260"></svg></div></div>
   </article>
+
+  <article class="topic" id="tra-hazlo"><span class="num">09</span><h3>Hazlo tú en la mesa de trazado</h3>
+    <p>Construye tú mismo con <b>regla y compás virtuales</b>. Los instrumentos tienen <b>imán</b>. Se pegan a los puntos y a los cortes entre líneas. Cuando termines, pulsa <b>Comprobar</b>. Después, repite la construcción a mano en tu lámina.</p>
+    <div class="hzwrap">
+      <div class="hzside"><div class="hzhead"><b>Ejercicios</b><span class="note" id="hzProg"></span></div><div id="hzList"></div></div>
+      <div class="hzmain">
+        <div class="hztop"><div><h4 id="hzTitle" style="margin:0 0 4px;font-size:1.15rem"></h4><p id="hzGoal" style="margin:0"></p></div>
+          <div class="controls" style="margin:0"><button class="btn" id="hzHintB">💡 Pista</button><button class="btn" id="hzSolB">Ver paso a paso</button><button class="btn primary" id="hzChk">✓ Comprobar</button></div></div>
+        <div class="hztools" id="hzTools">
+          <button data-ht="punto"><span>●</span>Punto</button><button data-ht="regla" title="Recta completa que pasa por dos puntos"><span>📏</span>Recta</button><button data-ht="segmento" title="Solo el tramo entre dos puntos"><span>╱</span>Segmento</button><button data-ht="compas" title="Circunferencia completa"><span>◯</span>Compás</button><button data-ht="arco" title="Solo un arco para cortar"><span>◠</span>Arco</button><button data-ht="medida"><span>↔</span>Medida</button><button data-ht="paralela"><span>∥</span>Paralela</button><button data-ht="perp"><span>⊥</span>Perpendicular</button>
+          <span class="hzrad"><span id="hzRad">Radio libre</span><button class="chip" id="hzFix">Fijar radio</button></span>
+          <button data-ht="mano" title="Mover el dibujo"><span>✋</span>Mover</button><button data-ht="zin" title="Acercar"><span>＋</span>Acercar</button><button data-ht="zout" title="Alejar"><span>－</span>Alejar</button><button data-ht="fit" title="Ver toda la construcción"><span>⤢</span>Encuadrar</button><button data-ht="undo"><span>↶</span>Deshacer</button><button data-ht="clear"><span>⌫</span>Limpiar</button>
+        </div>
+        <div class="hzboard"><svg id="hzSvg" viewBox="0 0 640 420" style="touch-action:none"></svg><div class="hztip" id="hzTip"></div></div>
+        <div class="msg" id="hzHint" hidden style="margin-top:10px;background:#fff8e1;color:#5c3d00"></div>
+        <div class="msg" id="hzMsg" role="status"></div>
+        <div class="controls"><button class="btn" id="hzEnt" hidden>Entregar al profesor</button></div>
+      </div>
+    </div>
+  </article>
+
   <article class="topic" id="tra-proyecto"><span class="num">10</span><h3>Proyecto de composición geométrica abstracta</h3>
     <p>Crea una composición abstracta en una lámina A4 (marco de 180 × 260 mm) usando <b>solo formas construidas</b> con regla, escuadra, cartabón y compás. Tiene que parecer una obra, no un ejercicio.</p>
     <div class="cols"><div>
@@ -2630,7 +2628,6 @@ body.board .boardexit{display:block}
   <p class="eyebrow">Información</p>
   <h2 class="title">Novedades</h2>
   <p class="lead">CreaPlástica se actualiza con frecuencia con nuevos apartados, actividades y herramientas para el aula, y cada mejora se publica en cuanto está lista.</p>
-  <p>Si encuentras un error o tienes una idea, usa el botón «Avisar de un error» que hay al final de cada sección o «Enviar sugerencias» en el aviso de la parte de abajo. Todas las propuestas se leen.</p>
 </section>
 
 <!-- ================= AVISO LEGAL ================= -->
@@ -2847,16 +2844,7 @@ body.board .boardexit{display:block}
   <article class="topic" id="pro-dua"><span class="num">04</span><h3>Atención a la diversidad y accesibilidad</h3>
     <p>Siguiendo los principios del Diseño Universal para el Aprendizaje, cada contenido se presenta por varias vías (texto breve, imagen e interacción). Los ejercicios tienen niveles de dificultad graduados y se pueden repetir sin límite. La web funciona en ordenador, tableta y móvil sin necesidad de registro.</p>
   </article>
-  <article class="topic" id="pro-sobre"><span class="num">05</span><h3>Sobre esta web</h3>
-    <p><b>Diseño didáctico y contenidos.</b> Rubén López Fernández. <b>Desarrollo.</b> Realizado con el apoyo de herramientas de inteligencia artificial, bajo su dirección y revisión.</p>
-    <p>La selección de contenidos, su adecuación al currículo de Aragón, las situaciones de aprendizaje, los niveles de dificultad, las convenciones de representación y la revisión de cada apartado son decisiones docentes. La inteligencia artificial se ha utilizado como herramienta de programación y redacción, del mismo modo que se utiliza un programa de diseño o de dibujo asistido.</p>
-    <p><b>Niko</b>, el personaje de la sección de imagen y audiovisual, es un diseño original del autor, modelado y renderizado en 3D por él.</p>
-    <p>Hacerlo explícito es coherente con lo que la web enseña, que es leer las imágenes con espíritu crítico, distinguir lo real de lo generado y respetar la autoría. También es un ejemplo de uso responsable de la IA en el aula, una parte de la competencia digital que el alumnado necesita.</p>
-      <div class="apoyo"><p style="margin:0 0 8px"><b>¿Te resulta útil? Así puedes apoyar CreaPlástica</b></p>
-      <ul style="margin:0 0 12px"><li><b>Compártela</b> con tu departamento y con otros profes de Plástica y Dibujo.</li><li><b>Envía sugerencias</b> o avisa de errores, porque cada aviso la mejora.</li><li><b>Cuéntanos si la usas en clase</b> y cómo te ha funcionado.</li><li><b>Cítala</b> si usas sus materiales con este texto, «CreaPlástica · Rubén López Fernández · CC BY-NC-SA 4.0».</li></ul>
-      <div class="controls" style="margin:0"><button type="button" class="btn primary" data-share>Compartir CreaPlástica</button><button type="button" class="btn" data-sugg>Enviar sugerencias</button></div><div class="msg" data-shareout role="status"></div></div>
-  </article>
-  <article class="topic" id="pro-brecha"><span class="num">06</span><h3>Equidad y brecha digital</h3>
+  <article class="topic" id="pro-brecha"><span class="num">05</span><h3>Equidad y brecha digital</h3>
     <p>La web está diseñada para que ningún alumno quede atrás por no disponer de dispositivos o de conexión.</p>
     <ul><li><b>Cualquier dispositivo.</b> Funciona en ordenadores, tabletas y móviles sencillos, sin instalar nada y sin cuentas ni registro.</li>
     <li><b>Sin conexión.</b> Puedes <a href="https://github.com/creaplastica/creaplastica.github.io/archive/refs/heads/main.zip">descargar la web completa</a> (un archivo .zip de unos 25 MB), descomprimirla y abrir <code>index.html</code> en los equipos del aula o desde un USB. Solo las entregas y el videojuego necesitan internet.</li>
@@ -2864,6 +2852,19 @@ body.board .boardexit{display:block}
     <li><b>Siempre hay alternativa en papel.</b> Las láminas se pueden imprimir en el centro y entregar en mano; el trabajo con instrumentos de dibujo sigue siendo el eje de la materia.</li>
     <li><b>Diseño Universal para el Aprendizaje y accesibilidad.</b> Cada contenido se presenta por varias vías, los ejercicios tienen niveles graduados y la web es compatible con teclado, lectores de pantalla y la opción de reducir el movimiento.</li>
     <li><b>Reduce la brecha en lugar de ampliarla.</b> Todo el alumnado practica destrezas digitales útiles (escanear y enviar documentos, analizar imágenes y publicidad, usar la IA con criterio), también quien no las aprende en casa.</li></ul>
+  </article>
+  <article class="topic" id="pro-sug"><span class="num">06</span><h3>Sugerencias y avisos de errores</h3>
+    <p>Si al usar CreaPlástica en clase encuentras algo que no funciona, un dato que corregir o una idea para mejorarla, puedes enviarlo desde aquí. Se abrirá tu correo con el mensaje preparado y el apartado en el que estabas.</p>
+    <div class="controls" style="margin:0"><button type="button" class="btn primary" id="fbOpen">Enviar una sugerencia</button></div>
+  </article>
+  <article class="topic" id="pro-sobre"><span class="num">07</span><h3>Sobre esta web</h3>
+    <p><b>Diseño didáctico y contenidos.</b> Rubén López Fernández. <b>Desarrollo.</b> Realizado con el apoyo de herramientas de inteligencia artificial, bajo su dirección y revisión.</p>
+    <p>La selección de contenidos, su adecuación al currículo de Aragón, las situaciones de aprendizaje, los niveles de dificultad, las convenciones de representación y la revisión de cada apartado son decisiones docentes. La inteligencia artificial se ha utilizado como herramienta de programación y redacción, del mismo modo que se utiliza un programa de diseño o de dibujo asistido.</p>
+    <p><b>Niko</b>, el personaje de la sección de imagen y audiovisual, es un diseño original del autor, modelado y renderizado en 3D por él.</p>
+    <p>Hacerlo explícito es coherente con lo que la web enseña, que es leer las imágenes con espíritu crítico, distinguir lo real de lo generado y respetar la autoría. También es un ejemplo de uso responsable de la IA en el aula, una parte de la competencia digital que el alumnado necesita.</p>
+      <div class="apoyo"><p style="margin:0 0 8px"><b>¿Te resulta útil? Así puedes apoyar CreaPlástica</b></p>
+      <ul style="margin:0 0 12px"><li><b>Compártela</b> con tu departamento y con otros profes de Plástica y Dibujo.</li><li><b>Envía sugerencias</b> o avisa de errores, porque cada aviso la mejora.</li><li><b>Cuéntanos si la usas en clase</b> y cómo te ha funcionado.</li><li><b>Cítala</b> si usas sus materiales con este texto, «CreaPlástica · Rubén López Fernández · CC BY-NC-SA 4.0».</li></ul>
+      <div class="controls" style="margin:0"><button type="button" class="btn primary" data-share>Compartir CreaPlástica</button><button type="button" class="btn" data-sugg>Enviar sugerencias</button></div><div class="msg" data-shareout role="status"></div></div>
   </article>
 
 
@@ -2887,7 +2888,7 @@ body.board .boardexit{display:block}
 <input type="text" id="rqCen" placeholder="Centro educativo y localidad" maxlength="90" style="width:100%;margin:4px 0">
 <input type="text" id="rqEsp" placeholder="Especialidad o materia que impartes" maxlength="70" style="width:100%;margin:4px 0">
 <div class="controls" style="margin-top:8px"><a class="btn primary" id="rqSend" href="#">Preparar el correo</a></div><div class="msg" id="rqMsg" role="status"></div><div id="rqWays"></div></details></div></div></div>
-<div id="fbModal" class="pinmodal" role="dialog" aria-modal="true" aria-labelledby="fbTitle" hidden><div class="mdbox"><h3 id="fbTitle">Enviar sugerencias</h3><p class="note">Gracias por probar CreaPlástica. Cuéntanos qué falla, qué mejorarías o qué echas en falta. Y si te gusta, compártela con tu departamento.</p>
+<div id="fbModal" class="pinmodal" role="dialog" aria-modal="true" aria-labelledby="fbTitle" hidden><div class="mdbox"><h3 id="fbTitle">Enviar sugerencias</h3><p class="note">Gracias por usar CreaPlástica en tus clases. Cuéntanos qué falla, qué mejorarías o qué echas en falta. Y si te gusta, compártela con tu departamento.</p>
 <label class="note">Tipo</label><div class="controls" id="fbType" style="margin:4px 0 10px"><button class="chip on" data-fb="Error">Algo no funciona</button><button class="chip" data-fb="Mejora">Mejora</button><button class="chip" data-fb="Contenido">Contenido nuevo</button></div>
 <label class="note">Apartado</label><input type="text" id="fbSec" maxlength="80" style="width:100%;margin:4px 0 10px">
 <label class="note">Tu mensaje</label><textarea id="fbMsg" rows="5" maxlength="2000" style="width:100%;margin:4px 0 10px;padding:10px 14px;border:1px solid #d9d9d9;border-radius:14px;font:inherit;resize:vertical"></textarea>
@@ -2899,7 +2900,7 @@ body.board .boardexit{display:block}
 <div id="srchRes" class="srch-res" role="listbox"></div></div></div>
 <footer><div class="wrap">
   <span>© 2026 Rubén López Fernández · CreaPlástica · Materiales bajo licencia <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a><br><a href="#novedades" class="verlbl" id="verLbl"></a></span>
-  <span><a href="https://createescay.com" target="_blank" rel="noopener">createescay.com</a> · <span class="solo-profe"><a href="#profesorado">Profesorado</a> · </span><a href="#descargas">Descargas</a> · <a href="#indice">Índice</a> · <a href="#novedades">Novedades</a> · <a href="#legal">Aviso legal</a> · <button type="button" class="lockbtn" id="fbFoot">Sugerencias</button> · <button type="button" class="lockbtn" data-share>Compartir</button> · <button type="button" id="profeBtn" class="lockbtn">🔒 Profesorado</button></span>
+  <span><a href="https://createescay.com" target="_blank" rel="noopener">createescay.com</a> · <span class="solo-profe"><a href="#profesorado">Profesorado</a> · </span><a href="#descargas">Descargas</a> · <a href="#indice">Índice</a> · <a href="#novedades">Novedades</a> · <a href="#legal">Aviso legal</a> · <button type="button" class="lockbtn" data-share>Compartir</button> · <button type="button" id="profeBtn" class="lockbtn">🔒 Profesorado</button></span>
 </div></footer>
 <script>
 /* ================== UTILIDADES ================== */
@@ -5495,10 +5496,10 @@ cv2();cv3();
 
 /* ===== Versión de pruebas y sugerencias ===== */
 (function(){try{if(sessionStorage.getItem('ap.betahide'))document.body.classList.add('betahide');}catch(e){}
-  $('#betaX').onclick=()=>{document.body.classList.add('betahide');try{sessionStorage.setItem('ap.betahide','1');}catch(e){}};
+  
   let T='Error';const secName=()=>{const v=document.querySelector('section.view.show');const t=v&&(v.querySelector('h2.title')||v.querySelector('h1'));return t?t.textContent.trim():'Inicio';};
   const open=()=>{$('#fbSec').value=secName();$('#fbMsg').value='';$('#fbMsgOut').className='msg';$('#fbMsgOut').textContent='';$('#fbModal').hidden=false;setTimeout(()=>$('#fbMsg').focus(),30);};
-  $('#fbOpen').onclick=open;$('#fbFoot').onclick=open;$('#fbCancel').onclick=()=>$('#fbModal').hidden=true;
+  [$('#fbOpen'),$('#fbFoot')].forEach(x=>{if(x)x.onclick=open;});$('#fbCancel').onclick=()=>$('#fbModal').hidden=true;
   $('#fbModal').addEventListener('keydown',e=>{if(e.key==='Escape')$('#fbModal').hidden=true;});
   $$('#fbType [data-fb]').forEach(b=>b.onclick=()=>{T=b.dataset.fb;$$('#fbType [data-fb]').forEach(x=>x.classList.toggle('on',x===b));});
   $('#fbSend').onclick=e=>{const m=$('#fbMsg').value.trim();if(!m){e.preventDefault();msg($('#fbMsgOut'),'ko','Escribe tu mensaje.');return;}
@@ -6635,7 +6636,7 @@ async function shareSite(btn){const url=shareURL(),title='CreaPlástica · Educa
   try{await navigator.clipboard.writeText(title+'\n'+text+'\n'+url);if(out)msg(out,'ok','Enlace copiado. Pégalo en el correo o en el grupo de tu departamento.');else btn.textContent='¡Enlace copiado!';}
   catch(e){if(out)msg(out,'info','Copia esta dirección. <b>'+url+'</b>');else prompt('Copia esta dirección:',url);}}
 $$('[data-share]').forEach(b=>b.addEventListener('click',()=>shareSite(b)));
-$$('[data-sugg]').forEach(b=>b.addEventListener('click',()=>$('#fbFoot').click()));
+$$('[data-sugg]').forEach(b=>b.addEventListener('click',()=>{const o=$('#fbOpen');if(o)o.click();}));
 
 /* ===== Versión, novedades, índice, buscador y avisos de error ===== */
 const NOVEDADES=[];
@@ -6658,11 +6659,6 @@ function idxRender(){const el=$('#idxList');if(!el)return;
     return `<div class="is"><a href="#${v}">${cpSecTitle(v)}</a>${tp.length?`<ol>${tp.map(t=>`<li><a href="#${v}/${t.id}">${t.querySelector('h3').textContent.trim()}</a></li>`).join('')}</ol>`:''}</div>`;}).join('')}</div>`).join('');}
 window.addEventListener('hashchange',()=>{if(location.hash==='#indice')idxRender();});
 idxRender();
-
-/* --- avisar de un error en cada sección --- */
-(function(){$$('section.view').forEach(s=>{if(['v-inicio','v-novedades','v-legal'].includes(s.id))return;
-  const d=document.createElement('div');d.className='errbar';d.innerHTML='<span>¿Has encontrado un error o algo que no funciona en esta sección?</span><button type="button" class="btn" data-errsec>Avisar de un error</button>';s.appendChild(d);});
-  document.addEventListener('click',e=>{if(!e.target.closest('[data-errsec]'))return;$('#fbOpen').click();const b=$('#fbType [data-fb="Error"]');if(b)b.click();});})();
 
 /* --- buscador --- */
 let CPIDX=null;
@@ -7921,7 +7917,7 @@ UDS.eso4=[
   ru:[['Construcción','Piezas que no encajan','Encaje con errores','Construcción correcta','Construcción precisa y cuidada'],['Diseño','Sin idea propia','Idea poco desarrollada','Idea clara','Idea original y funcional'],['Trabajo en equipo','No colabora','Colabora poco','Colabora','Organiza y ayuda al equipo']]},
  {n:5,t:2,s:12,ti:'Fotografía',
   ap:['Entender cómo funciona una cámara y la cámara oscura','Usar el encuadre, la luz y el punto de vista','Hacer un fotomontaje y una fotografía sin cámara'],
-  r:[['La fotografía y la cámara oscura','#audiovisual/av-foto'],['Planos y ángulos de cámara','#audiovisual/av-planos'],['La imagen fija y en movimiento','#audiovisual/av-imagen'],['En preparación · exposición, edición, fotomontaje y cianotipia','']],
+  r:[['La imagen fija y en movimiento','#audiovisual/av-imagen'],['Planos y ángulos de cámara','#audiovisual/av-planos'],['La fotografía y la cámara oscura','#audiovisual/av-foto'],['En preparación · exposición, edición, fotomontaje y cianotipia','']],
   fin:'Serie de seis fotografías sobre un tema y una cianotipia o fotograma.',
   ce:[1,3],cr:['1.1','3.1','3.2'],sb:['B'],
   sa:['Mi barrio en seis fotos','El alumnado cuenta una historia de su barrio en seis fotografías con distintos planos y ángulos, y hace un fotograma o cianotipia con objetos cotidianos.'],
@@ -7939,7 +7935,7 @@ UDS.eso4=[
   ru:[['Proceso','Sin proceso','Proceso incompleto','Proceso completo','Proceso completo y bien argumentado'],['Adecuación al encargo','No responde al encargo','Responde en parte','Responde al encargo','Responde y mejora el encargo'],['Presentación','No presenta','Presenta con dificultad','Presenta con claridad','Presenta y defiende sus decisiones']]},
  {n:7,t:3,s:14,ti:'Lenguaje audiovisual, animación y cómic',
   ap:['Leer y escribir con el lenguaje del cine','Planificar con guion y storyboard','Animar fotograma a fotograma'],
-  r:[['Los movimientos de cámara','#audiovisual/av-cine'],['Guion y storyboard','#audiovisual/av-story'],['El cómic','#audiovisual/av-comic'],['Animación con tu propio flipbook','#audiovisual/av-anim'],['Publicidad y estereotipos','#audiovisual/av-publi']],
+  r:[['El cómic','#audiovisual/av-comic'],['Los movimientos de cámara','#audiovisual/av-cine'],['Guion y storyboard','#audiovisual/av-story'],['Animación con tu propio flipbook','#audiovisual/av-anim'],['Publicidad y estereotipos','#audiovisual/av-publi']],
   fin:'Spot de 30 segundos o animación corta contra un estereotipo.',
   ce:[3],cr:['3.1','3.2'],sb:['B'],
   sa:['Un spot contra un estereotipo','Por grupos analizan anuncios con estereotipos y crean un spot o una animación que los cuestione, con guion, storyboard y montaje.'],
@@ -7957,7 +7953,7 @@ UDS.eso4=[
   ru:[['Idea','Sin concepto','Concepto poco claro','Concepto claro','Concepto original y bien relacionado con el espacio'],['Realización','Inacabada','Realización irregular','Realización correcta','Realización cuidada y sostenible'],['Argumentación','No argumenta','Argumenta poco','Argumenta','Argumenta con referentes']]},
  {n:9,t:3,s:14,ti:'Proyecto final, nuestro corto en 3D',
   ap:['Planificar un proyecto artístico en equipo','Dibujar y animar en 3D con CreaPlástica VR','Presentar y valorar el resultado'],
-  r:[['Proyecto · Nuestro corto en 3D','#audiovisual/av-corto3d'],['Abrir CreaPlástica VR','vr/'],['Guion y storyboard','#audiovisual/av-story'],['Galería de clase','#galeria']],
+  r:[['Guion y storyboard','#audiovisual/av-story'],['Abrir CreaPlástica VR','vr/'],['Proyecto · Nuestro corto en 3D','#audiovisual/av-corto3d'],['Galería de clase','#galeria']],
   fin:'Corto de animación en 3D presentado en la muestra de fin de curso.',
   ce:[3,4],cr:['3.2','4.1','4.2','4.3'],sb:['A','B'],
   sa:['Muestra de fin de curso','Cada equipo produce un corto en 3D con CreaPlástica VR, desde la idea y el storyboard hasta el montaje, y lo presenta en una muestra abierta a las familias.'],
@@ -8041,7 +8037,7 @@ UDS.eso2=[
   ru:[['Idea','Sin idea propia','Idea poco clara','Idea clara','Idea original y adecuada al público'],['Diseño','Diseño confuso','Diseño mejorable','Diseño legible','Diseño legible, sintético y cuidado'],['Presentación','No presenta','Presenta con dificultad','Presenta con claridad','Presenta y argumenta sus decisiones']]},
  {n:9,t:3,s:8,ti:'Imagen, fotografía, cine y cómic',
   ap:['Leer imágenes fijas y en movimiento','Usar los planos y ángulos de cámara','Contar una historia con un storyboard o un cómic'],
-  r:[['La imagen fija y en movimiento','#audiovisual/av-imagen'],['Planos y ángulos de cámara','#audiovisual/av-planos'],['La fotografía y la cámara oscura','#audiovisual/av-foto'],['Los movimientos de cámara','#audiovisual/av-cine'],['Guion y storyboard','#audiovisual/av-story'],['El cómic','#audiovisual/av-comic']],
+  r:[['La imagen fija y en movimiento','#audiovisual/av-imagen'],['El cómic','#audiovisual/av-comic'],['Planos y ángulos de cámara','#audiovisual/av-planos'],['La fotografía y la cámara oscura','#audiovisual/av-foto'],['Los movimientos de cámara','#audiovisual/av-cine'],['Guion y storyboard','#audiovisual/av-story']],
   fin:'Storyboard o cómic de una historia corta con distintos planos.',
   ce:[4,7,8],cr:['4.2','7.1','8.2'],sb:['D'],
   sa:['Mi primera historia','El alumnado escribe una historia de seis viñetas con Niko, elige el plano y el ángulo de cada una y la convierte en cómic o en storyboard.'],
