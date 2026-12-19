@@ -97,6 +97,7 @@ dialog h3{font:600 18px Lexend;color:var(--navy);margin:0 0 8px}dialog li{margin
  #side.open{transform:none}#sideTog{display:flex}
  .tb{width:42px;height:42px}
 }
+.wback{display:inline-flex;align-items:center;gap:4px;height:38px;padding:0 10px;border:1px solid rgba(127,127,127,.35);border-radius:10px;font:600 13px Inter,sans-serif;color:inherit;text-decoration:none;flex:none}.wback:hover{background:rgba(127,127,127,.15)}
 </style>
 <script type="importmap">{"imports":{"three":"./lib/three.module.min.js"}}</script>
 <link rel="stylesheet" href="/studio/comun.css?v=4">
@@ -104,7 +105,8 @@ dialog h3{font:600 18px Lexend;color:var(--navy);margin:0 0 8px}dialog li{margin
 <body>
 <div id="app">
 <header>
- <a class="brand" href="../" title="Volver a CreaPlástica"><svg viewBox="0 0 34 34" width="36" height="36" aria-hidden="true"><path d="M26.43 13 L26.43 9.4 L15 2.8 L3.57 9.4 L3.57 22.6 L15 29.2 L26.43 22.6 L26.43 19 L20.54 17.65 L20.54 19.2 L15 22.4 L9.46 19.2 L9.46 12.8 L15 9.6 L20.54 12.8 L20.54 14.35Z" transform="translate(2 1.6)" fill="#343A56"/><path d="M26.43 13 L26.43 9.4 L15 2.8 L3.57 9.4 L3.57 22.6 L15 29.2 L26.43 22.6 L26.43 19 L20.54 17.65 L20.54 19.2 L15 22.4 L9.46 19.2 L9.46 12.8 L15 9.6 L20.54 12.8 L20.54 14.35Z" fill="#4E6E9E"/></svg><span><span class="b1">crea</span><span class="b2">plástica</span></span><span class="tag">VR</span><span class="v">Pinta y anima</span></a>
+ <a class="wback" href="/" title="Volver a la web CreaPlástica"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 6l-6 6 6 6M4 12h16"/></svg><span>Web</span></a>
+ <a class="brand" href="/studio/" title="Ir a Studio Crea"><svg viewBox="0 0 34 34" width="36" height="36" aria-hidden="true"><path d="M26.43 13 L26.43 9.4 L15 2.8 L3.57 9.4 L3.57 22.6 L15 29.2 L26.43 22.6 L26.43 19 L20.54 17.65 L20.54 19.2 L15 22.4 L9.46 19.2 L9.46 12.8 L15 9.6 L20.54 12.8 L20.54 14.35Z" transform="translate(2 1.6)" fill="#343A56"/><path d="M26.43 13 L26.43 9.4 L15 2.8 L3.57 9.4 L3.57 22.6 L15 29.2 L26.43 22.6 L26.43 19 L20.54 17.65 L20.54 19.2 L15 22.4 L9.46 19.2 L9.46 12.8 L15 9.6 L20.54 12.8 L20.54 14.35Z" fill="#4E6E9E"/></svg><span><span class="b1">crea</span><span class="b2">plástica</span></span><span class="tag">VR</span><span class="v">Pinta y anima</span></a>
  <button class="hb" id="bNew" title="Empezar de cero"><svg viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/></svg><span>Nuevo</span></button>
  <button class="hb" id="bOpen" title="Abrir una escena guardada"><svg viewBox="0 0 24 24"><path d="M3 7h6l2 2h10v10H3z"/></svg><span>Abrir</span></button>
  <button class="hb" id="bSave" title="Guardar la escena en el ordenador"><svg viewBox="0 0 24 24"><path d="M5 3h12l2 2v16H5z"/><path d="M8 3v6h8V3M8 21v-7h8v7"/></svg><span>Guardar</span></button>
