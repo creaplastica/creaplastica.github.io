@@ -767,6 +767,7 @@ body.profe .udhint{display:none}.udprep{color:var(--muted,#777);font-style:itali
 .stx[data-s="0"] [data-c="0"],.stx[data-s="1"] [data-c="1"],.stx[data-s="2"] [data-c="2"],.stx[data-s="3"] [data-c="3"],.stx[data-s="4"] [data-c="4"],.stx[data-s="5"] [data-c="5"]{opacity:1}
 @media (max-width:900px){.stx-in{grid-template-columns:1fr}.stx-stage{order:-1;max-width:420px;margin:0 auto;width:100%}.stx-steps{grid-template-columns:repeat(6,minmax(0,1fr))}.stx-steps small{display:none}}
 @media (max-width:560px){.stx{border-radius:20px}.stx-steps{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.px-low td{background:#fff4ef}
 .pj-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:18px 0 24px}
 .pj-card{display:flex;flex-direction:column;gap:6px;padding:18px;border-radius:14px;background:#fff;border:1px solid var(--line,#e3e0d8);border-top:6px solid var(--c);text-decoration:none;color:var(--ink,#1d1b18);transition:transform .2s,box-shadow .2s}
 .pj-card:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(31,36,51,.1)}
@@ -2967,8 +2968,8 @@ body.board .boardexit{display:block}
     <div id="prBadges" class="mini-grid" style="grid-template-columns:repeat(auto-fill,minmax(170px,1fr))"></div>
   </article>
   <article class="topic" id="pr-ent"><span class="num">04</span><h3>Mis trabajos</h3>
-    <p>Todo lo que has entregado desde la web, CreaPlástica CAD y CreaPlástica VR. Cuando tu profesor escriba una nota o un comentario en su hoja, lo verás aquí. Solo lo puedes ver tú, desde este dispositivo.</p>
-    <div class="controls" style="margin:6px 0 4px"><div id="prTrF" class="chips"></div><button class="btn" id="prCorrBtn">Ver correcciones</button></div>
+    <p>Todo lo que has entregado desde la web, el Studio Crea y CreaPlástica VR. Cuando tu profesor escriba una nota o un comentario en su hoja, lo verás aquí. Solo lo puedes ver tú, desde este dispositivo. Con «Mi portafolio en PDF» lo imprimes o lo guardas en PDF, ordenado por bloques y con tu evolución por meses.</p>
+    <div class="controls" style="margin:6px 0 4px"><div id="prTrF" class="chips"></div><button class="btn" id="prCorrBtn">Ver correcciones</button><button class="btn" id="prPortBtn">Mi portafolio en PDF</button></div>
     <div class="msg" id="prCorrMsg" role="status" hidden></div>
     <div id="prEnt"></div>
     <div class="msg info" id="prClase" hidden></div>
@@ -5577,6 +5578,22 @@ function trCorrLoad(force){const cl=claseGet(),tok=store('ap.tok'),log=store('ap
   sc.onerror=()=>{if(!done){fin();if(m){m.className='msg ko';m.textContent='No se ha podido consultar las correcciones. Comprueba tu conexión.';}}};
   sc.src=cl.u+(cl.u.includes('?')?'&':'?')+'corr='+encodeURIComponent(tok)+'&callback='+cb+'&t='+Date.now();document.head.appendChild(sc);}
 $('#prCorrBtn').onclick=()=>trCorrLoad(true);
+/* Portafolio: hoja imprimible con todos los trabajos, su estado y la evolución por meses */
+$('#prPortBtn').onclick=()=>{const log=store('ap.entregas')||[];if(!log.length){msg($('#prCorrMsg'),'info','Todavía no hay trabajos para el portafolio.');$('#prCorrMsg').hidden=false;return;}
+  const pf=perfil(),MES=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+  const mesDe=f=>{const m=String(f||'').match(/(\d{1,2})\/(\d{1,2})\/(\d{4})/);return m?m[3]+'-'+String(m[2]).padStart(2,'0'):'';};
+  const ev={};log.forEach(e=>{const k=mesDe(e.fecha);if(k)ev[k]=(ev[k]||0)+1;});const ks=Object.keys(ev).sort(),mx=Math.max(1,...Object.values(ev));
+  const by={};log.forEach(e=>{const b=trBloque(e)||'Otros trabajos';(by[b]=by[b]||[]).push(e);});
+  const ord=[...BLQ.map(b=>b[0]),'Otros trabajos'].filter(b=>by[b]);
+  const rev=log.filter(e=>['rev','rep'].includes(trEstado(e)[0])).length;
+  $('#printSheet').innerHTML=`<div class="ph"><h1>Mi portafolio · CreaPlástica</h1><div>${esc(pf.n||'Alumno/a: ____________________')}${pf.g?'<br>Grupo '+esc(pf.g):''}<br>${new Date().toLocaleDateString('es-ES')}</div></div>
+   <p style="font-size:11px">${log.length} trabajos · ${rev} revisados por el profesorado · ${ord.length} bloques</p>
+   ${ks.length?`<p style="font-size:11px;font-weight:600;margin:4mm 0 1mm">Evolución por meses</p><div style="display:flex;gap:3mm;align-items:flex-end;height:22mm;border-bottom:1px solid #999">${ks.map(k=>`<div style="text-align:center;font-size:8px;flex:1"><div style="border-top:${Math.max(1,ev[k]/mx*16)}mm solid #2453a6;margin:0 2mm"></div>${MES[+k.slice(5)-1]} ${k.slice(2,4)}<br>${ev[k]}</div>`).join('')}</div>`:''}
+   ${ord.map(b=>`<h2 style="font-size:13px;margin:6mm 0 2mm;border-bottom:2px solid #000">${esc(b)}</h2>${by[b].map(e=>{const [k,lab,c]=trEstado(e);return `<div style="display:flex;gap:4mm;align-items:flex-start;padding:2mm 0;border-bottom:1px solid #ddd;break-inside:avoid;font-size:10.5px">${e.mini?`<img src="${e.mini}" alt="" style="width:26mm;height:auto;border:1px solid #ccc">`:'<div style="width:26mm"></div>'}<div style="flex:1"><b>${esc(String(e.actividad||''))}</b><br>${esc(String(e.fecha||''))}${e.resultado?' · '+esc(String(e.resultado)):''}<br>Estado ${lab}${c&&c.nota?' · Nota '+esc(c.nota):''}${c&&c.comentario?'<br><i>'+esc(c.comentario)+'</i>':''}</div></div>`;}).join('')}`).join('')}
+   <p style="font-size:11px;margin-top:6mm">Lo que más me ha gustado hacer y por qué</p><div style="border-bottom:1px solid #999;height:8mm"></div><div style="border-bottom:1px solid #999;height:8mm"></div>
+   <p style="font-size:11px;margin-top:4mm">Lo que quiero mejorar</p><div style="border-bottom:1px solid #999;height:8mm"></div><div style="border-bottom:1px solid #999;height:8mm"></div>
+   <div class="pf">CreaPlástica · Portafolio del alumnado · Generado en este dispositivo, no se envía a ningún sitio</div>`;try{window.print();}catch(e){}};
+
 $('#pfSave').onclick=()=>{setPerfil($('#pfName').value.trim(),$('#pfGroup').value.trim());msg($('#pfMsg'),'ok','Datos guardados.');};
 $('#prReset').onclick=()=>{if($('#prReset').dataset.c){['ap.done','ap.moddone','ap.quiz','ap.badges','ap.entregas','ap.sbdone','ap.andone','ap.perfil','ap.sb','ap.an','ap.tok','ap.corr'].forEach(k=>{try{localStorage.removeItem(k);}catch(e){}});location.reload();}else{$('#prReset').dataset.c=1;$('#prReset').textContent='Pulsa otra vez para confirmar';}};
 const _simCheck=$('#simCheck').onclick;$('#simCheck').onclick=()=>{_simCheck();awardCheck();};
@@ -9282,6 +9299,9 @@ function rUD(F){const el=$('#pxUD');if(typeof UDS==='undefined'){el.innerHTML=''
    <p class="note">Cuenta lo entregado en los apartados de la web que usa cada unidad. La nota media mezcla tus notas y los resultados automáticos sobre 10, y es solo orientativa.</p>
    <div class="pn-tablewrap"><table class="pn-tbl"><thead><tr><th>Unidad</th><th>Evaluación</th><th>Alumnado con entregas</th><th>Entregas</th><th>Nota media</th><th>Por corregir</th></tr></thead><tbody>${U.map(o=>`<tr><td><b>UD ${o.u.n}</b> · ${pnEsc(o.u.ti||'')}${o.sin.length&&o.xs.length?`<details class="px-sin"><summary>${o.sin.length} sin entregas</summary>${o.sin.map(s=>pnEsc(s.n)+(PNL.g==='all'?' ('+pnEsc(s.g)+')':'')).join(', ')}</details>`:''}</td><td class="dt">${o.u.t?o.u.t+'.ª':''}</td><td><span class="px-prog"><span class="tr"><i style="width:${N?o.con/N*100:0}%"></i></span>${o.con}/${N}</span></td><td>${o.xs.length}</td><td>${fmtN(o.m)}</td><td>${o.p||''}</td></tr>`).join('')}</tbody></table></div>`;}
 
+/* Criterios con más dificultad en el grupo */
+const _rErr=rErr;rErr=function(F){_rErr(F);const K=critAgg(F.E).filter(o=>o.m!=null&&o.n>=3).sort((a,b)=>a.m-b.m).slice(0,8);const el=$('#pxErr');if(!el)return;
+  el.insertAdjacentHTML('beforeend',`<h4>Criterios de evaluación con más dificultad</h4>${K.length?`<p class="note">Nota media orientativa de las entregas de cada criterio, de menor a mayor. Sirve para decidir qué reforzar, no para clasificar al alumnado.</p><div class="px-errs">${K.map(o=>`<div class="px-err"><div><b><code>${pnEsc(o.c)}</code> · ${pnEsc(o.secs.join(', '))}</b><small>${o.n} entregas</small></div><span class="tr"><i style="width:${Math.round(o.m*10)}%;background:${o.m<5?'#d6402b':o.m<6.5?'#e8a33d':'#2f7d5b'}"></i></span><b>${fmtN(o.m)}</b></div>`).join('')}</div>`:'<p class="note">Aún no hay suficientes entregas con nota.</p>'}`);};
 /* --- 5 · Comparar grupos --- */
 function rCmp(){const D=PNL.d,q=pnNorm(PNL.q),now=new Date(),d14=new Date(now-14*864e5);
   const mon=d=>{const x=new Date(d.getFullYear(),d.getMonth(),d.getDate());x.setDate(x.getDate()-((x.getDay()+6)%7));return +x;};const w0=mon(now),WK=[...Array(8)].map((_,i)=>w0-(7-i)*7*864e5);
@@ -9306,8 +9326,16 @@ function ficha(){const b=$('#pnDetB');if(!b||!b.innerHTML||b.dataset.px===b.inne
    <div class="controls" style="margin:6px 0 4px">${btnCSV('ficha')}${p?'<button class="btn" data-pxgocor="'+pnEsc(s.n)+'">Corregir sus entregas</button>':''}</div>`;
   const tb=[...b.querySelectorAll('table')].find(t=>/Actividad/.test((t.querySelector('thead')||{}).textContent||''));if(tb){const hr=tb.querySelector('thead tr');if(hr&&!hr.querySelector('.px-nh')){hr.insertAdjacentHTML('beforeend','<th class="px-nh">Nota</th><th>Comentario</th>');
     const rows=tb.querySelectorAll('tbody tr');rows.forEach((r,i)=>{const x=E[i];if(x)r.insertAdjacentHTML('beforeend',`<td><b>${pnEsc(x.nt||'')}</b>${!x.nt&&pend(x)?'<span class="px-pend">por corregir</span>':''}</td><td class="note">${pnEsc(x.cm||'')}</td>`);});}}
-  b.insertAdjacentHTML('afterbegin',top);b.dataset.px=b.innerHTML.length+'';}
+  b.insertAdjacentHTML('afterbegin',top);b.insertAdjacentHTML('beforeend',critHTML(s));b.dataset.px=b.innerHTML.length+'';}
 
+/* Criterios de evaluación a partir de las entregas (orientativo) */
+function critAgg(E){const C={};E.forEach(x=>{const v=actView(x.a);const d=typeof CURR!=='undefined'&&CURR[v];if(!d||!d.cr)return;const n=notaDe(x);d.cr.forEach(c=>{const o=C[c]||(C[c]={c,v:new Set(),xs:[],ns:[]});o.v.add(v);o.xs.push(x);if(n!=null)o.ns.push(n);});});
+  return Object.values(C).map(o=>({c:o.c,secs:[...o.v].map(v=>SEC_ALL[v]||v),n:o.xs.length,m:media(o.ns)})).sort((a,b)=>a.c.localeCompare(b.c,'es',{numeric:true}));}
+const mmss=t=>`${Math.floor(t/60)}:${String(Math.round(t%60)).padStart(2,'0')}`;
+function critHTML(s){const K=critAgg(s.E);const V=s.V||[];const F={};V.forEach(x=>{const k=(x.ms||'')+' · '+x.fa;const o=F[k]||(F[k]={k,n:0,t:0,fl:0,ac:0});o.n++;o.t+=x.t||0;o.fl+=x.fl||0;o.ac+=x.ac||0;});const FA=Object.values(F);
+  const tt=V.reduce((a,x)=>a+(x.t||0),0);
+  return `<h4 style="margin:18px 0 6px">Criterios de evaluación trabajados</h4>${K.length?`<p class="note">Sale de los apartados en los que ha entregado. Los criterios con nota media por debajo de 5 aparecen marcados para revisar.</p><div class="pn-tablewrap"><table class="pn-tbl"><thead><tr><th>Criterio</th><th>Apartados</th><th>Entregas</th><th>Nota media</th></tr></thead><tbody>${K.map(o=>`<tr${o.m!=null&&o.m<5?' class="px-low"':''}><td><code>${pnEsc(o.c)}</code>${o.m!=null&&o.m<5?' <span class="px-pend">revisar</span>':''}</td><td>${pnEsc(o.secs.join(', '))}</td><td>${o.n}</td><td>${fmtN(o.m)}</td></tr>`).join('')}</tbody></table></div>`:'<p class="note">Todavía no hay entregas de apartados con criterios asociados.</p>'}
+  <h4 style="margin:18px 0 6px">Videojuego · intentos y tiempo</h4>${FA.length?`<p class="note">${V.length} partidas · tiempo total ${mmss(tt)} · tiempo medio por partida ${mmss(tt/V.length)}</p><div class="pn-tablewrap"><table class="pn-tbl"><thead><tr><th>Fase</th><th>Intentos</th><th>Aciertos</th><th>Fallos</th><th>Tiempo medio</th></tr></thead><tbody>${FA.map(o=>`<tr${o.n>=3||o.fl>o.ac?' class="px-low"':''}><td>${pnEsc(o.k)}</td><td>${o.n}</td><td>${o.ac}</td><td>${o.fl}</td><td>${mmss(o.t/o.n)}</td></tr>`).join('')}</tbody></table></div>`:'<p class="note">No ha jugado todavía con el enlace de clase.</p>'}`;}
 /* --- datos de ejemplo con notas y preguntas --- */
 const _demo=pnDemoData;pnDemoData=function(){const d=_demo();let sd=11;const R=()=>(sd=(sd*16807)%2147483647)/2147483647;
   const qzKey=a=>{const n=pnNorm(a.replace(/^Test · /,''));return Object.keys(typeof QZ!=='undefined'?QZ:{}).find(k=>pnNorm(SEC_ALL[k]||'')===n);};
