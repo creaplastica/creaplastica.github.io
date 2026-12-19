@@ -344,7 +344,7 @@ function panel(onlyNums){const P=$('#p-obj');
  if(onlyNums){['px','py','pz','rx','ry','rz'].forEach((k,i)=>{const el=$('#'+k);if(el&&document.activeElement!==el)el.value=i<3?sel.pos[i]:sel.rot[i-3];});return;}
  const t=TYPES[sel.type],flat=sel.type==='ext'&&sel.p.h<=.01;
  let extra='';
- if(sel.type==='ext')extra=`<p class="muted">${flat?'Es una forma plana. Extrúyela para darle volumen o gírala para hacer una pieza de revolución.':'Forma de '+sel.p.pts.length+' vértices extruida.'}</p><div class="btns">${flat?'<button class="btn p" id="bExt">Extruir</button>':''}<button class="btn" id="bRev">Revolución</button></div>${flat&&sel.p.host&&objs.some(x=>x.id===sel.p.host)?`<h3>Sobre la cara de otra pieza</h3><div class="row"><label>Profundidad</label><input type="number" id="cutD" value="10" min="0.5" step="1"> <span class="muted">mm</span></div><div class="btns"><button class="btn" id="bPocket">Vaciar hacia dentro</button></div><div class="btns"><button class="btn p" id="bDelF">Eliminar solo la cara</button><button class="btn" id="bHole">Agujero pasante</button></div><p class="muted">Eliminar solo la cara deja la pieza abierta por ahí y se ve su interior, como en una caja sin tapa (tecla Supr). Agujero pasante quita el material de arriba abajo. Vaciar hace un hueco con la profundidad indicada. Para borrar solo el dibujo usa el botón Borrar.</p>`:''}`;
+ if(sel.type==='ext')extra=`<p class="muted">${flat?'Es una forma plana. Extrúyela para darle volumen o gírala para hacer una pieza de revolución.':'Forma de '+sel.p.pts.length+' vértices extruida.'}</p><div class="btns">${flat?'<button class="btn p" id="bExt">Extruir</button>':''}<button class="btn" id="bRev">Revolución</button></div>${flat?'<div class="btns"><button class="btn" data-pact="xtaper">Cónica o con giro</button><button class="btn" data-pact="sweep">Barrido</button><button class="btn" data-pact="loft">Solevado</button></div>':''}${flat&&sel.p.host&&objs.some(x=>x.id===sel.p.host)?`<h3>Sobre la cara de otra pieza</h3><div class="row"><label>Profundidad</label><input type="number" id="cutD" value="10" min="0.5" step="1"> <span class="muted">mm</span></div><div class="btns"><button class="btn" id="bPocket">Vaciar hacia dentro</button></div><div class="btns"><button class="btn p" id="bDelF">Eliminar solo la cara</button><button class="btn" id="bHole">Agujero pasante</button></div><p class="muted">Eliminar solo la cara deja la pieza abierta por ahí y se ve su interior, como en una caja sin tapa (tecla Supr). Agujero pasante quita el material de arriba abajo. Vaciar hace un hueco con la profundidad indicada. Para borrar solo el dibujo usa el botón Borrar.</p>`:''}`;
  if(sel.type==='rev')extra=`<p class="muted">Pieza obtenida al girar un perfil alrededor de un eje vertical.</p>`;
  if(sel.type==='mesh')extra=sel.p.open?`<p class="muted">Pieza abierta, con una cara quitada. Se puede mover, girar y escalar, pero no combinar con otras ni imprimir en 3D tal cual.</p>`:`<p class="muted">Pieza obtenida con una operación entre sólidos. Se puede mover, girar, escalar y volver a combinar.</p>`;
  P.innerHTML=`<h3>${t.n}</h3>${sel.type==='txt'?`<div class="row"><label>Texto</label><input id="txtIn" value="${(sel.p.s||'').replace(/"/g,'&quot;')}" maxlength="40" style="width:150px;border:1px solid var(--line);border-radius:8px;padding:6px 8px;font:600 13px Inter"></div>`:''}${t.f.map(([k,n])=>`<div class="row"><label>${n}</label><input type="number" data-p="${k}" value="${sel.p[k]}" min="${k==='n'?3:0}" max="${k==='n'?12:5000}" step="1"> <span class="muted">${k==='n'?'':'mm'}</span></div>`).join('')}${extra}
@@ -891,6 +891,95 @@ function rpExit(){if(!RP.on)return;rpStop();RP.on=false;load(RP.back);select(nul
 $('#rpPlay').onclick=()=>{if(RP.t){rpStop();return;}if(RP.k>=RP.S.length-1){RP.k=0;rpShow();}$('#rpPlay').textContent='Pausa';RP.t=setTimeout(rpTick,300);};
 $('#rpNext').onclick=()=>{rpStop();if(RP.k<RP.S.length-1){RP.k++;rpShow();}};$('#rpPrev').onclick=()=>{rpStop();if(RP.k>0){RP.k--;rpShow();}};
 $('#rpFirst').onclick=()=>{rpStop();RP.k=0;rpShow();};$('#rpExit').onclick=rpExit;addEventListener('keydown',e=>{if(RP.on&&e.key==='Escape'){e.stopPropagation();rpExit();}},true);
+/* ---------- extrusión cónica o con giro, barrido, solevado, matriz en un camino y caminar ---------- */
+const isFlat=o=>o&&o.type==='ext'&&o.p.h<=.01;
+function wPts(o){o.mesh.updateMatrixWorld(true);return o.p.pts.map(([x,y])=>V3(x,y,0).applyMatrix4(o.mesh.matrixWorld));}
+function ringLen(P,closed){let L=0;for(let i=0;i<P.length-(closed?0:1);i++)L+=P[i].distanceTo(P[(i+1)%P.length]);return L;}
+function resample(P,N,closed){const n=P.length,seg=[];let L=0;for(let i=0;i<n-(closed?0:1);i++){const d=P[i].distanceTo(P[(i+1)%n]);seg.push(d);L+=d;}
+ const out=[],m=closed?N:N-1;let i=0,acc=0;for(let k=0;k<N;k++){const t=L*k/m;while(i<seg.length-1&&acc+seg[i]<t){acc+=seg[i];i++;}const a=P[i],b=P[(i+1)%n],u=seg[i]>0?(t-acc)/seg[i]:0;out.push(a.clone().lerp(b,Math.min(1,Math.max(0,u))));}return out;}
+function capTris(R){/* triangula un contorno 3D casi plano */const n=R.length;const N=V3();for(let i=0;i<n;i++){const a=R[i],b=R[(i+1)%n];N.x+=(a.y-b.y)*(a.z+b.z);N.y+=(a.z-b.z)*(a.x+b.x);N.z+=(a.x-b.x)*(a.y+b.y);}N.normalize();
+ const u=Math.abs(N.z)<.9?V3(0,0,1).cross(N).normalize():V3(1,0,0).cross(N).normalize(),v=N.clone().cross(u);const c=R.map(p=>new THREE.Vector2(p.dot(u),p.dot(v)));
+ return THREE.ShapeUtils.triangulateShape(c,[]);}
+function meshFromRings(rings,opt){/* anillos con el mismo número de puntos; opt.closed une el último con el primero; opt.caps tapa los extremos */
+ const v=[],t=[],m=rings[0].length,R=rings.length;rings.forEach(r=>r.forEach(p=>v.push(p.x,p.y,p.z)));
+ const idx=(j,i)=>j*m+(i%m),last=opt.closed?R:R-1;
+ for(let j=0;j<last;j++){const j2=(j+1)%R;for(let i=0;i<m;i++){const a=idx(j,i),b=idx(j,i+1),c=idx(j2,i+1),d=idx(j2,i);t.push(a,b,c,a,c,d);}}
+ if(!opt.closed&&opt.caps){capTris(rings[0]).forEach(([a,b,c])=>t.push(idx(0,a),idx(0,c),idx(0,b)));if(!opt.apex)capTris(rings[R-1]).forEach(([a,b,c])=>t.push(idx(R-1,a),idx(R-1,b),idx(R-1,c)));}
+ /* orientación hacia fuera: si el volumen sale negativo se dan la vuelta todos los triángulos */
+ let vol=0;for(let k=0;k<t.length;k+=3){const A=V3(v[t[k]*3],v[t[k]*3+1],v[t[k]*3+2]),B=V3(v[t[k+1]*3],v[t[k+1]*3+1],v[t[k+1]*3+2]),C=V3(v[t[k+2]*3],v[t[k+2]*3+1],v[t[k+2]*3+2]);vol+=A.dot(B.cross(C))/6;}
+ if(vol<0)for(let k=0;k<t.length;k+=3){const x=t[k+1];t[k+1]=t[k+2];t[k+2]=x;}
+ return {v:v.map(r1),t,vol:Math.abs(vol)};}
+function addMesh(M,col,nombre){if(!M||M.vol<1){toast('La pieza resultante no tiene volumen');return null;}const o=add('mesh',[0,0,0],{v:M.v,t:M.t});o.c=col||o.c;if(nombre)o.name=nombre;build(o);return o;}
+/* cuadro de opciones */
+function opAsk(tit,txt,campos,ok){const B=$('#opBox');$('#opT').textContent=tit;$('#opTxt').textContent=txt;
+ $('#opF').innerHTML=campos.map(c=>c.t==='sel'?`<div class="row"><label for="op_${c.k}">${c.l}</label><select id="op_${c.k}">${c.o.map(([v,l])=>`<option value="${v}"${v===c.v?' selected':''}>${l}</option>`).join('')}</select></div>`:c.t==='chk'?`<div class="row"><label><input type="checkbox" id="op_${c.k}"${c.v?' checked':''}> ${c.l}</label></div>`:`<div class="row"><label for="op_${c.k}">${c.l}</label><input type="number" id="op_${c.k}" value="${c.v}" step="${c.s||1}"${c.min!=null?' min="'+c.min+'"':''}>${c.u?` <span class="muted">${c.u}</span>`:''}</div>`).join('');
+ B.hidden=false;$('#opOk').onclick=()=>{const r={};campos.forEach(c=>{const e=$('#op_'+c.k);r[c.k]=c.t==='chk'?e.checked:c.t==='sel'?e.value:+String(e.value).replace(',','.');});B.hidden=true;ok(r);};}
+$('#opNo').onclick=()=>{$('#opBox').hidden=true;};
+/* elegir una segunda forma haciendo clic en la vista */
+let PK=null;
+view.addEventListener('pointerdown',e=>{if(!PK||e.button!==0)return;e.stopPropagation();e.preventDefault();setRay(e);const h=pick(),o=h&&h.object.userData.o;
+ if(!o||o===PK.a){toast(PK.msg);return;}if(PK.flat&&!isFlat(o)){toast('Tiene que ser una forma plana, sin extruir');return;}const f=PK.fn;PK=null;view.style.cursor='';f(o);},true);
+addEventListener('keydown',e=>{if(PK&&e.key==='Escape'){PK=null;view.style.cursor='';toast('Cancelado');}});
+function pkStart(a,msg,fn){PK={a,msg,fn,flat:true};view.style.cursor='crosshair';toast(msg);}
+/* 1 · extrusión cónica o con giro */
+ACTS.xtaper=()=>{if(!isFlat(sel)){toast('Primero dibuja y selecciona una forma plana');return;}const A=sel;
+ opAsk('Extrusión cónica o con giro','La forma sube hasta la altura indicada. La tapa de arriba puede ser más pequeña o más grande, y la forma puede girar mientras sube.',
+  [{k:'h',l:'Altura',v:40,u:'mm',min:.5},{k:'k',l:'Tamaño de la tapa',v:50,u:'% (0 acaba en punta)',min:0,s:5},{k:'g',l:'Giro',v:0,u:'grados',s:15}],r=>{
+  if(!(r.h>0)){toast('La altura tiene que ser mayor que cero');return;}const pts=ccw(A.p.pts),cx=pts.reduce((s,p)=>s+p[0],0)/pts.length,cy=pts.reduce((s,p)=>s+p[1],0)/pts.length,k=Math.max(0,r.k)/100,g=(r.g||0)*D2R;
+  const L=Math.abs(g)>.01?Math.max(2,Math.ceil(Math.abs(r.g)/6)):1,apex=k<.001,rings=[];A.mesh.updateMatrixWorld(true);const W=A.mesh.matrixWorld;
+  for(let j=0;j<=L;j++){const t=j/L,s=1+(k-1)*t,a=g*t,c=Math.cos(a),sn=Math.sin(a);
+   if(apex&&j===L){rings.push(pts.map(()=>V3(cx,cy,r.h).applyMatrix4(W)));continue;}
+   rings.push(pts.map(([x,y])=>{const X=(x-cx)*s,Y=(y-cy)*s;return V3(cx+X*c-Y*sn,cy+X*sn+Y*c,r.h*t).applyMatrix4(W);}));}
+  const o=addMesh(meshFromRings(rings,{caps:true,apex}),A.c,apex?'Pirámide o cono de la forma':Math.abs(g)>.01?'Extrusión con giro':'Extrusión cónica');if(!o)return;remove(A);select(o);commit();toast('Pieza creada');});};
+/* 2 · barrido */
+ACTS.sweep=()=>{if(!isFlat(sel)){toast('Primero selecciona la forma plana que hará de perfil');return;}const A=sel;
+ pkStart(A,'Ahora haz clic en la forma que hará de camino. Esc para cancelar',B=>{
+  opAsk('Barrido','El perfil recorre el camino y deja el volumen a su paso. Un camino cerrado da un aro o un marco. Si lo usas abierto, se quita el tramo que une el último punto con el primero.',
+   [{k:'c',l:'El camino es',t:'sel',v:'cerrado',o:[['cerrado','Cerrado'],['abierto','Abierto']]},{k:'q',l:'Quitar el perfil y el camino al terminar',t:'chk',v:true}],r=>sweepDo(A,B,r.c==='cerrado',r.q));});};
+function sweepDo(A,B,closed,quitar){let P=wPts(B);if(P.length>200)P=resample(P,200,true);if(!closed){/* el tramo de cierre de la forma es el que une el último punto con el primero */}
+ const n=P.length;if(n<2){toast('El camino es demasiado corto');return;}
+ const prof=ccw(A.p.pts),cx=prof.reduce((s,p)=>s+p[0],0)/prof.length,cy=prof.reduce((s,p)=>s+p[1],0)/prof.length,pr=prof.map(([x,y])=>[x-cx,y-cy]);
+ const T=P.map((p,i)=>{const a=closed||i>0?P[(i-1+n)%n]:null,b=closed||i<n-1?P[(i+1)%n]:null;const t1=a?p.clone().sub(a).normalize():null,t2=b?b.clone().sub(p).normalize():null;return {t:(t1&&t2?t1.clone().add(t2):t1||t2).normalize(),t1,t2};});
+ let Nn=V3(0,0,1);if(Math.abs(Nn.dot(T[0].t))>.95)Nn=V3(1,0,0);Nn.sub(T[0].t.clone().multiplyScalar(Nn.dot(T[0].t))).normalize();
+ const rings=[];let prevT=T[0].t.clone();
+ for(let i=0;i<n;i++){const ti=T[i].t;if(i>0){const q=new THREE.Quaternion().setFromUnitVectors(prevT,ti);Nn.applyQuaternion(q).normalize();}prevT=ti.clone();const Bn=ti.clone().cross(Nn).normalize();
+  let mit=null,f=1;if(T[i].t1&&T[i].t2){const cosH=Math.max(.2,T[i].t1.dot(ti));f=1/cosH;const d=T[i].t2.clone().sub(T[i].t1);if(d.lengthSq()>1e-8){d.normalize();mit=[d.dot(Bn),d.dot(Nn)];}}
+  rings.push(pr.map(([x,y])=>{let X=x,Y=y;if(mit){const c=X*mit[0]+Y*mit[1];X+=mit[0]*c*(f-1);Y+=mit[1]*c*(f-1);}return P[i].clone().addScaledVector(Bn,X).addScaledVector(Nn,Y);}));}
+ const o=addMesh(meshFromRings(rings,{closed,caps:!closed}),A.c,'Barrido');if(!o)return;if(quitar){remove(A);remove(B);}select(o);commit();toast('Barrido creado');}
+/* 3 · solevado */
+ACTS.loft=()=>{if(!isFlat(sel)){toast('Primero selecciona la primera sección, una forma plana');return;}const A=sel;
+ pkStart(A,'Ahora haz clic en la segunda sección, otra forma plana en otro sitio o a otra altura. Esc para cancelar',B=>{
+  const N=Math.min(128,Math.max(32,A.p.pts.length,B.p.pts.length)),RA=resample(wPts(A),N,true);let RB=resample(wPts(B),N,true);
+  const ca=RA.reduce((s,p)=>s.add(p),V3()).multiplyScalar(1/N),cb=RB.reduce((s,p)=>s.add(p),V3()).multiplyScalar(1/N);let best=null;
+  [RB,[...RB].reverse()].forEach(R=>{for(let s=0;s<N;s++){let d=0;for(let i=0;i<N;i++)d+=RA[i].clone().sub(ca).distanceToSquared(R[(i+s)%N].clone().sub(cb));if(!best||d<best.d)best={d,R,s};}});
+  RB=RA.map((_,i)=>best.R[(i+best.s)%N]);const dist=ca.distanceTo(cb);if(dist<.5){toast('Las dos secciones están en el mismo sitio. Sube o mueve una de ellas');return;}
+  const o=addMesh(meshFromRings([RA,RB],{caps:true}),A.c,'Solevado');if(!o)return;remove(A);remove(B);select(o);commit();toast('Solevado creado');});};
+/* 4 · matriz a lo largo de un camino */
+ACTS.arrpath=()=>{if(!sel||!isSolid(sel)||isFlat(sel)){toast('Primero selecciona la pieza que quieres repetir');return;}const A=sel;
+ pkStart(A,'Ahora haz clic en la forma que hará de camino. Esc para cancelar',B=>{
+  opAsk('Matriz a lo largo de un camino','Las copias se reparten a la misma distancia sobre el camino. Si el camino es abierto, se quita el tramo que une el último punto con el primero.',
+   [{k:'n',l:'Número de copias',v:8,min:2},{k:'c',l:'El camino es',t:'sel',v:'cerrado',o:[['cerrado','Cerrado'],['abierto','Abierto']]},{k:'or',l:'Girar las copias para que sigan el camino',t:'chk',v:true},{k:'q',l:'Quitar la pieza original',t:'chk',v:true}],r=>{
+   const n=Math.max(2,Math.min(200,Math.round(r.n))),closed=r.c==='cerrado',P=resample(wPts(B),closed?n:n,closed),Q=resample(wPts(B),closed?n*8:(n-1)*8+1,closed);
+   const tang=i=>{const k=closed?i*8:i*8,a=Q[Math.max(0,k-1)]||Q[0],b=Q[Math.min(Q.length-1,k+1)];const d=(closed?Q[(k+1)%Q.length].clone().sub(Q[(k-1+Q.length)%Q.length]):b.clone().sub(a));return Math.atan2(d.y,d.x);};
+   const a0=tang(0),g=Date.now()%1e9,out=[];
+   for(let i=0;i<n;i++){const p=P[i],c=cloneObj(A,[p.x-A.pos[0],p.y-A.pos[1],Math.max(0,p.z)-A.pos[2]],g);if(r.or)c.rot=[c.rot[0],c.rot[1],r1(c.rot[2]+(tang(i)-a0)/D2R)];build(c);out.push(c);}
+   if(r.q)remove(A);setSelection(out,out[0]);commit();toast(n+' copias sobre el camino');});});};
+/* 5 · caminar por el modelo */
+const WK={on:false,keys:{},yaw:0,pitch:0,t:0};
+ACTS.walk=()=>{if(WK.on)return;if(cam!==pcam){$('#bProj').click();}cancelDraw();setTool('select');select(null);const b=bounds(),c=b.getCenter(V3()),sz=b.getSize(V3());
+ WK.back={p:pcam.position.clone(),t:orbit.target.clone(),fov:pcam.fov};WK.eye=sz.z>1500||Math.max(sz.x,sz.y)>3000?1600:Math.max(8,Math.round(Math.max(sz.z,Math.max(sz.x,sz.y)*.25)*.6));
+ WK.pos=V3(c.x,b.min.y-Math.max(sz.y,40)*.8,WK.eye);WK.yaw=Math.PI/2;WK.pitch=-.05;WK.on=true;orbit.enabled=false;pcam.fov=60;pcam.updateProjectionMatrix();$('#wkEye').value=WK.eye;$('#wkBar').hidden=false;wkCam();WK.t=performance.now();requestAnimationFrame(wkTick);};
+function wkCam(){const d=V3(Math.cos(WK.pitch)*Math.cos(WK.yaw),Math.cos(WK.pitch)*Math.sin(WK.yaw),Math.sin(WK.pitch));WK.pos.z=WK.eye;pcam.position.copy(WK.pos);orbit.target.copy(WK.pos).addScaledVector(d,10);pcam.lookAt(orbit.target);}
+function wkTick(now){if(!WK.on)return;const dt=Math.min(.05,(now-WK.t)/1000);WK.t=now;const K=WK.keys,v=WK.eye*(K.Shift?2.4:1.1)*dt,f=V3(Math.cos(WK.yaw),Math.sin(WK.yaw),0),s=V3(Math.sin(WK.yaw),-Math.cos(WK.yaw),0);
+ if(K.ArrowUp||K.w||K.W)WK.pos.addScaledVector(f,v);if(K.ArrowDown||K.s||K.S)WK.pos.addScaledVector(f,-v);if(K.d||K.D)WK.pos.addScaledVector(s,v);if(K.a||K.A)WK.pos.addScaledVector(s,-v);
+ if(K.ArrowLeft)WK.yaw+=1.6*dt;if(K.ArrowRight)WK.yaw-=1.6*dt;wkCam();requestAnimationFrame(wkTick);}
+function wkExit(){if(!WK.on)return;WK.on=false;WK.keys={};pcam.fov=WK.back.fov;pcam.updateProjectionMatrix();pcam.position.copy(WK.back.p);orbit.target.copy(WK.back.t);orbit.enabled=true;$('#wkBar').hidden=true;}
+addEventListener('keydown',e=>{if(!WK.on||e.target.tagName==='INPUT')return;if(e.key==='Escape'){wkExit();e.stopPropagation();return;}WK.keys[e.key]=true;if(e.key.startsWith('Arrow')||e.key===' ')e.preventDefault();e.stopPropagation();},true);
+addEventListener('keyup',e=>{if(WK.on)WK.keys[e.key]=false;},true);
+{let dr=null;view.addEventListener('pointerdown',e=>{if(!WK.on)return;dr={x:e.clientX,y:e.clientY};e.stopPropagation();},true);
+ addEventListener('pointermove',e=>{if(!WK.on||!dr)return;WK.yaw-=(e.clientX-dr.x)*.005;WK.pitch=Math.max(-1.3,Math.min(1.3,WK.pitch-(e.clientY-dr.y)*.005));dr={x:e.clientX,y:e.clientY};});addEventListener('pointerup',()=>{dr=null;});}
+$('#wkExit').onclick=wkExit;$('#wkEye').onchange=e=>{const v=+e.target.value;if(v>0)WK.eye=v;};
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-pact]');if(b&&ACTS[b.dataset.pact])ACTS[b.dataset.pact]();});
 /* teclas en pantalla */
 {const k=$('#cKeys');if(k){k.checked=!!(window.CPAyuda&&CPAyuda.teclasOn());k.onchange=()=>{window.CPAyuda&&CPAyuda.teclas(k.checked);};}}
 
@@ -1201,4 +1290,4 @@ renderer.domElement.addEventListener('dblclick',()=>{if(tool==='bez'&&D&&D.A)bez
 window.CP3D={serFull,loadFull,exportGroup,thumb,solids,toast,bbSize,mergeVertices,renderer,scene,vs:()=>VS,ent:(x,png)=>{ENT_PNG=png;entOpen(Object.assign({what:'vistas'},x));},st:()=>({D:D&&{pts:D.pts,cur:D.cur,first:D.first},tool}),objs:()=>objs,add,select,setTool,doBool,toRev,makePlan,meshFromMF,THREE,mf:()=>MF,cam:()=>cam,build,commit};
 
 (function waitMF(){if(!MF){setTimeout(waitMF,200);return;}retoFromHash();})();addEventListener('hashchange',()=>{if(MF)retoFromHash();});
-window.CP3D.acts=ACTS;window.CP3D.pick=i=>select(objs[i]||null);
+window.CP3D.acts=ACTS;window.CP3D.pick=i=>select(objs[i]||null);window.CP3D.pickId=id=>select(objs.find(o=>o.id===id)||null);window.CP3D.pkGo=id=>{if(PK){const f=PK.fn;PK=null;view.style.cursor='';f(objs.find(o=>o.id===id));}};window.CP3D.list=()=>objs.map(o=>[o.id,o.type,o.name||'',o.type==='mesh'?o.p.t.length/3:0]);
