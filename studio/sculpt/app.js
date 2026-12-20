@@ -44,7 +44,7 @@ function setBrush(k) {
   $('#chip').textContent = 'Pincel ' + b[1] + (state.sym !== '0' ? ' · simetría ' + state.sym.toUpperCase() : '');
   $('#paintSec').hidden = k !== 'pintar';
   $('#pzGiz').setAttribute('aria-pressed', k === 'colocar'); $('#pzGiz').style.background = k === 'colocar' ? '#343A56' : ''; $('#pzGiz').style.color = k === 'colocar' ? '#fff' : '';
-  if (k === 'colocar') $('#chip').textContent = 'Gizmo · flechas para mover, arcos para girar, cuadrados para escalar en un eje y el aro naranja exterior para escalar en los tres ejes a la vez';
+  if (k === 'colocar') $('#chip').textContent = 'Gizmo · flechas para mover, arcos para girar, cuadrados para escalar en un eje, aro naranja grueso (o teclas + y −) para escalar en los tres ejes';
   syncSliders();
 }
 function syncSliders() {
@@ -156,6 +156,14 @@ function escalaUniforme(m, k) { const M = m.getMatrix(), A = new THREE.Matrix4()
   R.toArray().forEach((v, i) => { M[i] = v; }); if (m.updateMatrices) m.updateMatrices(app.getCamera()); app.render(); info(); }
 $('#pzEscGo').onclick = () => { const m = app.getMesh(), pc = +$('#pzEsc').value; if (!m || !(pc > 0)) return; const k = pc / 100; if (Math.abs(k - 1) < 1e-6) return;
   escalaUniforme(m, k); try { app.getStateManager().pushStateCustom(() => escalaUniforme(m, 1 / k), () => escalaUniforme(m, k)); } catch (e) {} $('#pzEsc').value = 100; };
+/* deslizador y botones: escalan en vivo y se deshacen de una vez */
+const escUndo = (m, k) => { try { app.getStateManager().pushStateCustom(() => escalaUniforme(m, 1 / k), () => escalaUniforme(m, k)); } catch (e) {} };
+const escPaso = k => { const m = app.getMesh(); if (!m) { CPS.toast('Elige primero una pieza.'); return; } escalaUniforme(m, k); escUndo(m, k); };
+$('#pzMenos').onclick = () => escPaso(1 / 1.1); $('#pzMas').onclick = () => escPaso(1.1);
+{ let prev = 100, total = 1, mEsc = null; const R = $('#pzEscR');
+  R.oninput = () => { const m = app.getMesh(); if (!m) return; if (mEsc !== m) { mEsc = m; prev = 100; total = 1; } const v = +R.value, k = v / prev; prev = v; total *= k; escalaUniforme(m, k); $('#pzEscV').textContent = v + ' %'; };
+  R.onchange = () => { if (mEsc && Math.abs(total - 1) > 1e-6) escUndo(mEsc, total); R.value = 100; prev = 100; total = 1; mEsc = null; $('#pzEscV').textContent = '100 %'; }; }
+addEventListener('keydown', e => { if (state.brush !== 'colocar' || /INPUT|TEXTAREA|SELECT/.test((e.target || {}).tagName || '')) return; if (e.key === '+' || e.key === '=') { e.preventDefault(); escPaso(1.1); } else if (e.key === '-') { e.preventDefault(); escPaso(1 / 1.1); } });
 $('#pzGiz').onclick = () => setBrush(state.brush === 'colocar' ? 'arcilla' : 'colocar');
 
 /* ---------- empezar ---------- */

@@ -80,7 +80,11 @@ html,body{margin:0;height:100%;overflow:hidden;background:#3A4057;font-family:In
 <div id="piezas" role="list" aria-label="Piezas de la escultura"></div>
 <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:6px 0"><button class="b" data-pz="sphere">+ Esfera</button><button class="b" data-pz="cube">+ Cubo</button><button class="b" data-pz="cylinder">+ Cilindro</button><button class="b" data-pz="torus">+ Toro</button><button class="b" data-pz="plane" style="grid-column:span 2">+ Plano (para relieves)</button></div>
 <button class="b full" id="pzGiz" style="font-weight:600;border-color:#343A56">Mover, girar o escalar la pieza (gizmo)</button>
-<div style="display:flex;gap:6px;align-items:center;margin:6px 0 2px;font-size:13px"><label for="pzEsc" style="flex:1">Escalar en los tres ejes</label><input id="pzEsc" type="number" min="5" max="1000" step="5" value="100" style="width:70px;height:32px;border:1px solid #d9dde6;border-radius:8px;padding:0 6px"> %<button class="b" id="pzEscGo" style="height:32px">Aplicar</button></div>
+<div style="border:1px solid #f0c9a8;background:#fff6ee;border-radius:10px;padding:8px 10px;margin:6px 0 2px;font-size:13px">
+<b style="display:block;margin-bottom:4px;color:#b3541e">Escalar en los tres ejes a la vez</b>
+<div style="display:flex;gap:6px;align-items:center"><button class="b" id="pzMenos" style="height:32px;min-width:44px" aria-label="Reducir un 10 %">−</button><input id="pzEscR" type="range" min="25" max="400" step="1" value="100" style="flex:1" aria-label="Tamaño de la pieza en los tres ejes"><button class="b" id="pzMas" style="height:32px;min-width:44px" aria-label="Agrandar un 10 %">+</button><output id="pzEscV" style="min-width:50px;text-align:right;white-space:nowrap">100 %</output></div>
+<div style="display:flex;gap:6px;align-items:center;margin-top:6px"><label for="pzEsc" style="flex:1">Medida exacta</label><input id="pzEsc" type="number" min="5" max="1000" step="5" value="100" style="width:70px;height:32px;border:1px solid #d9dde6;border-radius:8px;padding:0 6px"> %<button class="b" id="pzEscGo" style="height:32px">Aplicar</button></div>
+<p class="cps-note" style="margin:6px 0 0">También con el gizmo, arrastrando el aro naranja grueso hacia fuera o hacia dentro, o con las teclas + y − mientras colocas la pieza.</p></div>
 <div class="row"><button class="b" id="pzDup">Duplicar</button><button class="b" id="pzMerge">Unir las visibles</button></div>
 <p class="cps-note" style="margin:6px 0 0">Haz clic en una pieza de la lista o en la vista para trabajar con ella. Con el ojo la ocultas. Para colocarla, pulsa el botón del gizmo o la tecla E.</p></section>
 <section><h2>Malla</h2>
@@ -108,8 +112,8 @@ html,body{margin:0;height:100%;overflow:hidden;background:#3A4057;font-family:In
 <div id="nogl"><b>Tu navegador no puede mostrar gráficos 3D.</b><p>Prueba con Chrome, Edge o Firefox actualizados, o activa la aceleración por hardware.</p></div>
 <script src="/studio/comun.js?v=5"></script>
 <script>window.CPS_EMBED = true;</script>
-<script src="sculptgl.js?v=2"></script>
+<script src="sculptgl.js?v=3"></script>
 <script type="importmap">{"imports":{"three":"/3d/lib/three.module.min.js","three/addons/":"/studio/lib/addons/"}}</script>
-<script type="module" src="app.js?v=6"></script>
+<script type="module" src="app.js?v=7"></script>
 </body>
 </html>
