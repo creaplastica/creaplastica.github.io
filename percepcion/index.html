@@ -52,6 +52,20 @@
 .nk-end{margin-top:20px;padding:16px 18px;border-radius:16px;background:#f2f6f0;border:1px solid #cfe0c9}.nk-end h4{margin:0 0 6px}
 .nk-card{display:grid;grid-template-columns:120px 1fr;gap:14px;align-items:center;margin-top:14px;padding:12px;border-radius:14px;border:1px solid #f3d39b;background:#fff6e5;text-decoration:none;color:inherit}.nk-card img{width:120px;height:120px;object-fit:cover;border-radius:10px}.nk-card b{display:block;font-size:16px;margin-bottom:4px}
 @media(max-width:760px){.nk-hero,.nk-step,.nk-step:nth-child(even){grid-template-columns:1fr}.nk-step:nth-child(even) .nk-img{order:0}.nk-card{grid-template-columns:84px 1fr}.nk-card img{width:84px;height:84px}}
+.ltpanel{position:fixed;z-index:220;width:min(360px,calc(100vw - 24px));background:#fff;border:1px solid #e1ded6;border-radius:18px;box-shadow:0 16px 40px rgba(0,0,0,.18);padding:14px 16px;font:14px/1.4 Inter,sans-serif;color:#1d1b18}
+.lthead{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}.lthead b{font-size:16px}.ltx{border:0;background:none;font-size:24px;line-height:1;cursor:pointer;width:44px;height:44px;color:#343A56}
+.ltrow{display:flex;flex-direction:column;gap:6px;padding:8px 0;border-top:1px solid #f0ede6}.ltrow>span{font-weight:600;font-size:13px;color:#343A56}
+.ltseg{display:flex;flex-wrap:wrap;gap:6px}.ltseg button{min-height:40px;padding:6px 12px;border-radius:999px;border:1px solid #cfd3e0;background:#fff;font:500 13.5px Inter,sans-serif;color:#1d1b18;cursor:pointer}.ltseg button[aria-pressed="true"]{background:#343A56;border-color:#343A56;color:#fff}
+.ltnote{margin:6px 0 0;font-size:12px;color:#5a5a5a}
+@media(max-width:600px){#ltBtn{display:none}.ltpanel{left:12px!important;right:12px!important;width:auto;top:76px!important;max-height:calc(100vh - 90px);overflow:auto}}
+.ltmega{display:block;margin-top:10px;font-weight:600;background:none;border:0;padding:0;color:inherit;font:inherit;cursor:pointer;text-decoration:underline}
+body.lt-t1 .view :is(p,li,td,th,.note,small,label,summary,.lead,.dcv-card){font-size:112%}
+body.lt-t2 .view :is(p,li,td,th,.note,small,label,summary,.lead,.dcv-card){font-size:126%}
+body.lt-t1 .view :is(p,li) :is(small,.note),body.lt-t2 .view :is(p,li) :is(small,.note){font-size:inherit}
+body.lt-f1,body.lt-f1 :is(p,li,td,th,label,button,a,small,summary,input,select,textarea){font-family:Lexend,Inter,sans-serif!important;letter-spacing:.01em}
+body.lt-l1 .view :is(p,li,td,.note,.lead){line-height:1.9!important;word-spacing:.08em}
+body.lt-c1 .view{color:#000}body.lt-c1 .view :is(p,li,td,th,small,.note,.lead,label,summary,h3,h4){color:#000!important}body.lt-c1 .view :is(.mini,.dcv-card,.topic){border-color:#000!important}body.lt-c1 a{color:#00267a!important}
+body.lt-u1 .view a,body.lt-c1 .view a{text-decoration:underline!important;text-underline-offset:3px}
 </style>
 <style>
 :root{--paper:#F5F6F8;--ink:#1F2433;--body:#3D4256;--muted:#5C6175;--line:#E3E7EE;--card:#fff;--blue:#4E6E9E;--navy:#343A56;--red:#B5584A;--yellow:#D8B04A;--green:#4F6F65;
@@ -3334,7 +3348,7 @@ body.board .boardexit{display:block}
     <ul><li><b>Progreso.</b> Ejercicios hechos, resultados de los test, insignias, el último apartado visitado y tus respuestas en algunas actividades (análisis de obras, guion gráfico, investigaciones).</li>
     <li><b>Tus datos para entregar.</b> El nombre, el grupo y el código de clase que escribes al entregar, para no tener que repetirlos, y una lista de tus entregas.</li>
     <li><b>Conexión a la clase.</b> La dirección de entregas de tu docente y su nombre, si has abierto su enlace de clase.</li>
-    <li><b>Preferencias.</b> El modo pizarra, si has ocultado el aviso de pruebas y, en ordenadores compartidos, la hora de la última actividad.</li>
+    <li><b>Preferencias.</b> Los ajustes de lectura, el modo pizarra, si has ocultado el aviso de pruebas y, en ordenadores compartidos, la hora de la última actividad.</li>
     <li><b>Videojuego.</b> Su progreso se guarda en el almacenamiento del navegador del propio juego.</li>
     <li><b>Studio Crea.</b> Las piezas, dibujos y proyectos de CAD 2D y 3D, Sculpt 3D, Moldes 3D, Moda 3D y VR se guardan en la biblioteca del propio navegador (Mi biblioteca).</li>
     <li><b>Profesorado.</b> La huella cifrada del PIN, la configuración de tu aula y del panel (dirección de tu hoja y tu clave) y la personalización de las láminas.</li></ul>
@@ -3564,15 +3578,44 @@ body.board .boardexit{display:block}
     <details class="pdet"><summary>Ver las situaciones de aprendizaje</summary><div id="sdaList"></div></details>
   </article>
   <article class="topic" id="pro-dua"><span class="num">04</span><h3>Atención a la diversidad y accesibilidad</h3>
-    <p>Siguiendo los principios del Diseño Universal para el Aprendizaje, cada contenido se presenta por varias vías (texto breve, imagen e interacción). Los ejercicios tienen niveles de dificultad graduados y se pueden repetir sin límite. La web funciona en ordenador, tableta y móvil sin necesidad de registro.</p>
+    <p>CreaPlástica sigue el Diseño Universal para el Aprendizaje. Cada contenido llega por varias vías, se practica con distintos niveles y se puede demostrar de varias maneras, en pantalla o en papel.</p>
+    <h4>Lo que tiene todo el alumnado</h4>
+    <ul><li><b>Varias vías para cada contenido.</b> Texto breve, imagen, interacción y, al inicio de cada bloque, <i>Lo esencial · lectura fácil</i>.</li>
+    <li><b>Práctica sin miedo al error.</b> Retos cortos, de seis a ocho preguntas, que se repiten sin límite, explican cada respuesta y muchos cambian en cada partida. No tienen tiempo límite.</li>
+    <li><b>Ajustes de lectura.</b> En el botón <b>Aa</b> de la barra superior, o dentro de Menú en el móvil, tamaño del texto, letra más legible, más espacio entre líneas, alto contraste, enlaces subrayados y lectura en voz alta del apartado.</li>
+    <li><b>Teclado y lectores de pantalla.</b> Botones y enlaces reales con nombre, dibujos interactivos descritos y respeto a la opción de reducir el movimiento del sistema.</li>
+    <li><b>Estructura predecible.</b> Todos los bloques siguen el mismo recorrido, teoría, práctica y láminas, con pasos numerados.</li>
+    <li><b>Referentes diversos.</b> Mujeres y hombres artistas, varios con discapacidad, y patrimonio cercano de Aragón.</li></ul>
+    <h4>Qué ofrece según cada necesidad</h4>
+    <div class="tscroll"><table class="t"><thead><tr><th>Necesidad</th><th>Apoyos de la web</th><th>Lo que añade el docente</th></tr></thead><tbody>
+      <tr><td>Dificultades de lectura o dislexia</td><td>Lo esencial · lectura fácil, letra más legible, espacio entre líneas, lectura en voz alta, contenido con imagen</td><td>Retos en pareja, láminas con menos ítems</td></tr>
+      <tr><td>Atención o TDAH</td><td>Apartados cortos, pasos numerados, respuesta inmediata, progreso guardado para retomar</td><td>Sesiones por tramos, un reto por tramo</td></tr>
+      <tr><td>Baja visión</td><td>Tamaño del texto, alto contraste, zoom del navegador, modo pizarra</td><td>Láminas ampliadas a A3</td></tr>
+      <tr><td>Ceguera</td><td>Textos y retos de texto con lector de pantalla</td><td>Material en relieve y descripción oral de los dibujos y el 3D</td></tr>
+      <tr><td>Discapacidad auditiva</td><td>Contenido escrito y visual</td><td>Subtítulos en los vídeos propios del aula</td></tr>
+      <tr><td>Dificultades motoras</td><td>Uso con teclado, botones grandes, retos de elegir respuesta sin arrastrar</td><td>Ratón adaptado o trabajo en pareja en el dibujo libre</td></tr>
+      <tr><td>Trastorno del espectro autista</td><td>Mismo formato en todos los bloques, instrucciones explícitas, sin tiempo límite</td><td>Anticipar la sesión con la ruta de la unidad</td></tr>
+      <tr><td>Altas capacidades</td><td>Ampliación en cada bloque, proyectos transversales, Studio Crea y Escuelas de Arte</td><td>Encargos abiertos y retos de nivel superior</td></tr>
+      <tr><td>Incorporación tardía o español como segunda lengua</td><td>Lo esencial · lectura fácil, mucha imagen, texto real que el traductor del navegador puede traducir</td><td>Glosario de la unidad con imágenes</td></tr>
+    </tbody></table></div>
+    <p>Cada bloque tiene además, solo para el profesorado, el desplegable <i>Evaluación y atención a la diversidad</i> con la rúbrica, las medidas de refuerzo y ampliación y la hoja de registro.</p>
+    <h4>Marco normativo</h4>
+    <p>La LOMLOE incorpora el Diseño Universal para el Aprendizaje como principio. En Aragón, la respuesta educativa inclusiva se regula en el Decreto 188/2017, modificado por el Decreto 164/2022, y en la Orden ECD/1005/2018 de actuaciones de intervención educativa inclusiva. CreaPlástica es una actuación general, para todo el alumnado, que facilita las medidas que decida el equipo docente con el departamento de orientación.</p>
+    <h4>Límites que conviene conocer</h4>
+    <ul><li>El dibujo libre y los programas 3D dependen de la vista y del ratón o la pantalla táctil. Para quien no pueda usarlos, la alternativa son las láminas, los retos de texto y el trabajo en pareja.</li>
+    <li>El vídeo de la guía del profesorado aún no tiene subtítulos.</li>
+    <li>La web está en castellano. El traductor del navegador ayuda, pero no traduce el texto de los dibujos.</li></ul>
   </article>
   <article class="topic" id="pro-brecha"><span class="num">05</span><h3>Equidad y brecha digital</h3>
     <p>La web está diseñada para que ningún alumno quede atrás por no disponer de dispositivos o de conexión.</p>
     <ul><li><b>Cualquier dispositivo.</b> Funciona en ordenadores, tabletas y móviles sencillos, sin instalar nada y sin cuentas ni registro.</li>
-    <li><b>Sin conexión.</b> Puedes <a href="https://github.com/creaplastica/creaplastica.github.io/archive/refs/heads/main.zip">descargar la web completa</a> (un archivo .zip de unos 25 MB), descomprimirla y abrir <code>index.html</code> en los equipos del aula o desde un USB. Solo las entregas y el videojuego necesitan internet.</li>
+    <li><b>Sin conexión.</b> Puedes <a href="https://github.com/creaplastica/creaplastica.github.io/archive/refs/heads/main.zip">descargar la web completa</a> (un archivo .zip de unos 55 MB), descomprimirla y abrir <code>index.html</code> en los equipos del aula o desde un USB. Solo las entregas y el videojuego necesitan internet.</li>
     <li><b>Pensada para el aula.</b> Se usa proyectada en gran grupo (modo pizarra), en el aula de informática o con los dispositivos del centro, por parejas o en grupo. Ninguna actividad obligatoria exige ordenador en casa.</li>
     <li><b>Siempre hay alternativa en papel.</b> Las láminas se pueden imprimir en el centro y entregar en mano; el trabajo con instrumentos de dibujo sigue siendo el eje de la materia.</li>
-    <li><b>Diseño Universal para el Aprendizaje y accesibilidad.</b> Cada contenido se presenta por varias vías, los ejercicios tienen niveles graduados y la web es compatible con teclado, lectores de pantalla y la opción de reducir el movimiento.</li>
+    <li><b>Pensada para conexiones lentas.</b> La página principal se carga una sola vez y después funciona sin esperas. Los programas de Studio Crea y el videojuego solo se descargan si se abren.</li>
+    <li><b>Sin gastos para las familias.</b> Todo es gratuito, sin cuentas, sin anuncios y sin compras dentro de la web.</li>
+    <li><b>Si un alumno no tiene dispositivo en casa.</b> Puede hacer en clase o en la biblioteca del centro lo que necesite el ordenador, y en casa trabajar con las láminas impresas. Las entregas se pueden hacer desde cualquier equipo del centro con el modo ordenador compartido.</li>
+    <li><b>Diseño Universal para el Aprendizaje y accesibilidad.</b> Varias vías para cada contenido, retos graduados, ajustes de lectura y compatibilidad con teclado y lectores de pantalla. Más detalle en <a href="#profesorado/pro-dua">Atención a la diversidad y accesibilidad</a>.</li>
     <li><b>Reduce la brecha en lugar de ampliarla.</b> Todo el alumnado practica destrezas digitales útiles (escanear y enviar documentos, analizar imágenes y publicidad, usar la IA con criterio), también quien no las aprende en casa.</li></ul>
   </article>
   <article class="topic" id="pro-sug"><span class="num">06</span><h3>Sugerencias y avisos de errores</h3>
@@ -8312,6 +8355,38 @@ Reto({id:'rQui',actividad:'Referentes · Reto ¿quién lo hizo?',unidad:'Obra',i
   opciones:r=>{const o=mz(RQ().filter(x=>x.n!==r.n&&x.dis===r.dis)).concat(mz(RQ().filter(x=>x.n!==r.n&&x.dis!==r.dis)));return mz([r].concat(o.slice(0,3))).map(x=>[x.id,x.n]);},
   correcta:r=>r.id,nombre:r=>r.obra,explica:r=>`Es de ${r.n} (${r.d}). ${r.por}`});
 setTimeout(()=>{const sel=$('#leSheet');if(!sel)return;[['Trazados',['Polígonos regulares','Polígonos estrellados','Tangencias y enlaces','Curvas técnicas','Transformaciones en el plano','La elipse']],['Modulares 2D',['Redes y módulos','Diseña un módulo y sus ritmos','Mosaico tipo Escher','Lacería, la estrella de ocho puntas']],['Modulares 3D',['Los sólidos platónicos','Desarrollos','Recortable, tetraedro y octaedro']],['Patrimonio',['Análisis de una obra','Línea del tiempo','Las que faltan']]].forEach(([g,L3])=>{const og=document.createElement('optgroup');og.label=g;og.innerHTML=L3.map((t,i)=>`<option>${g} · Ficha ${i+1} · ${t}</option>`).join('');sel.insertBefore(og,sel.lastElementChild);});},0);
+})();
+
+/* ===== Ajustes de lectura (accesibilidad, 20/12/2026) ===== */
+(function(){
+const K='cp.lectura',B=document.body;let st={};try{st=JSON.parse(localStorage.getItem(K)||'{}')}catch(e){}
+const OPS=[['t','Tamaño del texto',[['0','Normal'],['1','Grande'],['2','Muy grande']]],['f','Tipo de letra',[['0','Habitual'],['1','Más legible']]],['l','Espacio entre líneas',[['0','Normal'],['1','Amplio']]],['c','Contraste',[['0','Normal'],['1','Alto']]],['u','Enlaces',[['0','Normales'],['1','Subrayados']]]];
+function apply(){B.classList.remove('lt-t1','lt-t2','lt-f1','lt-l1','lt-c1','lt-u1');OPS.forEach(([k])=>{const v=st[k]||'0';if(v!=='0')B.classList.add('lt-'+k+v);});
+  try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}
+  $$('#ltPanel [data-lk]').forEach(b=>b.setAttribute('aria-pressed',String((st[b.dataset.lk]||'0')===b.dataset.lv)));}
+const btn=document.createElement('button');btn.className='menu-btn ghostb';btn.id='ltBtn';btn.type='button';btn.setAttribute('aria-label','Ajustes de lectura');btn.setAttribute('aria-expanded','false');btn.title='Ajustes de lectura, tamaño, letra, contraste y lectura en voz alta';
+btn.innerHTML='<span aria-hidden="true" style="font-weight:700;letter-spacing:-.02em">A<small style="font-size:.75em">a</small></span>';
+const sb=$('#srchBtn');if(sb)sb.parentNode.insertBefore(btn,sb);
+const mg=$('#mega .cols3>div');if(mg){const mb=document.createElement('button');mb.type='button';mb.className='ltmega';mb.textContent='Aa · Ajustes de lectura';mb.onclick=e=>{e.stopPropagation();const m=$('#mega');if(m)m.classList.remove('open');open(true);};mg.appendChild(mb);}
+const pn=document.createElement('div');pn.id='ltPanel';pn.className='ltpanel';pn.hidden=true;pn.setAttribute('role','dialog');pn.setAttribute('aria-label','Ajustes de lectura');
+pn.innerHTML='<div class="lthead"><b>Ajustes de lectura</b><button type="button" class="ltx" id="ltClose" aria-label="Cerrar">×</button></div>'+OPS.map(([k,t,vs])=>`<div class="ltrow"><span>${t}</span><div class="ltseg">${vs.map(([v,n])=>`<button type="button" data-lk="${k}" data-lv="${v}" aria-pressed="false">${n}</button>`).join('')}</div></div>`).join('')+
+ '<div class="ltrow"><span>Leer en voz alta</span><div class="ltseg"><button type="button" id="ltRead">El apartado que veo</button><button type="button" id="ltStop">Parar</button></div></div><p class="ltnote">Se guarda en este navegador. La lectura usa la voz del propio dispositivo.</p><div class="ltrow"><span></span><div class="ltseg"><button type="button" id="ltReset">Volver a lo normal</button></div></div>';
+document.body.appendChild(pn);
+const open=v=>{pn.hidden=!v;btn.setAttribute('aria-expanded',String(v));if(v){const r=btn.getBoundingClientRect();pn.style.top=(r.bottom+10)+'px';pn.style.right=Math.max(12,innerWidth-r.right)+'px';pn.querySelector('button[data-lk]').focus();}};
+btn.onclick=()=>open(pn.hidden);$('#ltClose').onclick=()=>{open(false);btn.focus();};
+pn.addEventListener('keydown',e=>{if(e.key==='Escape'){open(false);btn.focus();}});
+document.addEventListener('click',e=>{if(!pn.hidden&&!pn.contains(e.target)&&e.target!==btn&&!btn.contains(e.target))open(false);});
+pn.addEventListener('click',e=>{const b=e.target.closest('[data-lk]');if(b){st[b.dataset.lk]=b.dataset.lv;apply();}});
+$('#ltReset').onclick=()=>{st={};apply();};
+const ss=window.speechSynthesis;
+const actual=()=>{const v=[...document.querySelectorAll('section.view')].find(x=>x.offsetParent!==null);if(!v)return null;const ts=[...v.querySelectorAll('article.topic')].filter(a=>a.offsetParent!==null);let best=null,bd=1e9;ts.forEach(a=>{const r=a.getBoundingClientRect();if(r.bottom<80)return;const d=Math.abs(r.top-90);if(d<bd){bd=d;best=a;}});return best||v;};
+$('#ltRead').onclick=()=>{if(!ss){msgLt('Este navegador no tiene lectura en voz alta.');return;}ss.cancel();const a=actual();if(!a)return;const c=a.cloneNode(true);c.querySelectorAll('button,svg,canvas,script,style,.controls,.tools,input,select,textarea,[aria-hidden="true"],.solo-profe').forEach(n=>n.remove());
+  const txt=(c.innerText||c.textContent||'').replace(/\s+/g,' ').trim();if(!txt)return;const parts=txt.match(/[^.!?]+[.!?]?/g)||[txt];
+  parts.forEach(p=>{const u=new SpeechSynthesisUtterance(p.trim());u.lang='es-ES';u.rate=.95;const vz=ss.getVoices().find(v=>/^es(-|_)ES/i.test(v.lang))||ss.getVoices().find(v=>/^es/i.test(v.lang));if(vz)u.voice=vz;ss.speak(u);});};
+$('#ltStop').onclick=()=>{if(ss)ss.cancel();};
+addEventListener('hashchange',()=>{if(ss)ss.cancel();});
+function msgLt(t){const n=pn.querySelector('.ltnote');n.textContent=t;}
+apply();
 })();
 
 /* ===== Programas por apartado: catálogo y tiras de enlaces ===== */
