@@ -2289,6 +2289,9 @@ body.board .boardexit{display:block}
     <li><b>Cota.</b> Distancia del punto al PH. <b>Alejamiento.</b> Distancia del punto al PV.</li>
     <li>Para dibujarlo en el papel se <b>abate</b> el PH sobre el PV girando alrededor de la LT.</li></ul>
     <div class="tools" data-tools="cp3d,geogebra"></div>
+      <div class="dcv-reto"><h4>Reto · ¿En qué cuadrante está el punto?</h4><p>Mira dónde quedan sus proyecciones respecto a la línea de tierra. Cada partida es distinta.</p>
+      <div class="controls"><button class="btn primary" id="rCuaStart">Empezar el reto</button></div>
+      <div id="rCuaStage" class="dcv-stage"></div><div id="rCuaOps" class="controls"></div><div class="msg" id="rCuaMsg" role="status"></div></div>
   </article>
 
   <article class="topic" id="die-lab"><span class="num">02</span><h3>Laboratorio del triedro</h3>
@@ -2333,6 +2336,9 @@ body.board .boardexit{display:block}
       <label class="rng">Alejamiento <input type="range" id="dyR" min="-90" max="90" value="50"> <span id="dyV"></span></label>
       <div id="dieTxt" class="msg info" style="display:block"></div>
     </div><div><div class="stage" style="gap:6px;flex-wrap:wrap"><svg id="die3d" viewBox="0 0 300 260" style="width:60%"></svg><svg id="die2d" viewBox="0 0 200 260" style="width:36%"></svg></div></div></div>
+      <div class="dcv-reto"><h4>Reto · Lee la cota y el alejamiento</h4><p>Cada cuadro de la cuadrícula son 10 unidades. ¿Qué coordenadas tiene el punto A?</p>
+      <div class="controls"><button class="btn primary" id="rPtoStart">Empezar el reto</button></div>
+      <div id="rPtoStage" class="dcv-stage"></div><div id="rPtoOps" class="controls"></div><div class="msg" id="rPtoMsg" role="status"></div></div>
   </article>
 
   <article class="topic" id="die-recta"><span class="num">04</span><h3>Representación de la recta</h3>
@@ -2348,6 +2354,9 @@ body.board .boardexit{display:block}
       <div class="controls" id="rTipos"></div>
       <div id="rTxt" class="msg info" style="display:block"></div>
     </div><div><div class="stage" style="gap:6px;flex-wrap:wrap"><svg id="rec3d" viewBox="0 0 300 260" style="width:58%"></svg><svg id="rec2d" viewBox="0 0 220 260" style="width:38%"></svg></div></div></div>
+      <div class="dcv-reto"><h4>Reto · ¿Qué recta es?</h4><p>Fíjate en cómo son sus dos proyecciones respecto a la línea de tierra.</p>
+      <div class="controls"><button class="btn primary" id="rRecStart">Empezar el reto</button></div>
+      <div id="rRecStage" class="dcv-stage"></div><div id="rRecOps" class="controls"></div><div class="msg" id="rRecMsg" role="status"></div></div>
   </article>
 
   <article class="topic" id="die-plano"><span class="num">05</span><h3>Representación del plano</h3>
@@ -2356,11 +2365,19 @@ body.board .boardexit{display:block}
       <div class="controls" id="plChips"></div>
       <div id="plTxt" class="msg info" style="display:block"></div>
     </div><div><div class="stage" style="gap:6px;flex-wrap:wrap"><svg id="pl3d" viewBox="0 0 300 260" style="width:56%"></svg><svg id="plSvg" viewBox="0 0 400 280" style="width:40%"></svg></div></div></div>
+      <div class="dcv-reto"><h4>Reto · ¿Qué plano es?</h4><p>Fíjate en sus trazas, α₁ debajo de la línea de tierra y α₂ encima.</p>
+      <div class="controls"><button class="btn primary" id="rPlnStart">Empezar el reto</button></div>
+      <div id="rPlnStage" class="dcv-stage"></div><div id="rPlnOps" class="controls"></div><div class="msg" id="rPlnMsg" role="status"></div></div>
   </article>
 
   <article class="topic" id="die-alfabeto"><span class="num">06</span><h3>Posiciones particulares del punto</h3>
     <p>Pulsa una posición para verla en el interactivo de arriba.</p>
     <div class="controls" id="dieAlf"></div>
+  </article>
+  <article class="topic" id="die-laminas"><span class="num">07</span><h3>Láminas para imprimir</h3>
+    <p>Imprime la lámina, resuélvela, escanéala con el móvil y entrégala en <a href="#laminas/lam-entrega">Entregar una lámina</a>.</p>
+    <div class="mini-grid" style="grid-template-columns:repeat(auto-fill,minmax(250px,1fr))"><div class="mini" style="text-align:left"><span class="note">Ficha 1</span><b style="display:block;margin:4px 0 10px">Fundamentos. El punto</b><a class="btn" href="fichas/Fichas_Diedrico.pdf#page=1" target="_blank" rel="noopener">Abrir e imprimir</a></div><div class="mini" style="text-align:left"><span class="note">Ficha 2</span><b style="display:block;margin:4px 0 10px">La recta</b><a class="btn" href="fichas/Fichas_Diedrico.pdf#page=2" target="_blank" rel="noopener">Abrir e imprimir</a></div><div class="mini" style="text-align:left"><span class="note">Ficha 3</span><b style="display:block;margin:4px 0 10px">El plano</b><a class="btn" href="fichas/Fichas_Diedrico.pdf#page=3" target="_blank" rel="noopener">Abrir e imprimir</a></div><div class="mini" style="text-align:left"><span class="note">Ficha 4</span><b style="display:block;margin:4px 0 10px">Proyecto, la caja de los planos</b><a class="btn" href="fichas/Fichas_Diedrico.pdf#page=4" target="_blank" rel="noopener">Abrir e imprimir</a></div></div>
+    <div class="controls"><a class="btn" href="fichas/Fichas_Diedrico.pdf" target="_blank" rel="noopener">Descargar todas las láminas (PDF)</a></div>
   </article>
 </section>
 
@@ -2745,6 +2762,9 @@ body.board .boardexit{display:block}
     <ul><li><b>Axonométricas.</b> Proyección cilíndrica ortogonal sobre un plano oblicuo a los tres ejes. Según los ángulos entre ejes, son <b>isométricas</b> (tres ángulos iguales de 120°), <b>dimétricas</b> o <b>trimétricas</b>.</li>
     <li><b>Caballera.</b> Proyección cilíndrica oblicua. La cara frontal se dibuja en verdadera magnitud y las profundidades se reducen con un <b>coeficiente de reducción</b> (habitualmente 0,5) a lo largo de un eje inclinado (normalmente a 45°).</li>
     <li><b>Cónica.</b> Proyección desde un punto (el ojo del observador). Es la más parecida a la visión real. Los objetos lejanos se ven más pequeños y las rectas paralelas convergen en <b>puntos de fuga</b> sobre la línea de horizonte.</li></ul>
+      <div class="dcv-reto"><h4>Reto · ¿Qué perspectiva es?</h4><p>La misma clase de pieza dibujada en sistemas distintos. Fíjate en los ángulos de los ejes y en si las aristas convergen.</p>
+      <div class="controls"><button class="btn primary" id="rPerStart">Empezar el reto</button></div>
+      <div id="rPerStage" class="dcv-stage"></div><div id="rPerOps" class="controls"></div><div class="msg" id="rPerMsg" role="status"></div></div>
   </article>
 
   <article class="topic" id="per-compara"><span class="num">02</span><h3>La misma pieza en distintas perspectivas</h3>
@@ -2755,6 +2775,9 @@ body.board .boardexit{display:block}
       <div class="controls"><button class="btn" id="pPrev">← Pieza anterior</button><button class="btn" id="pNext">Pieza siguiente →</button></div>
       <p class="note" style="margin-top:12px">En isométrica los tres ejes forman 120° y las medidas no se reducen (isométrica práctica). En caballera la cara frontal está en verdadera magnitud.</p>
     </div><div class="stage"><canvas id="perCv" class="c3d" width="520" height="420"></canvas></div></div>
+      <div class="dcv-reto"><h4>Reto · Isométrica y caballera</h4><p>Cinco preguntas sobre los ejes y los coeficientes.</p>
+      <div class="controls"><button class="btn primary" id="rPqStart">Empezar el reto</button></div>
+      <div id="rPqStage" class="dcv-stage"></div><div id="rPqOps" class="controls"></div><div class="msg" id="rPqMsg" role="status"></div></div>
   </article>
 
   <article class="topic" id="per-iso"><span class="num">03</span><h3>Construye la pieza en perspectiva</h3>
@@ -2772,6 +2795,9 @@ body.board .boardexit{display:block}
       <label class="rng">Profundidad <input type="range" id="pfD" min="10" max="70" value="35"></label>
     </div><div class="stage"><svg id="conSvg" viewBox="0 0 400 300"></svg></div></div>
     <div class="tools" data-tools="cp3d,sketchup,ingetrazo"></div>
+      <div class="dcv-reto"><h4>Reto · La perspectiva cónica</h4><p>Cinco preguntas sobre la línea de horizonte y los puntos de fuga.</p>
+      <div class="controls"><button class="btn primary" id="rPcStart">Empezar el reto</button></div>
+      <div id="rPcStage" class="dcv-stage"></div><div id="rPcOps" class="controls"></div><div class="msg" id="rPcMsg" role="status"></div></div>
   </article>
 
   <article class="topic" id="per-conica2"><span class="num">05</span><h3>Perspectiva cónica oblicua (dos puntos de fuga)</h3>
@@ -2794,6 +2820,11 @@ body.board .boardexit{display:block}
       <p class="note" style="margin-top:10px">Relaciona con el lenguaje audiovisual. El picado y el contrapicado de la cámara producen este mismo efecto.</p>
     </div><div class="stage"><svg id="cv3Svg" viewBox="0 0 400 300"></svg></div></div>
   </article>
+  <article class="topic" id="per-laminas"><span class="num">07</span><h3>Láminas para imprimir</h3>
+    <p>Imprime la lámina, resuélvela, escanéala con el móvil y entrégala en <a href="#laminas/lam-entrega">Entregar una lámina</a>.</p>
+    <div class="mini-grid" style="grid-template-columns:repeat(auto-fill,minmax(250px,1fr))"><div class="mini" style="text-align:left"><span class="note">Ficha 1</span><b style="display:block;margin:4px 0 10px">Perspectiva isométrica</b><a class="btn" href="fichas/Fichas_Perspectivas.pdf#page=1" target="_blank" rel="noopener">Abrir e imprimir</a></div><div class="mini" style="text-align:left"><span class="note">Ficha 2</span><b style="display:block;margin:4px 0 10px">Perspectiva caballera</b><a class="btn" href="fichas/Fichas_Perspectivas.pdf#page=2" target="_blank" rel="noopener">Abrir e imprimir</a></div><div class="mini" style="text-align:left"><span class="note">Ficha 3</span><b style="display:block;margin:4px 0 10px">Perspectiva cónica frontal</b><a class="btn" href="fichas/Fichas_Perspectivas.pdf#page=3" target="_blank" rel="noopener">Abrir e imprimir</a></div><div class="mini" style="text-align:left"><span class="note">Ficha 4</span><b style="display:block;margin:4px 0 10px">Perspectiva cónica oblicua</b><a class="btn" href="fichas/Fichas_Perspectivas.pdf#page=4" target="_blank" rel="noopener">Abrir e imprimir</a></div><div class="mini" style="text-align:left"><span class="note">Ficha 5</span><b style="display:block;margin:4px 0 10px">Proyecto, mi calle en perspectiva</b><a class="btn" href="fichas/Fichas_Perspectivas.pdf#page=5" target="_blank" rel="noopener">Abrir e imprimir</a></div></div>
+    <div class="controls"><a class="btn" href="fichas/Fichas_Perspectivas.pdf" target="_blank" rel="noopener">Descargar todas las láminas (PDF)</a></div>
+  </article>
 </section>
 
 <!-- ================= NORMALIZACIÓN ================= -->
@@ -2808,10 +2839,16 @@ body.board .boardexit{display:block}
       <p>El formato <b>A0</b> mide 1 m² y sus lados guardan la proporción 1 : √2. Cada formato se obtiene <b>doblando por la mitad</b> el anterior, por lo que todos conservan la misma proporción.</p>
       <table class="t" id="fmtTable"><tr><th>Formato</th><th>Medidas (mm)</th></tr></table>
     </div><div class="stage"><svg id="fmtSvg" viewBox="0 0 420 300"></svg></div></div>
+      <div class="dcv-reto"><h4>Reto · ¿Qué formato es?</h4><p>Te damos las medidas de una hoja. ¿Qué formato de la serie A es?</p>
+      <div class="controls"><button class="btn primary" id="rFmtStart">Empezar el reto</button></div>
+      <div id="rFmtStage" class="dcv-stage"></div><div id="rFmtOps" class="controls"></div><div class="msg" id="rFmtMsg" role="status"></div></div>
   </article>
 
   <article class="topic" id="nor-lineas"><span class="num">02</span><h3>Tipos de línea</h3>
     <table class="t" id="lineTable"><tr><th>Línea</th><th>Tipo</th><th>Uso</th></tr></table>
+      <div class="dcv-reto"><h4>Reto · ¿Qué línea se usa?</h4><p>Elige el tipo de línea que corresponde a cada elemento del dibujo.</p>
+      <div class="controls"><button class="btn primary" id="rLntStart">Empezar el reto</button></div>
+      <div id="rLntStage" class="dcv-stage"></div><div id="rLntOps" class="controls"></div><div class="msg" id="rLntMsg" role="status"></div></div>
   </article>
 
   <article class="topic" id="nor-escalas"><span class="num">03</span><h3>Escalas</h3>
@@ -2827,6 +2864,9 @@ body.board .boardexit{display:block}
       <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><b>Medida en el dibujo</b><input type="number" id="scDib" value="2" style="width:110px"> cm</div>
       <div id="scOut2" class="msg info" style="display:block;margin:0"></div>
     </div></div>
+      <div class="dcv-reto"><h4>Reto · Calcula con escalas</h4><p>Problemas que cambian en cada partida. Haz la cuenta en el cuaderno y elige el resultado.</p>
+      <div class="controls"><button class="btn primary" id="rEscStart">Empezar el reto</button></div>
+      <div id="rEscStage" class="dcv-stage"></div><div id="rEscOps" class="controls"></div><div class="msg" id="rEscMsg" role="status"></div></div>
   </article>
 
   <article class="topic" id="nor-acot"><span class="num">04</span><h3>Acotación</h3>
@@ -2840,6 +2880,9 @@ body.board .boardexit{display:block}
       <li>Los diámetros llevan el símbolo ⌀ y los radios la letra R.</li></ul>
     </div><div class="stage"><svg id="acotSvg" viewBox="0 0 400 300"></svg></div></div>
     <div class="tools" data-tools="librecad,ingecad,freecad"></div>
+      <div class="dcv-reto"><h4>Reto · ¿Está bien acotada?</h4><p>Busca el error de cada cota. Alguna puede estar bien.</p>
+      <div class="controls"><button class="btn primary" id="rAcoStart">Empezar el reto</button></div>
+      <div id="rAcoStage" class="dcv-stage"></div><div id="rAcoOps" class="controls"></div><div class="msg" id="rAcoMsg" role="status"></div></div>
   </article>
   <article class="topic" id="nor-conjunto"><span class="num">05</span><h3>Conjuntos y despieces</h3>
     <p>Un <b>conjunto</b> es un objeto formado por varias piezas. En el <b>plano de conjunto</b> se dibuja montado y cada pieza se identifica con una <b>marca</b> (un número dentro de un círculo) unida a ella por una línea de referencia. La <b>lista de piezas</b> recoge, para cada marca, su denominación, cantidad, material y observaciones. En el <b>despiece</b> las piezas se separan siguiendo su eje de montaje para ver cómo encajan.</p>
@@ -2851,6 +2894,11 @@ body.board .boardexit{display:block}
       <p class="note" style="margin-top:10px">Normas de referencia. Marcas de piezas, UNE-EN ISO 6433. Listas de piezas, UNE-EN ISO 7573.</p>
     </div></div>
     <div class="tools" data-tools="cp3d,freecad,onshape"></div>
+  </article>
+  <article class="topic" id="nor-laminas"><span class="num">06</span><h3>Láminas para imprimir</h3>
+    <p>Imprime la lámina, resuélvela, escanéala con el móvil y entrégala en <a href="#laminas/lam-entrega">Entregar una lámina</a>.</p>
+    <div class="mini-grid" style="grid-template-columns:repeat(auto-fill,minmax(250px,1fr))"><div class="mini" style="text-align:left"><span class="note">Ficha 1</span><b style="display:block;margin:4px 0 10px">Formatos de papel</b><a class="btn" href="fichas/Fichas_Normalizacion.pdf#page=1" target="_blank" rel="noopener">Abrir e imprimir</a></div><div class="mini" style="text-align:left"><span class="note">Ficha 2</span><b style="display:block;margin:4px 0 10px">Tipos de línea</b><a class="btn" href="fichas/Fichas_Normalizacion.pdf#page=2" target="_blank" rel="noopener">Abrir e imprimir</a></div><div class="mini" style="text-align:left"><span class="note">Ficha 3</span><b style="display:block;margin:4px 0 10px">Escalas</b><a class="btn" href="fichas/Fichas_Normalizacion.pdf#page=3" target="_blank" rel="noopener">Abrir e imprimir</a></div><div class="mini" style="text-align:left"><span class="note">Ficha 4</span><b style="display:block;margin:4px 0 10px">Acotación</b><a class="btn" href="fichas/Fichas_Normalizacion.pdf#page=4" target="_blank" rel="noopener">Abrir e imprimir</a></div><div class="mini" style="text-align:left"><span class="note">Ficha 5</span><b style="display:block;margin:4px 0 10px">Proyecto, diseña un objeto útil</b><a class="btn" href="fichas/Fichas_Normalizacion.pdf#page=5" target="_blank" rel="noopener">Abrir e imprimir</a></div></div>
+    <div class="controls"><a class="btn" href="fichas/Fichas_Normalizacion.pdf" target="_blank" rel="noopener">Descargar todas las láminas (PDF)</a></div>
   </article>
 </section>
 
@@ -7954,6 +8002,101 @@ fotos('ppr','Producto · Proyecto rediseña un objeto','Rediseño de un objeto c
 setTimeout(()=>{const sel=$('#leSheet');if(!sel)return;[['Diseño de moda',['El figurín','Patrón de una camiseta','Estampado y rapport','Proyecto, la colección de tu personaje']],['Diseño de producto',['Ergonomía, mide tu cuerpo','Análisis de un objeto','Del boceto a las vistas','Proyecto, un taburete de cartón']]].forEach(([g,L])=>{const og=document.createElement('optgroup');og.label=g;og.innerHTML=L.map((t,i)=>`<option>${g} · Ficha ${i+1} · ${t}</option>`).join('');sel.insertBefore(og,sel.lastElementChild);});},0);
 })();
 
+/* ================== DIBUJO TÉCNICO · retos (20/12/2026) ================== */
+(function(){
+const D=window.CPDCV;if(!D)return;const {Reto,RetoTxt}=D;
+const mz=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]),Ri=(a,b)=>Math.floor(a+Math.random()*(b-a+1)),pick=a=>a[Ri(0,a.length-1)];
+const SV=(vb,g)=>`<svg viewBox="${vb}" class="dcv-svg" style="background:#fffdf8;border:1px solid #e3e0d8">${g}</svg>`;
+const LTL=(y,x0,x1)=>`<line x1="${x0}" y1="${y}" x2="${x1}" y2="${y}" stroke="#1d1b18" stroke-width="1.6"/><line x1="${x0+6}" y1="${y+6}" x2="${x0+22}" y2="${y+6}" stroke="#1d1b18" stroke-width="1.6"/><line x1="${x1-22}" y1="${y+6}" x2="${x1-6}" y2="${y+6}" stroke="#1d1b18" stroke-width="1.6"/><text x="${x1-4}" y="${y-6}" text-anchor="end" font-size="11" fill="#636363">LT</text>`;
+const PT=(x,y,t,c)=>`<circle cx="${x}" cy="${y}" r="3.6" fill="${c||'#1d1b18'}"/><text x="${x+7}" y="${y-6}" font-size="13" font-family="Inter" fill="${c||'#1d1b18'}">${t}</text>`;
+const LN=(a,b,c,w,d)=>`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="${c||'#1d1b18'}" stroke-width="${w||1.6}"${d?` stroke-dasharray="${d}"`:''}/>`;
+const Q=(id,act,L)=>Reto({id,actividad:act,items:()=>L.map((q,i)=>i),pinta:i=>`<div class="dcv-card">${L[i][0]}</div>`,pregunta:()=>'Elige la respuesta.',opciones:i=>mz(L[i][1].map((t,k)=>[String(k),t])),correcta:()=>'0',nombre:i=>'pregunta '+(i+1),explica:i=>L[i][2]});
+/* ===== DIÉDRICO ===== */
+const Y0=150,K=1.1;
+Reto({id:'rCua',actividad:'Diédrico · Reto cuadrantes',unidad:'Punto',items:()=>mz([1,1,2,2,3,3,4,4]).map(q=>({q,z:Ri(20,70)*(q<=2?1:-1),y:Ri(20,70)*(q===1||q===4?1:-1)})),
+  pinta:o=>SV('0 0 400 300',LTL(Y0,20,380)+LN([200,Y0-o.z*K],[200,Y0+o.y*K],'#9aa','1','4 3')+PT(200,Y0-o.z*K,'A₂','#2453a6')+PT(200,Y0+o.y*K,'A₁','#d6402b')),
+  pregunta:()=>'¿En qué cuadrante está A?',opciones:()=>[['1','Primer cuadrante'],['2','Segundo cuadrante'],['3','Tercer cuadrante'],['4','Cuarto cuadrante']],correcta:o=>String(o.q),nombre:o=>'cuadrante '+o.q,
+  explica:o=>`A₂ está ${o.z>0?'encima':'debajo'} de la LT, así que la cota es ${o.z>0?'positiva':'negativa'}. A₁ está ${o.y>0?'debajo':'encima'}, así que el alejamiento es ${o.y>0?'positivo':'negativo'}. Es el ${['','primer','segundo','tercer','cuarto'][o.q]} cuadrante.`});
+Reto({id:'rPto',actividad:'Diédrico · Reto cota y alejamiento',unidad:'Punto',items:()=>Array.from({length:6},()=>({z:Ri(1,6)*10,y:Ri(1,6)*10})),
+  pinta:o=>{let g='';for(let k=-7;k<=7;k++){g+=LN([140,Y0-k*10*1.4],[260,Y0-k*10*1.4],'#e3e0d8','.8');}for(let x=140;x<=260;x+=14)g+=LN([x,Y0-98],[x,Y0+98],'#e3e0d8','.8');
+    return SV('0 40 400 220',g+LTL(Y0,20,380)+LN([200,Y0-o.z*1.4],[200,Y0+o.y*1.4],'#9aa','1','4 3')+PT(200,Y0-o.z*1.4,'A₂','#2453a6')+PT(200,Y0+o.y*1.4,'A₁','#d6402b'));},
+  pregunta:()=>'¿Cuánto miden la cota y el alejamiento?',opciones:o=>mz([[o.z,o.y],[o.y,o.z],[o.z+10,o.y],[o.z,o.y+10]].filter((p,i,a)=>a.findIndex(q=>q[0]===p[0]&&q[1]===p[1])===i)).map(p=>[p.join('_'),`Cota ${p[0]} · alejamiento ${p[1]}`]),
+  correcta:o=>o.z+'_'+o.y,nombre:o=>`A(${o.z}, ${o.y})`,explica:o=>`La cota es la distancia de A₂ a la LT, ${o.z}. El alejamiento es la distancia de A₁ a la LT, ${o.y}.`});
+const RTN=['Oblicua','Horizontal','Frontal','Paralela a la LT','Vertical','De punta','De perfil'];
+function recta(t){const a=()=>Ri(15,75);let zA=a(),yA=a(),zB=a(),yB=a(),same=t>=4;while(Math.abs(zA-zB)<15)zB=a();while(Math.abs(yA-yB)<15)yB=a();
+ if(t===1)zB=zA;if(t===2)yB=yA;if(t===3){zB=zA;yB=yA;}if(t===4)yB=yA;if(t===5)zB=zA;return {t,zA,yA,zB,yB,same};}
+const RTX=['Sus dos proyecciones son oblicuas a la LT.','r₂ es paralela a la LT. Todos sus puntos tienen la misma cota.','r₁ es paralela a la LT. Todos sus puntos tienen el mismo alejamiento.','Las dos proyecciones son paralelas a la LT.','r₁ es un punto y r₂ es perpendicular a la LT. Es perpendicular al plano horizontal.','r₂ es un punto y r₁ es perpendicular a la LT. Es perpendicular al plano vertical.','Las dos proyecciones son perpendiculares a la LT y están alineadas. Hace falta la tercera vista para conocerla.'];
+Reto({id:'rRec',actividad:'Diédrico · Reto tipos de recta',unidad:'Recta',items:()=>mz([0,1,2,3,4,5,6]).map(recta),
+  pinta:o=>{const xA=o.same?200:140,xB=o.same?200:260,A2=[xA,Y0-o.zA*K],B2=[xB,Y0-o.zB*K],A1=[xA,Y0+o.yA*K],B1=[xB,Y0+o.yB*K];
+    const ext=(p,q)=>{if(Math.hypot(q[0]-p[0],q[1]-p[1])<1)return null;return [[p[0]-(q[0]-p[0])*.35,p[1]-(q[1]-p[1])*.35],[q[0]+(q[0]-p[0])*.35,q[1]+(q[1]-p[1])*.35]];};
+    let g=LTL(Y0,20,380);let e2=ext(A2,B2),e1=ext(A1,B1);if(o.t===4)e2=[[200,Y0],[200,Y0-100]];if(o.t===5)e1=[[200,Y0],[200,Y0+100]];
+    g+=e2?LN(e2[0],e2[1],'#2453a6',2.2)+`<text x="${e2[1][0]+6}" y="${e2[1][1]}" font-size="13" fill="#2453a6">r₂</text>`:PT(A2[0],A2[1],'r₂','#2453a6');
+    g+=e1?LN(e1[0],e1[1],'#d6402b',2.2)+`<text x="${e1[1][0]+6}" y="${e1[1][1]+4}" font-size="13" fill="#d6402b">r₁</text>`:PT(A1[0],A1[1],'r₁','#d6402b');return SV('0 40 400 230',g);},
+  pregunta:()=>'¿Qué tipo de recta es?',opciones:o=>mz([o.t].concat(mz([0,1,2,3,4,5,6].filter(k=>k!==o.t)).slice(0,3))).map(k=>[String(k),RTN[k]]),correcta:o=>String(o.t),nombre:o=>RTN[o.t].toLowerCase(),explica:o=>'Es '+RTN[o.t].toLowerCase()+'. '+RTX[o.t]});
+const PLN=['Oblicuo','Horizontal','Frontal','Proyectante horizontal','De canto','Paralelo a la LT','De perfil'];
+const PLX=['Las dos trazas son oblicuas a la LT y se cortan en ella.','Solo tiene traza vertical, paralela a la LT. Es paralelo al plano horizontal.','Solo tiene traza horizontal, paralela a la LT. Es paralelo al plano vertical.','α₂ es perpendicular a la LT y α₁ oblicua. Es perpendicular al plano horizontal.','α₁ es perpendicular a la LT y α₂ oblicua. Es perpendicular al plano vertical.','Las dos trazas son paralelas a la LT.','Las dos trazas son perpendiculares a la LT y están alineadas.'];
+Reto({id:'rPln',actividad:'Diédrico · Reto tipos de plano',unidad:'Plano',items:()=>mz([0,1,2,3,4,5,6]).map(t=>({t,x:Ri(150,250),a1:Ri(25,60),a2:Ri(25,60),h:Ri(40,90),s:pick([1,-1])})),
+  pinta:o=>{let g=LTL(Y0,20,380);const C='#7a3a96',R=d=>d*Math.PI/180,x=o.x,ob=(ang,dn)=>[x+o.s*120*Math.cos(R(ang)),Y0+(dn?1:-1)*120*Math.sin(R(ang))];
+    const lab=(p,t)=>`<text x="${p[0]+6}" y="${p[1]+4}" font-size="13" fill="${C}">${t}</text>`;
+    if(o.t===0){const p1=ob(o.a1,1),p2=ob(o.a2,0);g+=LN([x,Y0],p1,C,2.2)+LN([x,Y0],p2,C,2.2)+lab(p1,'α₁')+lab(p2,'α₂');}
+    if(o.t===1){g+=LN([40,Y0-o.h],[360,Y0-o.h],C,2.2)+lab([360,Y0-o.h],'α₂');}
+    if(o.t===2){g+=LN([40,Y0+o.h],[360,Y0+o.h],C,2.2)+lab([360,Y0+o.h],'α₁');}
+    if(o.t===3){const p1=ob(o.a1,1);g+=LN([x,Y0],p1,C,2.2)+LN([x,Y0],[x,Y0-110],C,2.2)+lab(p1,'α₁')+lab([x,Y0-110],'α₂');}
+    if(o.t===4){const p2=ob(o.a2,0);g+=LN([x,Y0],p2,C,2.2)+LN([x,Y0],[x,Y0+110],C,2.2)+lab(p2,'α₂')+lab([x,Y0+110],'α₁');}
+    if(o.t===5){g+=LN([40,Y0-o.h*.8],[360,Y0-o.h*.8],C,2.2)+LN([40,Y0+o.h],[360,Y0+o.h],C,2.2)+lab([360,Y0-o.h*.8],'α₂')+lab([360,Y0+o.h],'α₁');}
+    if(o.t===6){g+=LN([x,Y0-110],[x,Y0+110],C,2.2)+lab([x,Y0-110],'α₂')+lab([x,Y0+110],'α₁');}
+    return SV('0 20 400 260',g);},
+  pregunta:()=>'¿Qué tipo de plano es?',opciones:o=>mz([o.t].concat(mz([0,1,2,3,4,5,6].filter(k=>k!==o.t)).slice(0,3))).map(k=>[String(k),PLN[k]]),correcta:o=>String(o.t),nombre:o=>PLN[o.t].toLowerCase(),explica:o=>'Es '+PLN[o.t].toLowerCase()+'. '+PLX[o.t]});
+/* ===== PERSPECTIVAS ===== */
+const PEN=['Isométrica','Caballera','Cónica frontal','Cónica oblicua'];
+function cubo(t,a,b,c){/* prisma a×b×c dibujado en el sistema t */const E=[[0,1],[1,2],[2,3],[3,0],[4,5],[5,6],[6,7],[7,4],[0,4],[1,5],[2,6],[3,7]];
+ const V=[[0,0,0],[a,0,0],[a,b,0],[0,b,0],[0,0,c],[a,0,c],[a,b,c],[0,b,c]];let P,extra='';
+ if(t===0){const c30=Math.cos(Math.PI/6),s30=.5;P=V.map(([x,y,z])=>[200+(x-y)*c30,190-(x+y)*s30-z]);}
+ if(t===1){const an=pick([30,45])*Math.PI/180;P=V.map(([x,y,z])=>[130+x+.5*y*Math.cos(an),210-z-.5*y*Math.sin(an)]);}
+ if(t>=2){/* cámara real: ojo a la altura eh, mirando al fondo */const f=t===2?230:200,cx=t===2?200:205,cy=70,eh=c+Ri(40,90),th=t===2?0:Ri(40,50)*Math.PI/180,Z0=t===2?260:300,X0=t===2?-Ri(90,130):0;
+   const cs=Math.cos(th),sn=Math.sin(th),W=([x,y,z])=>{const xx=x-a/2,zz=y-b/2;return [X0+xx*cs-zz*sn,z,Z0+xx*sn+zz*cs];},pr=([X,Y,Z])=>[cx+f*X/Z,cy-f*(Y-eh)/Z];
+   P=V.map(v=>pr(W(v)));extra=LN([-20,cy],[440,cy],'#9aa',1,'6 4')+`<text x="-14" y="${cy-6}" font-size="11" fill="#636363">LH</text>`;
+   if(t===2)extra+=PT(cx,cy,'PF','#d6402b');else{const p1=cx+f*cs/sn,p2=cx-f*sn/cs;extra+=PT(p1,cy,'PF1','#d6402b')+PT(p2,cy,'PF2','#d6402b');}}
+ return extra+E.map(([i,j])=>LN(P[i],P[j],'#1d1b18',2)).join('');}
+Reto({id:'rPer',actividad:'Perspectivas · Reto tipos de perspectiva',unidad:'Dibujo',items:()=>mz([0,1,2,3,0,1,2,3]).map(t=>({t,a:Ri(70,110),b:Ri(60,100),c:Ri(50,90)})),
+  pinta:o=>SV((o.t===3?'-50 20 520 260':o.t===2?'-30 20 480 260':'0 0 400 260'),cubo(o.t,o.a,o.b,o.c)),pregunta:()=>'¿En qué perspectiva está dibujada?',opciones:()=>PEN.map((t,i)=>[String(i),t]),correcta:o=>String(o.t),nombre:o=>PEN[o.t].toLowerCase(),
+  explica:o=>['Los tres ejes forman 120° entre sí y las aristas paralelas siguen paralelas. Es isométrica.','La cara frontal está en verdadera magnitud y la profundidad va oblicua y reducida. Es caballera.','Una cara está de frente sin deformar y las aristas de profundidad van a un solo punto de fuga. Es cónica frontal.','Ninguna cara está de frente y las aristas horizontales van a dos puntos de fuga. Es cónica oblicua.'][o.t]});
+Q('rPq','Perspectivas · Reto isométrica y caballera',[['¿Qué ángulo forman entre sí los ejes de la isométrica?',['120°','90°','45°'],'Los tres ejes se reparten la vuelta por igual, 360 ÷ 3 = 120°.'],
+ ['En el dibujo isométrico de clase, ¿cómo se miden las aristas paralelas a los ejes?',['A su medida real, sin reducir','A la mitad','Al doble'],'En el dibujo isométrico no se aplica reducción. La perspectiva isométrica teórica reduciría a 0,816.'],
+ ['En la caballera, ¿qué cara se dibuja en verdadera magnitud?',['La que es paralela al plano del cuadro','La de arriba','Ninguna'],'La cara frontal no se deforma; solo la profundidad se dibuja oblicua.'],
+ ['¿Qué coeficiente de reducción se suele usar en el eje oblicuo de la caballera?',['0,5','1','2'],'Con 0,5 la pieza no parece demasiado alargada en profundidad.'],
+ ['¿Qué tienen en común la isométrica y la caballera?',['Las aristas paralelas siguen paralelas','Tienen puntos de fuga','Son perspectivas cónicas'],'Las dos son proyecciones cilíndricas, sin puntos de fuga.']]);
+Q('rPc','Perspectivas · Reto perspectiva cónica',[['¿Dónde están los puntos de fuga de las aristas horizontales?',['Sobre la línea de horizonte','En la línea de tierra','En cualquier sitio del papel'],'Todas las rectas horizontales fugan a puntos de la línea de horizonte.'],
+ ['¿A qué altura está la línea de horizonte?',['A la altura de los ojos de quien mira','Siempre en el centro del papel','En el suelo'],'La LH marca la altura del observador.'],
+ ['Si una caja está por debajo de la línea de horizonte, ¿qué cara vemos?',['La de arriba','La de abajo','Ninguna de las dos'],'La miramos desde arriba, así que vemos su cara superior.'],
+ ['En la cónica con uno o dos puntos de fuga, ¿cómo se dibujan las aristas verticales?',['Verticales y paralelas','Hacia un punto de fuga','Inclinadas 30°'],'Solo convergen si el cuadro se inclina, como en la de tres puntos de fuga.'],
+ ['¿Qué cara se ve sin deformar en la cónica frontal?',['La que es paralela al cuadro','La más lejana','Ninguna'],'Se ve de frente, con su forma real, aunque más pequeña si está lejos.']]);
+/* ===== NORMALIZACIÓN ===== */
+if(typeof FMT!=='undefined')Reto({id:'rFmt',actividad:'Normalización · Reto formatos',unidad:'Hoja',items:()=>mz([0,1,2,3,4,5]),pinta:i=>`<div class="dcv-card">Una hoja mide <b>${FMT[i][1]} mm</b>.</div>`,pregunta:()=>'¿Qué formato es?',
+  opciones:i=>FMT.map((f,k)=>[String(k),f[0]]),correcta:i=>String(i),nombre:i=>FMT[i][0],explica:i=>`Es ${FMT[i][0]}. Cada formato es la mitad del anterior; el A0 mide 1 m².`});
+const LTS=[['Continua gruesa',''],['Continua fina',''],['Discontinua','8 5'],['Trazo y punto fina','16 4 2 4'],['Trazo y punto gruesa','16 4 2 4'],['Fina a mano alzada','']];
+RetoTxt('rLnt','Normalización · Reto tipos de línea',[['Las aristas que se ven de una pieza','Continua gruesa','Contornos y aristas visibles, continua gruesa.'],['Una arista escondida detrás de otra cara','Discontinua','Las aristas ocultas van en discontinua.'],
+ ['El eje de un cilindro','Trazo y punto fina','Ejes de simetría y líneas de centro, trazo y punto fina.'],['Una línea de cota','Continua fina','Las cotas se dibujan en continua fina.'],['El rayado de una sección','Continua fina','El rayado también es continua fina.'],
+ ['La línea que indica por dónde se corta la pieza','Trazo y punto gruesa','La indicación del plano de corte es de trazo y punto gruesa.'],['El borde de una vista parcial que se interrumpe','Fina a mano alzada','Roturas y vistas parciales, fina a mano alzada.'],
+ ['Las líneas auxiliares de cota','Continua fina','Son finas, como las de cota.'],['El centro de un agujero en una vista','Trazo y punto fina','Las líneas de centro son de trazo y punto fina.']],LTS.map(l=>l[0]),8,'Elemento');
+const ESCS=[[1,2],[1,5],[1,10],[1,20],[1,50],[1,100],[2,1],[5,1]];
+Reto({id:'rEsc',actividad:'Normalización · Reto escalas',unidad:'Problema',items:()=>Array.from({length:6},(_,i)=>{const [a,b]=pick(ESCS),t=i%3;const real=b>a?Ri(2,30)*b*10:Ri(2,20),dib=real*a/b;return {a,b,t,real,dib};}),
+  pinta:o=>{const f=v=>(+v.toFixed(2)).toLocaleString('es-ES');return `<div class="dcv-card">${o.t===0?`Una pieza mide <b>${f(o.real)} mm</b>. ¿Cuánto mide en un dibujo a escala <b>${o.a}:${o.b}</b>?`:o.t===1?`En un dibujo a escala <b>${o.a}:${o.b}</b> una arista mide <b>${f(o.dib)} mm</b>. ¿Cuánto mide en la realidad?`:`Un objeto de <b>${f(o.real)} mm</b> se ha dibujado con <b>${f(o.dib)} mm</b>. ¿A qué escala?`}</div>`;},
+  pregunta:()=>'Elige el resultado.',opciones:o=>{const f=v=>(+v.toFixed(2)).toLocaleString('es-ES');if(o.t===2){const ok=`${o.a}:${o.b}`;return mz([ok,`${o.b}:${o.a}`,...mz(ESCS.map(e=>e.join(':')).filter(e=>e!==ok&&e!==`${o.b}:${o.a}`)).slice(0,2)]).map(x=>[x,'Escala '+x]);}
+    const v=o.t===0?o.dib:o.real,al=[v,v*10,v/10,v*2].map(x=>+x.toFixed(2));return mz([...new Set(al)]).map(x=>[String(x),f(x)+' mm']);},
+  correcta:o=>o.t===2?`${o.a}:${o.b}`:String(+(o.t===0?o.dib:o.real).toFixed(2)),nombre:o=>'escala '+o.a+':'+o.b,
+  explica:o=>{const f=v=>(+v.toFixed(2)).toLocaleString('es-ES');return o.t===0?`Dibujo = real × ${o.a} ÷ ${o.b} = ${f(o.dib)} mm.`:o.t===1?`Real = dibujo × ${o.b} ÷ ${o.a} = ${f(o.real)} mm.`:`Escala = dibujo : real = ${f(o.dib)} : ${f(o.real)}, que es ${o.a}:${o.b}.`;}});
+const ACN=['Está bien acotada','Faltan las líneas auxiliares','La cifra lleva unidades','La línea de cota está sobre la arista','La cifra está debajo de la línea de cota'];
+Reto({id:'rAco',actividad:'Normalización · Reto acotación',unidad:'Cota',items:()=>mz([0,0,1,2,3,4]).map(t=>({t,w:Ri(40,90)})),
+  pinta:o=>{const x0=110,x1=290,yT=130,yB=210,yc=o.t===3?yT:yT-28,arr=(x,d)=>`<path d="M${x} ${yc} l${d*10} -3.5 v7z" fill="#1d1b18"/>`;let g=`<rect x="${x0}" y="${yT}" width="${x1-x0}" height="${yB-yT}" fill="#eef3fa" stroke="#1d1b18" stroke-width="3"/>`;
+    if(o.t!==1&&o.t!==3)g+=LN([x0,yT-4],[x0,yc-6],'#1d1b18',1)+LN([x1,yT-4],[x1,yc-6],'#1d1b18',1);
+    g+=LN([x0,yc],[x1,yc],'#1d1b18',1)+arr(x0,1)+arr(x1,-1);const ty=o.t===4?yc+18:yc-6;g+=`<text x="${(x0+x1)/2}" y="${ty}" text-anchor="middle" font-size="16" font-family="Inter">${o.w}${o.t===2?' mm':''}</text>`;
+    return SV('60 60 280 180',g);},
+  pregunta:()=>'¿Qué le pasa a esta cota?',opciones:()=>ACN.map((t,i)=>[String(i),t]),correcta:o=>String(o.t),nombre:o=>ACN[o.t].toLowerCase(),
+  explica:o=>['Líneas auxiliares finas que sobresalen un poco, flechas que las tocan y la cifra encima, centrada y sin unidades.','La línea de cota no debe tocar la pieza. Se separa con líneas auxiliares perpendiculares.','Las cifras van en milímetros y no se escribe la unidad.','La línea de cota no puede coincidir con una arista. Se separa de la pieza.','En las cotas horizontales la cifra va encima de la línea de cota.'][o.t]});
+setTimeout(()=>{const sel=$('#leSheet');if(!sel)return;[['Sistema diédrico',['Fundamentos. El punto','La recta','El plano','Proyecto, la caja de los planos']],['Perspectivas',['Perspectiva isométrica','Perspectiva caballera','Perspectiva cónica frontal','Perspectiva cónica oblicua','Proyecto, mi calle en perspectiva']],['Normalización',['Formatos de papel','Tipos de línea','Escalas','Acotación','Proyecto, diseña un objeto útil']]].forEach(([g,L])=>{const og=document.createElement('optgroup');og.label=g;og.innerHTML=L.map((t,i)=>`<option>${g} · Ficha ${i+1} · ${t}</option>`).join('');sel.insertBefore(og,sel.lastElementChild);});},0);
+})();
+
 /* ===== Programas por apartado: catálogo y tiras de enlaces ===== */
 /* t: 'libre' (libre y gratuito), 'gratis' (gratuito, no libre), 'pago'; c: necesita cuenta */
 const TOOLS={
@@ -9058,7 +9201,7 @@ const UDS={bach1:[
   ru:[['Tangencias','Los arcos no son tangentes','Algunas tangencias son correctas','Tangencias correctas con centros y puntos marcados','Tangencias exactas y muy variadas'],['Creatividad','Diseño copiado o sin idea','Idea poco desarrollada','Idea propia y clara','Idea original, legible y bien resuelta'],['Proceso','Sin bocetos','Bocetos escasos','Bocetos y versión final','Varias alternativas y elección razonada']]},
  {n:4,t:2,s:10,ti:'Proporcionalidad, escalas y transformaciones',
   ap:['Aplicar el teorema de Tales y la proporcionalidad','Construir y usar escalas gráficas','Aplicar giros, traslaciones, simetrías y homotecias'],
-  r:[['Transformaciones en el plano','#trazados/tra-transf'],['Escalas','#normalizacion/nor-escalas'],['Estructuras modulares 2D','#modulares2d/mod-redes'],['Mosaicos tipo Escher','#modulares2d/mod-escher']],
+  r:[['Transformaciones en el plano','#trazados/tra-transf'],['Escalas','#normalizacion/nor-escalas'],['Estructuras modulares 2D','#modulares2d/mod-redes'],['Mosaicos tipo Escher','#modulares2d/mod-escher'],['Láminas de normalización','#normalizacion/nor-laminas']],
   fin:'Lámina de un mosaico propio construido con transformaciones y plano de una estancia a escala.',
   ce:[2,4],cr:['2.1','4.1','3.5'],sb:['A','C'],
   sa:['El plano de mi habitación','El alumnado mide su habitación, elige la escala adecuada y la dibuja con escala gráfica. Después diseña un mosaico para el suelo con transformaciones.'],
@@ -9076,7 +9219,7 @@ const UDS={bach1:[
   ru:[['Construcción','Curva a mano alzada','Puntos correctos pero curva irregular','Curva correcta por puntos','Curva exacta con focos, ejes y tangente'],['Relación con el entorno','Sin ejemplo real','Ejemplo poco claro','Ejemplo correcto','Ejemplo analizado y explicado'],['Presentación','Lámina sucia o incompleta','Limpieza irregular','Limpia y ordenada','Limpia, ordenada y con jerarquía de líneas']]},
  {n:6,t:2,s:18,ti:'Sistema diédrico I. Punto, recta y plano',
   ap:['Entender los planos de proyección y la línea de tierra','Representar el punto, la recta y el plano y sus posiciones','Resolver pertenencia, intersecciones y verdadera magnitud sencillas'],
-  r:[['Fundamentos','#diedrico/die-fund'],['Laboratorio del triedro','#diedrico/die-lab'],['Representación del punto','#diedrico/die-punto'],['Representación de la recta','#diedrico/die-recta'],['Representación del plano','#diedrico/die-plano'],['Posiciones particulares del punto','#diedrico/die-alfabeto']],
+  r:[['Fundamentos','#diedrico/die-fund'],['Laboratorio del triedro','#diedrico/die-lab'],['Representación del punto','#diedrico/die-punto'],['Representación de la recta','#diedrico/die-recta'],['Representación del plano','#diedrico/die-plano'],['Posiciones particulares del punto','#diedrico/die-alfabeto'],['Láminas de diédrico','#diedrico/die-laminas']],
   fin:'Cuaderno de láminas de diédrico y maqueta de los planos de proyección.',
   ce:[3],cr:['3.1','3.5'],sb:['B'],
   sa:['La caja de los planos','Por parejas construyen una maqueta de cartón con los planos de proyección, sitúan puntos y rectas con palillos y comprueban cómo se abate el plano horizontal.'],
@@ -9085,7 +9228,7 @@ const UDS={bach1:[
   ru:[['Visión espacial','No relaciona proyecciones y espacio','Relaciona con ayuda de la maqueta','Relaciona proyecciones y espacio','Imagina y explica la posición en el espacio'],['Notación y trazado','Sin notación','Notación incompleta','Notación correcta','Notación correcta y trazado muy preciso'],['Resolución','No resuelve','Resuelve casos sencillos','Resuelve los casos trabajados','Resuelve casos nuevos razonando']]},
  {n:7,t:3,s:16,ti:'Normalización, vistas y acotación',
   ap:['Obtener las vistas de una pieza en el sistema europeo','Acotar según las normas UNE e ISO','Usar formatos, tipos de línea y escalas normalizadas'],
-  r:[['Las vistas en el sistema europeo','#vistas/vis-teoria'],['Simulador para dibujar las vistas','#vistas/vis-sim'],['Nivel experto','#vistas/vis-experto'],['Formatos y tipos de línea','#normalizacion/nor-formatos'],['Acotación','#normalizacion/nor-acot'],['Repositorio de láminas de vistas','#laminas/lam-repo']],
+  r:[['Las vistas en el sistema europeo','#vistas/vis-teoria'],['Simulador para dibujar las vistas','#vistas/vis-sim'],['Nivel experto','#vistas/vis-experto'],['Formatos y tipos de línea','#normalizacion/nor-formatos'],['Acotación','#normalizacion/nor-acot'],['Repositorio de láminas de vistas','#laminas/lam-repo'],['Láminas de normalización','#normalizacion/nor-laminas']],
   fin:'Plano normalizado y acotado de una pieza propia, del croquis a la lámina final.',
   ce:[3,4],cr:['4.1','4.2','3.5'],sb:['C'],
   sa:['Diseña un objeto útil','Cada alumno diseña un soporte para el móvil o un perchero. Hace bocetos, un croquis acotado y el plano final a escala en formato normalizado.'],
@@ -9094,7 +9237,7 @@ const UDS={bach1:[
   ru:[['Vistas','Vistas incorrectas o mal situadas','Vistas correctas con errores','Vistas correctas y bien situadas','Vistas correctas, mínimas y suficientes'],['Acotación','Sin cotas o mal colocadas','Cotas incompletas','Acotación correcta','Acotación completa, clara y normalizada'],['Croquis','Sin croquis','Croquis poco proporcionado','Croquis claro','Croquis proporcionado y útil para el plano']]},
  {n:8,t:3,s:14,ti:'Sistemas axonométrico y cónico',
   ap:['Distinguir los tipos de perspectiva','Dibujar piezas en isométrica y caballera','Construir perspectiva cónica frontal y oblicua'],
-  r:[['Tipos de perspectiva','#perspectivas/per-tipos'],['La misma pieza en distintas perspectivas','#perspectivas/per-compara'],['Construye la pieza en perspectiva','#perspectivas/per-iso'],['Cónica frontal','#perspectivas/per-conica'],['Cónica oblicua','#perspectivas/per-conica2']],
+  r:[['Tipos de perspectiva','#perspectivas/per-tipos'],['La misma pieza en distintas perspectivas','#perspectivas/per-compara'],['Construye la pieza en perspectiva','#perspectivas/per-iso'],['Cónica frontal','#perspectivas/per-conica'],['Cónica oblicua','#perspectivas/per-conica2'],['Láminas de perspectivas','#perspectivas/per-laminas']],
   fin:'Lámina de una pieza en isométrica a partir de sus vistas y dibujo de una calle en cónica.',
   ce:[1,3],cr:['3.2','3.4','3.5'],sb:['B'],
   sa:['Mi calle en perspectiva','El alumnado fotografía una calle de su localidad, localiza la línea de horizonte y el punto de fuga sobre la foto y después la dibuja en cónica.'],
@@ -9103,7 +9246,7 @@ const UDS={bach1:[
   ru:[['Construcción','Perspectiva deformada','Proporciones aproximadas','Perspectiva correcta','Perspectiva exacta y bien elegida'],['Relación con las vistas','No corresponde con las vistas','Corresponde en parte','Corresponde con las vistas','Corresponde y explica el paso de un sistema a otro'],['Presentación','Lámina sucia o incompleta','Limpieza irregular','Limpia y ordenada','Limpia, ordenada y con jerarquía de líneas']]},
  {n:9,t:3,s:6,ti:'Sistema de planos acotados',
   ap:['Entender las cotas y las curvas de nivel','Leer un mapa topográfico sencillo','Representar puntos, rectas y pendientes'],
-  r:[['Fundamentos y cotas','#acotados/aco-fund'],['La recta, pendiente e intervalo','#acotados/aco-recta'],['El plano y la escala de pendiente','#acotados/aco-plano'],['Curvas de nivel y perfiles','#acotados/aco-terreno'],['Practica con problemas','#acotados/aco-practica'],['Escalas','#normalizacion/nor-escalas'],['Proyecto · La ruta de la excursión','#acotados/aco-proy']],
+  r:[['Fundamentos y cotas','#acotados/aco-fund'],['La recta, pendiente e intervalo','#acotados/aco-recta'],['El plano y la escala de pendiente','#acotados/aco-plano'],['Curvas de nivel y perfiles','#acotados/aco-terreno'],['Practica con problemas','#acotados/aco-practica'],['Escalas','#normalizacion/nor-escalas'],['Proyecto · La ruta de la excursión','#acotados/aco-proy'],['Láminas de normalización','#normalizacion/nor-laminas']],
   fin:'Perfil de un recorrido real a partir de un mapa topográfico.',
   ce:[3],cr:['3.3','3.5'],sb:['B'],
   sa:['La ruta de la excursión','Sobre el mapa topográfico de una ruta cercana, el alumnado dibuja el perfil del recorrido y calcula pendientes.'],
