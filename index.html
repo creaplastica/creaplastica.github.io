@@ -766,7 +766,7 @@ body.profe .udhint{display:none}.udprep{color:var(--muted,#777);font-style:itali
 @media (max-width:900px){.stx-in{grid-template-columns:1fr}.stx-stage{order:-1;max-width:420px;margin:0 auto;width:100%}.stx-steps{grid-template-columns:repeat(6,minmax(0,1fr))}.stx-steps small{display:none}}
 @media (max-width:560px){.stx{border-radius:20px}.stx-steps{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .px-low td{background:#fff4ef}
-.dcv-reto{margin-top:24px}.dcv-reto h4{margin:0 0 8px}.dcv-stage{max-width:560px}.dcv-svg{width:100%;height:auto;display:block;border-radius:12px}.dcv-card{background:var(--paper,#f7f4ee);border-left:4px solid #2453a6;border-radius:10px;padding:14px 16px;font-size:16px;line-height:1.45}
+.dcv-reto{margin-top:24px}.dcv-fotos{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:8px 0}.dcv-foto{display:flex;flex-direction:column;gap:6px;padding:10px;border:1px dashed #c9c3b5;border-radius:10px;font-size:13px;font-weight:600}.dcv-reto h4{margin:0 0 8px}.dcv-stage{max-width:560px}.dcv-svg{width:100%;height:auto;display:block;border-radius:12px}.dcv-card{background:var(--paper,#f7f4ee);border-left:4px solid #2453a6;border-radius:10px;padding:14px 16px;font-size:16px;line-height:1.45}
 .pj-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:18px 0 24px}
 .pj-card{display:flex;flex-direction:column;gap:6px;padding:18px;border-radius:14px;background:#fff;border:1px solid var(--line,#e3e0d8);border-top:6px solid var(--c);text-decoration:none;color:var(--ink,#1d1b18);transition:transform .2s,box-shadow .2s}
 .pj-card:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(31,36,51,.1)}
@@ -1626,6 +1626,9 @@ body.board .boardexit{display:block}
       <p>Pulsa cada fase para ver en qué consiste.</p>
       <div class="msg info" id="mdProcInfo" style="display:block"></div>
     </div><div class="stage" style="display:block;padding:10px"><svg id="mdProcSvg" viewBox="0 0 420 300" style="width:100%;height:auto"></svg></div></div>
+      <div class="dcv-reto"><h4>Reto · ¿En qué fase está la colección?</h4><p>Te contamos lo que se está haciendo. Elige la fase del proceso de diseño de moda.</p>
+      <div class="controls"><button class="btn primary" id="rMfaStart">Empezar el reto</button></div>
+      <div id="rMfaStage" class="dcv-stage"></div><div id="rMfaOps" class="controls"></div><div class="msg" id="rMfaMsg" role="status"></div></div>
   </article>
 
   <article class="topic" id="mod-fig"><span class="num">02</span><h3>El figurín</h3>
@@ -1635,6 +1638,9 @@ body.board .boardexit{display:block}
       <label class="note">Altura del figurín <b id="mdFigV">9</b> cabezas<input type="range" id="mdFigR" min="7.5" max="10" step="0.5" value="9" style="width:100%"></label>
     </div><div class="stage" style="display:block;padding:10px"><svg id="mdFigSvg" viewBox="0 0 420 320" style="width:100%;height:auto"></svg></div></div>
     <div class="tools" data-tools="krita"></div>
+      <div class="dcv-reto"><h4>Reto · El figurín</h4><p>Cinco preguntas sobre las proporciones y el dibujo del figurín.</p>
+      <div class="controls"><button class="btn primary" id="rFigStart">Empezar el reto</button></div>
+      <div id="rFigStage" class="dcv-stage"></div><div id="rFigOps" class="controls"></div><div class="msg" id="rFigMsg" role="status"></div></div>
   </article>
 
   <article class="topic" id="mod-pat"><span class="num">03</span><h3>Del patrón a la prenda</h3>
@@ -1644,6 +1650,9 @@ body.board .boardexit{display:block}
       <label class="note">Del patrón a la prenda<input type="range" id="mdPatR" min="0" max="1" step="0.01" value="0" style="width:100%"></label>
       <label class="note" style="display:block;margin-top:6px"><input type="checkbox" id="mdPatM" checked> Ver márgenes de costura y línea de hilo</label>
     </div><div class="stage" style="display:block;padding:10px"><svg id="mdPatSvg" viewBox="0 0 420 300" style="width:100%;height:auto"></svg></div></div>
+      <div class="dcv-reto"><h4>Reto · El patrón</h4><p>Cinco preguntas sobre los patrones y cómo se cortan.</p>
+      <div class="controls"><button class="btn primary" id="rPatStart">Empezar el reto</button></div>
+      <div id="rPatStage" class="dcv-stage"></div><div id="rPatOps" class="controls"></div><div class="msg" id="rPatMsg" role="status"></div></div>
   </article>
 
   <article class="topic" id="mod-est"><span class="num">04</span><h3>Tejidos, color y estampado</h3>
@@ -1661,6 +1670,10 @@ body.board .boardexit{display:block}
       <div class="mini" style="text-align:left">Moda sostenible<small>Comprar menos y mejor, reparar, reutilizar y transformar prendas (upcycling).</small></div>
     </div>
     <div class="tools" data-tools="inkscape,krita"></div>
+      <div class="controls"><button class="btn" id="estPng">Descargar mi estampado</button><button class="btn primary" id="estSend">Entregar mi estampado</button></div><div class="msg" id="estMsg" role="status"></div>
+    <div class="dcv-reto"><h4>Reto · ¿Fibra natural o sintética?</h4><p>Ocho fibras textiles. ¿De dónde vienen?</p>
+      <div class="controls"><button class="btn primary" id="rFibStart">Empezar el reto</button></div>
+      <div id="rFibStage" class="dcv-stage"></div><div id="rFibOps" class="controls"></div><div class="msg" id="rFibMsg" role="status"></div></div>
   </article>
 
   <article class="topic" id="mod-viste"><span class="num">05</span><h3>Viste a tu personaje</h3>
@@ -1672,6 +1685,7 @@ body.board .boardexit{display:block}
       <div class="vrow"><label>Material de abajo <select class="sel" id="viMat"></select></label><label>Color <input type="color" id="viCol" value="#f2b51d"></label></div>
       <div class="controls"><button class="btn" id="vRand">Combinación al azar</button><button class="btn" id="vPrint">Imprimir mi diseño</button></div>
     </div><div class="stage" style="display:block;padding:10px"><svg id="mdVisteSvg" viewBox="0 0 300 380" style="width:100%;height:auto;max-height:520px"></svg></div></div>
+      <div class="controls"><button class="btn" id="visPng">Descargar mi diseño</button><button class="btn primary" id="visSend">Entregar mi diseño</button></div><div class="msg" id="visMsg" role="status"></div>
   </article>
 
   <article class="topic" id="mod-dig"><span class="num">06</span><h3>La industria digital de la moda</h3>
@@ -1699,6 +1713,13 @@ body.board .boardexit{display:block}
       <div class="msg info" style="display:block"><b>Materiales.</b> Retales de tela, papel de colores, papel de periódico o de revista, fieltro, encaje, botones, lana, cartulina, tijeras y pegamento.</div>
       <div class="msg" style="display:block;margin-top:10px;background:#f6f6f6"><b>Para terminar.</b> Compara tu proceso con el de la industria digital. ¿Qué fases se podrían hacer en 3D con el ordenador? ¿Qué ventajas e inconvenientes tendría?</div>
     </div></div>
+      <div class="dcv-reto"><h4>Entrega · La colección de tu personaje</h4><p>Haz una foto de cada parte del proyecto. Se juntan en una sola lámina y se entregan.</p><div class="dcv-fotos"><label class="dcv-foto"><span>Panel de tendencias</span><input type="file" accept="image/*" capture="environment" data-mpr="0"></label><label class="dcv-foto"><span>Figurín con la proporción de 9 cabezas</span><input type="file" accept="image/*" capture="environment" data-mpr="1"></label><label class="dcv-foto"><span>Prenda con collage o patrón</span><input type="file" accept="image/*" capture="environment" data-mpr="2"></label></div>
+      <div class="controls"><button class="btn primary" id="mprSend">Entregar mi colección</button></div><div class="msg" id="mprMsg" role="status"></div></div>
+  </article>
+  <article class="topic" id="mod-laminas"><span class="num">08</span><h3>Láminas para imprimir</h3>
+    <p>Imprime la lámina, resuélvela, escanéala con el móvil y entrégala en <a href="#laminas/lam-entrega">Entregar una lámina</a>. </p>
+    <div class="mini-grid" style="grid-template-columns:repeat(auto-fill,minmax(250px,1fr))"><div class="mini" style="text-align:left"><span class="note">Ficha 1</span><b style="display:block;margin:4px 0 10px">El figurín</b><a class="btn" href="fichas/Fichas_Moda.pdf#page=1" target="_blank" rel="noopener">Abrir e imprimir</a></div><div class="mini" style="text-align:left"><span class="note">Ficha 2</span><b style="display:block;margin:4px 0 10px">Patrón de una camiseta</b><a class="btn" href="fichas/Fichas_Moda.pdf#page=2" target="_blank" rel="noopener">Abrir e imprimir</a></div><div class="mini" style="text-align:left"><span class="note">Ficha 3</span><b style="display:block;margin:4px 0 10px">Estampado y rapport</b><a class="btn" href="fichas/Fichas_Moda.pdf#page=3" target="_blank" rel="noopener">Abrir e imprimir</a></div><div class="mini" style="text-align:left"><span class="note">Ficha 4</span><b style="display:block;margin:4px 0 10px">Proyecto, la colección de tu personaje</b><a class="btn" href="fichas/Fichas_Moda.pdf#page=4" target="_blank" rel="noopener">Abrir e imprimir</a></div></div>
+    <div class="controls"><a class="btn" href="fichas/Fichas_Moda.pdf" target="_blank" rel="noopener">Descargar todas las láminas (PDF)</a></div>
   </article>
 </section>
 
@@ -1721,6 +1742,9 @@ body.board .boardexit{display:block}
       <div class="mini" style="text-align:left">Ergonomía<small>Que se adapte al cuerpo y sea cómodo y seguro.</small></div>
       <div class="mini" style="text-align:left">Fabricación y sostenibilidad<small>Con qué materiales y procesos se hace y qué pasa con él al final de su vida.</small></div>
     </div>
+      <div class="dcv-reto"><h4>Reto · ¿En qué fase del pensamiento de diseño estás?</h4><p>Un equipo rediseña la mochila del instituto. ¿En qué fase está en cada momento?</p>
+      <div class="controls"><button class="btn primary" id="rPfaStart">Empezar el reto</button></div>
+      <div id="rPfaStage" class="dcv-stage"></div><div id="rPfaOps" class="controls"></div><div class="msg" id="rPfaMsg" role="status"></div></div>
   </article>
 
   <article class="topic" id="prd-ergo"><span class="num">02</span><h3>Ergonomía, objetos a la medida de las personas</h3>
@@ -1731,6 +1755,9 @@ body.board .boardexit{display:block}
       <div class="msg info" id="pdErgInfo" style="display:block;margin-top:10px"></div>
       <p class="note">Las proporciones son aproximadas. Sirven para entender la idea, no para fabricar.</p>
     </div><div class="stage" style="display:block;padding:10px"><svg id="pdErgSvg" viewBox="0 0 420 324" style="width:100%;height:auto"></svg></div></div>
+      <div class="dcv-reto"><h4>Reto · Medidas a tu medida</h4><p>Calcula con las proporciones de la gráfica la altura ideal del asiento y de la mesa.</p>
+      <div class="controls"><button class="btn primary" id="rErgStart">Empezar el reto</button></div>
+      <div id="rErgStage" class="dcv-stage"></div><div id="rErgOps" class="controls"></div><div class="msg" id="rErgMsg" role="status"></div></div>
   </article>
 
   <article class="topic" id="prd-mat"><span class="num">03</span><h3>Materiales y fabricación</h3>
@@ -1739,6 +1766,9 @@ body.board .boardexit{display:block}
       <div class="controls" style="margin-top:6px"><button class="chip on" data-pdm="madera">Madera</button><button class="chip" data-pdm="plastico">Plástico</button><button class="chip" data-pdm="metal">Metal</button><button class="chip" data-pdm="carton">Cartón</button><button class="chip" data-pdm="ceramica">Cerámica y vidrio</button><button class="chip" data-pdm="textil">Textil</button></div>
       <div class="msg info" id="pdMatInfo" style="display:block;margin-top:10px"></div>
     </div><div class="stage" style="display:block;padding:10px"><svg id="pdMatSvg" viewBox="0 0 420 250" style="width:100%;height:auto"></svg></div></div>
+      <div class="dcv-reto"><h4>Reto · ¿Qué material elegirías?</h4><p>Lee lo que necesita cada producto y elige el material más adecuado.</p>
+      <div class="controls"><button class="btn primary" id="rMatStart">Empezar el reto</button></div>
+      <div id="rMatStage" class="dcv-stage"></div><div id="rMatOps" class="controls"></div><div class="msg" id="rMatMsg" role="status"></div></div>
   </article>
 
   <article class="topic" id="prd-tab"><span class="num">04</span><h3>Del boceto al prototipo con un taburete de cartón</h3>
@@ -1750,6 +1780,7 @@ body.board .boardexit{display:block}
       <div class="msg info" id="pdTabInfo" style="display:block;margin-top:10px"></div>
     </div><div class="stage" style="display:block;padding:10px"><svg id="pdTabSvg" viewBox="0 0 440 300" style="width:100%;height:auto"></svg></div></div>
     <div class="tools" data-tools="cp3d,tinkercad,sketchup,ingetrazo"></div>
+      <div class="controls"><button class="btn" id="tabPng">Descargar mi taburete</button><button class="btn primary" id="tabSend">Entregar mi taburete</button></div><div class="msg" id="tabMsg" role="status"></div>
   </article>
 
   <article class="topic" id="prd-sost"><span class="num">05</span><h3>Diseño sostenible y diseño para todas las personas</h3>
@@ -1768,6 +1799,9 @@ body.board .boardexit{display:block}
       <div class="mini" style="text-align:left">Poco esfuerzo físico<small>Se usa con comodidad, sin fuerza.</small></div>
       <div class="mini" style="text-align:left">Tamaño y espacio adecuados<small>Para alcanzarlo y usarlo sentado o de pie.</small></div>
     </div>
+      <div class="dcv-reto"><h4>Reto · ¿Lineal o circular?</h4><p>¿El producto está pensado para usar y tirar o para durar, repararse y reciclarse?</p>
+      <div class="controls"><button class="btn primary" id="rCirStart">Empezar el reto</button></div>
+      <div id="rCirStage" class="dcv-stage"></div><div id="rCirOps" class="controls"></div><div class="msg" id="rCirMsg" role="status"></div></div>
   </article>
 
   <article class="topic" id="prd-dig"><span class="num">06</span><h3>La industria digital del producto</h3>
@@ -1795,6 +1829,13 @@ body.board .boardexit{display:block}
       <div class="msg info" style="display:block"><b>Materiales.</b> Cartón ondulado, cartulina, cúter con regla metálica (con supervisión), cola blanca, cinta de carrocero, lápiz, papel isométrico y, si es posible, ordenador con Tinkercad.</div>
       <div class="msg" style="display:block;margin-top:10px;background:#f6f6f6"><b>Para pensar.</b> ¿tu objeto lo podría usar una persona mayor o con poca fuerza en las manos? ¿Qué pasará con él cuando se rompa?</div>
     </div></div>
+      <div class="dcv-reto"><h4>Entrega · Rediseña un objeto cotidiano</h4><p>Haz una foto de cada parte del proyecto. Se juntan en una sola lámina y se entregan.</p><div class="dcv-fotos"><label class="dcv-foto"><span>Bocetos</span><input type="file" accept="image/*" capture="environment" data-ppr="0"></label><label class="dcv-foto"><span>Perspectiva y vistas acotadas</span><input type="file" accept="image/*" capture="environment" data-ppr="1"></label><label class="dcv-foto"><span>Prototipo</span><input type="file" accept="image/*" capture="environment" data-ppr="2"></label></div>
+      <div class="controls"><button class="btn primary" id="pprSend">Entregar mi proyecto</button></div><div class="msg" id="pprMsg" role="status"></div></div>
+  </article>
+  <article class="topic" id="prd-laminas"><span class="num">08</span><h3>Láminas para imprimir</h3>
+    <p>Imprime la lámina, resuélvela, escanéala con el móvil y entrégala en <a href="#laminas/lam-entrega">Entregar una lámina</a>. </p>
+    <div class="mini-grid" style="grid-template-columns:repeat(auto-fill,minmax(250px,1fr))"><div class="mini" style="text-align:left"><span class="note">Ficha 1</span><b style="display:block;margin:4px 0 10px">Ergonomía, mide tu cuerpo</b><a class="btn" href="fichas/Fichas_Producto.pdf#page=1" target="_blank" rel="noopener">Abrir e imprimir</a></div><div class="mini" style="text-align:left"><span class="note">Ficha 2</span><b style="display:block;margin:4px 0 10px">Análisis de un objeto</b><a class="btn" href="fichas/Fichas_Producto.pdf#page=2" target="_blank" rel="noopener">Abrir e imprimir</a></div><div class="mini" style="text-align:left"><span class="note">Ficha 3</span><b style="display:block;margin:4px 0 10px">Del boceto a las vistas</b><a class="btn" href="fichas/Fichas_Producto.pdf#page=3" target="_blank" rel="noopener">Abrir e imprimir</a></div><div class="mini" style="text-align:left"><span class="note">Ficha 4</span><b style="display:block;margin:4px 0 10px">Proyecto, un taburete de cartón</b><a class="btn" href="fichas/Fichas_Producto.pdf#page=4" target="_blank" rel="noopener">Abrir e imprimir</a></div></div>
+    <div class="controls"><a class="btn" href="fichas/Fichas_Producto.pdf" target="_blank" rel="noopener">Descargar todas las láminas (PDF)</a></div>
   </article>
 </section>
 
@@ -7713,7 +7754,7 @@ const FNT=[['Inter','normal',400,'68f645c6b6ff'],['Inter','normal',500,'6b66c741
  ['DM Serif Display','normal',400,'3d2a435525b8'],['Newsreader','normal',400,'5bdc28f65f0f'],['Newsreader','italic',400,'a7be0dcaec03'],['Caveat','normal',600,'b59e4ebc55ea'],['Space Mono','normal',400,'e2ee2d370f0d'],['Lexend','normal',500,'8ef4ab11db3b'],['Lexend','normal',600,'b90bd36e5057']];
 const C64={};
 async function toData(url){if(C64[url])return C64[url];const b=await (await fetch(url)).blob();const d=await new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.result);f.readAsDataURL(b);});C64[url]=d;return d;}
-async function svgFull(svg,w,h,vb){const cl=svg.cloneNode(true);cl.setAttribute('xmlns','http://www.w3.org/2000/svg');cl.setAttribute('xmlns:xlink','http://www.w3.org/1999/xlink');cl.setAttribute('width',w);cl.setAttribute('height',h);cl.removeAttribute('style');if(vb)cl.setAttribute('viewBox',vb);
+async function svgFull(svg,w,h,vb){const cl=svg.cloneNode(true);cl.setAttribute('xmlns','http://www.w3.org/2000/svg');cl.setAttribute('xmlns:xlink','http://www.w3.org/1999/xlink');cl.setAttribute('width',w);cl.setAttribute('height',h);cl.removeAttribute('style');if(vb)cl.setAttribute('viewBox',vb);if(!cl.getAttribute('font-family'))cl.setAttribute('font-family','Inter, sans-serif');
   for(const im of cl.querySelectorAll('image')){const u=im.getAttribute('href')||im.getAttribute('xlink:href');if(u&&!u.startsWith('data:')){try{im.setAttribute('href',await toData(u));}catch(e){}}}
   const txt=cl.outerHTML;let css='';for(const [f,st,wt,id] of FNT){if(txt.includes(f)){try{css+=`@font-face{font-family:'${f}';font-style:${st};font-weight:${wt};src:url(${await toData('fonts/'+id+'.woff2')}) format('woff2')}`;}catch(e){}}}
   if(css){const s=document.createElementNS('http://www.w3.org/2000/svg','style');s.textContent=css;cl.insertBefore(s,cl.firstChild);}
@@ -7855,7 +7896,62 @@ RetoTxt('rEst','Audiovisual · Reto estereotipos en publicidad',[
 /* láminas */
 const AVL=[['Audiovisual_1_Planos_y_angulos','Planos y ángulos','2.º ESO'],['Audiovisual_2_Comic','Mi página de cómic','1.º ESO'],['Audiovisual_3_Storyboard','Storyboard de un anuncio','4.º ESO']];
 lamGrid($('#avLam'),AVL,'audiovisual');
+window.CPDCV={Reto,RetoTxt,svgFull,vbSize,envio,fotoData};
 setTimeout(()=>{const sel=$('#leSheet');if(!sel)return;[['Diseño gráfico',DISL],['Imagen y audiovisual',AVL]].forEach(([g,L])=>{const og=document.createElement('optgroup');og.label=g;og.innerHTML=L.map(([f,t],i)=>`<option>${g} · Lámina ${i+1} · ${t}</option>`).join('');sel.insertBefore(og,sel.lastElementChild);});},0);
+})();
+
+/* ================== MODA Y DISEÑO DE PRODUCTO · práctica (20/12/2026) ================== */
+(function(){
+const mz=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]),Ri=(a,b)=>Math.floor(a+Math.random()*(b-a+1));
+const bajar=(url,n)=>{const a=document.createElement('a');a.href=url;a.download=n;document.body.appendChild(a);a.click();a.remove();};
+const adj=u=>({archivo:u.split(',')[1],mime:u.slice(5,u.indexOf(';'))});
+const D=window.CPDCV;if(!D)return;const {Reto,RetoTxt,svgFull,vbSize,envio,fotoData}=D;
+function Quiz(id,act,Q){Reto({id,actividad:act,items:()=>Q.map((q,i)=>i),pinta:i=>`<div class="dcv-card">${Q[i][0]}</div>`,pregunta:()=>'Elige la respuesta.',opciones:i=>mz(Q[i][1].map((t,k)=>[String(k),t])),correcta:()=>'0',nombre:i=>'pregunta '+(i+1),explica:i=>Q[i][2]});}
+function Fases(id,act,L,ud){Reto({id,actividad:act,unidad:ud,items:()=>mz(L.map((x,i)=>i)),pinta:i=>`<div class="dcv-card">${L[i][1]}</div>`,pregunta:()=>'¿Qué fase es?',
+  opciones:i=>mz([i].concat(mz(L.map((x,k)=>k).filter(k=>k!==i)).slice(0,3))).map(k=>[String(k),L[k][0]]),correcta:i=>String(i),nombre:i=>L[i][0].toLowerCase(),explica:i=>'Es la fase «'+L[i][0]+'».'});}
+async function collage(pfx,titulo,campos){const fs=[...document.querySelectorAll(`[data-${pfx}]`)].map(i=>i.files[0]);if(fs.filter(Boolean).length<2)throw new Error('pocas');
+  const W=1240,P=40,cw=(W-P*(campos.length+1))/campos.length,c=document.createElement('canvas');c.width=W;c.height=Math.round(cw*1.35+190);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,W,c.height);
+  x.fillStyle='#1d1b18';x.font='700 34px Inter,sans-serif';x.fillText(titulo,P,64);
+  for(let i=0;i<campos.length;i++){const X=P+i*(cw+P),Y=100,h=cw*1.35;x.strokeStyle='#ccc';x.strokeRect(X,Y,cw,h);
+    if(fs[i]){const im=new Image();im.src=await fotoData(fs[i],1400);await im.decode();const k=Math.min(cw/im.width,h/im.height),w=im.width*k,hh=im.height*k;x.drawImage(im,X+(cw-w)/2,Y+(h-hh)/2,w,hh);}
+    x.fillStyle='#636363';x.font='600 20px Inter,sans-serif';x.fillText(campos[i],X,Y+h+34);}return c;}
+function fotos(pfx,act,titulo,campos){const b=$('#'+pfx+'Send');if(!b)return;b.onclick=async()=>{const m=$('#'+pfx+'Msg');try{const c=await collage(pfx,titulo,campos);entregar(act,'Fotos adjuntas para valorar',campos.join(', '),'',m,adj(c.toDataURL('image/jpeg',.85)));}catch(e){msg(m,'info',e.message==='pocas'?'Añade al menos dos fotos.':'No se han podido leer las fotos.');}};}
+/* ===== MODA ===== */
+if(typeof MDP!=='undefined')Fases('rMfa','Moda · Reto fases del proceso',MDP,'Momento');
+Quiz('rFig','Moda · Reto el figurín',[['¿Cuántas cabezas mide más o menos una persona real?',['Unas 7,5','Unas 4','Unas 12'],'Una persona adulta mide unas siete cabezas y media.'],
+ ['¿Y el figurín de moda?',['Unas 9, con las piernas alargadas','Unas 6','Igual que una persona real'],'Se alargan sobre todo las piernas para que la ropa luzca más.'],
+ ['¿Qué se usa como unidad de medida en el figurín?',['La cabeza','El pie','La mano'],'Todas las proporciones se cuentan en cabezas.'],
+ ['¿Qué se dibuja primero?',['El encaje, con líneas y volúmenes','La ropa con todos los detalles','El color'],'Primero el encaje, después la ropa y al final el color.'],
+ ['¿Qué marcan las líneas horizontales del encaje?',['Hombros, cintura y cadera','Los pliegues de la tela','Las sombras'],'Sitúan las partes del cuerpo a la altura correcta.']]);
+Quiz('rPat','Moda · Reto el patrón',[['¿Qué es un patrón?',['Cada pieza plana en la que se divide una prenda','Un estampado que se repite','El dibujo de la figura'],'Las piezas planas se cosen por los bordes y forman el volumen.'],
+ ['¿Para qué sirve el margen de costura?',['Para tener un borde extra donde coser','Para decorar la prenda','Para saber la talla'],'Sin margen, la prenda quedaría más pequeña al coserla.'],
+ ['¿Qué indica la flecha de hilo?',['Cómo colocar la pieza sobre la tela','Dónde va el botón','El sentido del estampado'],'Se coloca paralela al orillo de la tela para que la prenda caiga bien.'],
+ ['¿Cómo se cortan dos piezas iguales, como las mangas?',['Dos veces o con la tela doblada','Una sola vez','Cada una con una tela distinta'],'Doblando la tela salen las dos a la vez y simétricas.'],
+ ['¿Con qué contenido de geometría se relaciona el patrón?',['Con el desarrollo de un poliedro','Con las tangencias','Con la perspectiva cónica'],'En los dos casos, una superficie plana se une por sus bordes y forma un volumen.']]);
+RetoTxt('rFib','Moda · Reto fibras textiles',[['Algodón','Natural','Sale de la planta del algodón. Es natural y transpira.'],['Lino','Natural','Sale del tallo de la planta del lino. Natural.'],['Lana','Natural','Sale del pelo de la oveja. Natural.'],['Seda','Natural','La fabrica el gusano de seda. Natural.'],
+ ['Poliéster','Sintética','Se fabrica a partir del petróleo. Sintética.'],['Nailon','Sintética','Viene del petróleo. Es sintética, muy resistente.'],['Elastano','Sintética','Da elasticidad a la ropa de deporte. Sintética.'],['Acrílico','Sintética','Imita a la lana, pero viene del petróleo. Sintética.']],['Natural','Sintética'],8,'Fibra');
+envio('est','Moda · Mi estampado','mi_estampado',()=>{const s=$('#mdEstSvg');return svgFull(s,...vbSize(s,2));},'Estampado con rapport');
+envio('vis','Moda · Viste a tu personaje','mi_diseno_moda',()=>{const s=$('#mdVisteSvg');return svgFull(s,...vbSize(s,2));},'Combinación de prendas, materiales y colores');
+fotos('mpr','Moda · Proyecto la colección de tu personaje','La colección de mi personaje',['Panel de tendencias','Figurín','Prenda']);
+/* ===== DISEÑO DE PRODUCTO ===== */
+if(typeof PDP!=='undefined')Fases('rPfa','Producto · Reto pensamiento de diseño',PDP.map(([n,d])=>[n,d]),'Momento');
+Reto({id:'rErg',actividad:'Producto · Reto ergonomía',unidad:'Persona',items:()=>mz([120,135,150,160,170,185]).slice(0,5).map(H=>({H,q:Ri(0,1)})),
+  pinta:o=>`<div class="dcv-card">Una persona mide <b>${o.H} cm</b>. ¿Qué altura de ${o.q?'mesa':'asiento'} le va mejor? Recuerda que el asiento es la cuarta parte de la estatura y la mesa sube un 17 % de la estatura más.</div>`,
+  pregunta:()=>'Elige la altura.',opciones:o=>{const v=o.q?Math.round(Math.round(.25*o.H)+.17*o.H):Math.round(.25*o.H);return mz([v,v+8,v-7,v+15]).map(x=>[String(x),x+' cm']);},
+  correcta:o=>String(o.q?Math.round(Math.round(.25*o.H)+.17*o.H):Math.round(.25*o.H)),nombre:o=>(o.q?'mesa':'asiento')+' para '+o.H+' cm',
+  explica:o=>{const s=Math.round(.25*o.H);return o.q?`Asiento ${s} cm y mesa ${Math.round(Math.round(.25*o.H)+.17*o.H)} cm. La mesa escolar estándar mide 75 cm.`:`La cuarta parte de ${o.H} cm son unos ${s} cm. La silla escolar estándar mide 45 cm.`;}});
+RetoTxt('rMat','Producto · Reto materiales',[['Una cuchara para remover sopa caliente que no se doble','Metal','El metal resiste el calor y no se deforma.'],['Una caja de envío ligera, barata y fácil de reciclar','Cartón','El cartón es ligero, barato y se recicla bien.'],
+ ['Un taburete cálido al tacto que se pueda lijar y reparar','Madera','La madera es cálida, se trabaja y se repara con facilidad.'],['La carcasa de un mando a distancia, con formas complejas y miles de unidades','Plástico','El plástico inyectado permite formas complejas en series grandes.'],
+ ['Un vaso que no cambie el sabor y se pueda reciclar una y otra vez','Cerámica y vidrio','El vidrio no transmite sabores y se recicla sin perder calidad.'],['Una mochila flexible que se pueda plegar','Textil','El textil es flexible y ligero.'],
+ ['Las patas de una silla plegable ligera y muy resistente','Metal','Un tubo de aluminio o de acero es ligero y resistente.'],['Un prototipo rápido para probar el tamaño de una lámpara','Cartón','El cartón es perfecto para maquetas rápidas y baratas.'],
+ ['Una maceta para el exterior que se cuece en un horno','Cerámica y vidrio','El barro cocido aguanta la intemperie.']],['Madera','Plástico','Metal','Cartón','Cerámica y vidrio','Textil'],8,'Producto');
+RetoTxt('rCir','Producto · Reto economía circular',[['Un móvil con la batería pegada que no se puede cambiar','Economía lineal','Si la batería falla, se tira el móvil entero. Lineal.'],['Unas zapatillas con la suela atornillada que se cambia cuando se gasta','Economía circular','Se repara la parte gastada y el resto sigue. Circular.'],
+ ['Una botella de vidrio retornable','Economía circular','Se devuelve, se lava y se vuelve a llenar. Circular.'],['Pajitas de plástico de un solo uso','Economía lineal','Se usan unos minutos y se tiran. Lineal.'],
+ ['Una silla que se desmonta en piezas de un solo material','Economía circular','Separar los materiales facilita reciclarlos. Circular.'],['Un juguete barato hecho de varios plásticos pegados entre sí','Economía lineal','Mezclar materiales pegados impide reciclarlo. Lineal.'],
+ ['Muebles de alquiler que la tienda recoge, repara y vuelve a alquilar','Economía circular','El producto vuelve y se reutiliza. Circular.'],['Una impresora que deja de funcionar si usas cartuchos rellenados','Economía lineal','Impide reutilizar y obliga a comprar. Lineal.']],['Economía lineal','Economía circular'],8,'Producto');
+envio('tab','Producto · Mi taburete de cartón','mi_taburete',()=>{const s=$('#pdTabSvg');return svgFull(s,...vbSize(s,2));},()=>'Altura '+(($('#pdTabHV')||{}).textContent||'')+' cm · anchura '+(($('#pdTabWV')||{}).textContent||'')+' cm');
+fotos('ppr','Producto · Proyecto rediseña un objeto','Rediseño de un objeto cotidiano',['Bocetos','Vistas acotadas','Prototipo']);
+setTimeout(()=>{const sel=$('#leSheet');if(!sel)return;[['Diseño de moda',['El figurín','Patrón de una camiseta','Estampado y rapport','Proyecto, la colección de tu personaje']],['Diseño de producto',['Ergonomía, mide tu cuerpo','Análisis de un objeto','Del boceto a las vistas','Proyecto, un taburete de cartón']]].forEach(([g,L])=>{const og=document.createElement('optgroup');og.label=g;og.innerHTML=L.map((t,i)=>`<option>${g} · Ficha ${i+1} · ${t}</option>`).join('');sel.insertBefore(og,sel.lastElementChild);});},0);
 })();
 
 /* ===== Programas por apartado: catálogo y tiras de enlaces ===== */
@@ -9199,7 +9295,7 @@ UDS.eso4=[
   ru:[['Encuadre y luz','Fotos sin intención','Algún encuadre cuidado','Encuadres y luz adecuados','Encuadres y luz expresivos'],['Narración','Fotos sueltas','Historia poco clara','Historia clara','Historia clara y sugerente'],['Edición','Sin seleccionar','Selección pobre','Selección y edición correctas','Edición cuidada y coherente']]},
  {n:6,t:2,s:12,ti:'Diseño gráfico, de moda y de producto',
   ap:['Reconocer los campos del diseño','Seguir el proceso de diseño de la idea al prototipo','Diseñar para un público y un uso concretos'],
-  r:[['La identidad visual','#diseno/dis-ident'],['Proyecto de cartel','#diseno/dis-cartel'],['Láminas de diseño gráfico','#diseno/dis-laminas'],['El proceso del diseño de moda','#moda/mod-proc'],['El figurín','#moda/mod-fig'],['Pensar como diseñadores','#producto/prd-proc'],['Del boceto al prototipo','#producto/prd-tab']],
+  r:[['La identidad visual','#diseno/dis-ident'],['Proyecto de cartel','#diseno/dis-cartel'],['Láminas de diseño gráfico','#diseno/dis-laminas'],['El proceso del diseño de moda','#moda/mod-proc'],['El figurín','#moda/mod-fig'],['Pensar como diseñadores','#producto/prd-proc'],['Láminas de diseño de moda','#moda/mod-laminas'],['Láminas de diseño de producto','#producto/prd-laminas'],['Del boceto al prototipo','#producto/prd-tab']],
   fin:'Proyecto de diseño (cartel, colección o prototipo de producto) con su proceso documentado.',
   ce:[4],cr:['4.1','4.2','4.3'],sb:['B'],
   sa:['Diseñar para alguien','Cada alumno elige un campo del diseño y resuelve un encargo real de un compañero o de una entidad del barrio, del briefing al prototipo.'],
