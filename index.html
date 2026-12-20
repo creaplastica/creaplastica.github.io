@@ -3334,14 +3334,17 @@ body.board .boardexit{display:block}
     <li><b>Conexión a la clase.</b> La dirección de entregas de tu docente y su nombre, si has abierto su enlace de clase.</li>
     <li><b>Preferencias.</b> El modo pizarra, si has ocultado el aviso de pruebas y, en ordenadores compartidos, la hora de la última actividad.</li>
     <li><b>Videojuego.</b> Su progreso se guarda en el almacenamiento del navegador del propio juego.</li>
+    <li><b>Studio Crea.</b> Las piezas, dibujos y proyectos de CAD 2D y 3D, Sculpt 3D, Moldes 3D, Moda 3D y VR se guardan en la biblioteca del propio navegador (Mi biblioteca).</li>
     <li><b>Profesorado.</b> La huella cifrada del PIN, la configuración de tu aula y del panel (dirección de tu hoja y tu clave) y la personalización de las láminas.</li></ul>
     <p>Puedes borrarlo todo cuando quieras desde <a href="#progreso">Mi progreso</a> o borrando los datos del sitio en tu navegador.</p>
   </article>
   <article class="topic" id="lg-entregas"><span class="num">04</span><h3>Entregas y videojuego</h3>
-    <ul><li><b>Qué se envía.</b> Al entregar una actividad, el nombre y apellidos, el grupo, el código de clase, la actividad, el resultado y, en algunas, el enlace para revisar la respuesta. Al superar una fase del videojuego, el nombre, el grupo, el mundo, la fase, la puntuación, los aciertos, los fallos, las estrellas y el tiempo.</li>
+    <ul><li><b>Qué se envía.</b> Al entregar una actividad, el nombre y apellidos, el grupo, el código de clase, la actividad, el resultado y, en algunas, el enlace para revisar la respuesta. En las entregas con archivo (lámina escaneada, imagen PNG o modelo 3D) se envía también ese archivo, que se guarda en una carpeta del Drive del docente. Se recomienda que en las fotos de las láminas no aparezcan caras. Al superar una fase del videojuego, el nombre, el grupo, el mundo, la fase, la puntuación, los aciertos, los fallos, las estrellas y el tiempo.</li>
     <li><b>Cuándo.</b> Solo cuando el alumno pulsa «Entregar» o termina una fase, y solo si su navegador está conectado a una clase con el enlace de su docente.</li>
     <li><b>Adónde.</b> A la hoja de cálculo de Google que el docente ha creado con su cuenta del centro, a través de un pequeño programa (Apps Script) que el propio docente instala. CreaPlástica solo hace de puente y no guarda copia.</li>
     <li><b>Quién decide sobre esos datos.</b> El centro educativo, a través de su docente. Se tratan para el seguimiento académico, dentro de la función educativa (artículo 6.1.e del RGPD y disposición adicional vigesimotercera de la LOE).</li>
+    <li><b>Vuelta de la corrección.</b> Para que el alumno vea la nota y el comentario de su docente, su navegador crea una clave al azar. En la hoja solo se guarda una huella cifrada de esa clave, que no identifica a nadie, y cada navegador solo recibe las correcciones de sus propias entregas.</li>
+    <li><b>Galería de la clase.</b> Si un alumno publica un modelo o un corto en la galería, se guarda en el Drive del docente con su nombre de pila y su grupo. Solo lo ven quienes tienen el código de ese grupo, y el docente puede ocultar cualquiera.</li>
     <li><b>Panel del profesorado.</b> Lee la hoja del docente desde su propio navegador con su clave. No guarda los datos en ningún otro sitio.</li>
     <li><b>Cuánto tiempo.</b> Lo que marque el centro. Se recomienda vaciar la hoja al terminar el curso.</li></ul>
   </article>
@@ -3359,7 +3362,7 @@ body.board .boardexit{display:block}
   </article>
   <article class="topic" id="lg-derechos"><span class="num">07</span><h3>Tus derechos</h3>
     <p>Para acceder, rectificar o suprimir los datos de una entrega, dirígete a tu docente o a tu centro, que son quienes los tienen. Para cualquier duda sobre la web puedes escribir a <a href="mailto:createescay@gmail.com">createescay@gmail.com</a>. Si crees que no se respetan tus derechos, puedes reclamar ante la <a href="https://www.aepd.es" target="_blank" rel="noopener">Agencia Española de Protección de Datos</a>.</p>
-    <p class="note">Última actualización, 5 de diciembre de 2026.</p>
+    <p class="note">Última actualización, 20 de diciembre de 2026.</p>
   </article>
   <article class="topic" id="lg-dpd"><span class="num">08</span><h3>Ficha para el centro y su delegado de protección de datos</h3>
     <p>Resumen para que el equipo directivo o el DPD del centro valore el uso de CreaPlástica.</p>
@@ -3367,13 +3370,13 @@ body.board .boardexit{display:block}
       <tr><th>Herramienta</th><td>CreaPlástica, web educativa estática y gratuita (creaplastica.es). Sin registro, sin cookies y sin analítica.</td></tr>
       <tr><th>Tratamiento</th><td>Seguimiento de actividades y resultados del alumnado en EPVA, EA y Dibujo Técnico.</td></tr>
       <tr><th>Responsable</th><td>El centro educativo. El docente actúa dentro de su función.</td></tr>
-      <tr><th>Datos</th><td>Nombre y apellidos, grupo, código de clase, actividad, resultado, fecha y, en el videojuego, puntuación y tiempo. Sin datos de categorías especiales, sin correo ni teléfono del alumnado.</td></tr>
+      <tr><th>Datos</th><td>Nombre y apellidos, grupo, código de clase, actividad, resultado, fecha, archivo del trabajo cuando lo hay (imagen o modelo 3D) y, en el videojuego, puntuación y tiempo. Huella cifrada de una clave aleatoria para devolver la corrección. Sin datos de categorías especiales, sin correo ni teléfono del alumnado.</td></tr>
       <tr><th>Base jurídica</th><td>Función educativa (art. 6.1.e RGPD y disposición adicional vigesimotercera de la LOE).</td></tr>
-      <tr><th>Ubicación</th><td>Hoja de cálculo de Google del docente en la cuenta del centro, con un Apps Script instalado por el propio docente. El autor de la web no recibe ni almacena datos.</td></tr>
-      <tr><th>Datos en el dispositivo</th><td>Progreso y preferencias en el almacenamiento local del navegador. No se transmiten. Modo ordenador compartido para aulas de informática.</td></tr>
+      <tr><th>Ubicación</th><td>Hoja de cálculo y carpeta de Drive del docente en la cuenta del centro, con un Apps Script instalado por el propio docente. El autor de la web no recibe ni almacena datos.</td></tr>
+      <tr><th>Datos en el dispositivo</th><td>Progreso, preferencias y trabajos de Studio Crea en el almacenamiento local del navegador. No se transmiten. Modo ordenador compartido para aulas de informática.</td></tr>
       <tr><th>Terceros</th><td>Google (hoja y Apps Script del centro) y GitHub Pages como alojamiento de la web.</td></tr>
       <tr><th>Conservación</th><td>La que fije el centro. Se recomienda vaciar la hoja al final de cada curso.</td></tr>
-      <tr><th>Medidas</th><td>Envío solo por acción del alumno y con enlace de clase. Código de clase para filtrar envíos. Panel protegido con clave del docente. Datos mínimos.</td></tr>
+      <tr><th>Medidas</th><td>Envío solo por acción del alumno y con enlace de clase. Código de clase para filtrar envíos. Panel protegido con clave del docente. Galería visible solo para el propio grupo. Datos mínimos.</td></tr>
       <tr><th>Recomendación</th><td>Usar siempre la cuenta del centro, nunca una cuenta personal, para la hoja de entregas.</td></tr>
     </tbody></table></div>
     <div class="controls"><button class="btn" id="dpdCopy">Copiar la ficha</button><button class="btn" id="dpdPrint">Imprimir la ficha</button></div><div class="msg" id="dpdMsg" role="status"></div>
