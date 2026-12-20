@@ -2020,11 +2020,20 @@ body.board .boardexit{display:block}
     <p>Recorre los grandes momentos del arte. Cada etapa enlaza con la sección de la web donde aparecen sus ideas.</p>
     <div id="tlBar" style="display:flex;gap:8px;overflow-x:auto;padding:6px 2px 14px;scroll-snap-type:x mandatory"></div>
     <div id="tlCard" class="stage" style="display:block;padding:26px;text-align:left"></div>
+      <div class="dcv-reto"><h4>Reto · ¿Qué época es?</h4><p>Lee la descripción y reconoce la época o el estilo.</p>
+      <div class="controls"><button class="btn primary" id="rEpoStart">Empezar el reto</button></div>
+      <div id="rEpoStage" class="dcv-stage"></div><div id="rEpoOps" class="controls"></div><div class="msg" id="rEpoMsg" role="status"></div></div>
+    <div class="dcv-reto"><h4>Reto · ¿Qué fue antes?</h4><p>Dos épocas o estilos. Elige el más antiguo.</p>
+      <div class="controls"><button class="btn primary" id="rAntStart">Empezar el reto</button></div>
+      <div id="rAntStage" class="dcv-stage"></div><div id="rAntOps" class="controls"></div><div class="msg" id="rAntMsg" role="status"></div></div>
   </article>
 
   <article class="topic" id="pa-aragon"><span class="num">02</span><h3>Patrimonio aragonés</h3>
     <p>Aragón conserva bienes reconocidos como Patrimonio Mundial y ha dado artistas fundamentales. Una selección para trabajar en el aula.</p>
     <div class="mini-grid" id="arGrid" style="grid-template-columns:repeat(auto-fill,minmax(250px,1fr))"></div>
+      <div class="dcv-reto"><h4>Reto · Patrimonio aragonés</h4><p>Obras y monumentos de Aragón. ¿A qué época, estilo o artista pertenecen?</p>
+      <div class="controls"><button class="btn primary" id="rArgStart">Empezar el reto</button></div>
+      <div id="rArgStage" class="dcv-stage"></div><div id="rArgOps" class="controls"></div><div class="msg" id="rArgMsg" role="status"></div></div>
   </article>
 
 
@@ -2033,6 +2042,11 @@ body.board .boardexit{display:block}
     <div id="anSteps"></div>
     <div class="controls"><button class="btn primary" id="anCopy">Copiar mi análisis</button><button class="btn" id="anClear">Vaciar</button></div>
     <div class="msg" id="anMsg"></div>
+  </article>
+  <article class="topic" id="pa-laminas"><span class="num">04</span><h3>Láminas para imprimir</h3>
+    <p>Imprime la lámina, resuélvela, escanéala con el móvil y entrégala en <a href="#laminas/lam-entrega">Entregar una lámina</a>.</p>
+    <div class="mini-grid" style="grid-template-columns:repeat(auto-fill,minmax(250px,1fr))"><div class="mini" style="text-align:left"><span class="note">Ficha 1</span><b style="display:block;margin:4px 0 10px">Análisis de una obra</b><a class="btn" href="patrimonio/laminas/Patrimonio_1_Analisis_de_obra.pdf" target="_blank" rel="noopener">Abrir e imprimir</a></div><div class="mini" style="text-align:left"><span class="note">Ficha 2</span><b style="display:block;margin:4px 0 10px">Línea del tiempo</b><a class="btn" href="patrimonio/laminas/Patrimonio_2_Linea_del_tiempo.pdf" target="_blank" rel="noopener">Abrir e imprimir</a></div><div class="mini" style="text-align:left"><span class="note">Ficha 3</span><b style="display:block;margin:4px 0 10px">Las que faltan</b><a class="btn" href="patrimonio/laminas/Patrimonio_3_Las_que_faltan.pdf" target="_blank" rel="noopener">Abrir e imprimir</a></div></div>
+    <div class="controls"><a class="btn" href="fichas/Fichas_Patrimonio.pdf" target="_blank" rel="noopener">Descargar todas las láminas (PDF)</a></div>
   </article>
 </section>
 
@@ -2065,6 +2079,9 @@ body.board .boardexit{display:block}
       <p class="note" style="margin-top:16px">Material necesario, regla, escuadra, cartabón y compás. Los trazados auxiliares se dejan finos y visibles; el resultado se repasa más grueso.</p>
     </div><div class="stage"><svg id="tzSvg" viewBox="0 0 400 320"></svg></div></div>
     <div class="tools" data-tools="geogebra"></div>
+      <div class="dcv-reto"><h4>Reto · ¿Qué construcción es?</h4><p>Mira los arcos del compás y el resultado en rojo. La figura cambia de posición en cada partida.</p>
+      <div class="controls"><button class="btn primary" id="rConStart">Empezar el reto</button></div>
+      <div id="rConStage" class="dcv-stage"></div><div id="rConOps" class="controls"></div><div class="msg" id="rConMsg" role="status"></div></div>
   </article>
 
   <article class="topic" id="tra-notables"><span class="num">02</span><h3>Puntos notables del triángulo (interactivo)</h3>
@@ -2078,6 +2095,9 @@ body.board .boardexit{display:block}
       <label class="note" style="display:block;margin:4px 0"><input type="checkbox" id="pnE"> <b style="color:#d6402b">Recta de Euler</b> (pasa por O, G y H)</label>
       <div class="msg info" id="pnTxt" style="margin-top:12px"></div>
     </div><div class="stage"><svg id="pnSvg" viewBox="0 0 400 320" style="touch-action:none"></svg></div></div>
+      <div class="dcv-reto"><h4>Reto · Puntos notables</h4><p>¿Qué punto notable es? Ocho preguntas al azar.</p>
+      <div class="controls"><button class="btn primary" id="rNotStart">Empezar el reto</button></div>
+      <div id="rNotStage" class="dcv-stage"></div><div id="rNotOps" class="controls"></div><div class="msg" id="rNotMsg" role="status"></div></div>
   </article>
 
   <article class="topic" id="tra-estrella"><span class="num">03</span><h3>Polígonos regulares y estrellados</h3>
@@ -2088,6 +2108,9 @@ body.board .boardexit{display:block}
       <label class="rng">Salto k <input type="range" id="stK" min="1" max="7" value="2"> <span id="stKv">2</span></label>
       <p id="stTxt" style="font-weight:600"></p>
     </div><div class="stage"><svg id="stSvg" viewBox="-160 -160 320 320" style="max-width:340px;width:100%"></svg></div></div>
+      <div class="dcv-reto"><h4>Reto · ¿Qué estrella es?</h4><p>Cuenta los vértices y fíjate de cuántos en cuántos se unen.</p>
+      <div class="controls"><button class="btn primary" id="rStarStart">Empezar el reto</button></div>
+      <div id="rStarStage" class="dcv-stage"></div><div id="rStarOps" class="controls"></div><div class="msg" id="rStarMsg" role="status"></div></div>
   </article>
 
   <article class="topic" id="tra-circ"><span class="num">04</span><h3>La circunferencia, las tangencias y los enlaces</h3>
@@ -2108,6 +2131,9 @@ body.board .boardexit{display:block}
       <p class="note">El PDF de teoría trae al final el mini proyecto «Tu logotipo personal», que puedes hacer con regla y compás o en CreaPlástica CAD, con el relleno de color.</p>
       <div class="controls"><a class="btn primary" href="fichas/Teoria_Tangencias_y_enlaces.pdf" target="_blank" rel="noopener">📘 Teoría · Tangencias y enlaces (PDF)</a><a class="btn" href="fichas/Fichas_Tangencias.pdf" download="CreaPlastica_Fichas_Tangencias.pdf">⬇ Fichas de tangencias (PDF)</a></div>
     </div><div class="stage"><div style="width:100%;display:flex;flex-direction:column;gap:6px"><svg id="posSvg" viewBox="0 0 400 300" style="width:100%;height:auto"></svg><label class="rng">Distancia de la recta al centro <input type="range" id="posR" min="0" max="160" value="60"></label><p id="posTxt" style="font-weight:600;margin:0;font-size:15px;line-height:1.4"></p></div></div></div>
+      <div class="dcv-reto"><h4>Reto · Tangencias</h4><p>Seis preguntas sobre circunferencias tangentes y enlaces.</p>
+      <div class="controls"><button class="btn primary" id="rTanStart">Empezar el reto</button></div>
+      <div id="rTanStage" class="dcv-stage"></div><div id="rTanOps" class="controls"></div><div class="msg" id="rTanMsg" role="status"></div></div>
   </article>
 
   <article class="topic" id="tra-transf"><span class="num">05</span><h3>Transformaciones en el plano</h3>
@@ -2117,6 +2143,9 @@ body.board .boardexit{display:block}
       <label class="rng" id="trLbl">Valor <input type="range" id="trR" min="0" max="100" value="50"></label>
       <p id="trTxt"></p>
     </div><div class="stage"><svg id="trSvg" viewBox="0 0 400 300"></svg></div></div>
+      <div class="dcv-reto"><h4>Reto · ¿Qué transformación es?</h4><p>La figura gris es la original y la roja, la transformada.</p>
+      <div class="controls"><button class="btn primary" id="rTrfStart">Empezar el reto</button></div>
+      <div id="rTrfStage" class="dcv-stage"></div><div id="rTrfOps" class="controls"></div><div class="msg" id="rTrfMsg" role="status"></div></div>
   </article>
 
   <article class="topic" id="tra-conicas"><span class="num">06</span><h3>Curvas cónicas, la elipse</h3>
@@ -2189,6 +2218,11 @@ body.board .boardexit{display:block}
     </div></div>
     <div class="tools" data-tools="geogebra,inkscape"></div>
   </article>
+  <article class="topic" id="tra-laminas"><span class="num">11</span><h3>Láminas para imprimir</h3>
+    <p>Imprime la lámina, resuélvela, escanéala con el móvil y entrégala en <a href="#laminas/lam-entrega">Entregar una lámina</a>.</p>
+    <div class="mini-grid" style="grid-template-columns:repeat(auto-fill,minmax(250px,1fr))"><div class="mini" style="text-align:left"><span class="note">Ficha 1</span><b style="display:block;margin:4px 0 10px">Polígonos regulares</b><a class="btn" href="fichas/Fichas_Trazados_II.pdf#page=1" target="_blank" rel="noopener">Abrir e imprimir</a></div><div class="mini" style="text-align:left"><span class="note">Ficha 2</span><b style="display:block;margin:4px 0 10px">Polígonos estrellados</b><a class="btn" href="fichas/Fichas_Trazados_II.pdf#page=2" target="_blank" rel="noopener">Abrir e imprimir</a></div><div class="mini" style="text-align:left"><span class="note">Ficha 3</span><b style="display:block;margin:4px 0 10px">Tangencias y enlaces</b><a class="btn" href="fichas/Fichas_Trazados_II.pdf#page=3" target="_blank" rel="noopener">Abrir e imprimir</a></div><div class="mini" style="text-align:left"><span class="note">Ficha 4</span><b style="display:block;margin:4px 0 10px">Curvas técnicas</b><a class="btn" href="fichas/Fichas_Trazados_II.pdf#page=4" target="_blank" rel="noopener">Abrir e imprimir</a></div><div class="mini" style="text-align:left"><span class="note">Ficha 5</span><b style="display:block;margin:4px 0 10px">Transformaciones en el plano</b><a class="btn" href="fichas/Fichas_Trazados_II.pdf#page=5" target="_blank" rel="noopener">Abrir e imprimir</a></div><div class="mini" style="text-align:left"><span class="note">Ficha 6</span><b style="display:block;margin:4px 0 10px">La elipse</b><a class="btn" href="fichas/Fichas_Trazados_II.pdf#page=6" target="_blank" rel="noopener">Abrir e imprimir</a></div></div>
+    <div class="controls"><a class="btn" href="fichas/Fichas_Trazados_II.pdf" target="_blank" rel="noopener">Trazados II (PDF)</a><a class="btn" href="fichas/Fichas_Tangencias.pdf" target="_blank" rel="noopener">Tangencias (PDF)</a><a class="btn" href="fichas/Fichas_Poligonos_regulares.pdf" target="_blank" rel="noopener">Polígonos regulares (PDF)</a><a class="btn" href="fichas/Fichas_Poligonos_estrellados.pdf" target="_blank" rel="noopener">Polígonos estrellados (PDF)</a></div>
+  </article>
 </section>
 
 <!-- ================= MODULARES 2D ================= -->
@@ -2211,6 +2245,11 @@ body.board .boardexit{display:block}
       <div class="controls" id="netPal"></div>
       <div class="controls"><button class="btn" id="netClear">Borrar</button></div>
     </div><div class="stage"><svg id="netSvg" viewBox="0 0 420 360" style="width:100%;touch-action:none"></svg></div></div>
+      <div class="dcv-reto"><h4>Entrega · Mi diseño sobre una red</h4><p>Cuando termines tu diseño, descárgalo o entrégalo desde aquí.</p>
+      <div class="controls"><button class="btn" id="redPng">Descargar en PNG</button><button class="btn primary" id="redSend">Entregar mi diseño</button></div><div class="msg" id="redMsg" role="status"></div></div>
+    <div class="dcv-reto"><h4>Reto · ¿Qué red es?</h4><p>Reconoce la red que ordena cada diseño modular.</p>
+      <div class="controls"><button class="btn primary" id="rRedStart">Empezar el reto</button></div>
+      <div id="rRedStage" class="dcv-stage"></div><div id="rRedOps" class="controls"></div><div class="msg" id="rRedMsg" role="status"></div></div>
   </article>
 
   <article class="topic" id="mod-emb"><span class="num">03</span><h3>Embaldosados, un módulo y cuatro ritmos</h3>
@@ -2221,6 +2260,11 @@ body.board .boardexit{display:block}
       <div class="controls"><button class="chip on" data-tm="tras">Traslación</button><button class="chip" data-tm="giro">Giro</button><button class="chip" data-tm="sim">Simetría</button><button class="chip" data-tm="alt">Desplazamiento</button></div>
     </div><div class="stage"><svg id="tileOut" viewBox="0 0 400 400" style="max-width:400px;width:100%"></svg></div></div>
     <div class="tools" data-tools="inkscape"></div>
+      <div class="dcv-reto"><h4>Entrega · Mi embaldosado</h4><p>Diseña tu baldosa, elige el ritmo y entrega el embaldosado.</p>
+      <div class="controls"><button class="btn" id="embPng">Descargar en PNG</button><button class="btn primary" id="embSend">Entregar mi embaldosado</button></div><div class="msg" id="embMsg" role="status"></div></div>
+    <div class="dcv-reto"><h4>Reto · ¿Qué ritmo es?</h4><p>La misma baldosa repetida de cuatro maneras. Sigue la forma roja para descubrir el ritmo.</p>
+      <div class="controls"><button class="btn primary" id="rRitStart">Empezar el reto</button></div>
+      <div id="rRitStage" class="dcv-stage"></div><div id="rRitOps" class="controls"></div><div class="msg" id="rRitMsg" role="status"></div></div>
   </article>
 
   <article class="topic" id="mod-escher"><span class="num">04</span><h3>Mosaicos tipo Escher y mosaicos nazaríes</h3>
@@ -2233,6 +2277,11 @@ body.board .boardexit{display:block}
       <label class="rng">Deformación <input type="range" id="eschR" min="-40" max="40" value="22"></label>
     </div><div class="stage"><svg id="eschSvg" viewBox="0 0 400 300"></svg></div></div>
     <div class="tools" data-tools="inkscape,geogebra"></div>
+  </article>
+  <article class="topic" id="mod-laminas"><span class="num">05</span><h3>Láminas para imprimir</h3>
+    <p>Imprime la lámina, resuélvela, escanéala con el móvil y entrégala en <a href="#laminas/lam-entrega">Entregar una lámina</a>.</p>
+    <div class="mini-grid" style="grid-template-columns:repeat(auto-fill,minmax(250px,1fr))"><div class="mini" style="text-align:left"><span class="note">Ficha 1</span><b style="display:block;margin:4px 0 10px">Redes y módulos</b><a class="btn" href="fichas/Fichas_Modulares2D.pdf#page=1" target="_blank" rel="noopener">Abrir e imprimir</a></div><div class="mini" style="text-align:left"><span class="note">Ficha 2</span><b style="display:block;margin:4px 0 10px">Diseña un módulo y sus ritmos</b><a class="btn" href="fichas/Fichas_Modulares2D.pdf#page=2" target="_blank" rel="noopener">Abrir e imprimir</a></div><div class="mini" style="text-align:left"><span class="note">Ficha 3</span><b style="display:block;margin:4px 0 10px">Mosaico tipo Escher</b><a class="btn" href="fichas/Fichas_Modulares2D.pdf#page=3" target="_blank" rel="noopener">Abrir e imprimir</a></div><div class="mini" style="text-align:left"><span class="note">Ficha 4</span><b style="display:block;margin:4px 0 10px">Lacería, la estrella de ocho puntas</b><a class="btn" href="fichas/Fichas_Modulares2D.pdf#page=4" target="_blank" rel="noopener">Abrir e imprimir</a></div></div>
+    <div class="controls"><a class="btn" href="fichas/Fichas_Modulares2D.pdf" target="_blank" rel="noopener">Descargar todas las láminas (PDF)</a></div>
   </article>
 </section>
 
@@ -2250,6 +2299,9 @@ body.board .boardexit{display:block}
       <table class="t" style="margin-top:14px"><tr><th>Caras</th><th>Vértices</th><th>Aristas</th><th>C + V − A</th></tr><tr id="polyRow"></tr></table>
       <p class="note" style="margin-top:10px">Siempre se cumple la <b>fórmula de Euler</b>. Caras + vértices − aristas = 2.</p>
     </div><div class="stage"><canvas id="polyCv" class="c3d" width="420" height="380"></canvas></div></div>
+      <div class="dcv-reto"><h4>Reto · Sólidos platónicos</h4><p>¿De qué sólido platónico hablamos?</p>
+      <div class="controls"><button class="btn primary" id="rSolStart">Empezar el reto</button></div>
+      <div id="rSolStage" class="dcv-stage"></div><div id="rSolOps" class="controls"></div><div class="msg" id="rSolMsg" role="status"></div></div>
   </article>
 
   <article class="topic" id="m3-desarrollo"><span class="num">02</span><h3>Desarrollos, del plano al volumen</h3>
@@ -2258,6 +2310,7 @@ body.board .boardexit{display:block}
       <p class="note">Elige un poliedro y mueve el control (o pulsa «Plegar») para ver cómo su desarrollo se convierte en volumen. Arrastra para girarlo.</p>
       <div class="controls" id="foldChips" style="margin-top:0"></div>
       <div class="controls"><button class="btn primary" id="foldPlay">▶ Plegar</button></div>
+      <p class="note" style="margin-top:12px">En el <a href="3d/">CAD 3D</a>, la herramienta <b>Desplegar</b> del grupo Medir dibuja el desarrollo de tu propia pieza (prisma, pirámide, cilindro o cono) con pestañas, listo para imprimir a escala y montar.</p>
       <p class="note" id="foldInfo" style="margin-top:12px"></p>
       <label class="rng">Plegado <input type="range" id="foldR" min="0" max="100" value="35"></label>
     </div><div class="stage"><canvas id="foldCv" class="c3d" width="420" height="340"></canvas></div></div>
@@ -2271,6 +2324,11 @@ body.board .boardexit{display:block}
     <li><b>Estrellados.</b> Poliedros que se obtienen prolongando las caras de un icosaedro o un dodecaedro.</li>
     <li><b>Red isométrica en volumen.</b> Doblando una red de triángulos equiláteros por sus líneas se obtienen figuras tridimensionales.</li></ul>
     <div class="tools" data-tools="cp3d,tinkercad"></div>
+  </article>
+  <article class="topic" id="m3-laminas"><span class="num">04</span><h3>Láminas para imprimir</h3>
+    <p>Imprime la lámina, resuélvela, escanéala con el móvil y entrégala en <a href="#laminas/lam-entrega">Entregar una lámina</a>.</p>
+    <div class="mini-grid" style="grid-template-columns:repeat(auto-fill,minmax(250px,1fr))"><div class="mini" style="text-align:left"><span class="note">Ficha 1</span><b style="display:block;margin:4px 0 10px">Los sólidos platónicos</b><a class="btn" href="fichas/Fichas_Modulares3D.pdf#page=1" target="_blank" rel="noopener">Abrir e imprimir</a></div><div class="mini" style="text-align:left"><span class="note">Ficha 2</span><b style="display:block;margin:4px 0 10px">Desarrollos</b><a class="btn" href="fichas/Fichas_Modulares3D.pdf#page=2" target="_blank" rel="noopener">Abrir e imprimir</a></div><div class="mini" style="text-align:left"><span class="note">Ficha 3</span><b style="display:block;margin:4px 0 10px">Recortable, tetraedro y octaedro</b><a class="btn" href="fichas/Fichas_Modulares3D.pdf#page=3" target="_blank" rel="noopener">Abrir e imprimir</a></div></div>
+    <div class="controls"><a class="btn" href="fichas/Fichas_Modulares3D.pdf" target="_blank" rel="noopener">Descargar todas las láminas (PDF)</a></div>
   </article>
 </section>
 
@@ -3021,6 +3079,9 @@ body.board .boardexit{display:block}
       <select id="refBloque" class="sel" style="margin-left:6px"></select><span class="note" id="refCount" style="margin-left:auto"></span></div>
     <div class="rcards" id="refCards"></div>
     <p class="note" style="margin-top:14px">Las obras de artistas fallecidos hace pocas décadas siguen protegidas por derechos de autor, y por eso se enlazan a museos y enciclopedias en lugar de reproducirse aquí.</p>
+      <div class="dcv-reto"><h4>Reto · ¿Quién lo hizo?</h4><p>Obras de las fichas de referentes, de autoras y autores. Elige quién la hizo.</p>
+      <div class="controls"><button class="btn primary" id="rQuiStart">Empezar el reto</button></div>
+      <div id="rQuiStage" class="dcv-stage"></div><div id="rQuiOps" class="controls"></div><div class="msg" id="rQuiMsg" role="status"></div></div>
   </article>
 
   <article class="topic" id="ref-invest"><span class="num">02</span><h3>Trabajo de investigación</h3>
@@ -8097,6 +8158,115 @@ Reto({id:'rAco',actividad:'Normalización · Reto acotación',unidad:'Cota',item
 setTimeout(()=>{const sel=$('#leSheet');if(!sel)return;[['Sistema diédrico',['Fundamentos. El punto','La recta','El plano','Proyecto, la caja de los planos']],['Perspectivas',['Perspectiva isométrica','Perspectiva caballera','Perspectiva cónica frontal','Perspectiva cónica oblicua','Proyecto, mi calle en perspectiva']],['Normalización',['Formatos de papel','Tipos de línea','Escalas','Acotación','Proyecto, diseña un objeto útil']]].forEach(([g,L])=>{const og=document.createElement('optgroup');og.label=g;og.innerHTML=L.map((t,i)=>`<option>${g} · Ficha ${i+1} · ${t}</option>`).join('');sel.insertBefore(og,sel.lastElementChild);});},0);
 })();
 
+/* ================== GEOMETRÍA Y PATRIMONIO · retos (20/12/2026) ================== */
+(function(){
+const D=window.CPDCV;if(!D)return;const {Reto,RetoTxt,svgFull,vbSize,envio}=D;
+const mz=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]),Ri=(a,b)=>Math.floor(a+Math.random()*(b-a+1)),pick=a=>a[Ri(0,a.length-1)];
+const SV=(vb,g)=>`<svg viewBox="${vb}" class="dcv-svg" style="background:#fffdf8;border:1px solid #e3e0d8">${g}</svg>`;
+const L=(a,b,c,w,d)=>`<line x1="${a[0].toFixed(1)}" y1="${a[1].toFixed(1)}" x2="${b[0].toFixed(1)}" y2="${b[1].toFixed(1)}" stroke="${c||'#1d1b18'}" stroke-width="${w||1.6}"${d?` stroke-dasharray="${d}"`:''} stroke-linecap="round"/>`;
+const P=(p,t,c)=>`<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="3.2" fill="${c||'#1d1b18'}"/>`+(t?`<text x="${(p[0]+6).toFixed(1)}" y="${(p[1]-6).toFixed(1)}" font-size="13" font-family="Inter" fill="${c||'#1d1b18'}">${t}</text>`:'');
+const ARC=(o,r,a0,a1,c)=>{const p=a=>[o[0]+r*Math.cos(a),o[1]+r*Math.sin(a)],s=p(a0),e=p(a1);return `<path d="M${s[0].toFixed(1)} ${s[1].toFixed(1)} A${r} ${r} 0 ${Math.abs(a1-a0)>Math.PI?1:0} 1 ${e[0].toFixed(1)} ${e[1].toFixed(1)}" fill="none" stroke="${c||'#2453a6'}" stroke-width="1.2"/>`;};
+const CI=(o,r,c,w)=>`<circle cx="${o[0].toFixed(1)}" cy="${o[1].toFixed(1)}" r="${r.toFixed(1)}" fill="none" stroke="${c||'#1d1b18'}" stroke-width="${w||1.6}"/>`;
+const add=(a,b)=>[a[0]+b[0],a[1]+b[1]],sub=(a,b)=>[a[0]-b[0],a[1]-b[1]],mul=(a,k)=>[a[0]*k,a[1]*k],ang=v=>Math.atan2(v[1],v[0]),len=v=>Math.hypot(v[0],v[1]),pol=(r,a)=>[r*Math.cos(a),r*Math.sin(a)];
+const R='#d6402b',B='#2453a6',G='#2e8b57';
+const Q=(id,act,ud,L2)=>Reto({id,actividad:act,unidad:ud,items:()=>mz(L2.map((q,i)=>i)),pinta:i=>`<div class="dcv-card">${L2[i][0]}</div>`,pregunta:()=>'Elige la respuesta.',opciones:i=>mz(L2[i][1].map((t,k)=>[String(k),t])),correcta:()=>'0',nombre:i=>'pregunta '+(i+1),explica:i=>L2[i][2]});
+/* ===== TRAZADOS ===== */
+const CON=['Mediatriz de un segmento','Bisectriz de un ángulo','División de un segmento en partes iguales (Tales)','Hexágono inscrito en una circunferencia','Tangentes desde un punto exterior','Perpendicular por un punto de la recta'];
+const CONX=['Dos arcos de igual radio con centro en A y en B se cortan en dos puntos. La recta que los une es la mediatriz, perpendicular al segmento por su punto medio.','Un arco con centro en el vértice corta los lados. Desde esos cortes, dos arcos iguales se cortan en un punto que, unido al vértice, da la bisectriz.','Por A se traza una recta auxiliar con partes iguales. Se une la última marca con B y se trazan paralelas, que dividen el segmento.','El radio cabe exactamente seis veces en la circunferencia. Llevándolo con el compás se obtienen los seis vértices.','Se traza la circunferencia de diámetro OP. Sus cortes con la circunferencia dada son los puntos de tangencia.','Con centro en P se marcan dos puntos a igual distancia. Desde ellos, dos arcos iguales se cortan en un punto de la perpendicular.'];
+function con(t){const rot=Math.random()*Math.PI*2*(t===3||t===4?1:.15),C=[200,150],T=p=>{const v=sub(p,C);const c=Math.cos(rot),s=Math.sin(rot);return [C[0]+v[0]*c-v[1]*s,C[1]+v[0]*s+v[1]*c];};let g='';
+ if(t===0){const A=T([110,170]),Bp=T([290,130]),M=mul(add(A,Bp),.5),d=sub(Bp,A),n=[-d[1],d[0]],h=len(d)*.62,k=Math.sqrt(h*h-(len(d)/2)**2)/len(d),X1=add(M,mul(n,k)),X2=sub(M,mul(n,k));
+   g+=L(A,Bp)+P(A,'A')+P(Bp,'B')+ARC(A,h,ang(sub(X1,A))-.35,ang(sub(X1,A))+.35)+ARC(A,h,ang(sub(X2,A))-.35,ang(sub(X2,A))+.35)+ARC(Bp,h,ang(sub(X1,Bp))-.35,ang(sub(X1,Bp))+.35)+ARC(Bp,h,ang(sub(X2,Bp))-.35,ang(sub(X2,Bp))+.35)+L(add(X1,mul(sub(X1,X2),.25)),add(X2,mul(sub(X2,X1),.25)),R,2.2);}
+ if(t===1){const V=T([90,220]),a1=-.15-Math.random()*.2,a2=a1-.7-Math.random()*.5,r=90,U=add(V,pol(260,a1)),W2=add(V,pol(230,a2)),p1=add(V,pol(r,a1)),p2=add(V,pol(r,a2)),bm=(a1+a2)/2,Rr=add(V,pol(r*1.75,bm));
+   g+=L(V,U)+L(V,W2)+P(V,'V')+ARC(V,r,a2-.12,a1+.12)+ARC(p1,r*.95,ang(sub(Rr,p1))-.3,ang(sub(Rr,p1))+.3)+ARC(p2,r*.95,ang(sub(Rr,p2))-.3,ang(sub(Rr,p2))+.3)+L(V,add(V,pol(260,bm)),R,2.2);}
+ if(t===2){const A=T([80,200]),Bp=T([320,200]),n=Ri(3,6),au=T([300,90]),u=mul(sub(au,A),1/len(sub(au,A))),st=200/n,ms=Array.from({length:n},(_,i)=>add(A,mul(u,st*(i+1)))),last=ms[n-1];
+   g+=L(A,Bp)+P(A,'A')+P(Bp,'B')+L(A,add(A,mul(u,st*n+20)),'#636363',1.2)+ms.map(m=>P(m,'',B)).join('')+L(last,Bp,R,2);
+   ms.slice(0,-1).forEach(m=>{const k=len(sub(m,A))/len(sub(last,A)),q=add(A,mul(sub(Bp,A),k));g+=L(m,q,R,1.6)+P(q,'',R);});}
+ if(t===3){const O=[200,150],r=Ri(85,105),a0=Math.random()*Math.PI;g+=CI(O,r)+P(O,'O');const V=Array.from({length:6},(_,i)=>add(O,pol(r,a0+i*Math.PI/3)));
+   V.forEach(v=>{g+=ARC(v,r,ang(sub(O,v))-1.25,ang(sub(O,v))-.85)+ARC(v,r,ang(sub(O,v))+.85,ang(sub(O,v))+1.25);});g+=V.map((v,i)=>L(v,V[(i+1)%6],R,2.2)).join('');}
+ if(t===4){const O=T([150,150]),r=Ri(50,65),Pp=add(O,pol(Ri(170,200),rot*0)),M=mul(add(O,Pp),.5),dm=len(sub(Pp,O))/2,d=len(sub(Pp,O)),a=r*r/d,h=Math.sqrt(r*r-a*a),u=mul(sub(Pp,O),1/d),n=[-u[1],u[0]],T1=add(add(O,mul(u,a)),mul(n,h)),T2=sub(add(O,mul(u,a)),mul(n,h));
+   g+=CI(O,r)+P(O,'O')+P(Pp,'P')+CI(M,dm,B,1)+L(Pp,add(Pp,mul(sub(T1,Pp),1.35)),R,2.2)+L(Pp,add(Pp,mul(sub(T2,Pp),1.35)),R,2.2)+P(T1,'',R)+P(T2,'',R);}
+ if(t===5){const A=T([60,190]),Bp=T([340,190]),Pp=T([200,190]),u=mul(sub(Bp,A),1/len(sub(Bp,A))),n=[u[1],-u[0]],d=60,M1=sub(Pp,mul(u,d)),M2=add(Pp,mul(u,d)),X=add(Pp,mul(n,d*1.6));
+   g+=L(A,Bp)+P(Pp,'P')+ARC(Pp,d,ang(u)+Math.PI-.15,ang(u)+Math.PI+.15)+ARC(Pp,d,ang(u)-.15,ang(u)+.15)+ARC(M1,len(sub(X,M1)),ang(sub(X,M1))-.25,ang(sub(X,M1))+.25)+ARC(M2,len(sub(X,M2)),ang(sub(X,M2))-.25,ang(sub(X,M2))+.25)+L(sub(Pp,mul(n,20)),add(Pp,mul(n,140)),R,2.2);}
+ return SV('0 0 400 300',g);}
+Reto({id:'rCon',actividad:'Trazados · Reto construcciones',unidad:'Construcción',items:()=>mz([0,1,2,3,4,5]),pinta:t=>con(t),pregunta:()=>'¿Qué construcción es? Los arcos azules son el compás y el resultado está en rojo.',
+  opciones:()=>CON.map((t,i)=>[String(i),t]),correcta:t=>String(t),nombre:t=>CON[t].toLowerCase(),explica:t=>CONX[t]});
+RetoTxt('rNot','Trazados · Reto puntos notables',[['El punto donde se cortan las <b>mediatrices</b>','Circuncentro','Las mediatrices se cortan en el circuncentro.'],['El punto donde se cortan las <b>bisectrices</b>','Incentro','Las bisectrices se cortan en el incentro.'],['El punto donde se cortan las <b>medianas</b>','Baricentro','Las medianas se cortan en el baricentro.'],['El punto donde se cortan las <b>alturas</b>','Ortocentro','Las alturas se cortan en el ortocentro.'],
+ ['El centro de la circunferencia que pasa por los tres vértices','Circuncentro','Equidista de los tres vértices, por eso es el centro de la circunscrita.'],['El centro de la circunferencia tangente a los tres lados','Incentro','Equidista de los tres lados, por eso es el centro de la inscrita.'],['El centro de gravedad. Si recortas el triángulo, se equilibra sobre él','Baricentro','Es el centro de gravedad del triángulo.'],
+ ['En un triángulo rectángulo coincide con el vértice del ángulo recto','Ortocentro','Los dos catetos son alturas, así que se cortan en el ángulo recto.'],['En un triángulo rectángulo está en el punto medio de la hipotenusa','Circuncentro','La hipotenusa es un diámetro de la circunferencia circunscrita.'],['Divide cada mediana en dos partes, una el doble que la otra','Baricentro','Está a dos tercios de cada vértice sobre su mediana.']],['Circuncentro','Incentro','Baricentro','Ortocentro'],8,'Punto');
+const gcd=(a,b)=>b?gcd(b,a%b):a,EST=[];for(let n=5;n<=12;n++)for(let k=2;k<n/2;k++)if(gcd(n,k)===1)EST.push([n,k]);
+Reto({id:'rStar',actividad:'Trazados · Reto polígonos estrellados',unidad:'Estrella',items:()=>mz(EST).slice(0,6),
+  pinta:([n,k])=>{const O=[200,150],r=118,a0=-Math.PI/2,V=Array.from({length:n},(_,i)=>add(O,pol(r,a0+i*2*Math.PI/n)));return SV('0 0 400 300',CI(O,r,'#c9c3b6',1)+V.map(v=>P(v,'','#9aa')).join('')+V.map((v,i)=>L(v,V[(i+k)%n],R,2)).join(''));},
+  pregunta:()=>'¿Qué polígono estrellado es? Cuenta los vértices y de cuántos en cuántos se unen.',
+  opciones:([n,k])=>{const o=new Set([n+'/'+k]);[[n,k+1],[n,k-1],[n+1,k],[n-1,k],[n,1]].forEach(([a,b])=>{if(o.size<4&&b>=1&&b<a/2)o.add(a+'/'+b);});return mz([...o]).map(x=>[x,'{'+x+'}']);},
+  correcta:([n,k])=>n+'/'+k,nombre:([n,k])=>`{${n}/${k}}`,explica:([n,k])=>`Tiene ${n} vértices y se unen saltando de ${k} en ${k}. Es {${n}/${k}}. Sale de un solo trazo porque ${n} y ${k} no tienen divisores comunes.`});
+Q('rTan','Trazados · Reto tangencias','Pregunta',[['La recta tangente a una circunferencia es…',['Perpendicular al radio en el punto de tangencia','Paralela al radio','Siempre horizontal'],'La tangente y el radio que llega al punto de tangencia forman 90°.'],
+ ['Si dos circunferencias son tangentes, el punto de tangencia está…',['Alineado con los dos centros','En el punto medio entre los centros','Siempre arriba'],'El punto de tangencia está en la recta que une los centros.'],
+ ['Dos circunferencias tangentes exteriores de radios R y r. ¿Cuánto mide la distancia entre sus centros?',['R + r','R − r','R × r'],'Se tocan por fuera, así que los radios se suman.'],
+ ['Dos circunferencias tangentes interiores de radios R y r. ¿Cuánto mide la distancia entre sus centros?',['R − r','R + r','2R'],'Una está dentro de la otra, así que los radios se restan.'],
+ ['Desde un punto exterior, ¿cuántas tangentes se pueden trazar a una circunferencia?',['Dos','Una','Infinitas'],'Hay dos, simétricas respecto a la recta que une el punto con el centro.'],
+ ['En un enlace entre una recta y un arco, ¿cómo tiene que ser el paso de una a otro?',['Suave, sin pico, porque la recta es tangente al arco','Con un ángulo recto','Con un pequeño hueco'],'Un enlace bien hecho no se nota. La recta es tangente al arco en el punto de enlace.']]);
+const TRF=['Traslación','Giro','Simetría axial','Homotecia'];
+function trf(t){const F=[[0,0],[0,60],[36,60],[36,48],[12,48],[12,34],[30,34],[30,22],[12,22],[12,0]],base=[Ri(70,110),Ri(60,90)],fig=F.map(p=>add(p,base)),poly=(ps,c,f)=>`<polygon points="${ps.map(p=>p.map(v=>v.toFixed(1)).join(',')).join(' ')}" fill="${f}" stroke="${c}" stroke-width="1.6"/>`;
+ let g=poly(fig,'#636363','#e8e4dc'),im,ex='';const cg=[base[0]+18,base[1]+30];
+ if(t===0){const v=[Ri(130,190),Ri(40,110)];im=fig.map(p=>add(p,v));ex=L(cg,add(cg,v),B,1.4,'5 4')+`<path d="M0 0 L-9 -4 L-9 4Z" fill="${B}" transform="translate(${add(cg,v).join(' ')}) rotate(${ang(v)*180/Math.PI})"/>`;}
+ if(t===1){const O=[Ri(190,220),Ri(140,170)],a=pick([90,180,-90,120])*Math.PI/180,rt=p=>{const d=sub(p,O);return [O[0]+d[0]*Math.cos(a)-d[1]*Math.sin(a),O[1]+d[0]*Math.sin(a)+d[1]*Math.cos(a)];};im=fig.map(rt);ex=P(O,'O',B)+L(O,cg,B,1,'4 4')+L(O,rt(cg),B,1,'4 4');}
+ if(t===2){const x=Ri(200,230);im=fig.map(p=>[2*x-p[0],p[1]]);ex=L([x,10],[x,290],B,1.4,'14 4 2 4')+`<text x="${x+5}" y="22" font-size="13" fill="${B}">e</text>`;}
+ if(t===3){const O=[Ri(30,50),Ri(30,50)],k=pick([2,2.5]),h=p=>add(O,mul(sub(p,O),k));im=fig.map(h);ex=P(O,'O',B)+[0,2,6].map(i=>L(O,h(fig[i]),B,1,'4 4')).join('');}
+ return SV('0 0 400 300',ex+g+poly(im,R,'rgba(214,64,43,.15)'));}
+Reto({id:'rTrf',actividad:'Trazados · Reto transformaciones',unidad:'Figura',items:()=>mz([0,1,2,3,0,1,2,3]),pinta:t=>trf(t),pregunta:()=>'¿Qué transformación convierte la figura gris en la roja?',opciones:()=>TRF.map((t,i)=>[String(i),t]),correcta:t=>String(t),nombre:t=>TRF[t].toLowerCase(),
+  explica:t=>['Todos los puntos se mueven la misma distancia en la misma dirección, la del vector.','La figura gira alrededor del centro O. Conserva forma y tamaño.','La figura se refleja respecto al eje e, como en un espejo. Queda invertida.','Desde el centro O la figura se amplía. Conserva la forma pero cambia el tamaño.'][t]});
+/* ===== MODULARES 2D ===== */
+const RED=['Cuadrada','Triangular','Hexagonal','Rectangular'];
+function red(t){let g='';const s=t===3?[Ri(56,70),Ri(28,36)]:[42,42];
+ if(t===0||t===3){for(let x=10;x<=390;x+=s[0])g+=L([x,10],[x,290],'#1d1b18',1.2);for(let y=10;y<=290;y+=s[1])g+=L([10,y],[390,y],'#1d1b18',1.2);}
+ if(t===1){const a=44,h=a*Math.sqrt(3)/2;for(let y=10;y<=292;y+=h)g+=L([10,y],[390,y],'#1d1b18',1.2);for(let k=-10;k<20;k++){g+=L([10+k*a,10],[10+k*a+290/Math.tan(Math.PI/3),290],'#1d1b18',1.2)+L([10+k*a,10],[10+k*a-290/Math.tan(Math.PI/3),290],'#1d1b18',1.2);}}
+ if(t===2){const r=26,w=r*Math.sqrt(3);for(let j=0;j<9;j++)for(let i=0;i<10;i++){const c=[10+i*w+(j%2)*w/2,10+j*r*1.5];g+=`<polygon points="${Array.from({length:6},(_,k)=>add(c,pol(r,Math.PI/6+k*Math.PI/3)).map(v=>v.toFixed(1)).join(',')).join(' ')}" fill="none" stroke="#1d1b18" stroke-width="1.2"/>`;}}
+ return SV('0 0 400 300',`<clipPath id="rdc"><rect x="10" y="10" width="380" height="280"/></clipPath><g clip-path="url(#rdc)">${g}</g>`);}
+Reto({id:'rRed',actividad:'Modulares 2D · Reto redes',unidad:'Red',items:()=>mz([0,1,2,3,0,1,2,3]).slice(0,6),pinta:t=>red(t),pregunta:()=>'¿Qué red modular es?',opciones:()=>RED.map((t,i)=>[String(i),t]),correcta:t=>String(t),nombre:t=>RED[t].toLowerCase(),
+  explica:t=>['Celdas cuadradas, con cuatro lados iguales y ángulos rectos.','Celdas triangulares equiláteras. Es la base de la perspectiva isométrica.','Celdas hexagonales, como un panal. Encajan sin huecos.','Celdas rectangulares, más anchas que altas.'][t]});
+const RIT=['Traslación','Giro','Simetría','Desplazamiento'];
+const MOT=['<rect width="50" height="50" fill="#fffdf8"/><path d="M0 0 H30 A30 30 0 0 1 0 30Z" fill="#d6402b"/><rect x="34" y="6" width="10" height="10" fill="#2453a6"/><rect x="0" y="40" width="22" height="10" fill="#f2c14e"/>','<rect width="50" height="50" fill="#fffdf8"/><path d="M0 0 L50 0 L0 22Z" fill="#2453a6"/><circle cx="36" cy="36" r="8" fill="#d6402b"/>','<rect width="50" height="50" fill="#f2c14e"/><path d="M0 50 L0 10 L28 50Z" fill="#1d1b18"/><rect x="32" y="4" width="14" height="6" fill="#d6402b"/>'];
+function ritmo(o){const g=MOT[o.k];let s='';
+ for(let i=0;i<7;i++)for(let j=0;j<5;j++){let x=i*50,y=j*50,tf='';if(o.m===1)tf=`rotate(${[[0,90],[270,180]][j%2][i%2]} 25 25)`;if(o.m===2)tf=`translate(${i%2?50:0} ${j%2?50:0}) scale(${i%2?-1:1} ${j%2?-1:1})`;if(o.m===3)x-=(j%2)*25;s+=`<g transform="translate(${x} ${y}) ${tf}">${g}</g>`;}
+ return SV('0 0 300 200',`<clipPath id="rtc"><rect width="300" height="200"/></clipPath><g clip-path="url(#rtc)">${s}</g>`);}
+Reto({id:'rRit',actividad:'Modulares 2D · Reto ritmos',unidad:'Embaldosado',items:()=>mz([0,1,2,3,0,1,2,3]).slice(0,6).map(m=>({m,k:Ri(0,2)})),pinta:o=>ritmo(o),pregunta:()=>'¿Con qué ritmo se repite la baldosa? Sigue la forma roja.',opciones:()=>RIT.map((t,i)=>[String(i),t]),correcta:o=>String(o.m),nombre:o=>RIT[o.m].toLowerCase(),
+  explica:o=>['La baldosa se repite igual, sin girar ni reflejarse. La forma roja está siempre en el mismo sitio.','Cada baldosa gira 90° respecto a la de al lado. Fíjate en cómo cambia de esquina la forma roja.','Cada baldosa es el reflejo de su vecina, como en un espejo.','Las filas se desplazan media baldosa, como los ladrillos de una pared.'][o.m]});
+envio('red','Modulares 2D · Mi diseño sobre una red','diseno_red',()=>{const s=$('#netSvg');return svgFull(s,...vbSize(s,2));},'Diseño modular sobre una red.');
+envio('emb','Modulares 2D · Mi embaldosado','embaldosado',()=>{const s=$('#tileOut');return svgFull(s,...vbSize(s,2));},()=>'Ritmo '+((document.querySelector('[data-tm].on')||{}).textContent||'')+'.');
+/* ===== MODULARES 3D ===== */
+RetoTxt('rSol','Modulares 3D · Reto sólidos platónicos',[['Cuatro caras que son triángulos equiláteros','Tetraedro'],['Seis caras cuadradas','Cubo'],['Ocho caras triangulares','Octaedro'],['Doce caras pentagonales','Dodecaedro'],['Veinte caras triangulares','Icosaedro'],
+ ['En cada vértice concurren tres cuadrados','Cubo'],['En cada vértice concurren cinco triángulos','Icosaedro'],['En cada vértice concurren cuatro triángulos','Octaedro'],['En cada vértice concurren tres pentágonos','Dodecaedro'],['Solo tiene cuatro vértices','Tetraedro','Es el poliedro con menos vértices posible.'],
+ ['Tiene 6 vértices y 12 aristas','Octaedro','Con la fórmula de Euler, C + V = A + 2, salen 8 caras.'],['Tiene 20 vértices y 30 aristas','Dodecaedro','C + V = A + 2 da 12 caras.'],['Tiene 12 vértices y 30 aristas','Icosaedro','C + V = A + 2 da 20 caras.']],['Tetraedro','Cubo','Octaedro','Dodecaedro','Icosaedro'],8,'Sólido');
+/* ===== PATRIMONIO ===== */
+const EP=()=>typeof TL!=='undefined'?TL:[];
+Reto({id:'rEpo',actividad:'Patrimonio · Reto épocas y estilos',unidad:'Época',items:()=>mz(EP().map((t,i)=>i).filter(i=>EP()[i][0]!=='Goya'&&EP()[i][0]!=='Hoy')).slice(0,8),
+  pinta:i=>`<div class="dcv-card">${EP()[i][3].replace(EP()[i][2],'…')}</div>`,pregunta:()=>'¿De qué época o estilo hablamos?',
+  opciones:i=>mz([i].concat(mz(EP().map((t,k)=>k).filter(k=>k!==i&&EP()[k][0]!=='Goya'&&EP()[k][0]!=='Hoy')).slice(0,3))).map(k=>[String(k),EP()[k][2]]),correcta:i=>String(i),nombre:i=>EP()[i][2],explica:i=>`${EP()[i][2]} (${EP()[i][1]}). ${EP()[i][4]||''}`});
+const ARG=[['Las pinturas de los abrigos del río Vero, en Huesca','Prehistoria','Forman parte del Arte Rupestre del Arco Mediterráneo, Patrimonio Mundial.'],['El teatro de Caesaraugusta, en Zaragoza','Arte romano','Se construyó en el siglo I, cuando Zaragoza era la ciudad romana de Caesaraugusta.'],
+ ['La catedral de Jaca','Arte románico','Empezó a construirse a finales del siglo XI. Es uno de los primeros grandes templos románicos de la península.'],['El castillo de Loarre','Arte románico','Fortaleza y templo de los siglos XI y XII, con arcos de medio punto y muros gruesos.'],
+ ['La torre de San Martín, en Teruel','Arte mudéjar','Torre de ladrillo y cerámica vidriada del siglo XIV. El Mudéjar de Aragón es Patrimonio Mundial.'],['La torre de la iglesia de San Pablo, en Zaragoza','Arte mudéjar','Ladrillo con decoración geométrica, típica del mudéjar aragonés.'],
+ ['La Lonja de Zaragoza','Renacimiento','Se construyó a mediados del siglo XVI con columnas clásicas y proporciones renacentistas.'],['La basílica del Pilar, tal como la vemos hoy','Barroco','El templo actual se empezó a finales del siglo XVII. Sus cúpulas y su interior son barrocos.'],
+ ['El grabado de Goya de la serie Los Desastres de la guerra','Francisco de Goya','Goya grabó esta serie a partir de 1810, con escenas de la guerra contra Napoleón.'],['El profeta, escultura en chapa de hierro de Pablo Gargallo','Vanguardias','Gargallo la terminó en 1933. El hueco también forma parte de la escultura.'],
+ ['Un perro andaluz, la película de Luis Buñuel y Salvador Dalí','Vanguardias','Es de 1929 y una de las obras clave del cine surrealista.']];
+const ARO=['Prehistoria','Arte romano','Arte románico','Arte mudéjar','Renacimiento','Barroco','Francisco de Goya','Vanguardias'];
+Reto({id:'rArg',actividad:'Patrimonio · Reto Aragón',unidad:'Obra',items:()=>mz(ARG.map((a,i)=>i)).slice(0,8),pinta:i=>`<div class="dcv-card">${ARG[i][0]}</div>`,pregunta:()=>'¿A qué época, estilo o artista pertenece?',
+  opciones:i=>mz([ARG[i][1]].concat(mz(ARO.filter(x=>x!==ARG[i][1])).slice(0,3))).map(x=>[x,x]),correcta:i=>ARG[i][1],nombre:i=>ARG[i][0].replace(/<[^>]+>/g,''),explica:i=>ARG[i][2]});
+const AN2=()=>EP().filter(t=>t[0]!=='Hoy');
+Reto({id:'rAnt',actividad:'Patrimonio · Reto ¿qué fue antes?',unidad:'Pareja',items:()=>Array.from({length:6},()=>{const n=AN2().length;let a=Ri(0,n-1),b=Ri(0,n-1);while(Math.abs(a-b)<2)b=Ri(0,n-1);return [a,b];}),
+  pinta:([a,b])=>`<div class="dcv-card">${AN2()[a][2]} <span class="note">o</span> ${AN2()[b][2]}</div>`,pregunta:()=>'¿Cuál es más antiguo?',opciones:([a,b])=>[[String(a),AN2()[a][2]],[String(b),AN2()[b][2]]],correcta:([a,b])=>String(Math.min(a,b)),nombre:([a,b])=>AN2()[a][0]+' y '+AN2()[b][0],
+  explica:([a,b])=>`${AN2()[a][2]}, ${AN2()[a][1]}. ${AN2()[b][2]}, ${AN2()[b][1]}.`});
+const an=$('#anCopy');if(an&&!$('#anSend')){an.insertAdjacentHTML('afterend','<button class="btn" id="anSend">Entregar mi análisis</button>');
+  $('#anSend').onclick=()=>{let t='';try{t=(typeof AN!=='undefined'&&typeof ANS!=='undefined')?AN.map((a,i)=>`${i+1}. ${a[0]}. ${ANS[i]||''}`).join('\n'):'';}catch(e){}
+    if(!t.replace(/\d+\.\s*[^.]*\.\s*/g,'').trim()){msg($('#anMsg'),'ko','Escribe primero tu análisis.');return;}entregar('Patrimonio · Análisis de una obra','Análisis para valorar',t,'',$('#anMsg'));};}
+/* ===== REFERENTES ===== */
+const RQ=()=>typeof REFS!=='undefined'?REFS.filter((r,i,a)=>r.obra&&a.findIndex(x=>x.n===r.n)===i):[];
+Reto({id:'rQui',actividad:'Referentes · Reto ¿quién lo hizo?',unidad:'Obra',items:()=>{const l=RQ(),m=mz(l.filter(r=>r.t.includes('mujer'))).slice(0,4),h=mz(l.filter(r=>!r.t.includes('mujer'))).slice(0,4);return mz(m.concat(h));},
+  pinta:r=>`<div class="dcv-card"><b>${r.obra}</b><br><span class="note">${r.dis}</span></div>`,pregunta:()=>'¿Quién lo hizo?',
+  opciones:r=>{const o=mz(RQ().filter(x=>x.n!==r.n&&x.dis===r.dis)).concat(mz(RQ().filter(x=>x.n!==r.n&&x.dis!==r.dis)));return mz([r].concat(o.slice(0,3))).map(x=>[x.id,x.n]);},
+  correcta:r=>r.id,nombre:r=>r.obra,explica:r=>`Es de ${r.n} (${r.d}). ${r.por}`});
+setTimeout(()=>{const sel=$('#leSheet');if(!sel)return;[['Trazados',['Polígonos regulares','Polígonos estrellados','Tangencias y enlaces','Curvas técnicas','Transformaciones en el plano','La elipse']],['Modulares 2D',['Redes y módulos','Diseña un módulo y sus ritmos','Mosaico tipo Escher','Lacería, la estrella de ocho puntas']],['Modulares 3D',['Los sólidos platónicos','Desarrollos','Recortable, tetraedro y octaedro']],['Patrimonio',['Análisis de una obra','Línea del tiempo','Las que faltan']]].forEach(([g,L3])=>{const og=document.createElement('optgroup');og.label=g;og.innerHTML=L3.map((t,i)=>`<option>${g} · Ficha ${i+1} · ${t}</option>`).join('');sel.insertBefore(og,sel.lastElementChild);});},0);
+})();
+
 /* ===== Programas por apartado: catálogo y tiras de enlaces ===== */
 /* t: 'libre' (libre y gratuito), 'gratis' (gratuito, no libre), 'pago'; c: necesita cuenta */
 const TOOLS={
@@ -9174,7 +9344,7 @@ const UD_SB={A:'A · Fundamentos geométricos',B:'B · Geometría proyectiva',C:
 const UDS={bach1:[
  {n:1,t:1,s:8,ti:'Trazados fundamentales y lugares geométricos',
   ap:['Usar con precisión regla, escuadra, cartabón y compás','Trazar paralelas, perpendiculares, mediatrices y bisectrices','Reconocer los lugares geométricos y operar con segmentos y ángulos'],
-  r:[['Construcciones paso a paso','#trazados/tra-basicos'],['Practica en la mesa de trazado','#trazados/tra-hazlo'],['Retos con corrección automática en CreaPlástica CAD 2D','3d/'],['Entrega tu lámina escaneada','#laminas/lam-entrega']],
+  r:[['Construcciones paso a paso','#trazados/tra-basicos'],['Practica en la mesa de trazado','#trazados/tra-hazlo'],['Retos con corrección automática en CreaPlástica CAD 2D','3d/'],['Entrega tu lámina escaneada','#laminas/lam-entrega'],['Láminas de trazados','#trazados/tra-laminas']],
   fin:'Lámina de trazados fundamentales y operaciones con ángulos, entregada escaneada.',
   ce:[1,2,3],cr:['1.1','2.1','3.5'],sb:['A'],
   sa:['Geometría en la torre mudéjar','A partir de las torres mudéjares de Teruel, el alumnado localiza ejes, mediatrices y ángulos en una fotografía y reconstruye una franja decorativa con regla y compás.'],
@@ -9183,7 +9353,7 @@ const UDS={bach1:[
   ru:[['Precisión del trazado','Trazos imprecisos que no se cortan donde deben','Precisión irregular','Trazos precisos con algún error menor','Trazos exactos y finos en toda la lámina'],['Construcción','No sigue el procedimiento','Sigue el procedimiento con ayuda','Sigue el procedimiento correcto','Elige el procedimiento y lo justifica'],['Presentación','Lámina sucia o incompleta','Limpieza irregular','Limpia y ordenada','Limpia, ordenada y con jerarquía de líneas']]},
  {n:2,t:1,s:12,ti:'Triángulos, cuadriláteros y polígonos',
   ap:['Construir triángulos y cuadriláteros a partir de sus datos','Hallar los puntos y rectas notables del triángulo','Construir polígonos regulares y estrellados'],
-  r:[['Puntos notables del triángulo','#trazados/tra-notables'],['Polígonos regulares y estrellados','#trazados/tra-estrella'],['Fichas de polígonos estrellados','fichas/Fichas_Poligonos_estrellados.pdf'],['Practica en la mesa de trazado','#trazados/tra-hazlo']],
+  r:[['Puntos notables del triángulo','#trazados/tra-notables'],['Polígonos regulares y estrellados','#trazados/tra-estrella'],['Fichas de polígonos estrellados','fichas/Fichas_Poligonos_estrellados.pdf'],['Practica en la mesa de trazado','#trazados/tra-hazlo'],['Láminas de trazados','#trazados/tra-laminas']],
   fin:'Lámina de un rosetón o celosía basado en polígonos y estrellados.',
   ce:[1,2],cr:['1.2','2.2','3.5'],sb:['A'],
   sa:['El rosetón de la catedral','El alumnado analiza el trazado geométrico de un rosetón o una celosía de su entorno y diseña uno propio con polígonos regulares y estrellados.'],
@@ -9192,7 +9362,7 @@ const UDS={bach1:[
   ru:[['Construcción de polígonos','Polígonos irregulares','Polígonos correctos con errores de cierre','Polígonos correctos','Polígonos exactos y procedimiento justificado'],['Análisis del referente','No identifica la estructura','Identifica algún elemento','Identifica la estructura principal','Explica la estructura y la relaciona con su diseño'],['Presentación','Lámina sucia o incompleta','Limpieza irregular','Limpia y ordenada','Limpia, ordenada y con jerarquía de líneas']]},
  {n:3,t:1,s:14,ti:'Tangencias, enlaces y curvas técnicas',
   ap:['Aplicar las propiedades de las tangencias','Resolver tangencias entre rectas y circunferencias','Construir enlaces, óvalos, ovoides y espirales'],
-  r:[['La circunferencia, las tangencias y los enlaces','#trazados/tra-circ'],['Teoría de tangencias y enlaces (PDF)','fichas/Teoria_Tangencias_y_enlaces.pdf'],['Fichas de tangencias','fichas/Fichas_Tangencias.pdf'],['Compás y medida exacta en CreaPlástica CAD 2D','3d/'],['Entrega tu lámina escaneada','#laminas/lam-entrega']],
+  r:[['La circunferencia, las tangencias y los enlaces','#trazados/tra-circ'],['Teoría de tangencias y enlaces (PDF)','fichas/Teoria_Tangencias_y_enlaces.pdf'],['Fichas de tangencias','fichas/Fichas_Tangencias.pdf'],['Compás y medida exacta en CreaPlástica CAD 2D','3d/'],['Entrega tu lámina escaneada','#laminas/lam-entrega'],['Láminas de trazados','#trazados/tra-laminas']],
   fin:'Mini proyecto «Tu logotipo personal», con al menos tres tipos de tangencias y su color.',
   ce:[2,3],cr:['2.3','3.5'],sb:['A'],
   sa:['Tu logotipo personal','Cada alumno diseña el logotipo de sus iniciales usando al menos tres tipos de tangencias. Lo boceta, lo construye con precisión en papel o en CAD 2D y lo colorea.'],
@@ -9201,7 +9371,7 @@ const UDS={bach1:[
   ru:[['Tangencias','Los arcos no son tangentes','Algunas tangencias son correctas','Tangencias correctas con centros y puntos marcados','Tangencias exactas y muy variadas'],['Creatividad','Diseño copiado o sin idea','Idea poco desarrollada','Idea propia y clara','Idea original, legible y bien resuelta'],['Proceso','Sin bocetos','Bocetos escasos','Bocetos y versión final','Varias alternativas y elección razonada']]},
  {n:4,t:2,s:10,ti:'Proporcionalidad, escalas y transformaciones',
   ap:['Aplicar el teorema de Tales y la proporcionalidad','Construir y usar escalas gráficas','Aplicar giros, traslaciones, simetrías y homotecias'],
-  r:[['Transformaciones en el plano','#trazados/tra-transf'],['Escalas','#normalizacion/nor-escalas'],['Estructuras modulares 2D','#modulares2d/mod-redes'],['Mosaicos tipo Escher','#modulares2d/mod-escher'],['Láminas de normalización','#normalizacion/nor-laminas']],
+  r:[['Transformaciones en el plano','#trazados/tra-transf'],['Escalas','#normalizacion/nor-escalas'],['Estructuras modulares 2D','#modulares2d/mod-redes'],['Mosaicos tipo Escher','#modulares2d/mod-escher'],['Láminas de normalización','#normalizacion/nor-laminas'],['Láminas de trazados','#trazados/tra-laminas'],['Láminas de modulares 2D','#modulares2d/mod-laminas']],
   fin:'Lámina de un mosaico propio construido con transformaciones y plano de una estancia a escala.',
   ce:[2,4],cr:['2.1','4.1','3.5'],sb:['A','C'],
   sa:['El plano de mi habitación','El alumnado mide su habitación, elige la escala adecuada y la dibuja con escala gráfica. Después diseña un mosaico para el suelo con transformaciones.'],
@@ -9210,7 +9380,7 @@ const UDS={bach1:[
   ru:[['Escala','Escala mal elegida o mal aplicada','Escala correcta con errores de medida','Escala correcta y bien aplicada','Escala correcta, escala gráfica y medidas exactas'],['Transformaciones','No aplica la transformación','Aplica alguna con errores','Aplica las transformaciones correctamente','Combina varias transformaciones con intención'],['Presentación','Lámina sucia o incompleta','Limpieza irregular','Limpia y ordenada','Limpia, ordenada y con jerarquía de líneas']]},
  {n:5,t:2,s:10,ti:'Curvas cónicas',
   ap:['Entender el origen de las cónicas al cortar un cono','Construir elipse, parábola e hipérbola por puntos','Trazar tangentes a las cónicas'],
-  r:[['Curvas cónicas, la elipse','#trazados/tra-conicas'],['Parábola e hipérbola','#trazados/tra-conicas2'],['Curvas cíclicas','#trazados/tra-ciclicas']],
+  r:[['Curvas cónicas, la elipse','#trazados/tra-conicas'],['Parábola e hipérbola','#trazados/tra-conicas2'],['Curvas cíclicas','#trazados/tra-ciclicas'],['Láminas de trazados','#trazados/tra-laminas']],
   fin:'Lámina de las tres cónicas con sus elementos y una aplicación real fotografiada.',
   ce:[1,2],cr:['1.2','2.3','3.5'],sb:['A'],
   sa:['Cónicas a mi alrededor','El alumnado fotografía cónicas en su entorno (un chorro de agua, una sombra de lámpara, un puente) y construye la curva sobre la foto.'],
@@ -9336,7 +9506,7 @@ UDS.eso1=[
   ru:[['Uso del color','Sin criterio','Criterio poco claro','Gama bien elegida','Gama elegida con intención y matices'],['Expresión','No transmite','Transmite con ayuda','Transmite la emoción','Transmite con fuerza y lo explica'],['Análisis','No compara','Compara con ayuda','Compara las versiones','Compara y relaciona con las obras de referencia']]},
  {n:5,t:2,s:8,ti:'Trazados geométricos básicos',
   ap:['Usar la regla, la escuadra, el cartabón y el compás','Trazar paralelas, perpendiculares, mediatrices y bisectrices','Medir, copiar y dividir ángulos y segmentos'],
-  r:[['Construcciones paso a paso','#trazados/tra-basicos'],['Practica en la mesa de trazado','#trazados/tra-hazlo'],['Retos de CreaPlástica CAD 2D','3d/'],['Entrega tu lámina escaneada','#laminas/lam-entrega']],
+  r:[['Construcciones paso a paso','#trazados/tra-basicos'],['Practica en la mesa de trazado','#trazados/tra-hazlo'],['Retos de CreaPlástica CAD 2D','3d/'],['Entrega tu lámina escaneada','#laminas/lam-entrega'],['Láminas de trazados','#trazados/tra-laminas']],
   fin:'Lámina de trazados básicos entregada escaneada.',
   ce:[4,5],cr:['4.1','5.2'],sb:['C'],
   sa:['Geometría en el patio','El alumnado busca en el centro paralelas, perpendiculares y ángulos (baldosas, ventanas, porterías), los fotografía y los reproduce con regla y compás.'],
@@ -9345,7 +9515,7 @@ UDS.eso1=[
   ru:[['Precisión','Trazos imprecisos','Precisión irregular','Trazos precisos con algún error','Trazos exactos y finos'],['Procedimiento','No sigue los pasos','Sigue los pasos con ayuda','Sigue los pasos','Explica los pasos a un compañero'],['Presentación','Lámina sucia o incompleta','Limpieza irregular','Limpia y ordenada','Limpia, ordenada y cuidada']]},
  {n:6,t:2,s:7,ti:'Polígonos y simetría',
   ap:['Construir triángulos, cuadrados, pentágonos y hexágonos','Reconocer la simetría axial y la radial','Crear un diseño simétrico a partir de un polígono'],
-  r:[['Polígonos regulares y estrellados','#trazados/tra-estrella'],['Fichas de polígonos regulares','fichas/Fichas_Poligonos_regulares.pdf'],['La simetría axial','#composicion/com-axial'],['La simetría radial y el caleidoscopio','#composicion/com-radial'],['Láminas de simetría y movimientos','#composicion/com-laminas']],
+  r:[['Polígonos regulares y estrellados','#trazados/tra-estrella'],['Fichas de polígonos regulares','fichas/Fichas_Poligonos_regulares.pdf'],['La simetría axial','#composicion/com-axial'],['La simetría radial y el caleidoscopio','#composicion/com-radial'],['Láminas de simetría y movimientos','#composicion/com-laminas'],['Láminas de trazados','#trazados/tra-laminas']],
   fin:'Rosetón de diseño propio construido sobre un polígono regular y coloreado.',
   ce:[5,6],cr:['5.2','6.2'],sb:['A','C'],
   sa:['Un rosetón para la clase','El alumnado analiza rosetones y celosías, construye un polígono regular inscrito y diseña sobre él un rosetón simétrico para decorar la ventana del aula.'],
@@ -9381,7 +9551,7 @@ UDS.eso1=[
   ru:[['Narración','No se entiende la historia','Historia con saltos','Historia clara','Historia clara con ritmo y final'],['Lenguaje del cómic','Sin recursos del cómic','Pocos recursos','Usa los recursos básicos','Usa planos, bocadillos y onomatopeyas con intención'],['Dibujo y acabado','Sin terminar','Acabado irregular','Acabado limpio','Acabado muy cuidado']]},
  {n:10,t:3,s:5,ti:'El patrimonio artístico de mi entorno',
   ap:['Situar obras de arte en una línea del tiempo','Conocer el patrimonio artístico de Aragón','Analizar una obra con una guía sencilla'],
-  r:[['Línea del tiempo','#patrimonio/pa-linea'],['Patrimonio aragonés','#patrimonio/pa-aragon'],['Cómo analizar una obra de arte','#patrimonio/pa-analisis'],['Fichas de referentes','#referentes/ref-fichas']],
+  r:[['Línea del tiempo','#patrimonio/pa-linea'],['Patrimonio aragonés','#patrimonio/pa-aragon'],['Cómo analizar una obra de arte','#patrimonio/pa-analisis'],['Fichas de referentes','#referentes/ref-fichas'],['Láminas de patrimonio','#patrimonio/pa-laminas']],
   fin:'Ficha ilustrada de una obra o monumento de su localidad para una guía de la clase.',
   ce:[1,6],cr:['1.1','1.2','6.2'],sb:['A'],
   sa:['Guía de mi localidad','Cada alumno elige una obra o monumento cercano, lo analiza con la guía de la web y prepara una ficha ilustrada que se une a las del resto en una guía común.'],
