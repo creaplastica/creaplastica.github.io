@@ -38,7 +38,7 @@
 @font-face{font-family:'Lexend';font-style:normal;font-weight:500;font-display:swap;src:url(fonts/8ef4ab11db3b.woff2) format('woff2')}
 @font-face{font-family:'Lexend';font-style:normal;font-weight:600;font-display:swap;src:url(fonts/b90bd36e5057.woff2) format('woff2')}
 @font-face{font-family:'Lexend';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/872654cfecd9.woff2) format('woff2')}
-.tools-own{border-color:#e0a63a!important;background:#fff8e8!important}.tools-own .tag{background:#343A56;color:#fff}
+.tools-own{border-color:#e0a63a!important;background:#fff8e8!important}.tools-dev{border-style:dashed!important;background:#fbfaf6!important}.tools-dev .tag{background:#e6e9f2!important;color:#343A56!important}.tools-own .tag{background:#343A56;color:#fff}
 .nk-hero{display:grid;grid-template-columns:minmax(220px,340px) 1fr;gap:22px;align-items:center;margin:8px 0 22px}.nk-hero img{width:100%;border-radius:16px;box-shadow:0 8px 24px rgba(0,0,0,.18)}
 .nk-progs{font-size:13px;color:#6b6b6b;letter-spacing:.02em}
 .nk-steps{list-style:none;padding:0!important;margin:0!important;display:flex;flex-direction:column;gap:18px;counter-reset:none}
@@ -1277,7 +1277,7 @@ body.board .boardexit{display:block}
     <div style="margin-top:24px"><h4 style="margin:0 0 8px">Reto · ¿Qué color sale?</h4><p>Mezclas de luz y de pigmento revueltas. Fíjate bien en si son luces o pinturas antes de contestar. Son ocho. Para practicar más, juega al mundo 1 del <a href="#juego">videojuego</a>.</p>
       <div class="controls"><button class="btn primary" id="rMezStart">Empezar el reto</button></div>
       <div id="rMezStage" style="max-width:560px"></div><div id="rMezOps" class="controls"></div><div class="msg" id="rMezMsg" role="status"></div></div>
-    <div class="tools" data-tools="cpvr,krita,gimp"></div>
+    <div class="tools" data-tools="cpvr,cpdis,krita,gimp"></div>
   </article>
 
   <article class="topic" id="len-circulo"><span class="num">06</span><h3>Círculo cromático y armonías</h3>
@@ -1348,7 +1348,7 @@ body.board .boardexit{display:block}
       <div class="controls"><button class="btn primary" id="axCheck">Comprobar</button><button class="btn" id="axNew">Otra figura</button><button class="btn" id="axSend">Entregar</button></div></div>
       <div class="msg" id="axMsg" role="status"></div>
     </div><div class="stage"><svg id="axSvg" viewBox="0 0 400 400" style="max-width:400px;width:100%;touch-action:none"></svg></div></div>
-    <div class="tools" data-tools="cp2d,krita"></div>
+    <div class="tools" data-tools="cp2d,cpdis,krita"></div>
   </article>
 
   <article class="topic" id="com-radial"><span class="num">02</span><h3>La simetría radial y el caleidoscopio</h3>
@@ -1367,7 +1367,7 @@ body.board .boardexit{display:block}
       <div class="controls"><button class="btn primary" id="roCheck">Comprobar</button><button class="btn" id="roNew">Otro rosetón</button><button class="btn" id="roSend">Entregar</button></div>
       <div class="msg" id="roMsg" role="status"></div>
     </div><div class="stage"><svg id="roSvg" viewBox="-210 -210 420 420" style="max-width:420px;width:100%"></svg></div></div>
-    <div class="tools" data-tools="cp2d,krita,inkscape"></div>
+    <div class="tools" data-tools="cp2d,cpdis,krita,inkscape"></div>
   </article>
 
   <article class="topic" id="com-elem"><span class="num">03</span><h3>Peso visual, equilibrio y ritmo</h3>
@@ -1399,7 +1399,7 @@ body.board .boardexit{display:block}
       <div class="msg" id="mondBal" role="status" style="margin-top:8px"></div>
       <div class="controls"><button class="btn" id="mondPng">Descargar imagen</button><button class="btn primary" id="mondSend">Entregar mi composición</button></div><div class="msg" id="mondMsg" role="status"></div>
     </div><div class="stage"><svg id="mondSvg" viewBox="0 0 400 400" style="max-width:400px;width:100%"></svg></div></div>
-    <div class="tools" data-tools="cp2d,inkscape"></div>
+    <div class="tools" data-tools="cp2d,cpdis,inkscape"></div>
   </article>
 
   <article class="topic" id="com-bodegon"><span class="num">05</span><h3>El bodegón en cinco pasos</h3>
@@ -1550,7 +1550,7 @@ body.board .boardexit{display:block}
       <li><b>Isologo.</b> Símbolo y texto fundidos en una sola pieza inseparable.</li></ul>
       <p>Todo se recoge en un <b>manual de identidad</b>. Colores, tipografías, tamaños mínimos y usos correctos e incorrectos.</p>
     </div><div class="mini-grid" id="marcaGrid" style="grid-template-columns:1fr 1fr;margin-top:0"></div></div>
-    <div class="tools" data-tools="cp2d,inkscape"></div>
+    <div class="tools" data-tools="cp2d,cpdis,inkscape"></div>
       <div class="dcv-reto"><h4>Reto · ¿Qué tipo de marca es?</h4><p>Marcas inventadas para el reto. Fíjate en si llevan texto, símbolo o las dos cosas, y en si se pueden separar.</p>
       <div class="controls"><button class="btn primary" id="rMarStart">Empezar el reto</button></div>
       <div id="rMarStage" class="dcv-stage"></div><div id="rMarOps" class="controls"></div><div class="msg" id="rMarMsg" role="status"></div></div>
@@ -1564,7 +1564,7 @@ body.board .boardexit{display:block}
       <div class="controls" id="palChips"></div>
       <div class="controls" id="symChips"></div>
     </div><div class="stage" style="flex-direction:column;gap:12px;padding:16px"><svg id="brandSvg" viewBox="0 0 420 200" style="width:100%"></svg><svg id="brandTee" viewBox="0 0 420 200" style="width:100%"></svg></div></div>
-    <div class="tools" data-tools="cp2d,gfonts,inkscape"></div>
+    <div class="tools" data-tools="cp2d,cpdis,gfonts,inkscape"></div>
       <div class="controls"><button class="btn" id="brandPng">Descargar mi marca</button><button class="btn primary" id="brandSend">Entregar mi marca</button></div><div class="msg" id="brandMsg" role="status"></div>
     <div class="dcv-reto"><h4>Reto · ¿Qué familia tipográfica es?</h4><p>La misma palabra escrita con letras distintas. ¿Serif, sans serif, manuscrita o monoespaciada? ¿Y qué transmite?</p>
       <div class="controls"><button class="btn primary" id="rTipStart">Empezar el reto</button></div>
@@ -1632,7 +1632,7 @@ body.board .boardexit{display:block}
       <li><b>Exportar.</b> PNG con Ctrl+Mayús+E y PDF con <i>Guardar como</i>.</li></ol>
     </div></div>
     <p class="note solo-profe" style="margin-top:12px">Cuando el departamento decida el tema del curso, se puede fijar aquí como tema principal con su briefing, fechas y criterios propios.</p>
-    <div class="tools" data-tools="cp2d,inkscape,gfonts,openverse"></div>
+    <div class="tools" data-tools="cp2d,cpdis,inkscape,gfonts,openverse"></div>
       <div class="controls"><button class="btn" id="ctPng">Descargar el boceto del cartel</button><button class="btn primary" id="ctSend">Entregar el boceto del cartel</button></div><div class="msg" id="ctMsg" role="status"></div>
   </article>
   <article class="topic" id="dis-laminas"><span class="num">07</span><h3>Láminas para imprimir</h3>
@@ -1667,7 +1667,7 @@ body.board .boardexit{display:block}
       <ul><li>La <b>cabeza</b> es la unidad de medida.</li><li>Hombros, cintura y cadera se sitúan con líneas horizontales.</li><li>Se dibuja primero el encaje (líneas y volúmenes) y después la ropa.</li></ul>
       <label class="note">Altura del figurín <b id="mdFigV">9</b> cabezas<input type="range" id="mdFigR" min="7.5" max="10" step="0.5" value="9" style="width:100%"></label>
     </div><div class="stage" style="display:block;padding:10px"><svg id="mdFigSvg" viewBox="0 0 420 320" style="width:100%;height:auto"></svg></div></div>
-    <div class="tools" data-tools="cpmoda,krita"></div>
+    <div class="tools" data-tools="cpmoda,cpdis,krita"></div>
       <div class="dcv-reto"><h4>Reto · El figurín</h4><p>Cinco preguntas sobre las proporciones y el dibujo del figurín.</p>
       <div class="controls"><button class="btn primary" id="rFigStart">Empezar el reto</button></div>
       <div id="rFigStage" class="dcv-stage"></div><div id="rFigOps" class="controls"></div><div class="msg" id="rFigMsg" role="status"></div></div>
@@ -1699,7 +1699,7 @@ body.board .boardexit{display:block}
       <div class="mini" style="text-align:left">Tejido plano y de punto<small>El plano se teje cruzando hilos (vaquero, popelín); el de punto, con lazadas (camisetas, jerséis).</small></div>
       <div class="mini" style="text-align:left">Moda sostenible<small>Comprar menos y mejor, reparar, reutilizar y transformar prendas (upcycling).</small></div>
     </div>
-    <div class="tools" data-tools="cpmoda,inkscape,krita"></div>
+    <div class="tools" data-tools="cpmoda,cpdis,inkscape,krita"></div>
       <div class="controls"><button class="btn" id="estPng">Descargar mi estampado</button><button class="btn primary" id="estSend">Entregar mi estampado</button></div><div class="msg" id="estMsg" role="status"></div>
     <div class="dcv-reto"><h4>Reto · ¿Fibra natural o sintética?</h4><p>Ocho fibras textiles. ¿De dónde vienen?</p>
       <div class="controls"><button class="btn primary" id="rFibStart">Empezar el reto</button></div>
@@ -1904,7 +1904,7 @@ body.board .boardexit{display:block}
       <div class="controls"><label class="note"><input type="checkbox" id="comOno" checked> Onomatopeya</label><label class="note"><input type="checkbox" id="comKin" checked> Líneas cinéticas</label><label class="note"><input type="checkbox" id="comCar"> Cartela</label></div>
     </div><div class="stage"><svg id="comSvg" viewBox="0 0 420 300" style="width:100%"></svg></div></div>
     <p class="note nikocred">Niko · personaje creado por <a href="https://createescay.com" target="_blank" rel="noopener">Rubén López Fernández</a>.</p>
-    <div class="tools" data-tools="cpvr,krita,inkscape"></div>
+    <div class="tools" data-tools="cpvr,cpdis,krita,inkscape"></div>
       <div class="controls"><button class="btn" id="comPng">Descargar mi viñeta</button><button class="btn primary" id="comSend">Entregar mi viñeta</button></div><div class="msg" id="comMsg" role="status"></div>
     <div class="dcv-reto"><h4>Reto · ¿Qué recurso del cómic es?</h4><p>Mira el elemento de la viñeta y elige su nombre.</p>
       <div class="controls"><button class="btn primary" id="rComStart">Empezar el reto</button></div>
@@ -1934,7 +1934,7 @@ body.board .boardexit{display:block}
       <p id="phTxt" class="note"></p>
       <p class="note">En el aula se puede fabricar una cámara oscura con una caja de zapatos, papel vegetal y un alfiler. También son técnicas fotográficas analógicas el fotograma, la cianotipia y la antotipia.</p>
     </div><div class="stage"><svg id="phSvg" viewBox="0 0 440 260"></svg></div></div>
-    <div class="tools" data-tools="cpvr,gimp"></div>
+    <div class="tools" data-tools="cpvr,cpdis,gimp"></div>
       <div class="dcv-reto"><h4>Reto · La cámara oscura</h4><p>Cinco preguntas sobre cómo funciona la cámara oscura y la fotografía.</p>
       <div class="controls"><button class="btn primary" id="rCamStart">Empezar el reto</button></div>
       <div id="rCamStage" class="dcv-stage"></div><div id="rCamOps" class="controls"></div><div class="msg" id="rCamMsg" role="status"></div></div>
@@ -1961,7 +1961,7 @@ body.board .boardexit{display:block}
     <div class="controls"><button class="btn primary" id="sbCopy">Copiar guion técnico</button><button class="btn" id="sbClear">Vaciar</button></div>
     <div class="msg" id="sbMsg"></div>
     <p class="note nikocred">Niko · personaje creado por <a href="https://createescay.com" target="_blank" rel="noopener">Rubén López Fernández</a>.</p>
-    <div class="tools" data-tools="cpvr,krita"></div>
+    <div class="tools" data-tools="cpvr,cpdis,krita"></div>
       <div class="controls"><button class="btn" id="sbPng">Descargar mi storyboard</button><button class="btn primary" id="sbSend">Entregar mi storyboard</button></div><div class="msg" id="sbMsg" role="status"></div>
   </article>
 
@@ -1975,7 +1975,7 @@ body.board .boardexit{display:block}
       <div class="controls"><input type="color" id="fbCol" value="#1d1b18"><label class="rng" style="flex:1">Grosor <input type="range" id="fbW" min="1" max="16" value="4"></label><button class="chip" id="fbClr">Limpiar fotograma</button></div>
     </div><div class="stage"><canvas id="fbCv" width="480" height="360" style="width:100%;max-width:480px;touch-action:none;cursor:crosshair;background:#fff;border-radius:16px"></canvas></div></div>
     <p class="note"><b>Da el salto al 3D.</b> Con <a href="vr/" target="_blank" rel="noopener">CreaPlástica VR · Pinta y anima</a> haces lo mismo, pero pintando en el espacio. El fondo va en una capa fija, cada pose en un fotograma, y al final grabas tu corto en vídeo. Si tienes un visor de realidad virtual, puedes pintar dentro de la escena.</p>
-    <div class="tools" data-tools="cpvr,opentoonz,krita"></div>
+    <div class="tools" data-tools="cpvr,cpdis,opentoonz,krita"></div>
       <div class="controls"><button class="btn" id="fbPng">Descargar los fotogramas en una tira</button><button class="btn primary" id="fbSend">Entregar mi animación</button></div><div class="msg" id="fbMsg" role="status"></div>
   </article>
 
@@ -2246,7 +2246,7 @@ body.board .boardexit{display:block}
       <p class="note">Precisión del trazado 40 % · Composición y creatividad 30 % · Color y acabado 20 % · Proceso (investigación y bocetos) 10 %.</p>
       <p class="note solo-profe"><a data-ud1 href="#">Ficha 8 del proyecto (incluida en el PDF de la UD 1)</a></p>
     </div></div>
-    <div class="tools" data-tools="cp2d,geogebra,inkscape"></div>
+    <div class="tools" data-tools="cp2d,cpdis,geogebra,inkscape"></div>
   </article>
   <article class="topic" id="tra-laminas"><span class="num">11</span><h3>Láminas para imprimir</h3>
     <p>Imprime la lámina, resuélvela, escanéala con el móvil y entrégala en <a href="#laminas/lam-entrega">Entregar una lámina</a>.</p>
@@ -2289,7 +2289,7 @@ body.board .boardexit{display:block}
       <div><div class="controls" id="tilePal" style="margin-top:0"></div><div class="controls"><button class="btn" id="tileRnd">Aleatorio</button></div></div></div>
       <div class="controls"><button class="chip on" data-tm="tras">Traslación</button><button class="chip" data-tm="giro">Giro</button><button class="chip" data-tm="sim">Simetría</button><button class="chip" data-tm="alt">Desplazamiento</button></div>
     </div><div class="stage"><svg id="tileOut" viewBox="0 0 400 400" style="max-width:400px;width:100%"></svg></div></div>
-    <div class="tools" data-tools="cp2d,inkscape"></div>
+    <div class="tools" data-tools="cp2d,cpdis,inkscape"></div>
       <div class="dcv-reto"><h4>Entrega · Mi embaldosado</h4><p>Diseña tu baldosa, elige el ritmo y entrega el embaldosado.</p>
       <div class="controls"><button class="btn" id="embPng">Descargar en PNG</button><button class="btn primary" id="embSend">Entregar mi embaldosado</button></div><div class="msg" id="embMsg" role="status"></div></div>
     <div class="dcv-reto"><h4>Reto · ¿Qué ritmo es?</h4><p>La misma baldosa repetida de cuatro maneras. Sigue la forma roja para descubrir el ritmo.</p>
@@ -2306,7 +2306,7 @@ body.board .boardexit{display:block}
       <p class="note">Mueve el control para deformar los lados y ver cómo siguen encajando las piezas.</p>
       <label class="rng">Deformación <input type="range" id="eschR" min="-40" max="40" value="22"></label>
     </div><div class="stage"><svg id="eschSvg" viewBox="0 0 400 300"></svg></div></div>
-    <div class="tools" data-tools="cp2d,inkscape,geogebra"></div>
+    <div class="tools" data-tools="cp2d,cpdis,inkscape,geogebra"></div>
   </article>
   <article class="topic" id="mod-laminas"><span class="num">05</span><h3>Láminas para imprimir</h3>
     <p>Imprime la lámina, resuélvela, escanéala con el móvil y entrégala en <a href="#laminas/lam-entrega">Entregar una lámina</a>.</p>
@@ -8394,6 +8394,7 @@ apply();
 const TOOLS={
  cpvr:['Studio Crea · VR','/vr/','Pinta en el espacio y anima fotograma a fotograma en 3D, con capas, papel cebolla, cámara de rodaje y vídeo. En el ordenador, en el móvil o con visor.','propio',0,'Sin cuenta.'],
  cp2d:['Studio Crea · CAD 2D','/3d/#2d','Dibujo técnico y geométrico en la lámina, con compás, escuadra y cartabón, paralelas, perpendiculares, polígonos, tangencias, elipses y cotas. Exporta a PNG, SVG y DXF.','propio',0,'Sin cuenta.'],
+ cpdis:['Studio Crea · Diseño','/studio/','Dibujo vectorial y retoque de imagen para carteles, logotipos, ilustración y fotomontaje.','propio',0,'Sin cuenta.','dev'],
  cp3d:['Studio Crea · CAD 3D','/3d/','Modelado 3D con sólidos, operaciones, barrido y solevado. Saca vistas, perspectivas, cortes y desarrollos, y exporta a STL para imprimir.','propio',0,'Sin cuenta.'],
  cpsculpt:['Studio Crea · Sculpt 3D','/studio/sculpt/','Escultura digital como si fuera arcilla, con pinceles, simetría y color. Ideal para personajes y formas orgánicas.','propio',0,'Sin cuenta.'],
  cpmoldes:['Studio Crea · Moldes 3D','/studio/moldes/','Convierte tu pieza en un molde de dos partes, con bebedero y llaves, listo para imprimir y colar.','propio',0,'Sin cuenta.'],
@@ -8425,7 +8426,7 @@ const TOOLS={
 const TOOLTAG={propio:['Nuestro programa · gratuito',''],libre:['Libre y gratuito',''],gratis:['Gratuito',''],pago:['De pago','pago']};
 function toolsRender(){$$('.tools[data-tools]').forEach(el=>{const all=el.dataset.tools.split(',').filter(k=>TOOLS[k]);if(!all.length)return;let cuenta=false;
   const own=all.filter(k=>TOOLS[k][3]==='propio'),ids=all.filter(k=>TOOLS[k][3]!=='propio');
-  const ownCards=own.map(k=>{const [n,u,d]=TOOLS[k];return `<a class="mini lnk tools-own" style="text-align:left" href="${u}" target="_blank" rel="noopener" aria-label="${n} (se abre en una pestaña nueva)">${n}<span class="tag">Studio Crea · en esta web</span><span class="go" aria-hidden="true">↗</span><small>${d}</small></a>`;}).join('');
+  const ownCards=own.map(k=>{const [n,u,d,,,,dev]=TOOLS[k];if(dev)return `<div class="mini tools-own tools-dev" style="text-align:left">${n}<span class="tag">En desarrollo</span><small>${d} Mientras tanto, usa los programas de abajo.</small></div>`;return `<a class="mini lnk tools-own" style="text-align:left" href="${u}" target="_blank" rel="noopener" aria-label="${n} (se abre en una pestaña nueva)">${n}<span class="tag">Studio Crea · en esta web</span><span class="go" aria-hidden="true">↗</span><small>${d}</small></a>`;}).join('');
   const cards=ids.map(k=>{const [n,u,d,t,c,acc]=TOOLS[k];if(c)cuenta=true;const tg=TOOLTAG[t];
     return `<a class="mini lnk" style="text-align:left" href="${u}" target="_blank" rel="noopener" aria-label="${n} (se abre en una pestaña nueva)">${n}<span class="tag ${tg[1]}">${tg[0]}</span><span class="go" aria-hidden="true">↗</span><small>${d}</small>${acc==="Sin cuenta."?"":`<span class="cuenta">${acc}</span>`}</a>`;}).join('');
   el.innerHTML=(own.length?`<p class="tools-h">Trabaja este apartado con Studio Crea</p><div class="tools-g">${ownCards}</div>`:'')+(ids.length?`<p class="tools-h"${own.length?' style="margin-top:14px"':''}>${own.length?'Otros programas que conviene conocer':'Programas que conviene conocer'}</p><p class="tools-n" style="margin-top:0">Se usan mucho fuera del aula. Aquí en CreaPlástica trabajarás con Studio Crea.</p><div class="tools-g">${cards}</div>`:'')+
