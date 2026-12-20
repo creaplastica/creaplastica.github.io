@@ -64,6 +64,13 @@ body.lt-f1,body.lt-f1 :is(p,li,td,th,label,button,a,small,summary,input,select,t
 body.lt-l1 .view :is(p,li,td,.note,.lead){line-height:1.9!important;word-spacing:.08em}
 body.lt-c1 .view{color:#000}body.lt-c1 .view :is(p,li,td,th,small,.note,.lead,label,summary,h3,h4){color:#000!important}body.lt-c1 .view :is(.mini,.dcv-card,.topic){border-color:#000!important}body.lt-c1 a{color:#00267a!important}
 body.lt-u1 .view a,body.lt-c1 .view a{text-decoration:underline!important;text-underline-offset:3px}
+.cur-chips{display:flex;flex-wrap:wrap;gap:6px;margin:-4px 0 14px}.cur-mini{margin:4px 0 6px}
+.cur{font:600 11.5px/1 Inter,sans-serif;padding:5px 9px;border-radius:99px;border:1px solid transparent;white-space:nowrap}
+.cur-eso1{background:#e6f3ea;color:#1d5c34;border-color:#bfdcc9}.cur-eso2{background:#e7eefa;color:#23468a;border-color:#c3d2ee}.cur-eso4{background:#f1e9f8;color:#5b2f86;border-color:#d9c6ea}.cur-bach1{background:#343A56;color:#fff}
+.cur-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:6px 0 22px;font-size:13.5px}.cur-bar>span:first-child{font-weight:600;color:#343A56;margin-right:2px}
+.cur-bar button{min-height:40px;padding:6px 14px;border-radius:99px;border:1px solid #cfd3e0;background:#fff;font:500 13.5px Inter,sans-serif;color:#1d1b18;cursor:pointer}.cur-bar button[aria-pressed="true"]{background:#343A56;border-color:#343A56;color:#fff}
+.cur-n{font-size:12.5px;color:#5a5a5a}
+.cur-off{display:none!important}
 </style>
 <style>
 :root{--paper:#F5F6F8;--ink:#1F2433;--body:#3D4256;--muted:#5C6175;--line:#E3E7EE;--card:#fff;--blue:#4E6E9E;--navy:#343A56;--red:#B5584A;--yellow:#D8B04A;--green:#4F6F65;
@@ -2249,7 +2256,7 @@ body.board .boardexit{display:block}
   <article class="topic" id="tra-laminas"><span class="num">11</span><h3>Láminas para imprimir</h3>
     <p>Imprime la lámina, resuélvela, escanéala con el móvil y entrégala en <a href="#laminas/lam-entrega">Entregar una lámina</a>.</p>
     <div class="mini-grid" style="grid-template-columns:repeat(auto-fill,minmax(250px,1fr))"><div class="mini" style="text-align:left"><span class="note">Ficha 1</span><b style="display:block;margin:4px 0 10px">Polígonos regulares</b><a class="btn" href="fichas/Fichas_Trazados_II.pdf#page=1" target="_blank" rel="noopener">Abrir e imprimir</a></div><div class="mini" style="text-align:left"><span class="note">Ficha 2</span><b style="display:block;margin:4px 0 10px">Polígonos estrellados</b><a class="btn" href="fichas/Fichas_Trazados_II.pdf#page=2" target="_blank" rel="noopener">Abrir e imprimir</a></div><div class="mini" style="text-align:left"><span class="note">Ficha 3</span><b style="display:block;margin:4px 0 10px">Tangencias y enlaces</b><a class="btn" href="fichas/Fichas_Trazados_II.pdf#page=3" target="_blank" rel="noopener">Abrir e imprimir</a></div><div class="mini" style="text-align:left"><span class="note">Ficha 4</span><b style="display:block;margin:4px 0 10px">Curvas técnicas</b><a class="btn" href="fichas/Fichas_Trazados_II.pdf#page=4" target="_blank" rel="noopener">Abrir e imprimir</a></div><div class="mini" style="text-align:left"><span class="note">Ficha 5</span><b style="display:block;margin:4px 0 10px">Transformaciones en el plano</b><a class="btn" href="fichas/Fichas_Trazados_II.pdf#page=5" target="_blank" rel="noopener">Abrir e imprimir</a></div><div class="mini" style="text-align:left"><span class="note">Ficha 6</span><b style="display:block;margin:4px 0 10px">La elipse</b><a class="btn" href="fichas/Fichas_Trazados_II.pdf#page=6" target="_blank" rel="noopener">Abrir e imprimir</a></div></div>
-    <div class="controls"><a class="btn" href="fichas/Fichas_Trazados_II.pdf" target="_blank" rel="noopener">Trazados II (PDF)</a><a class="btn" href="fichas/Fichas_Tangencias.pdf" target="_blank" rel="noopener">Tangencias (PDF)</a><a class="btn" href="fichas/Fichas_Poligonos_regulares.pdf" target="_blank" rel="noopener">Polígonos regulares (PDF)</a><a class="btn" href="fichas/Fichas_Poligonos_estrellados.pdf" target="_blank" rel="noopener">Polígonos estrellados (PDF)</a></div>
+    <div class="controls"><a class="btn" href="fichas/Fichas_Trazados_II.pdf" target="_blank" rel="noopener">Trazados II · 2.º ESO (PDF)</a><a class="btn" href="fichas/Fichas_Tangencias.pdf" target="_blank" rel="noopener">Tangencias · 2.º ESO y DT I (PDF)</a><a class="btn" href="fichas/Fichas_Poligonos_regulares.pdf" target="_blank" rel="noopener">Polígonos regulares · ESO (PDF)</a><a class="btn" href="fichas/Fichas_Poligonos_estrellados.pdf" target="_blank" rel="noopener">Polígonos estrellados · 4.º ESO y DT I (PDF)</a></div>
   </article>
 </section>
 
@@ -3346,7 +3353,7 @@ body.board .boardexit{display:block}
     <ul><li><b>Progreso.</b> Ejercicios hechos, resultados de los test, insignias, el último apartado visitado y tus respuestas en algunas actividades (análisis de obras, guion gráfico, investigaciones).</li>
     <li><b>Tus datos para entregar.</b> El nombre, el grupo y el código de clase que escribes al entregar, para no tener que repetirlos, y una lista de tus entregas.</li>
     <li><b>Conexión a la clase.</b> La dirección de entregas de tu docente y su nombre, si has abierto su enlace de clase.</li>
-    <li><b>Preferencias.</b> Los ajustes de lectura, el modo pizarra, si has ocultado el aviso de pruebas y, en ordenadores compartidos, la hora de la última actividad.</li>
+    <li><b>Preferencias.</b> Los ajustes de lectura, el curso que eliges ver, el modo pizarra, si has ocultado el aviso de pruebas y, en ordenadores compartidos, la hora de la última actividad.</li>
     <li><b>Videojuego.</b> Su progreso se guarda en el almacenamiento del navegador del propio juego.</li>
     <li><b>Studio Crea.</b> Las piezas, dibujos y proyectos de CAD 2D y 3D, Sculpt 3D, Moldes 3D, Moda 3D y VR se guardan en la biblioteca del propio navegador (Mi biblioteca).</li>
     <li><b>Profesorado.</b> La huella cifrada del PIN, la configuración de tu aula y del panel (dirección de tu hoja y tu clave) y la personalización de las láminas.</li></ul>
@@ -9863,6 +9870,40 @@ UDS.eso2=[
   ev:['Ficha de análisis con rúbrica','Guía de la clase'],
   ru:[['Análisis','Descripción superficial','Análisis incompleto','Análisis correcto','Análisis completo y con contexto'],['Valoración','No valora','Valora con ayuda','Valora el patrimonio','Propone cómo protegerlo y difundirlo'],['Fuentes','Sin fuentes','Fuentes escasas','Cita sus fuentes','Fuentes variadas y bien citadas']]}
 ];
+/* ===== Curso de cada contenido: etiquetas y filtro (20/12/2026) ===== */
+(function(){
+const NOM={eso1:'1.º ESO',eso2:'2.º ESO',eso4:'4.º ESO',bach1:'DT I · 1.º Bach'},ORD=['eso1','eso2','eso4','bach1'];
+/* lo que no sale en las rutas de las UD, o que se repasa en más cursos */
+const EXTRA={'tra-basicos':['eso4'],'tra-estrella':['eso4'],'tra-proyecto':['eso1','eso2','eso4'],'vis-modelado':['eso4','bach1'],'vis-gen':['eso2','eso4','bach1'],'per-conica3':['bach1'],'nor-lineas':['eso2','bach1'],'nor-conjunto':['bach1'],'nor-laminas':['eso2'],'per-laminas':['eso2'],'cad-xyz':['bach1'],'cad-fab':['bach1'],'m3-laminas':['eso2','eso4'],'mod-laminas@modulares2d':['eso2']};
+/* láminas por ficha, por el enlace del PDF */
+const FICHA=[[/Fichas_Trazados_II\.pdf#page=6/,['bach1']],[/Fichas_Trazados_II\.pdf#page=2/,['eso2','eso4']],[/Fichas_Trazados_II\.pdf/,['eso2']],[/Fichas_Tangencias\.pdf/,['eso2','bach1']],[/Fichas_Poligonos_regulares\.pdf/,['eso1','eso2','eso4']],[/Fichas_Poligonos_estrellados\.pdf/,['eso4','bach1']],[/Fichas_(Perspectivas|Normalizacion|Modulares2D)\.pdf/,['eso2']],[/Fichas_Modulares3D\.pdf/,['eso2','eso4']],[/Fichas_Diedrico\.pdf/,['bach1']]];
+const K='cp.curso';let cur='';try{cur=localStorage.getItem(K)||''}catch(e){}
+function run(){
+ if(typeof UDS==='undefined')return;const map={};
+ Object.keys(UDS).forEach(c=>{if(!NOM[c]||!Array.isArray(UDS[c]))return;UDS[c].forEach(u=>(u.r||[]).forEach(([,h])=>{const m=/^#([a-z0-9]+)\/([a-z0-9-]+)$/.exec(h||'');if(!m)return;const k=m[1]+'/'+m[2];(map[k]=map[k]||new Set()).add(c);}));});
+ $$('section.view').forEach(sec=>{const v=sec.id.slice(2),present=new Set();
+  sec.querySelectorAll('article.topic[id]').forEach(a=>{const k=v+'/'+a.id;const set=new Set(map[k]||[]);(EXTRA[a.id+'@'+v]||EXTRA[a.id]||[]).forEach(c=>set.add(c));
+   const fset=new Set();a.querySelectorAll('a[href*="fichas/"]').forEach(l=>{const f=FICHA.find(([re])=>re.test(l.getAttribute('href')));if(!f)return;const box=l.closest('.mini')||l;box.dataset.cursos=f[1].join(' ');f[1].forEach(c=>{fset.add(c);present.add(c);});
+     if(box.classList.contains('mini')&&!box.querySelector('.cur-chips'))box.querySelector('b,small')?.insertAdjacentHTML('beforebegin',`<span class="cur-chips cur-mini">${ORD.filter(c=>f[1].includes(c)).map(c=>`<span class="cur cur-${c}">${NOM[c]}</span>`).join('')}</span>`);});
+   if(/-laminas$/.test(a.id)&&fset.size){set.clear();fset.forEach(c=>set.add(c));}
+   if(!set.size)return;const cs=ORD.filter(c=>set.has(c));a.dataset.cursos=cs.join(' ');cs.forEach(c=>present.add(c));
+   const h=a.querySelector('h3');if(h&&!a.querySelector(':scope>.cur-chips'))h.insertAdjacentHTML('afterend',`<p class="cur-chips" aria-label="Cursos">${cs.map(c=>`<span class="cur cur-${c}">${NOM[c]}</span>`).join('')}</p>`);});
+  if(present.size<2||sec.querySelector('.cur-bar'))return;const lead=sec.querySelector(':scope>.lead')||sec.querySelector(':scope>h2');if(!lead)return;
+  const opts=[''].concat(ORD.filter(c=>present.has(c)));
+  lead.insertAdjacentHTML('afterend',`<div class="cur-bar" role="group" aria-label="Ver los contenidos de un curso"><span>Ver contenidos de</span>${opts.map(c=>`<button type="button" data-cur="${c}" aria-pressed="false">${c?NOM[c]:'Todos los cursos'}</button>`).join('')}</div>`);});
+ document.addEventListener('click',e=>{const b=e.target.closest('.cur-bar [data-cur]');if(!b)return;cur=b.dataset.cur;try{localStorage.setItem(K,cur)}catch(e){}apply();});
+ apply();
+}
+function apply(){
+ $$('.cur-bar [data-cur]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.cur===cur)));
+ $$('[data-cursos]').forEach(el=>{const ok=!cur||el.dataset.cursos.split(' ').includes(cur);el.classList.toggle('cur-off',!ok);
+   if(el.matches('article.topic')){const sec=el.closest('section.view');sec&&sec.querySelectorAll(`.subnav a[href$="/${el.id}"]`).forEach(l=>l.classList.toggle('cur-off',!ok));}});
+ $$('section.view').forEach(sec=>{const bar=sec.querySelector('.cur-bar');if(!bar)return;let n=bar.querySelector('.cur-n');const hid=sec.querySelectorAll('article.topic.cur-off').length;
+   if(!n){n=document.createElement('span');n.className='cur-n';bar.appendChild(n);}n.textContent=cur&&hid?`${hid} apartado${hid>1?'s':''} de otros cursos oculto${hid>1?'s':''}`:'';});
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else setTimeout(run,0);
+})();
+
 
 function udLink(h){if(!h)return '';return /^(#|3d\/|vr\/)/.test(h)?h:h;}
 function udRender(){const el=$('#udBody');if(!el)return;
