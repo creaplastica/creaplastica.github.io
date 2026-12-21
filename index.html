@@ -73,6 +73,32 @@ body.lt-u1 .view a,body.lt-c1 .view a{text-decoration:underline!important;text-u
 .cur-n{font-size:12.5px;color:#5a5a5a}
 .lam-curso{margin:22px 0 8px}.lam-curso h4{margin:0 0 10px;font-size:17px}
 .cur-off{display:none!important}
+
+/* ===== Móvil: menú desplegable con scroll y botones con nombre (21/12/2026) ===== */
+.mega.open{max-height:calc(100vh - 100px);max-height:calc(100dvh - 100px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+body.megaopen{overflow:hidden}
+.mega .ltmega{display:flex;align-items:center;gap:9px;width:100%;margin:0 0 7px;padding:8px 11px;background:#F1ECF9;color:#5A3F8C;border:1px solid #D9CCF0;border-radius:10px;font-weight:600;text-decoration:none;font-size:15px;text-align:left}
+@media(max-width:600px){
+ .topnav{gap:5px!important}
+ .topnav{gap:4px!important}
+ .topnav a.navud,.topnav a.navstu,.topnav .locktop,.topnav #srchBtn{display:inline-flex!important;flex-direction:column;align-items:center;justify-content:center;gap:2px!important;padding:5px 6px!important;border-radius:14px!important;min-width:44px;height:42px;line-height:1;box-sizing:border-box}
+ .topnav a.navud>span{display:none!important}
+ .topnav a.navud::after,.topnav a.navstu::after,.topnav .locktop::after,.topnav #srchBtn::after{content:attr(data-lab);font-size:9.5px;font-weight:600;letter-spacing:0}
+ #menuBtn{height:42px;padding:0 11px!important;font-size:14px!important}
+ header .logoimg{max-width:34px}
+ #menuBtn{min-width:48px;justify-content:center}
+ .mega{padding:18px 14px!important;margin-top:8px!important}
+ .mega .cols3{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:14px 12px!important}
+ .mega a,.mega .mbtn{font-size:14.5px;overflow-wrap:break-word;hyphens:auto}
+ .mega a.mhl,.mega .ltmega{font-size:14px;padding:7px 9px}
+ body.profe .topnav a.aulabtn{display:inline-flex!important;align-items:center;justify-content:center;text-align:center;height:42px;width:46px;padding:4px!important;border-radius:14px!important;font-size:10.5px!important;line-height:1.1;white-space:normal}
+ body.profe .topnav{gap:3px!important}
+ body.profe .topnav a.navud,body.profe .topnav a.navstu,body.profe .topnav .locktop,body.profe .topnav #srchBtn{min-width:40px;padding:5px 3px!important}
+ body.profe #menuBtn{padding:0 8px!important;font-size:13px!important}
+}
+.mega{-webkit-hyphens:auto}
+@media(max-width:400px){.mega a.mhl svg{display:none}.mega a.mhl,.mega .ltmega{font-size:13.5px}}
+@media(max-width:350px){.topnav a.navud,.topnav a.navstu,.topnav .locktop,.topnav #srchBtn{min-width:40px;padding:5px 4px!important}#menuBtn{padding:0 8px!important;font-size:13px!important}}
 </style>
 <style>
 :root{--paper:#F5F6F8;--ink:#1F2433;--body:#3D4256;--muted:#5C6175;--line:#E3E7EE;--card:#fff;--blue:#4E6E9E;--navy:#343A56;--red:#B5584A;--yellow:#D8B04A;--green:#4F6F65;
@@ -851,11 +877,11 @@ body.board .boardexit{display:block}
     <a class="logo" href="#inicio" aria-label="CreaPlástica, inicio"><img src="img/logo.png" alt="CreaPlástica" class="logoimg"></a>
     <div class="topnav">
       <a href="#inicio" class="hide-m">Inicio</a>
-      <a href="#ud" class="navud" title="Unidades didácticas"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z"/></svg><span class="hide-s">Unidades didácticas</span><span class="show-s">Unidades</span></a>
-      <a href="/studio/" class="navstu" title="CreaStudio, con CAD 2D y 3D, escultura, moldes, moda 3D y realidad virtual"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M15 10a3.5 3.5 0 1 0 0 4"/></svg><span class="stt">CreaStudio</span></a>
+      <a href="#ud" class="navud" data-lab="Unidades" title="Unidades didácticas"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z"/></svg><span class="hide-s">Unidades didácticas</span><span class="show-s">Unidades</span></a>
+      <a href="/studio/" class="navstu" data-lab="Studio" title="CreaStudio, con CAD 2D y 3D, escultura, moldes, moda 3D y realidad virtual"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M15 10a3.5 3.5 0 1 0 0 4"/></svg><span class="stt">CreaStudio</span></a>
       <a href="#aula" class="solo-profe aulabtn">Tu aula</a>
-      <button class="menu-btn locktop" id="profeTop" title="Entrar en el modo profesorado"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path class="sh-c" d="M8 11V7a4 4 0 0 1 8 0v4"/><path class="sh-o" d="M8 11V7a4 4 0 0 1 7.6-1.8"/></svg><span class="lt-txt">Profesorado</span></button>
-      <button class="menu-btn ghostb srchbtn" id="srchBtn" title="Buscar en CreaPlástica (tecla /)" aria-label="Buscar"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg><span class="hide-s">Buscar</span></button>
+      <button class="menu-btn locktop" id="profeTop" data-lab="Profe" title="Entrar en el modo profesorado"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path class="sh-c" d="M8 11V7a4 4 0 0 1 8 0v4"/><path class="sh-o" d="M8 11V7a4 4 0 0 1 7.6-1.8"/></svg><span class="lt-txt">Profesorado</span></button>
+      <button class="menu-btn ghostb srchbtn" id="srchBtn" data-lab="Buscar" title="Buscar en CreaPlástica (tecla /)" aria-label="Buscar"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg><span class="hide-s">Buscar</span></button>
       <button class="menu-btn" id="menuBtn">Menú</button>
     </div>
   </div>
@@ -8548,7 +8574,7 @@ function apply(){B.classList.remove('lt-t1','lt-t2','lt-f1','lt-l1','lt-c1','lt-
 const btn=document.createElement('button');btn.className='menu-btn ghostb';btn.id='ltBtn';btn.type='button';btn.setAttribute('aria-label','Ajustes de lectura');btn.setAttribute('aria-expanded','false');btn.title='Ajustes de lectura, tamaño, letra, contraste y lectura en voz alta';
 btn.innerHTML='<span aria-hidden="true" style="font-weight:700;letter-spacing:-.02em">A<small style="font-size:.75em">a</small></span>';
 const sb=$('#srchBtn');if(sb)sb.parentNode.insertBefore(btn,sb);
-const mg=$('#mega .cols3>div');if(mg){const mb=document.createElement('button');mb.type='button';mb.className='ltmega';mb.textContent='Aa · Ajustes de lectura';mb.onclick=e=>{e.stopPropagation();const m=$('#mega');if(m)m.classList.remove('open');open(true);};mg.appendChild(mb);}
+const mg=$('#mega .cols3>div:last-child');if(mg){const mb=document.createElement('button');mb.type='button';mb.className='ltmega';mb.textContent='Aa · Ajustes de lectura';mb.onclick=e=>{e.stopPropagation();const m=$('#mega');if(m)m.classList.remove('open');open(true);};mg.appendChild(mb);}
 const pn=document.createElement('div');pn.id='ltPanel';pn.className='ltpanel';pn.hidden=true;pn.setAttribute('role','dialog');pn.setAttribute('aria-label','Ajustes de lectura');
 pn.innerHTML='<div class="lthead"><b>Ajustes de lectura</b><button type="button" class="ltx" id="ltClose" aria-label="Cerrar">×</button></div>'+OPS.map(([k,t,vs])=>`<div class="ltrow"><span>${t}</span><div class="ltseg">${vs.map(([v,n])=>`<button type="button" data-lk="${k}" data-lv="${v}" aria-pressed="false">${n}</button>`).join('')}</div></div>`).join('')+
  '<div class="ltrow"><span>Leer en voz alta</span><div class="ltseg"><button type="button" id="ltRead">El apartado que veo</button><button type="button" id="ltStop">Parar</button></div></div><p class="ltnote">Se guarda en este navegador. La lectura usa la voz del propio dispositivo.</p><div class="ltrow"><span></span><div class="ltseg"><button type="button" id="ltReset">Volver a lo normal</button></div></div>';
@@ -8808,6 +8834,13 @@ function cajas(){if(typeof UDS==='undefined')return;const por={};
 setTimeout(cajas,0);
 })();
 
+
+/* menú: bloquea el fondo, cambia a «Cerrar» y se cierra con Escape (21/12/2026) */
+(function(){const m=document.getElementById('mega'),b=document.getElementById('menuBtn');if(!m||!b)return;
+ const sync=()=>{const o=m.classList.contains('open');document.body.classList.toggle('megaopen',o);b.textContent=o?'✕':'Menú';b.setAttribute('aria-label',o?'Cerrar el menú':'Abrir el menú');b.setAttribute('aria-expanded',o?'true':'false');if(o)m.scrollTop=0;};
+ new MutationObserver(sync).observe(m,{attributes:true,attributeFilter:['class']});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&m.classList.contains('open'))m.classList.remove('open');});
+ m.addEventListener('click',e=>{if(e.target.closest('a[href]'))m.classList.remove('open');});sync();})();
 /* ===== Programas por apartado: catálogo y tiras de enlaces ===== */
 /* t: 'libre' (libre y gratuito), 'gratis' (gratuito, no libre), 'pago'; c: necesita cuenta */
 const TOOLS={
