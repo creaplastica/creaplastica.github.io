@@ -9870,7 +9870,7 @@ Object.keys(GG).forEach(k=>{try{build(k,GG[k]);}catch(e){console.error('gancho',
 })();
 
 /* ===== Unidades didácticas por curso (piloto 1.º Bachillerato DT I, dic. 2026) ===== */
-const UD_CURSOS=[['bach1','1.º Bachillerato · Dibujo Técnico I'],['eso1','1.º ESO · EPVA'],['eso2','2.º ESO · EPVA'],['eso4','4.º ESO · Expresión Artística']];
+const UD_CURSOS=[['eso1','1.º ESO · EPVA'],['eso2','2.º ESO · EPVA'],['eso4','4.º ESO · Expresión Artística'],['bach1','1.º Bachillerato · Dibujo Técnico I'],['bach2','2.º Bachillerato · Dibujo Técnico II']];
 const UD_CR={'1.1':'Analizar, a lo largo de la historia, la relación entre las matemáticas y el dibujo geométrico, valorando su importancia en diferentes campos como la arquitectura o la ingeniería.',
  '1.2':'Analizar los fundamentos y las estructuras geométricas de elementos o conjuntos arquitectónicos y de ingeniería, empleando un vocabulario específico técnico y artístico.',
  '2.1':'Solucionar gráficamente cálculos matemáticos y transformaciones básicas aplicando conceptos y propiedades de la geometría plana.',
@@ -10327,10 +10327,10 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
 function udLink(h){if(!h)return '';return /^(#|3d\/|vr\/)/.test(h)?h:h;}
 function udRender(){const el=$('#udBody');if(!el)return;
- $('#udTabs').innerHTML=UD_CURSOS.map(c=>`<button class="chip${UD.c===c[0]?' on':''}" data-udc="${c[0]}">${c[1]}</button>`).join('');
+ $('#udTabs').innerHTML=UD_CURSOS.map(c=>`<button class="chip${UD.c===c[0]?' on':''}" data-udc="${c[0]}">${c[1]}${c[0]==='bach2'?' <span class="tag devtag" style="font-size:11px;padding:1px 7px;border-radius:8px;background:#F6E7C4;color:#7A5410;margin-left:4px">En desarrollo</span>':''}</button>`).join('');
  $('#udTabs').querySelectorAll('button').forEach(b=>b.onclick=()=>{UD.c=b.dataset.udc;udRender();});
  const L=UDS[UD.c];
- if(!L){el.innerHTML=`<p class="note">Las unidades de este curso están en preparación. El formato será el mismo que el de 1.º de Bachillerato.</p>`;return;}
+ if(!L){el.innerHTML=UD.c==='bach2'?`<div class="tools-dev" style="border:2px dashed #E0A93B;border-radius:18px;padding:18px 20px;background:#FFFBF2"><b style="display:block;margin-bottom:6px">Dibujo Técnico II · En desarrollo</b><p style="margin:0 0 8px">Las unidades de 2.º de Bachillerato se irán publicando a lo largo del curso, con el mismo formato que las de 1.º.</p><p class="note" style="margin:0">Mientras tanto, los <b>trazados fundamentales</b>, las láminas y los retos de Dibujo Técnico I sirven también para repasar en 2.º.</p></div>`:`<p class="note">Las unidades de este curso están en preparación.</p>`;return;}
  const M=UD_META[UD.c],tri={1:'1.ª evaluación',2:'2.ª evaluación',3:'3.ª evaluación',0:'Todo el curso'},tot=L.reduce((a,u)=>a+u.s,0);
  el.innerHTML=`<p class="note">${L.length} unidades · unas ${tot} sesiones de ${M.ses}. Toca una unidad para ver su ruta.</p>`+
  L.map(u=>`<details class="udc"><summary><span class="udn">UD ${u.n}</span><span class="udt"><b>${u.ti}</b><small>${tri[u.t]} · ${u.s} sesiones</small></span></summary>
