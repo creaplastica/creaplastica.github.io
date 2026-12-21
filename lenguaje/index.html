@@ -1643,7 +1643,41 @@ body.board .boardexit{display:block}
     <div class="tools" data-tools="cp2d,cpdis,inkscape,gfonts,openverse"></div>
       <div class="controls"><button class="btn" id="ctPng">Descargar el boceto del cartel</button><button class="btn primary" id="ctSend">Entregar el boceto del cartel</button></div><div class="msg" id="ctMsg" role="status"></div>
   </article>
-  <article class="topic" id="dis-laminas"><span class="num">07</span><h3>Láminas para imprimir</h3>
+  <article class="topic" id="dis-grabado"><span class="num">07</span><h3>Grabado y estampación</h3>
+    <div class="cols"><div>
+      <p>Grabar es hacer un dibujo en una superficie dura, la <b>matriz</b> o plancha, para entintarla y pasar la imagen al papel. Cada copia es una <b>estampa</b>, y el conjunto de copias iguales es la <b>tirada</b> o edición. Con una sola matriz se pueden sacar muchas estampas. Por eso el grabado fue durante siglos la forma de difundir imágenes, como hoy lo es la imprenta.</p>
+      <p>Lo más importante que hay que recordar es que <b>la estampa sale al revés que la matriz</b>, como en un espejo. Si grabas una letra o una palabra, tienes que dibujarla invertida en la plancha.</p>
+      <p>Pruébalo en la plancha de la derecha. Toca las casillas para tallarlas y mira cómo queda la estampa. Cambia de técnica para ver qué parte coge la tinta.</p>
+      <div class="controls" id="grbModo"></div>
+      <div class="controls"><button class="btn" id="grbLetra">Grabar una R</button><button class="btn" id="grbBorra">Plancha nueva</button></div>
+      <p class="note" id="grbTxt" role="status"></p>
+    </div><div class="stage"><svg id="grbSvg" viewBox="0 0 440 250"></svg></div></div>
+    <h4>Las cuatro familias del grabado</h4>
+    <div class="mini-grid" style="grid-template-columns:repeat(auto-fill,minmax(230px,1fr))">
+      <div class="mini" style="text-align:left"><b style="display:block;margin-bottom:6px">En relieve</b><p style="font-weight:400;margin:0;font-size:14px;line-height:1.45">Se quita lo que debe quedar blanco y se entinta lo que queda en alto. Xilografía (madera) y linograbado (linóleo). En el aula, sellos de gomaeva, de goma de borrar o de patata.</p></div>
+      <div class="mini" style="text-align:left"><b style="display:block;margin-bottom:6px">En hueco</b><p style="font-weight:400;margin:0;font-size:14px;line-height:1.45">La tinta se mete en los surcos y se limpia la superficie. Es la calcografía, con punta seca, aguafuerte y aguatinta. En el aula, punta seca sobre la cara plateada de un brik.</p></div>
+      <div class="mini" style="text-align:left"><b style="display:block;margin-bottom:6px">Plano</b><p style="font-weight:400;margin:0;font-size:14px;line-height:1.45">La matriz no tiene relieve. La litografía separa la tinta con grasa y agua. En el aula, el monotipo, que se pinta sobre un cristal o un acetato y se estampa una sola vez.</p></div>
+      <div class="mini" style="text-align:left"><b style="display:block;margin-bottom:6px">Permeable</b><p style="font-weight:400;margin:0;font-size:14px;line-height:1.45">La tinta atraviesa una pantalla o una plantilla. Es la serigrafía, que se usa para camisetas y carteles, y el estarcido con plantillas recortadas.</p></div>
+    </div>
+    <h4>Cómo se firma y se numera una estampa</h4>
+    <p>Debajo de la imagen, siempre <b>a lápiz</b>. A la izquierda va el número de la estampa y el total de la tirada (3/10 quiere decir la tercera de diez). En el centro, el título. A la derecha, la firma y el año. Las pruebas que no son de la tirada se marcan como <b>P/A</b> (prueba de artista) o <b>P/E</b> (prueba de estado, mientras la matriz aún cambia).</p>
+    <div class="stage" style="padding:14px"><svg viewBox="0 0 440 210" role="img" aria-label="Estampa firmada y numerada"><rect x="40" y="10" width="360" height="190" fill="#fff" stroke="#C9CFDB"/><rect x="95" y="28" width="250" height="130" fill="#2C3550"/><path d="M110 140 L170 70 L210 112 L250 58 L330 140 Z" fill="#E9EDF5"/><circle cx="295" cy="60" r="14" fill="#D8B04A"/><text x="95" y="182" font-family="Inter" font-size="12" fill="#5a5a5a">3/10</text><text x="220" y="182" font-family="Inter" font-size="12" fill="#5a5a5a" text-anchor="middle" font-style="italic">Montañas</text><text x="345" y="182" font-family="Inter" font-size="12" fill="#5a5a5a" text-anchor="end">Lucía M. 2026</text></svg></div>
+    <p class="note"><b>Seguridad con las gubias.</b> Talla siempre hacia fuera y con la otra mano detrás de la gubia, nunca delante. Sujeta la plancha con un tope o un banco de grabado. Usa tintas al agua, que se limpian con agua y jabón.</p>
+    <h4>Referentes</h4>
+    <ul><li><b>Alberto Durero</b>, <i>Rinoceronte</i> (xilografía, 1515). Lo dibujó sin haberlo visto, a partir de una descripción.</li>
+    <li><b>Francisco de Goya</b>, <i>Los Caprichos</i> (aguafuerte y aguatinta, 1799). En Fuendetodos, su pueblo, hay un museo dedicado a su obra grabada.</li>
+    <li><b>Katsushika Hokusai</b>, <i>La gran ola de Kanagawa</i> (xilografía en color, hacia 1831).</li>
+    <li><b>Käthe Kollwitz</b>, grabados y xilografías sobre la guerra y la pobreza, a principios del siglo XX.</li>
+    <li><b>Elizabeth Catlett</b>, linograbados sobre las mujeres afroamericanas, desde los años cuarenta.</li>
+    <li><b>Andy Warhol</b>, las serigrafías de <i>Marilyn</i> (1967), que repiten la misma imagen cambiando los colores.</li></ul>
+    <div class="tools" data-tools="cpdis,inkscape,krita"></div>
+    <div class="dcv-reto"><h4>Reto · ¿Qué familia de grabado es?</h4><p>Te describimos una técnica. Elige si es en relieve, en hueco, plana o permeable.</p>
+      <div class="controls"><button class="btn primary" id="rGrbStart">Empezar el reto</button></div>
+      <div id="rGrbStage" class="dcv-stage"></div><div id="rGrbOps" class="controls"></div><div class="msg" id="rGrbMsg" role="status"></div></div>
+    <p class="note" style="margin-top:14px"><b>Producto final de la unidad.</b> Una serie de estampas firmadas y numeradas a partir de una matriz propia. Haz bocetos, pasa el dibujo invertido a la plancha, talla, saca una prueba de estado, corrige y estampa la tirada. Firma y numera cada estampa a lápiz.</p>
+  </article>
+
+  <article class="topic" id="dis-laminas"><span class="num">08</span><h3>Láminas para imprimir</h3>
     <p>Imprime la lámina, resuélvela, escanéala con el móvil y entrégala en <a href="#laminas/lam-entrega">Entregar una lámina</a>.</p>
     <div id="disLam" class="mini-grid" style="grid-template-columns:repeat(auto-fill,minmax(250px,1fr))"></div>
     <div class="controls"><a class="btn" href="fichas/Fichas_Diseno_grafico.pdf" target="_blank" rel="noopener">Descargar todas las láminas (PDF)</a></div>
@@ -1948,7 +1982,59 @@ body.board .boardexit{display:block}
       <div id="rCamStage" class="dcv-stage"></div><div id="rCamOps" class="controls"></div><div class="msg" id="rCamMsg" role="status"></div></div>
   </article>
 
-  <article class="topic" id="av-cine"><span class="num">05</span><h3>Los movimientos de cámara en el cine</h3>
+  <article class="topic" id="av-expo"><span class="num">05</span><h3>La exposición. Diafragma, velocidad e ISO</h3>
+    <div class="cols"><div>
+      <p>Hacer una foto es dejar entrar la cantidad justa de luz. Si entra poca, la foto sale <b>subexpuesta</b> (oscura). Si entra mucha, sale <b>sobreexpuesta</b> (quemada). Tres controles deciden la luz, y cada uno tiene además un efecto visible en la imagen.</p>
+      <ul><li><b>Diafragma.</b> Es el agujero del objetivo. Se mide en números f. Un número pequeño (f/2) es un agujero grande, que deja entrar mucha luz y desenfoca el fondo. Un número grande (f/16) enfoca casi todo.</li>
+      <li><b>Velocidad de obturación.</b> Es el tiempo que el sensor recibe luz. 1/1000 s congela el movimiento. 1/15 s lo deja movido.</li>
+      <li><b>ISO.</b> Es la sensibilidad del sensor. Subirla aclara la foto pero añade <b>ruido</b> (grano).</li></ul>
+      <label class="rng">Diafragma <span id="exNv"></span> <input type="range" id="exN" min="0" max="6" value="3"></label>
+      <label class="rng">Velocidad <span id="exTv"></span> <input type="range" id="exT" min="0" max="6" value="3"></label>
+      <label class="rng">ISO <span id="exIv"></span> <input type="range" id="exI" min="0" max="5" value="2"></label>
+      <p id="exTxt" class="note" role="status"></p>
+    </div><div class="stage" style="padding:0;overflow:hidden"><svg id="exSvg" viewBox="0 0 400 260" style="width:100%;display:block"></svg></div></div>
+    <p class="note">Con el móvil también se puede. Busca el modo <b>Manual</b> o <b>Pro</b> de la cámara y prueba a cambiar la velocidad y el ISO con una misma escena.</p>
+    <div class="tools" data-tools="cpdis,gimp"></div>
+    <div class="dcv-reto"><h4>Reto · La exposición</h4><p>Cinco preguntas sobre diafragma, velocidad e ISO.</p>
+      <div class="controls"><button class="btn primary" id="rExpStart">Empezar el reto</button></div>
+      <div id="rExpStage" class="dcv-stage"></div><div id="rExpOps" class="controls"></div><div class="msg" id="rExpMsg" role="status"></div></div>
+  </article>
+
+  <article class="topic" id="av-edicion"><span class="num">06</span><h3>Edición, fotomontaje y cianotipia</h3>
+    <h4>Editar una fotografía</h4>
+    <div class="cols"><div>
+      <p>Editar no es engañar, es terminar la foto. Los ajustes básicos son el <b>recorte</b> (mejora el encuadre), la <b>luz</b>, el <b>contraste</b> (diferencia entre claros y oscuros), la <b>saturación</b> (intensidad de los colores) y la <b>temperatura</b> (más cálida o más fría). Prueba con los deslizadores y pulsa «Como salió» para comparar.</p>
+      <label class="rng">Luz <input type="range" id="edL" min="50" max="160" value="100"></label>
+      <label class="rng">Contraste <input type="range" id="edC" min="50" max="170" value="100"></label>
+      <label class="rng">Saturación <input type="range" id="edS" min="0" max="200" value="100"></label>
+      <label class="rng">Temperatura <input type="range" id="edT" min="-40" max="40" value="0"></label>
+      <div class="controls"><button class="btn" id="edOrig">Como salió</button><button class="btn" id="edBN">Blanco y negro</button></div>
+    </div><div class="stage" style="padding:0;overflow:hidden"><svg id="edSvg" viewBox="0 0 400 260" style="width:100%;display:block"></svg></div></div>
+    <h4>El fotomontaje</h4>
+    <p>Un <b>fotomontaje</b> junta trozos de fotografías distintas para crear una imagen nueva con un mensaje. Se hacía con tijeras y pegamento y hoy se hace también con capas en un programa de edición. Las vanguardias lo usaron para criticar la guerra, la política y la publicidad.</p>
+    <ul><li><b>Hannah Höch</b>, <i>Corte con el cuchillo de cocina dadá</i> (1919-1920).</li>
+    <li><b>John Heartfield</b>, fotomontajes contra el nazismo para la revista AIZ, en los años treinta.</li>
+    <li><b>Grete Stern</b>, la serie <i>Sueños</i> (1948-1951), sobre los sueños de las mujeres.</li>
+    <li><b>Josep Renau</b>, la serie <i>The American Way of Life</i>, sobre la publicidad y el consumo.</li></ul>
+    <p class="note"><b>Antes de montar.</b> Usa fotos tuyas o con licencia libre y cita de dónde salen. No uses la cara de nadie sin su permiso. Si la imagen puede confundirse con una foto real, di que es un montaje.</p>
+    <h4>La cianotipia y el fotograma</h4>
+    <div class="cols"><div>
+      <p>La <b>cianotipia</b> es una técnica fotográfica de 1842 que da imágenes azules (de ahí su nombre). El papel se impregna con una emulsión sensible a la luz del sol. Donde le da la luz se vuelve azul y donde hay un objeto queda blanco. Si se ponen objetos encima sin cámara, el resultado se llama <b>fotograma</b>.</p>
+      <p><b>Anna Atkins</b> publicó en 1843 <i>Photographs of British Algae</i>, el primer libro ilustrado con fotografías, hecho con cianotipias de algas. Man Ray hizo fotogramas en los años veinte y los llamó rayogramas.</p>
+      <p>Toca el papel para colocar hojas y objetos, elige cuánto tiempo al sol y pulsa «Exponer».</p>
+      <label class="rng">Minutos al sol <span id="ciMv"></span> <input type="range" id="ciM" min="1" max="15" value="6"></label>
+      <div class="controls"><button class="btn primary" id="ciGo">Exponer y lavar</button><button class="btn" id="ciNew">Papel nuevo</button></div>
+      <p class="note" id="ciTxt" role="status"></p>
+    </div><div class="stage"><svg id="ciSvg" viewBox="0 0 400 280" style="cursor:pointer"></svg></div></div>
+    <p class="note"><b>En el aula.</b> Usa papel de cianotipia ya preparado (papel solar), que no necesita mezclar productos. Coloca los objetos, cúbrelos con un cristal o un acetato, déjalo al sol, lávalo con agua del grifo y déjalo secar.</p>
+    <div class="tools" data-tools="cpdis,gimp,krita"></div>
+    <div class="dcv-reto"><h4>Reto · Edición, fotomontaje y cianotipia</h4><p>Lee cada frase y elige la respuesta.</p>
+      <div class="controls"><button class="btn primary" id="rEdiStart">Empezar el reto</button></div>
+      <div id="rEdiStage" class="dcv-stage"></div><div id="rEdiOps" class="controls"></div><div class="msg" id="rEdiMsg" role="status"></div></div>
+    <p class="note" style="margin-top:14px"><b>Producto final de la unidad.</b> Una serie de seis fotografías sobre un tema, editadas con cuidado y con el mismo estilo, y una cianotipia o un fotograma.</p>
+  </article>
+
+  <article class="topic" id="av-cine"><span class="num">07</span><h3>Los movimientos de cámara en el cine</h3>
     <div class="cols"><div>
       <p>Además de encuadrar, la cámara se mueve. Cada movimiento produce un efecto distinto.</p>
       <ul><li><b>Panorámica.</b> La cámara gira sobre su eje sin desplazarse. Todo el paisaje se desliza a la vez.</li>
@@ -1963,7 +2049,7 @@ body.board .boardexit{display:block}
       <div id="rMovStage" class="dcv-stage"></div><div id="rMovOps" class="controls"></div><div class="msg" id="rMovMsg" role="status"></div></div>
   </article>
 
-  <article class="topic" id="av-story"><span class="num">06</span><h3>Guion y storyboard</h3>
+  <article class="topic" id="av-story"><span class="num">08</span><h3>Guion y storyboard</h3>
     <p>Antes de rodar, se planifica. El <b>guion</b> describe lo que pasa y lo que se dice; el <b>storyboard</b> lo dibuja plano a plano, como un cómic, indicando el tipo de plano, el ángulo y la acción. Crea el tuyo.</p>
     <div class="mini-grid" id="sbGrid" style="grid-template-columns:repeat(auto-fill,minmax(250px,1fr))"></div>
     <div class="controls"><button class="btn primary" id="sbCopy">Copiar guion técnico</button><button class="btn" id="sbClear">Vaciar</button></div>
@@ -1973,7 +2059,7 @@ body.board .boardexit{display:block}
       <div class="controls"><button class="btn" id="sbPng">Descargar mi storyboard</button><button class="btn primary" id="sbSend">Entregar mi storyboard</button></div><div class="msg" id="sbMsg" role="status"></div>
   </article>
 
-  <article class="topic" id="av-anim"><span class="num">07</span><h3>Animación con tu propio flipbook</h3>
+  <article class="topic" id="av-anim"><span class="num">09</span><h3>Animación con tu propio flipbook</h3>
     <div class="cols wide"><div>
       <p>La animación se basa en la <b>persistencia retiniana</b> y el movimiento aparente. Si vemos imágenes fijas que cambian poco a poco, a partir de unas 12 imágenes por segundo percibimos movimiento continuo. El cine usa 24 fotogramas por segundo.</p>
       <p>Dibuja en el lienzo, añade fotogramas y dale al play. El <b>papel cebolla</b> muestra el fotograma anterior en transparente para que puedas calcar y desplazar el dibujo poco a poco, como hacen los animadores.</p>
@@ -1987,7 +2073,7 @@ body.board .boardexit{display:block}
       <div class="controls"><button class="btn" id="fbPng">Descargar los fotogramas en una tira</button><button class="btn primary" id="fbSend">Entregar mi animación</button></div><div class="msg" id="fbMsg" role="status"></div>
   </article>
 
-  <article class="topic" id="av-corto3d"><span class="num">08</span><h3>Proyecto · Nuestro corto en 3D</h3>
+  <article class="topic" id="av-corto3d"><span class="num">10</span><h3>Proyecto · Nuestro corto en 3D</h3>
     <p class="lead" style="font-size:17px">Por equipos, vais a crear un <b>corto animado de 20 a 40 segundos pintado en el espacio</b> con <a href="vr/" target="_blank" rel="noopener">CreaPlástica VR · Pinta y anima</a>. El tema es <b>una leyenda o un rincón de Aragón</b>, como el dragón de San Jorge, la leyenda del Moncayo o vuestra plaza del barrio.</p>
     <div class="cols"><div>
       <h4 style="margin:6px 0">Elige tu nivel</h4>
@@ -2024,7 +2110,7 @@ body.board .boardexit{display:block}
     <div class="solo-profe msg info" style="display:block;margin-top:14px"><b>Solo profesorado.</b> Vinculación curricular EPVA 5.1, 7.1 y 8.2 (CE.EPVA.5, 7 y 8) y EA 3.1 y 3.2 (CE.EA.3), saberes de imagen en movimiento y técnicas básicas de animación. Atención a la diversidad con los tres niveles, el tutorial guiado y los roles rotativos. El visor no se usa como premio, sino por turnos para todo el grupo. Pide autorización a las familias, consulta la edad mínima que marca el fabricante del visor y usa tu cuenta o el modo invitado, sin cuentas del alumnado. Para que la clase vea lo que pinta quien lleva el visor, usa la función de transmitir del propio visor al proyector o al ordenador.</div>
   </article>
 
-  <article class="topic" id="av-publi"><span class="num">09</span><h3>Publicidad y estereotipos</h3>
+  <article class="topic" id="av-publi"><span class="num">11</span><h3>Publicidad y estereotipos</h3>
     <p>La publicidad usa todos los recursos del lenguaje visual para convencernos. Analizar anuncios con mirada crítica ayuda a detectar mensajes ocultos y <b>estereotipos</b> (de género, de belleza, de edad, culturales). Guía para analizar un anuncio</p>
     <ol><li><b>¿Qué vende?</b> Producto, marca y público al que se dirige.</li>
     <li><b>¿Qué vemos?</b> Personajes, escenario, colores, tipografía, plano y ángulo.</li>
@@ -2039,7 +2125,7 @@ body.board .boardexit{display:block}
       <div class="controls"><button class="btn primary" id="rEstStart">Empezar el reto</button></div>
       <div id="rEstStage" class="dcv-stage"></div><div id="rEstOps" class="controls"></div><div class="msg" id="rEstMsg" role="status"></div></div>
   </article>
-  <article class="topic" id="av-laminas"><span class="num">10</span><h3>Láminas para imprimir</h3>
+  <article class="topic" id="av-laminas"><span class="num">12</span><h3>Láminas para imprimir</h3>
     <p>Imprime la lámina, resuélvela, escanéala con el móvil y entrégala en <a href="#laminas/lam-entrega">Entregar una lámina</a>.</p>
     <div id="avLam" class="mini-grid" style="grid-template-columns:repeat(auto-fill,minmax(250px,1fr))"></div>
     <div class="controls"><a class="btn" href="fichas/Fichas_Audiovisual.pdf" target="_blank" rel="noopener">Descargar todas las láminas (PDF)</a></div>
@@ -2081,7 +2167,30 @@ body.board .boardexit{display:block}
     <div class="controls"><button class="btn primary" id="anCopy">Copiar mi análisis</button><button class="btn" id="anClear">Vaciar</button></div>
     <div class="msg" id="anMsg"></div>
   </article>
-  <article class="topic" id="pa-laminas"><span class="num">04</span><h3>Láminas para imprimir</h3>
+  <article class="topic" id="pa-contemp"><span class="num">04</span><h3>Arte contemporáneo, intervención y videoarte</h3>
+    <p>Desde mediados del siglo XX muchas obras dejan de ser un cuadro o una escultura. Lo importante pasa a ser la <b>idea</b>, el <b>espacio</b> donde ocurre, el <b>tiempo</b> que dura y la <b>participación</b> de quien la mira. Muchas son <b>efímeras</b> y solo quedan en fotos y vídeos.</p>
+    <div class="mini-grid" style="grid-template-columns:repeat(auto-fill,minmax(230px,1fr))">
+      <div class="mini" style="text-align:left"><b style="display:block;margin-bottom:6px">Instalación</b><p style="font-weight:400;margin:0;font-size:14px;line-height:1.45">Ocupa una sala entera y el público entra dentro. Yayoi Kusama, con sus salas de espejos infinitos. Cristina Iglesias, con sus pasillos y pozos de agua.</p></div>
+      <div class="mini" style="text-align:left"><b style="display:block;margin-bottom:6px">Intervención y land art</b><p style="font-weight:400;margin:0;font-size:14px;line-height:1.45">Actúa sobre un lugar real, a veces en plena naturaleza. Robert Smithson, <i>Spiral Jetty</i> (1970). Agnes Denes sembró un campo de trigo en Manhattan (1982). Christo y Jeanne-Claude envolvieron el Pont-Neuf de París (1985).</p></div>
+      <div class="mini" style="text-align:left"><b style="display:block;margin-bottom:6px">Performance</b><p style="font-weight:400;margin:0;font-size:14px;line-height:1.45">La obra es una acción en directo con el propio cuerpo. Ana Mendieta dejó su silueta en la tierra, el agua o la hierba en la serie <i>Siluetas</i> (1973-1980).</p></div>
+      <div class="mini" style="text-align:left"><b style="display:block;margin-bottom:6px">Videoarte</b><p style="font-weight:400;margin:0;font-size:14px;line-height:1.45">El vídeo como material artístico. Nam June Paik, <i>TV Buddha</i> (1974). Pipilotti Rist, <i>Ever Is Over All</i> (1997). Bill Viola, vídeos a cámara muy lenta.</p></div>
+    </div>
+    <h4>Planifica tu intervención efímera</h4>
+    <div class="cols"><div>
+      <p>Elige un lugar del instituto, un material y una idea. Te preparamos la ficha del proyecto con lo que tienes que pedir, cuidar y documentar.</p>
+      <label class="rng">Lugar <select id="itL"></select></label>
+      <label class="rng">Material <select id="itM"></select></label>
+      <label class="rng">Idea <select id="itI"></select></label>
+    </div><div class="stage" style="display:block;text-align:left;padding:22px" id="itOut"></div></div>
+    <p class="note"><b>Normas.</b> Pide permiso a la dirección, no dañes paredes ni plantas, no bloquees salidas ni pasillos, retira todo al terminar y no grabes caras sin permiso.</p>
+    <div class="tools" data-tools="cpvr,kdenlive,shotcut"></div>
+    <div class="dcv-reto"><h4>Reto · ¿Qué tipo de obra es?</h4><p>Te describimos una obra. Elige si es instalación, intervención, performance o videoarte.</p>
+      <div class="controls"><button class="btn primary" id="rCtmStart">Empezar el reto</button></div>
+      <div id="rCtmStage" class="dcv-stage"></div><div id="rCtmOps" class="controls"></div><div class="msg" id="rCtmMsg" role="status"></div></div>
+    <p class="note" style="margin-top:14px"><b>Producto final de la unidad.</b> Una intervención efímera en un espacio del centro, documentada con fotos (antes, durante y después) o con un vídeo corto.</p>
+  </article>
+
+  <article class="topic" id="pa-laminas"><span class="num">05</span><h3>Láminas para imprimir</h3>
     <p>Imprime la lámina, resuélvela, escanéala con el móvil y entrégala en <a href="#laminas/lam-entrega">Entregar una lámina</a>.</p>
     <div class="mini-grid" style="grid-template-columns:repeat(auto-fill,minmax(250px,1fr))"><div class="mini" style="text-align:left"><span class="note">Ficha 1</span><b style="display:block;margin:4px 0 10px">Análisis de una obra</b><a class="btn" href="patrimonio/laminas/Patrimonio_1_Analisis_de_obra.pdf" target="_blank" rel="noopener">Abrir e imprimir</a></div><div class="mini" style="text-align:left"><span class="note">Ficha 2</span><b style="display:block;margin:4px 0 10px">Línea del tiempo</b><a class="btn" href="patrimonio/laminas/Patrimonio_2_Linea_del_tiempo.pdf" target="_blank" rel="noopener">Abrir e imprimir</a></div><div class="mini" style="text-align:left"><span class="note">Ficha 3</span><b style="display:block;margin:4px 0 10px">Las que faltan</b><a class="btn" href="patrimonio/laminas/Patrimonio_3_Las_que_faltan.pdf" target="_blank" rel="noopener">Abrir e imprimir</a></div></div>
     <div class="controls"><a class="btn" href="fichas/Fichas_Patrimonio.pdf" target="_blank" rel="noopener">Descargar todas las láminas (PDF)</a></div>
@@ -8399,6 +8508,127 @@ function msgLt(t){const n=pn.querySelector('.ltnote');n.textContent=t;}
 apply();
 })();
 
+/* ===== EA 4.º ESO · grabado, exposición, edición, cianotipia y arte contemporáneo (21/12/2026) ===== */
+(function(){
+const D=window.CPDCV;const {RetoTxt}=D||{};
+const NV='#2C3550',GR='#8A93A8',YL='#D8B04A',RD='#C9483B',BL='#2F6FB6';
+const $i=id=>document.getElementById(id);
+
+/* ---------- Grabado · plancha y estampa ---------- */
+(function(){const svg=$i('grbSvg');if(!svg)return;const N=10,S=17,X1=20,X2=240,Y=40;let modo='rel',cel=new Set();
+ const R=['1111110000','1100011000','1100011000','1100011000','1111110000','1111000000','1101100000','1100110000','1100011000','1100001100'];
+ $i('grbModo').innerHTML=[['rel','En relieve (linóleo)'],['hue','En hueco (punta seca)']].map(m=>`<button class="chip${m[0]===modo?' on':''}" data-gm="${m[0]}">${m[1]}</button>`).join('');
+ function draw(){let s=`<text x="${X1}" y="26" font-family="Inter" font-size="12" font-weight="700" fill="${NV}">Matriz (la plancha)</text><text x="${X2}" y="26" font-family="Inter" font-size="12" font-weight="700" fill="${NV}">Estampa (el papel)</text>`;
+  for(let r=0;r<N;r++)for(let c=0;c<N;c++){const k=r*N+c,t=cel.has(k);
+   s+=`<rect data-k="${k}" x="${X1+c*S}" y="${Y+r*S}" width="${S-1}" height="${S-1}" rx="2" fill="${t?'#B98A5A':'#D9B88F'}" stroke="${t?'#8A5F33':'none'}" style="cursor:pointer"/>`;
+   if(t)s+=`<path d="M${X1+c*S+3} ${Y+r*S+12} l9 -8" stroke="#7A522A" stroke-width="1.2" pointer-events="none"/>`;
+   const tinta=modo==='rel'?!t:t,cc=N-1-c;
+   s+=`<rect x="${X2+cc*S}" y="${Y+r*S}" width="${S}" height="${S}" fill="${tinta?NV:'#fff'}"/>`;}
+  s+=`<rect x="${X2}" y="${Y}" width="${N*S}" height="${N*S}" fill="none" stroke="#C9CFDB"/>`;
+  s+=`<path d="M${X1+N*S+12} ${Y+N*S/2} h32" stroke="${GR}" stroke-width="2" marker-end="url(#grbA)"/><defs><marker id="grbA" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0L8 4L0 8z" fill="${GR}"/></marker></defs>`;
+  s+=`<text x="${X1}" y="${Y+N*S+24}" font-family="Inter" font-size="11" fill="${GR}">Toca para tallar</text><text x="${X2}" y="${Y+N*S+24}" font-family="Inter" font-size="11" fill="${GR}">Sale como en un espejo</text>`;
+  svg.innerHTML=s;
+  $i('grbTxt').textContent=modo==='rel'?'En relieve se entinta lo que queda en alto. Lo que tallas sale en blanco.':'En hueco la tinta se queda en los surcos. Lo que tallas sale en negro.';}
+ svg.addEventListener('click',e=>{const r=e.target.closest('[data-k]');if(!r)return;const k=+r.dataset.k;cel.has(k)?cel.delete(k):cel.add(k);draw();});
+ $i('grbModo').addEventListener('click',e=>{const b=e.target.closest('[data-gm]');if(!b)return;modo=b.dataset.gm;$i('grbModo').querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===b));draw();});
+ $i('grbLetra').onclick=()=>{cel=new Set();R.forEach((row,r)=>[...row].forEach((v,c)=>{if(v==='1')cel.add(r*N+c);}));draw();$i('grbTxt').textContent+=' Fíjate, la R de la plancha sale al revés en el papel. Para que se lea bien hay que grabarla invertida.';};
+ $i('grbBorra').onclick=()=>{cel=new Set();draw();};draw();})();
+
+/* ---------- Exposición ---------- */
+(function(){const svg=$i('exSvg');if(!svg)return;
+ const NS=[2,2.8,4,5.6,8,11,16],TS=[1000,500,250,125,60,30,15],IS=[100,200,400,800,1600,3200];
+ function draw(){const n=NS[+$i('exN').value],t=TS[+$i('exT').value],iso=IS[+$i('exI').value];
+  $i('exNv').textContent='f/'+String(n).replace('.',',');$i('exTv').textContent='1/'+t+' s';$i('exIv').textContent=iso;
+  /* referencia correcta f/5,6, 1/125, ISO 400 */
+  const ev=Math.log2((5.6*5.6)/(n*n))+Math.log2(125/t)+Math.log2(iso/400);
+  const br=Math.max(.15,Math.min(3.2,Math.pow(2,ev*.75))),bgBlur=Math.max(0,(8-n)*0.9),mov=Math.max(0,Math.log2(250/t))*5,ruido=Math.max(0,Math.log2(iso/200))*.11;
+  let s=`<defs><filter id="exB"><feGaussianBlur stdDeviation="${bgBlur.toFixed(2)}"/></filter><filter id="exM" x="-50%" width="200%"><feGaussianBlur stdDeviation="${(mov/2.2).toFixed(2)} 0"/></filter>
+   <filter id="exR"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="1" seed="3"/><feColorMatrix values="0 0 0 0 .5  0 0 0 0 .5  0 0 0 0 .5  0 0 0 ${ruido.toFixed(2)} 0"/></filter></defs>`;
+  s+=`<g style="filter:brightness(${br.toFixed(2)})"><g filter="url(#exB)"><rect width="400" height="260" fill="#BFD3E6"/><path d="M0 170 L70 110 L130 150 L210 90 L290 150 L350 120 L400 150 V260 H0Z" fill="#7D9BB8"/>
+   ${[40,95,330,370].map(x=>`<rect x="${x-3}" y="140" width="6" height="40" fill="#6B4F35"/><circle cx="${x}" cy="132" r="20" fill="#4E7A4E"/>`).join('')}<rect y="180" width="400" height="80" fill="#9DB57E"/></g>
+   <g filter="url(#exM)"><circle cx="200" cy="200" r="22" fill="${RD}"/><path d="M185 188 q15 -10 30 0 M185 212 q15 10 30 0" stroke="#fff" stroke-width="2" fill="none"/></g>
+   <rect x="150" y="226" width="${80+mov*2}" height="6" rx="3" fill="#6E8A5A" opacity=".5"/></g>
+   <rect width="400" height="260" filter="url(#exR)"/>`;
+  svg.innerHTML=s;
+  const e=Math.round(ev*10)/10;let m=Math.abs(e)<.6?'Exposición correcta.':e<0?`Subexpuesta, falta luz (${String(-e).replace('.',',')} pasos).`:`Sobreexpuesta, sobra luz (${String(e).replace('.',',')} pasos).`;
+  m+=n<=2.8?' El fondo sale desenfocado.':n>=11?' Casi todo sale enfocado.':'';m+=t<=30?' La pelota sale movida.':t>=500?' El movimiento queda congelado.':'';m+=iso>=1600?' Se nota el ruido.':'';
+  $i('exTxt').textContent=m;}
+ ['exN','exT','exI'].forEach(k=>$i(k).addEventListener('input',draw));draw();})();
+
+/* ---------- Edición ---------- */
+(function(){const svg=$i('edSvg');if(!svg)return;
+ svg.innerHTML=`<g id="edG"><rect width="400" height="260" fill="#E8B07A"/><rect width="400" height="150" fill="#F2C98E"/><circle cx="290" cy="110" r="34" fill="#F6E3A1"/>
+  <path d="M0 160 L90 120 L170 150 L260 105 L400 150 V260 H0Z" fill="#8C6A8E"/><path d="M0 200 L120 170 L240 195 L400 175 V260 H0Z" fill="#4F5F86"/>
+  <rect x="0" y="222" width="400" height="38" fill="#2E3D5E"/><path d="M300 222 l-8 -30 l-6 -2 M300 222 l10 -28" stroke="#1F2A40" stroke-width="3" fill="none"/><circle cx="292" cy="186" r="7" fill="#1F2A40"/></g>`;
+ const g=$i('edG');
+ function draw(){const L=+$i('edL').value/100,C=+$i('edC').value/100,S=+$i('edS').value/100,T=+$i('edT').value;
+  g.style.filter=`brightness(${L}) contrast(${C}) saturate(${S}) ${T>0?`sepia(${T/100})`:''} hue-rotate(${T<0?T*.8:0}deg)`;}
+ ['edL','edC','edS','edT'].forEach(k=>$i(k).addEventListener('input',draw));
+ $i('edOrig').onclick=()=>{[['edL',100],['edC',100],['edS',100],['edT',0]].forEach(([k,v])=>$i(k).value=v);draw();};
+ $i('edBN').onclick=()=>{$i('edS').value=0;$i('edC').value=130;draw();};draw();})();
+
+/* ---------- Cianotipia ---------- */
+(function(){const svg=$i('ciSvg');if(!svg)return;let obj=[],hecho=false,k=0;
+ const F=[(x,y,r)=>`<path transform="translate(${x} ${y}) rotate(${r})" d="M0 -38 C22 -20 22 20 0 38 C-22 20 -22 -20 0 -38Z M0 -38 V44"/>`,
+  (x,y,r)=>`<g transform="translate(${x} ${y}) rotate(${r})"><circle cx="0" cy="-18" r="13"/><rect x="-3" y="-6" width="6" height="40"/><rect x="3" y="20" width="9" height="5"/><rect x="3" y="28" width="7" height="5"/></g>`,
+  (x,y,r)=>`<path transform="translate(${x} ${y}) rotate(${r})" d="M0 -44 C14 -30 12 10 0 44 C-12 10 -14 -30 0 -44Z"/>`,
+  (x,y,r)=>`<g transform="translate(${x} ${y}) rotate(${r})">${[0,60,120,180,240,300].map(a=>`<ellipse cx="0" cy="-16" rx="7" ry="14" transform="rotate(${a})"/>`).join('')}<circle r="7"/></g>`];
+ function draw(){const m=+$i('ciM').value;$i('ciMv').textContent=m;
+  const paper=hecho?`hsl(220 ${Math.min(85,25+m*6)}% ${Math.max(22,70-m*3.4)}%)`:'#E9EDB8';
+  const fig=hecho?'#F4F7FB':'#5C7A3A';
+  svg.innerHTML=`<rect x="20" y="10" width="360" height="260" fill="${paper}" stroke="#C9CFDB"/><g fill="${fig}" stroke="${fig}" stroke-width="${hecho?0:1}">${obj.map(o=>F[o[3]](o[0],o[1],o[2])).join('')}</g>`+(obj.length||hecho?'':`<text x="200" y="145" text-anchor="middle" font-family="Inter" font-size="13" fill="#6B6B3A">Toca para colocar hojas y objetos</text>`);
+  $i('ciTxt').textContent=!hecho?'Papel sin exponer, de color verde amarillento.':m<3?'Poco tiempo. El azul sale flojo y la imagen se ve pálida.':m>11?'Mucho tiempo. El azul es muy oscuro y la luz se ha colado por los bordes de los objetos.':'Buen tiempo. Azul intenso y siluetas blancas bien marcadas.';}
+ svg.addEventListener('click',e=>{if(hecho)return;const r=svg.getBoundingClientRect();const x=(e.clientX-r.left)/r.width*400,y=(e.clientY-r.top)/r.height*280;obj.push([Math.round(x),Math.round(y),Math.round(Math.random()*360),k++%4]);draw();});
+ $i('ciGo').onclick=()=>{if(!obj.length){obj=[[110,100,20,0],[200,170,-30,1],[300,90,10,2],[300,200,0,3]];}hecho=true;draw();};
+ $i('ciNew').onclick=()=>{obj=[];hecho=false;draw();};$i('ciM').addEventListener('input',draw);draw();})();
+
+/* ---------- Intervención efímera ---------- */
+(function(){const out=$i('itOut');if(!out)return;
+ const L={pasillo:['Un pasillo','Deja libre todo el paso. Trabaja en paredes o techo sin colgar nada a la altura de la cabeza.'],escalera:['La escalera','Nada en los peldaños ni en el pasamanos. Usa la pared o el hueco de la escalera.'],patio:['El patio','Elige una zona que no moleste en el recreo y piensa qué pasa si llueve o hace viento.'],ventanas:['Las ventanas','Trabaja con la luz que entra. Usa materiales que se despeguen sin dejar marca.'],biblioteca:['La biblioteca','Pide permiso a quien la lleva y respeta el silencio y los libros.']};
+ const M={cinta:['Cinta de carrocero','Se despega sin marcar. Sirve para dibujar líneas en paredes y suelos.'],papel:['Papel y cartulina reciclados','Fácil de recortar y de retirar. Une con pinzas o cinta, nunca con pegamento a la pared.'],hilo:['Hilo o lana','Dibuja en el aire uniendo puntos. Átalo a soportes que aguanten el peso.'],tiza:['Tiza en el suelo','Se borra con agua. Solo en el suelo del patio.'],luz:['Luz y sombra','Linternas, papel de color en las ventanas o recortes que proyecten sombras.']};
+ const I={medio:['Cuidar el medio ambiente','Que la obra haga pensar en lo que tiramos o en lo que consumimos.'],convivencia:['La convivencia','Que la obra hable de cómo nos tratamos en el centro.'],invisible:['Lo que no se ve','Señalar algo del centro que pasa desapercibido cada día.'],recorrido:['Un recorrido','Que la gente siga un camino y descubra algo al final.']};
+ const fill=(id,o)=>{$i(id).innerHTML=Object.entries(o).map(([k,v])=>`<option value="${k}">${v[0]}</option>`).join('');};fill('itL',L);fill('itM',M);fill('itI',I);
+ function draw(){const l=L[$i('itL').value],m=M[$i('itM').value],i=I[$i('itI').value];
+  out.innerHTML=`<p class="g-kick" style="margin:0 0 6px">Ficha del proyecto</p><h4 style="margin:0 0 10px">${i[0]} · ${l[0].toLowerCase()} · ${m[0].toLowerCase()}</h4>
+  <p><b>La idea.</b> ${i[1]}</p><p><b>El lugar.</b> ${l[1]}</p><p><b>El material.</b> ${m[1]}</p>
+  <p><b>Antes.</b> Boceto en papel con medidas, permiso firmado y una foto del lugar vacío.</p>
+  <p><b>Durante.</b> Montaje en una sesión, fotos del proceso y una persona del grupo encargada de la seguridad.</p>
+  <p><b>Después.</b> Foto general, foto de detalle, vídeo de 30 segundos sin caras, retirada completa y foto del lugar como estaba.</p>`;}
+ ['itL','itM','itI'].forEach(k=>$i(k).addEventListener('change',draw));draw();})();
+
+/* ---------- Retos ---------- */
+if(RetoTxt){
+RetoTxt('rGrb','Grabado · Reto familias del grabado',[['Se talla un taco de linóleo con gubias y se entinta la superficie que queda en alto','En relieve','Lo tallado no coge tinta y sale blanco.'],
+ ['Se raya con una punta la cara plateada de un brik, se entinta y se limpia la superficie','En hueco','La tinta queda dentro de los surcos.'],
+ ['Durero talló su rinoceronte en una plancha de madera','En relieve','La xilografía es grabado en relieve.'],
+ ['Goya mordió con ácido una plancha de cobre para Los Caprichos','En hueco','El aguafuerte es calcografía, grabado en hueco.'],
+ ['Se pinta sobre un cristal y se pone un papel encima para sacar una sola copia','Plano','Es un monotipo. La matriz no tiene relieve.'],
+ ['La tinta atraviesa una pantalla de tela que tiene zonas tapadas','Permeable','Es la serigrafía, como en las Marilyn de Warhol.'],
+ ['Se recorta una plantilla y se pasa la tinta con un rodillo o una esponja a través de ella','Permeable','Es el estarcido.'],
+ ['La litografía separa la tinta con grasa y agua sobre una piedra lisa','Plano','La piedra no se talla.']],['En relieve','En hueco','Plano','Permeable'],6,'Técnica');
+RetoTxt('rExp','Fotografía · Reto exposición',[['Quieres congelar a una jugadora saltando. ¿Qué velocidad eliges?','1/1000 s','Cuanto más corto el tiempo, más se congela el movimiento.'],
+ ['Quieres un retrato con el fondo muy desenfocado. ¿Qué diafragma eliges?','f/2','Un número f pequeño abre mucho el agujero y desenfoca el fondo.'],
+ ['La foto sale con mucho grano en una sala oscura. ¿Qué lo ha causado?','ISO alto','Subir el ISO aclara la foto pero añade ruido.'],
+ ['Una foto muy oscura está…','Subexpuesta','Le ha faltado luz.'],
+ ['Quieres un paisaje enfocado de delante a atrás. ¿Qué diafragma eliges?','f/16','Un número f grande cierra el agujero y aumenta la zona enfocada.'],
+ ['Quieres que el agua de una fuente salga como un velo sedoso','1/15 s','Un tiempo largo deja el agua movida. Mejor con trípode.']],['1/1000 s','1/15 s','f/2','f/16','ISO alto','Subexpuesta','Sobreexpuesta'],5,'Pregunta');
+RetoTxt('rEdi','Fotografía · Reto edición y cianotipia',[['El ajuste que hace los colores más intensos o más apagados','Saturación','La saturación es la intensidad del color.'],
+ ['El ajuste que aumenta la diferencia entre claros y oscuros','Contraste','Con más contraste los negros son más negros y los blancos más blancos.'],
+ ['El color que da la cianotipia','Azul','Cian viene del griego y significa azul oscuro.'],
+ ['La autora del primer libro ilustrado con fotografías, hecho con cianotipias de algas','Anna Atkins','Lo publicó en 1843.'],
+ ['La artista dadá que hizo Corte con el cuchillo de cocina','Hannah Höch','Es un fotomontaje de 1919-1920.'],
+ ['Una imagen hecha con objetos sobre papel sensible, sin cámara','Fotograma','Man Ray los llamó rayogramas.'],
+ ['Juntar trozos de fotografías para crear una imagen nueva','Fotomontaje','Se hace con tijeras o con capas en un programa.']],['Saturación','Contraste','Azul','Anna Atkins','Hannah Höch','Fotograma','Fotomontaje'],6,'Pregunta');
+RetoTxt('rCtm','Arte contemporáneo · Reto tipos de obra',[['Yayoi Kusama llena una sala de espejos y luces y el público entra dentro','Instalación','El espacio entero es la obra.'],
+ ['Robert Smithson construye una espiral de piedras de 450 metros en un lago de Utah','Intervención o land art','Es Spiral Jetty (1970).'],
+ ['Ana Mendieta deja la huella de su cuerpo en la tierra y la fotografía','Performance','La obra es la acción. La foto la documenta.'],
+ ['Nam June Paik sienta una estatua de Buda frente a un televisor que la graba y la muestra','Videoarte','Es TV Buddha (1974).'],
+ ['Agnes Denes siembra un campo de trigo en un solar de Manhattan','Intervención o land art','Es Wheatfield (1982).'],
+ ['Pipilotti Rist graba a una mujer que rompe ventanillas de coches con una flor, a cámara lenta','Videoarte','Es Ever Is Over All (1997).'],
+ ['Christo y Jeanne-Claude envuelven en tela un puente de París durante dos semanas','Intervención o land art','Es el Pont-Neuf empaquetado (1985).']],['Instalación','Intervención o land art','Performance','Videoarte'],6,'Obra');
+}
+})();
+
 /* ===== Programas por apartado: catálogo y tiras de enlaces ===== */
 /* t: 'libre' (libre y gratuito), 'gratis' (gratuito, no libre), 'pago'; c: necesita cuenta */
 const TOOLS={
@@ -9720,7 +9950,7 @@ UDS.eso4=[
   ru:[['Técnica','Uso torpe de la técnica','Uso irregular','Uso correcto','Dominio y uso expresivo'],['Volumen y luz','Sin volumen','Volumen poco convincente','Volumen correcto','Luz y sombra muy expresivas'],['Experimentación','No experimenta','Experimenta poco','Experimenta con varias técnicas','Experimenta y extrae conclusiones propias']]},
  {n:3,t:1,s:10,ti:'Grabado y estampación',
   ap:['Conocer las técnicas de grabado y estampación','Preparar una matriz en goma de carvado o en relieve','Estampar una serie y firmarla'],
-  r:[['En preparación · grabado y estampación',''],['Embaldosados (repetición de un motivo)','#modulares2d/mod-emb'],['Patrimonio aragonés','#patrimonio/pa-aragon']],
+  r:[['Grabado y estampación','#diseno/dis-grabado'],['Embaldosados (repetición de un motivo)','#modulares2d/mod-emb'],['Patrimonio aragonés','#patrimonio/pa-aragon']],
   fin:'Serie de estampas firmadas y numeradas a partir de una matriz propia.',
   ce:[1,2],cr:['1.1','2.1','2.2'],sb:['A'],
   sa:['Mi ex libris','Cada alumno diseña un ex libris (sello para sus libros), lo talla en goma de carvado y estampa una pequeña serie numerada.'],
@@ -9738,7 +9968,7 @@ UDS.eso4=[
   ru:[['Construcción','Piezas que no encajan','Encaje con errores','Construcción correcta','Construcción precisa y cuidada'],['Diseño','Sin idea propia','Idea poco desarrollada','Idea clara','Idea original y funcional'],['Trabajo en equipo','No colabora','Colabora poco','Colabora','Organiza y ayuda al equipo']]},
  {n:5,t:2,s:12,ti:'Fotografía',
   ap:['Entender cómo funciona una cámara y la cámara oscura','Usar el encuadre, la luz y el punto de vista','Hacer un fotomontaje y una fotografía sin cámara'],
-  r:[['La imagen fija y en movimiento','#audiovisual/av-imagen'],['Planos y ángulos de cámara','#audiovisual/av-planos'],['La fotografía y la cámara oscura','#audiovisual/av-foto'],['Láminas de imagen y audiovisual','#audiovisual/av-laminas'],['En preparación · exposición, edición, fotomontaje y cianotipia','']],
+  r:[['La imagen fija y en movimiento','#audiovisual/av-imagen'],['Planos y ángulos de cámara','#audiovisual/av-planos'],['La fotografía y la cámara oscura','#audiovisual/av-foto'],['Láminas de imagen y audiovisual','#audiovisual/av-laminas'],['La exposición. Diafragma, velocidad e ISO','#audiovisual/av-expo'],['Edición, fotomontaje y cianotipia','#audiovisual/av-edicion']],
   fin:'Serie de seis fotografías sobre un tema y una cianotipia o fotograma.',
   ce:[1,3],cr:['1.1','3.1','3.2'],sb:['B'],
   sa:['Mi barrio en seis fotos','El alumnado cuenta una historia de su barrio en seis fotografías con distintos planos y ángulos, y hace un fotograma o cianotipia con objetos cotidianos.'],
@@ -9765,7 +9995,7 @@ UDS.eso4=[
   ru:[['Lenguaje audiovisual','Planos al azar','Algún plano con intención','Planos y montaje adecuados','Planos y montaje muy expresivos'],['Mensaje','Mensaje confuso','Mensaje poco claro','Mensaje claro','Mensaje claro y crítico'],['Trabajo en equipo','No colabora','Colabora poco','Colabora','Organiza y ayuda al equipo']]},
  {n:8,t:3,s:8,ti:'Arte contemporáneo, intervención y videoarte',
   ap:['Conocer la instalación, la performance, el land art y el arte urbano','Relacionar el arte actual con el del pasado','Opinar sobre una obra con argumentos'],
-  r:[['En preparación · arte contemporáneo y videoarte',''],['Referentes','#referentes'],['Cómo analizar una obra de arte','#patrimonio/pa-analisis']],
+  r:[['Arte contemporáneo, intervención y videoarte','#patrimonio/pa-contemp'],['Referentes','#referentes'],['Cómo analizar una obra de arte','#patrimonio/pa-analisis']],
   fin:'Intervención efímera en un espacio del centro, documentada en foto o vídeo.',
   ce:[1,4],cr:['1.2','4.1','4.3'],sb:['A','B'],
   sa:['Intervenimos el instituto','Por grupos diseñan una intervención efímera y sostenible en un espacio del centro, la montan, la documentan y la explican al resto.'],
