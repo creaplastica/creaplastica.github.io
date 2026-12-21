@@ -1475,7 +1475,31 @@ body.board .boardexit{display:block}
     </div></div>
   </article>
 
-  <article class="topic" id="cla-tecnicas"><span class="num">03</span><h3>Técnicas del claroscuro</h3>
+    <article class="topic" id="cla-secas"><span class="num">03</span><h3>Técnicas secas y húmedas</h3>
+    <p>Las técnicas <b>secas</b> se usan tal cual, sin agua. Las <b>húmedas</b> se diluyen en agua o en otro medio y se aplican con pincel. Cada una pide su papel y da un resultado distinto. Elige una para ver cómo se trabaja.</p>
+    <div class="controls" id="tecChips"></div>
+    <div class="cols"><div id="tecCard" class="stage" style="display:block;text-align:left;padding:22px"></div><div class="stage"><svg id="tecSvg" viewBox="0 0 360 220"></svg></div></div>
+    <h4>La dureza del grafito</h4>
+    <p>Los lápices H son duros y grises, para trazos de encaje y dibujo técnico. Los B son blandos y negros, para sombrear. El HB está en medio.</p>
+    <div class="stage" style="padding:12px"><svg id="grafSvg" viewBox="0 0 560 90" role="img" aria-label="Escala de dureza del grafito"></svg></div>
+    <h4>Transparente y opaca</h4>
+    <div class="mini-grid" style="grid-template-columns:repeat(auto-fill,minmax(230px,1fr))"><div class="mini" style="text-align:left"><b style="display:block;margin-bottom:6px">Acuarela</b><p style="font-weight:400;margin:0;font-size:14px;line-height:1.45">Es transparente. El blanco es el del papel, así que se reserva y se pinta de claro a oscuro, por capas. Papel grueso de 300 g.</p></div><div class="mini" style="text-align:left"><b style="display:block;margin-bottom:6px">Témpera o gouache</b><p style="font-weight:400;margin:0;font-size:14px;line-height:1.45">Es opaca. Se puede pintar claro sobre oscuro y corregir. Da colores planos, buenos para carteles. Papel de 200 g o cartulina.</p></div><div class="mini" style="text-align:left"><b style="display:block;margin-bottom:6px">Acrílico</b><p style="font-weight:400;margin:0;font-size:14px;line-height:1.45">Se diluye con agua pero al secar es resistente al agua. Cubre mucho y seca rápido. Sobre cartón, madera o lienzo.</p></div><div class="mini" style="text-align:left"><b style="display:block;margin-bottom:6px">Tinta</b><p style="font-weight:400;margin:0;font-size:14px;line-height:1.45">Con plumilla para líneas y con pincel para manchas. Se puede aguar para hacer grises.</p></div></div>
+    <h4>Proyecto · Autorretrato con tres técnicas</h4>
+    <div class="cols"><div>
+      <p>El rostro tiene unas proporciones que ayudan a encajarlo. Activa las guías para verlas.</p>
+      <div class="controls"><button class="btn" id="caraG">Mostrar guías</button></div>
+      <ul><li>Los <b>ojos</b> están a la mitad de la cabeza, no arriba.</li><li>Entre los dos ojos cabe <b>otro ojo</b>.</li><li>La <b>nariz</b> acaba a la mitad entre los ojos y la barbilla.</li><li>La <b>boca</b> está a un tercio entre la nariz y la barbilla.</li><li>Las <b>orejas</b> van de la altura de las cejas a la de la nariz.</li></ul>
+    </div><div class="stage"><svg id="caraSvg" viewBox="0 0 260 300"></svg></div></div>
+    <ol><li>Hazte una foto de frente con luz lateral, para que haya luces y sombras claras, e imprímela o mírala en grande.</li><li>Encaja la cabeza con las guías, a lápiz HB y muy suave.</li><li>Haz tres versiones del mismo autorretrato en A4. La primera con grafito o carboncillo (claroscuro). La segunda con lápices de color o ceras. La tercera con acuarela, témpera o tinta.</li><li>Escribe debajo de cada una la técnica y qué te ha costado más.</li><li>Elige la que más te gusta y explica por qué.</li></ol>
+    <h4>Referentes</h4>
+    <ul><li><b>Rembrandt</b> se retrató cerca de ochenta veces, en pintura, dibujo y grabado.</li><li><b>Käthe Kollwitz</b> hizo autorretratos a carboncillo y litografía durante toda su vida.</li><li><b>Frida Kahlo</b> pintó muchos autorretratos al óleo, como <i>Autorretrato con collar de espinas</i> (1940).</li><li><b>Antonio López</b> dibuja a lápiz con un realismo minucioso.</li><li><b>Paula Rego</b> trabajó con pastel en grandes formatos.</li></ul>
+    <div class="tools" data-tools="cpdis,krita"></div>
+    <div class="dcv-reto"><h4>Reto · ¿Seca o húmeda?</h4><p>Te describimos un material. Elige si es una técnica seca o húmeda.</p>
+      <div class="controls"><button class="btn primary" id="rTecStart">Empezar el reto</button></div>
+      <div id="rTecStage" class="dcv-stage"></div><div id="rTecOps" class="controls"></div><div class="msg" id="rTecMsg" role="status"></div></div>
+  </article>
+
+  <article class="topic" id="cla-tecnicas"><span class="num">04</span><h3>Técnicas del claroscuro</h3>
     <p>Hay muchas formas de conseguir los valores con el lápiz. Elige la que mejor encaje con lo que dibujas, pero mantén la misma en todo el dibujo.</p>
     <ul><li><b>Rayado.</b> Líneas paralelas, más juntas y más marcadas cuanto más oscuro.</li>
     <li><b>Cruzado.</b> Capas de rayado en distintas direcciones. Cada capa oscurece un poco más.</li>
@@ -1485,7 +1509,7 @@ body.board .boardexit{display:block}
     <div class="controls"><button class="btn" id="clTecLuz">Cambiar la luz</button></div>
   </article>
 
-  <article class="topic" id="cla-sombra"><span class="num">04</span><h3>La sombra arrojada</h3>
+  <article class="topic" id="cla-sombra"><span class="num">05</span><h3>La sombra arrojada</h3>
     <div class="cols"><div>
       <p>La sombra arrojada se construye con <b>rayos de luz</b>. Cada rayo que pasa rozando el borde del objeto marca hasta dónde llega la sombra en el suelo.</p>
       <ul><li><b>Foco cercano</b> (una bombilla o una vela). Los rayos salen de un punto y se abren. Cuanto más bajo está el foco, más larga es la sombra.</li>
@@ -1496,14 +1520,14 @@ body.board .boardexit{display:block}
     </div><div class="stage"><svg id="clSo" viewBox="0 0 520 320" style="width:100%;max-width:520px;touch-action:none"></svg></div></div>
   </article>
 
-  <article class="topic" id="cla-arte"><span class="num">05</span><h3>El claroscuro en el arte</h3>
+  <article class="topic" id="cla-arte"><span class="num">06</span><h3>El claroscuro en el arte</h3>
     <p>En el Renacimiento, <b>Leonardo da Vinci</b> pasaba de la luz a la sombra sin contornos, con un esfumado muy suave. En el Barroco, <b>Caravaggio</b> llevó el contraste al extremo con un fondo casi negro y un foco intenso que saca a las figuras de la oscuridad. Es el <b>tenebrismo</b>. Lo siguieron <b>Artemisia Gentileschi</b>, <b>José de Ribera</b> y <b>Francisco de Zurbarán</b>, cuyos bodegones de cacharros sobre fondo oscuro, en el Museo del Prado, son un ejemplo perfecto para estudiar el volumen. <b>Clara Peeters</b> pintó bodegones con la misma luz lateral.</p>
     <div class="cols"><figure style="margin:0"><img loading="lazy" decoding="async" src="media/30ca4b15e4f7.webp" alt="Bodegón de sólidos blancos con luz difusa y sombras suaves" style="width:100%;border-radius:12px"><figcaption class="note">Luz difusa. Poco contraste y sombras suaves. Se ve todo, pero el volumen es más plano.</figcaption></figure>
     <figure style="margin:0"><img loading="lazy" decoding="async" src="media/b1ab67271c27.webp" alt="El mismo bodegón con un foco lateral intenso y el fondo en negro" style="width:100%;border-radius:12px"><figcaption class="note">Tenebrismo. Un solo foco lateral y el fondo en negro. El contraste dramatiza la escena y el volumen se marca mucho.</figcaption></figure></div>
     <figure style="margin:18px 0 0"><img loading="lazy" decoding="async" src="media/09adca0f319a.webp" alt="Francisco de Goya, El 3 de mayo de 1808 en Madrid" style="width:100%;border-radius:12px"><figcaption class="note">Francisco de Goya, <i>El 3 de mayo de 1808 en Madrid</i> (1814). Museo del Prado. El farol del suelo es el único foco. Ilumina al hombre de la camisa blanca y deja a los soldados de espaldas en la sombra.</figcaption></figure>
   </article>
 
-  <article class="topic" id="cla-reto"><span class="num">06</span><h3>Reto · ¿De dónde viene la luz?</h3>
+  <article class="topic" id="cla-reto"><span class="num">07</span><h3>Reto · ¿De dónde viene la luz?</h3>
     <div class="cols"><div>
       <p>Observa la esfera y su sombra y elige de dónde viene la luz. Fíjate en dónde está el brillo y hacia dónde cae la sombra arrojada. Son ocho esferas.</p>
       <div class="controls"><button class="btn primary" id="clRtStart">Empezar el reto</button></div>
@@ -1511,7 +1535,7 @@ body.board .boardexit{display:block}
     </div><div class="stage"><canvas id="clRtCv" width="520" height="440" style="width:100%;max-width:520px;border-radius:12px"></canvas></div></div>
   </article>
 
-  <article class="topic" id="cla-proyecto"><span class="num">07</span><h3>Proyecto · Sombrea tu bodegón</h3>
+  <article class="topic" id="cla-proyecto"><span class="num">08</span><h3>Proyecto · Sombrea tu bodegón</h3>
     <div class="cols"><div>
       <p>Recupera la lámina del bodegón que dibujaste en línea en <a href="#composicion/com-bodegon">La composición</a>. Ahora le das volumen.</p>
       <ol><li>Localiza el foco de luz y la dirección de las sombras.</li>
@@ -1524,7 +1548,7 @@ body.board .boardexit{display:block}
     </div><div><img loading="lazy" decoding="async" src="media/a685ecd92ad5.webp" alt="Bodegón de cubo, cilindro y esfera de escayola" style="width:100%;border-radius:12px"></div></div>
   </article>
 
-  <article class="topic" id="cla-laminas"><span class="num">08</span><h3>Láminas para imprimir</h3>
+  <article class="topic" id="cla-laminas"><span class="num">09</span><h3>Láminas para imprimir</h3>
     <p>Imprime la lámina a tamaño real, resuélvela con lápices de distinta dureza, escanéala con el móvil y entrégala en <a href="#laminas/lam-entrega">Entregar una lámina</a>.</p>
     <div id="claLam" class="mini-grid" style="grid-template-columns:repeat(auto-fill,minmax(250px,1fr))"></div>
     <div class="controls"><a class="btn" href="fichas/Fichas_Claroscuro.pdf" target="_blank" rel="noopener">Descargar todas las láminas (PDF)</a></div>
@@ -1672,7 +1696,7 @@ body.board .boardexit{display:block}
     <div class="dcv-reto"><h4>Reto · ¿Qué familia de grabado es?</h4><p>Te describimos una técnica. Elige si es en relieve, en hueco, plana o permeable.</p>
       <div class="controls"><button class="btn primary" id="rGrbStart">Empezar el reto</button></div>
       <div id="rGrbStage" class="dcv-stage"></div><div id="rGrbOps" class="controls"></div><div class="msg" id="rGrbMsg" role="status"></div></div>
-    <p class="note" style="margin-top:14px"><b>Producto final de la unidad.</b> Una serie de estampas firmadas y numeradas a partir de una matriz propia. Haz bocetos, pasa el dibujo invertido a la plancha, talla, saca una prueba de estado, corrige y estampa la tirada. Firma y numera cada estampa a lápiz.</p>
+    <p style="margin-top:14px"><b>Cómo hacer el producto final.</b> Haz bocetos, pasa el dibujo invertido a la plancha, talla, saca una prueba de estado, corrige y estampa la tirada. Firma y numera cada estampa a lápiz.</p>
   </article>
 
   <article class="topic" id="dis-laminas"><span class="num">08</span><h3>Láminas para imprimir</h3>
@@ -2029,7 +2053,6 @@ body.board .boardexit{display:block}
     <div class="dcv-reto"><h4>Reto · Edición, fotomontaje y cianotipia</h4><p>Lee cada frase y elige la respuesta.</p>
       <div class="controls"><button class="btn primary" id="rEdiStart">Empezar el reto</button></div>
       <div id="rEdiStage" class="dcv-stage"></div><div id="rEdiOps" class="controls"></div><div class="msg" id="rEdiMsg" role="status"></div></div>
-    <p class="note" style="margin-top:14px"><b>Producto final de la unidad.</b> Una serie de seis fotografías sobre un tema, editadas con cuidado y con el mismo estilo, y una cianotipia o un fotograma.</p>
   </article>
 
   <article class="topic" id="av-cine"><span class="num">07</span><h3>Los movimientos de cámara en el cine</h3>
@@ -2185,7 +2208,6 @@ body.board .boardexit{display:block}
     <div class="dcv-reto"><h4>Reto · ¿Qué tipo de obra es?</h4><p>Te describimos una obra. Elige si es instalación, intervención, performance o videoarte.</p>
       <div class="controls"><button class="btn primary" id="rCtmStart">Empezar el reto</button></div>
       <div id="rCtmStage" class="dcv-stage"></div><div id="rCtmOps" class="controls"></div><div class="msg" id="rCtmMsg" role="status"></div></div>
-    <p class="note" style="margin-top:14px"><b>Producto final de la unidad.</b> Una intervención efímera en un espacio del centro, documentada con fotos (antes, durante y después) o con un vídeo corto.</p>
   </article>
 
   <article class="topic" id="pa-laminas"><span class="num">05</span><h3>Láminas para imprimir</h3>
@@ -2345,7 +2367,21 @@ body.board .boardexit{display:block}
     </div>
   </article>
 
-  <article class="topic" id="tra-proyecto"><span class="num">10</span><h3>Proyecto de composición geométrica abstracta</h3>
+  <article class="topic" id="tra-mudejar"><span class="num">10</span><h3>Proyecto · La estrella mudéjar</h3>
+    <div class="cols"><div>
+      <p>El arte mudéjar aragonés decora torres y techos con <b>lazos</b>, estrellas de cintas que se cruzan por encima y por debajo. La más sencilla es la <b>estrella de ocho puntas</b>, que sale de dos cuadrados girados 45°. Se construye solo con regla y compás.</p>
+      <p>Avanza paso a paso con el deslizador.</p>
+      <label class="rng">Paso <span id="mdjV"></span> <input type="range" id="mdj" min="1" max="6" value="1"></label>
+      <p class="note" id="mdjTxt" role="status"></p>
+      <div class="controls" id="mdjCol"></div>
+    </div><div class="stage"><svg id="mdjSvg" viewBox="0 0 300 300"></svg></div></div>
+    <h4>Dónde verla</h4>
+    <p>En la torre de San Martín y la torre del Salvador de Teruel, en la torre de San Pablo y la Aljafería de Zaragoza y en la colegiata de Calatayud. El Mudéjar de Aragón es Patrimonio Mundial de la UNESCO.</p>
+    <h4>Cómo hacer el producto final</h4>
+    <ol><li>En una hoja A4, dibuja una circunferencia de 8 cm de radio en el centro.</li><li>Traza dos diámetros perpendiculares y sus bisectrices. Tienes ocho puntos en la circunferencia.</li><li>Une los puntos de dos en dos para hacer el primer cuadrado y después el segundo, girado 45°.</li><li>Dibuja otra estrella igual hacia dentro, a 5 mm, para que cada línea se convierta en una cinta.</li><li>Decide en cada cruce qué cinta pasa por encima y borra los trozos de la que pasa por debajo.</li><li>Colorea con dos o tres colores planos, como los azulejos de Teruel (verde, blanco, ocre y negro).</li></ol>
+  </article>
+
+  <article class="topic" id="tra-proyecto"><span class="num">11</span><h3>Proyecto de composición geométrica abstracta</h3>
     <p>Crea una composición abstracta en una lámina A4 (marco de 180 × 260 mm) usando <b>solo formas construidas</b> con regla, escuadra, cartabón y compás. Tiene que parecer una obra, no un ejercicio.</p>
     <div class="cols"><div>
       <h4>Tu composición debe incluir</h4>
@@ -2363,7 +2399,7 @@ body.board .boardexit{display:block}
     </div></div>
     <div class="tools" data-tools="cp2d,cpdis,geogebra,inkscape"></div>
   </article>
-  <article class="topic" id="tra-laminas"><span class="num">11</span><h3>Láminas para imprimir</h3>
+  <article class="topic" id="tra-laminas"><span class="num">12</span><h3>Láminas para imprimir</h3>
     <p>Cada curso tiene su juego de láminas, con un recuadro «Recuerda» y un ejemplo resuelto. Imprímelas al 100 %, resuélvelas con tus instrumentos, escanéalas con el móvil y entrégalas en <a href="#laminas/lam-entrega">Entregar una lámina</a>. Usa el filtro de arriba para ver solo las de tu curso.</p>
     <div class="lam-curso" data-cursos="eso1"><h4>1.º ESO</h4><div class="mini-grid" style="grid-template-columns:repeat(auto-fill,minmax(230px,1fr))"><div class="mini" style="text-align:left"><span class="note">Lámina 1</span><b style="display:block;margin:4px 0 10px">Paralelas y perpendiculares</b><a class="btn" href="fichas/Fichas_Trazados_1ESO.pdf#page=1" target="_blank" rel="noopener">Abrir e imprimir</a></div><div class="mini" style="text-align:left"><span class="note">Lámina 2</span><b style="display:block;margin:4px 0 10px">Mediatriz y bisectriz</b><a class="btn" href="fichas/Fichas_Trazados_1ESO.pdf#page=2" target="_blank" rel="noopener">Abrir e imprimir</a></div><div class="mini" style="text-align:left"><span class="note">Lámina 3</span><b style="display:block;margin:4px 0 10px">Los ángulos</b><a class="btn" href="fichas/Fichas_Trazados_1ESO.pdf#page=3" target="_blank" rel="noopener">Abrir e imprimir</a></div><div class="mini" style="text-align:left"><span class="note">Lámina 4</span><b style="display:block;margin:4px 0 10px">El teorema de Tales</b><a class="btn" href="fichas/Fichas_Trazados_1ESO.pdf#page=4" target="_blank" rel="noopener">Abrir e imprimir</a></div><div class="mini" style="text-align:left"><span class="note">Lámina 5</span><b style="display:block;margin:4px 0 10px">Triángulos y cuadriláteros</b><a class="btn" href="fichas/Fichas_Trazados_1ESO.pdf#page=5" target="_blank" rel="noopener">Abrir e imprimir</a></div><div class="mini" style="text-align:left"><span class="note">Lámina 6</span><b style="display:block;margin:4px 0 10px">Polígonos inscritos</b><a class="btn" href="fichas/Fichas_Trazados_1ESO.pdf#page=6" target="_blank" rel="noopener">Abrir e imprimir</a></div></div><div class="controls"><a class="btn" href="fichas/Fichas_Trazados_1ESO.pdf" target="_blank" rel="noopener">Las seis láminas de 1.º ESO (PDF)</a><a class="btn" href="fichas/Fichas_Poligonos_regulares.pdf" target="_blank" rel="noopener">Polígonos regulares, modelos resueltos (PDF)</a></div></div>
     <div class="lam-curso" data-cursos="eso2"><h4>2.º ESO</h4><div class="mini-grid" style="grid-template-columns:repeat(auto-fill,minmax(230px,1fr))"><div class="mini" style="text-align:left"><span class="note">Ficha 0</span><b style="display:block;margin:4px 0 10px">Repaso de trazados básicos</b><a class="btn" href="fichas/Fichas_Trazados_2ESO_complementarias.pdf#page=1" target="_blank" rel="noopener">Abrir e imprimir</a></div><div class="mini" style="text-align:left"><span class="note">Ficha 1</span><b style="display:block;margin:4px 0 10px">Polígonos regulares</b><a class="btn" href="fichas/Fichas_Trazados_II.pdf#page=1" target="_blank" rel="noopener">Abrir e imprimir</a></div><div class="mini" style="text-align:left"><span class="note">Ficha 2</span><b style="display:block;margin:4px 0 10px">Polígonos estrellados</b><a class="btn" href="fichas/Fichas_Trazados_II.pdf#page=2" target="_blank" rel="noopener">Abrir e imprimir</a></div><div class="mini" style="text-align:left"><span class="note">Ficha 3</span><b style="display:block;margin:4px 0 10px">Tangencias y enlaces</b><a class="btn" href="fichas/Fichas_Trazados_II.pdf#page=3" target="_blank" rel="noopener">Abrir e imprimir</a></div><div class="mini" style="text-align:left"><span class="note">Ficha 4</span><b style="display:block;margin:4px 0 10px">Curvas técnicas</b><a class="btn" href="fichas/Fichas_Trazados_II.pdf#page=4" target="_blank" rel="noopener">Abrir e imprimir</a></div><div class="mini" style="text-align:left"><span class="note">Ficha 5</span><b style="display:block;margin:4px 0 10px">Transformaciones en el plano</b><a class="btn" href="fichas/Fichas_Trazados_II.pdf#page=5" target="_blank" rel="noopener">Abrir e imprimir</a></div><div class="mini" style="text-align:left"><span class="note">Ficha 7</span><b style="display:block;margin:4px 0 10px">Óvalo, ovoide y espiral</b><a class="btn" href="fichas/Fichas_Trazados_2ESO_complementarias.pdf#page=2" target="_blank" rel="noopener">Abrir e imprimir</a></div></div><div class="controls"><a class="btn" data-ud1 data-cursos-fijo="eso2" href="#" target="_blank" rel="noopener">UD 1 · Dibujo geométrico I (PDF)</a><a class="btn" href="fichas/Fichas_Trazados_II.pdf" target="_blank" rel="noopener">Trazados II · fichas 1 a 6 (PDF)</a><a class="btn" href="fichas/Fichas_Trazados_2ESO_complementarias.pdf" target="_blank" rel="noopener">Fichas 0 y 7 (PDF)</a><a class="btn" href="fichas/Fichas_Tangencias.pdf" target="_blank" rel="noopener">Tangencias · 2.º ESO y DT I (PDF)</a></div></div>
@@ -2472,7 +2508,19 @@ body.board .boardexit{display:block}
     <li><b>Red isométrica en volumen.</b> Doblando una red de triángulos equiláteros por sus líneas se obtienen figuras tridimensionales.</li></ul>
     <div class="tools" data-tools="cp3d,tinkercad"></div>
   </article>
-  <article class="topic" id="m3-laminas"><span class="num">04</span><h3>Láminas para imprimir</h3>
+    <article class="topic" id="m3-lampara"><span class="num">04</span><h3>Proyecto · Lámpara poliédrica</h3>
+    <div class="cols"><div>
+      <p>Un poliedro de cartulina con ventanas recortadas se convierte en una lámpara. La luz sale por los huecos y dibuja sombras en la pared. Elige el poliedro y mira lo que vas a necesitar.</p>
+      <div class="controls" id="lmpChips"></div>
+      <div id="lmpOut"></div>
+    </div><div class="stage"><svg id="lmpSvg" viewBox="0 0 300 260"></svg></div></div>
+    <h4>Cómo hacer el producto final</h4>
+    <ol><li>Elige el poliedro y dibuja su desarrollo en cartulina con regla y compás. Cada arista de 8 a 10 cm.</li><li>Añade pestañas de 1 cm, en la mitad de las aristas abiertas (una por cada arista que tengas que pegar).</li><li>Dibuja en cada cara una ventana geométrica, dejando un marco de al menos 1 cm. Recórtala con cúter sobre una base de corte.</li><li>Pega papel vegetal o de seda por dentro, si quieres que la luz salga tamizada o de color.</li><li>Marca los dobleces con la punta de la tijera y una regla, dobla y pega.</li><li>Modela el mismo poliedro en Studio Crea 3D o CAD y saca una captura para la memoria.</li></ol>
+    <p class="note"><b>Seguridad.</b> Usa solo una luz LED a pilas o una vela LED. Nunca una bombilla de las que se calientan ni una vela de verdad, porque la cartulina arde.</p>
+    <div class="tools" data-tools="cp3d,cpmoldes"></div>
+  </article>
+
+  <article class="topic" id="m3-laminas"><span class="num">05</span><h3>Láminas para imprimir</h3>
     <p>Imprime la lámina, resuélvela, escanéala con el móvil y entrégala en <a href="#laminas/lam-entrega">Entregar una lámina</a>.</p>
     <div class="mini-grid" style="grid-template-columns:repeat(auto-fill,minmax(250px,1fr))"><div class="mini" style="text-align:left"><span class="note">Ficha 1</span><b style="display:block;margin:4px 0 10px">Los sólidos platónicos</b><a class="btn" href="fichas/Fichas_Modulares3D.pdf#page=1" target="_blank" rel="noopener">Abrir e imprimir</a></div><div class="mini" style="text-align:left"><span class="note">Ficha 2</span><b style="display:block;margin:4px 0 10px">Desarrollos</b><a class="btn" href="fichas/Fichas_Modulares3D.pdf#page=2" target="_blank" rel="noopener">Abrir e imprimir</a></div><div class="mini" style="text-align:left"><span class="note">Ficha 3</span><b style="display:block;margin:4px 0 10px">Recortable, tetraedro y octaedro</b><a class="btn" href="fichas/Fichas_Modulares3D.pdf#page=3" target="_blank" rel="noopener">Abrir e imprimir</a></div></div>
     <div class="controls"><a class="btn" href="fichas/Fichas_Modulares3D.pdf" target="_blank" rel="noopener">Descargar todas las láminas (PDF)</a></div>
@@ -2898,7 +2946,24 @@ body.board .boardexit{display:block}
     </div>
   </article>
 
-  <article class="topic" id="vis-experto"><span class="num">03</span><h3>Nivel experto con curvas y planos inclinados</h3>
+  <article class="topic" id="vis-catalogo"><span class="num">03</span><h3>Proyecto · Catálogo de piezas</h3>
+    <div class="cols"><div>
+      <p>Un catálogo técnico presenta cada pieza dos veces. Una <b>perspectiva</b> para entender cómo es de un vistazo y sus <b>vistas</b> (alzado, planta y perfil) para poder fabricarla. Así trabajan las empresas que venden piezas, muebles o juguetes de construcción.</p>
+      <h4>Cómo hacer el producto final</h4>
+      <ol><li>Elige cuatro piezas. Pueden ser del simulador de vistas, de las láminas o inventadas por ti con cubos.</li><li>Para cada pieza usa media hoja A4 apaisada, con un recuadro y un cajetín pequeño con su número y su nombre.</li><li>A la izquierda, dibuja la pieza en perspectiva isométrica.</li><li>A la derecha, sus tres vistas en el sistema europeo (alzado arriba a la izquierda, planta debajo y perfil izquierdo a la derecha del alzado).</li><li>Repasa las aristas vistas con línea gruesa y las ocultas con discontinua.</li><li>Haz una portada con el nombre de tu catálogo y un índice.</li></ol>
+    </div><div class="stage"><svg viewBox="0 0 420 300" role="img" aria-label="Página de catálogo con perspectiva y vistas">
+      <rect x="10" y="10" width="400" height="280" fill="#fff" stroke="#2C3550" stroke-width="2"/><rect x="270" y="250" width="140" height="40" fill="none" stroke="#2C3550"/>
+      <text x="278" y="266" font-family="Inter" font-size="10" fill="#2C3550">Pieza 3 · Escalón</text><text x="278" y="281" font-family="Inter" font-size="9" fill="#8A93A8">Catálogo de Lucía M.</text>
+      <g stroke="#2C3550" stroke-width="2" fill="#E6ECF4"><path d="M60 170 L120 205 L180 170 L120 135Z" fill="#F4F6FA"/><path d="M60 170 V220 L120 255 V205Z"/><path d="M120 205 V255 L180 220 V170Z" fill="#C9D3E3"/>
+      <path d="M60 170 V120 L90 137 V187" fill="#E6ECF4"/><path d="M60 120 L90 103 L120 120 L90 137Z" fill="#F4F6FA"/><path d="M90 137 L120 120 V152" fill="none"/></g>
+      <text x="60" y="40" font-family="Inter" font-size="11" fill="#8A93A8">Perspectiva isométrica</text>
+      <g stroke="#2C3550" stroke-width="2" fill="none"><path d="M230 60 h60 v60 h-60z M230 90 h30 v-30"/><path d="M230 150 h60 v50 h-60z"/><path d="M310 60 h50 v60 h-50z M310 90 h25 v-30"/></g>
+      <text x="230" y="50" font-family="Inter" font-size="10" fill="#8A93A8">Alzado</text><text x="230" y="215" font-family="Inter" font-size="10" fill="#8A93A8">Planta</text><text x="310" y="50" font-family="Inter" font-size="10" fill="#8A93A8">Perfil izq.</text>
+    </svg></div></div>
+    <div class="tools" data-tools="cp3d,cp2d"></div>
+  </article>
+
+  <article class="topic" id="vis-experto"><span class="num">04</span><h3>Nivel experto con curvas y planos inclinados</h3>
     <p>Piezas con planos inclinados, arcos y redondeos. Observa la pieza (puedes girarla) y elige la vista correcta del alzado, la planta y el perfil entre tres opciones. Atención a las aristas ocultas y a desde qué lado se mira cada vista. Para dibujarlas a mano, usa las <a href="#laminas">láminas de nivel experto</a>.</p>
     <div class="exbar" id="expEx"></div>
     <div class="sim">
@@ -2912,7 +2977,7 @@ body.board .boardexit{display:block}
     </div>
   </article>
 
-  <article class="topic" id="vis-modelado"><span class="num">04</span><h3>Modelado en 3D a partir de las vistas</h3>
+  <article class="topic" id="vis-modelado"><span class="num">05</span><h3>Modelado en 3D a partir de las vistas</h3>
     <p>El camino inverso. A partir del alzado, la planta y el perfil, construye la pieza en perspectiva. Pulsa cada casilla de la cuadrícula (que es la planta vista desde arriba) para apilar cubos.</p>
     <div class="controls" style="margin-top:0"><button class="chip on" data-mlv="e">Elemental · 2×2×2</button><button class="chip" data-mlv="m">Medio · 3×3×3</button></div>
     <div class="exbar" id="modEx"></div>
@@ -2929,7 +2994,7 @@ body.board .boardexit{display:block}
     <div class="tools" data-tools="cp3d,tinkercad,sketchup,ingetrazo"></div>
   </article>
 
-  <article class="topic" id="vis-gen"><span class="num">05</span><h3>Generador de piezas · 4×4×4</h3>
+  <article class="topic" id="vis-gen"><span class="num">06</span><h3>Generador de piezas · 4×4×4</h3>
     <div class="cols"><div>
       <p>Crea tus propias piezas sobre una red de 4×4×4 cubos y conviértelas en un ejercicio. Cada pieza tiene un <b>código</b> que puedes compartir. Quien lo escriba aquí obtendrá la misma pieza.</p>
       <div style="display:flex;gap:18px;align-items:flex-start;flex-wrap:wrap"><div><p class="note" style="margin:0 0 6px">Fondo ↑ · Frente ↓</p><div class="hgrid" id="genGrid"></div></div>
@@ -8557,7 +8622,7 @@ const $i=id=>document.getElementById(id);
 (function(){const svg=$i('edSvg');if(!svg)return;
  svg.innerHTML=`<g id="edG"><rect width="400" height="260" fill="#E8B07A"/><rect width="400" height="150" fill="#F2C98E"/><circle cx="290" cy="110" r="34" fill="#F6E3A1"/>
   <path d="M0 160 L90 120 L170 150 L260 105 L400 150 V260 H0Z" fill="#8C6A8E"/><path d="M0 200 L120 170 L240 195 L400 175 V260 H0Z" fill="#4F5F86"/>
-  <rect x="0" y="222" width="400" height="38" fill="#2E3D5E"/><path d="M300 222 l-8 -30 l-6 -2 M300 222 l10 -28" stroke="#1F2A40" stroke-width="3" fill="none"/><circle cx="292" cy="186" r="7" fill="#1F2A40"/></g>`;
+  <rect x="0" y="222" width="400" height="38" fill="#2E3D5E"/><rect x="318" y="190" width="5" height="34" fill="#1F2A40"/><path d="M320 150 L304 196 H336Z" fill="#1F2A40"/><rect x="58" y="200" width="4" height="24" fill="#1F2A40"/><path d="M60 172 L49 206 H71Z" fill="#1F2A40"/></g>`;
  const g=$i('edG');
  function draw(){const L=+$i('edL').value/100,C=+$i('edC').value/100,S=+$i('edS').value/100,T=+$i('edT').value;
   g.style.filter=`brightness(${L}) contrast(${C}) saturate(${S}) ${T>0?`sepia(${T/100})`:''} hue-rotate(${T<0?T*.8:0}deg)`;}
@@ -8625,6 +8690,122 @@ RetoTxt('rCtm','Arte contemporáneo · Reto tipos de obra',[['Yayoi Kusama llena
  ['Pipilotti Rist graba a una mujer que rompe ventanillas de coches con una flor, a cámara lenta','Videoarte','Es Ever Is Over All (1997).'],
  ['Christo y Jeanne-Claude envuelven en tela un puente de París durante dos semanas','Intervención o land art','Es el Pont-Neuf empaquetado (1985).']],['Instalación','Intervención o land art','Performance','Videoarte'],6,'Obra');
 }
+})();
+
+/* ===== Productos finales y apartados que faltaban (21/12/2026) ===== */
+(function(){
+const D=window.CPDCV;const {RetoTxt}=D||{};
+const NV='#2C3550',GR='#8A93A8',YL='#D8B04A',RD='#C9483B',BL='#2F6FB6';
+const $i=id=>document.getElementById(id);
+
+/* ---------- Estrella mudéjar ---------- */
+(function(){const svg=$i('mdjSvg');if(!svg)return;const C=150,R=115;let col=0;
+ const PAL=[['Teruel',['#2E7D5B','#F3EBD8','#C9963A']],['Aljafería',['#2C3550','#E9EDF5','#C9483B']],['Sin color',['none','none','none']]];
+ $i('mdjCol').innerHTML=PAL.map((p,i)=>`<button class="chip${i===col?' on':''}" data-mc="${i}">${p[0]}</button>`).join('');
+ const P=k=>[C+R*Math.cos(k*Math.PI/4-Math.PI/2),C+R*Math.sin(k*Math.PI/4-Math.PI/2)];
+ const sq=(o,r)=>[0,2,4,6].map(k=>{const a=(k+o)*Math.PI/4-Math.PI/2;return [C+r*Math.cos(a),C+r*Math.sin(a)];});
+ const pts=a=>a.map(p=>p.map(v=>v.toFixed(1)).join(',')).join(' ');
+ const TX=['Dibuja una circunferencia con el compás.','Traza dos diámetros perpendiculares.','Traza las bisectrices. Ya tienes ocho puntos iguales.','Une los puntos de dos en dos. Es el primer cuadrado.','Une los otros cuatro. Es el segundo cuadrado, girado 45°. Ya tienes la estrella de ocho puntas.','Repite la estrella hacia dentro para hacer cintas, decide qué cinta pasa por encima en cada cruce y colorea.'];
+ function draw(){const n=+$i('mdj').value;$i('mdjV').textContent=n+' de 6';$i('mdjTxt').textContent=TX[n-1];const c=PAL[col][1];let s='';
+  const L='stroke="'+GR+'" stroke-width="1" fill="none"';
+  if(n<6)s+=`<circle cx="${C}" cy="${C}" r="${R}" ${L}/>`;
+  if(n>=2&&n<6)s+=`<path d="M${C-R} ${C}H${C+R}M${C} ${C-R}V${C+R}" ${L} stroke-dasharray="4 3"/>`;
+  if(n>=3&&n<6){const a=P(1),b=P(5),d=P(3),e=P(7);s+=`<path d="M${a}L${b}M${d}L${e}" ${L} stroke-dasharray="4 3"/>`;for(let k=0;k<8;k++){const p=P(k);s+=`<circle cx="${p[0]}" cy="${p[1]}" r="3.5" fill="${RD}"/>`;}}
+  if(n>=4&&n<6)s+=`<polygon points="${pts(sq(0,R))}" fill="none" stroke="${NV}" stroke-width="2.2"/>`;
+  if(n>=5&&n<6)s+=`<polygon points="${pts(sq(1,R))}" fill="none" stroke="${NV}" stroke-width="2.2"/>`;
+  if(n===6){const w=14;
+   s+=`<rect x="10" y="10" width="280" height="280" fill="${c[0]==='none'?'#fff':c[0]}" rx="8"/>`;
+   s+=`<polygon points="${pts(sq(0,R*.42))}" fill="${c[2]==='none'?'#fff':c[2]}"/><polygon points="${pts(sq(1,R*.42))}" fill="${c[2]==='none'?'#fff':c[2]}"/>`;
+   const band=(o,top)=>`<polygon points="${pts(sq(o,R))}" fill="none" stroke="${NV}" stroke-width="${w+4}" stroke-linejoin="miter"/><polygon points="${pts(sq(o,R))}" fill="none" stroke="${c[1]==='none'?'#fff':c[1]}" stroke-width="${w}" stroke-linejoin="miter"/>`;
+   s+=band(0)+band(1);
+   /* cruces: la cinta del primer cuadrado pasa por encima en cruces alternos */
+   const A=sq(0,R),B=sq(1,R);const seg=(p,q,t)=>[p[0]+(q[0]-p[0])*t,p[1]+(q[1]-p[1])*t];
+   for(let i=0;i<4;i++){const p=A[i],q=A[(i+1)%4],t=i%2?0.293:0.707,m=seg(p,q,t),ang=Math.atan2(q[1]-p[1],q[0]-p[0])*180/Math.PI;
+    s+=`<g transform="translate(${m[0]} ${m[1]}) rotate(${ang})"><rect x="-13" y="${-(w+4)/2}" width="26" height="${w+4}" fill="${NV}"/><rect x="-14" y="${-w/2}" width="28" height="${w}" fill="${c[1]==='none'?'#fff':c[1]}"/></g>`;}
+  }
+  svg.innerHTML=s;}
+ $i('mdj').addEventListener('input',draw);
+ $i('mdjCol').addEventListener('click',e=>{const b=e.target.closest('[data-mc]');if(!b)return;col=+b.dataset.mc;$i('mdjCol').querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===b));$i('mdj').value=6;draw();});draw();})();
+
+/* ---------- Técnicas secas y húmedas ---------- */
+(function(){const card=$i('tecCard');if(!card)return;
+ const T={grafito:['Grafito','seca','Lápices del 6H al 8B y barras de grafito.','Papel de dibujo de 120 a 200 g.','Encaja con H o HB y sombrea por capas con B. El difumino funde los grises y la goma moldeable saca luces.','Se mancha poco. Fija el dibujo con laca si lo vas a guardar.'],
+  carbon:['Carboncillo','seca','Ramas de sauce o vid carbonizadas y lápices de carbón.','Papel verjurado o de 120 g con algo de grano.','Da negros intensos y manchas grandes. Se trabaja con la mano suelta y se difumina con los dedos o un trapo.','Mancha mucho. Necesita fijador.'],
+  color:['Lápices de color y ceras','seca','Lápices de color, ceras blandas y pasteles.','Papel de 160 g o cartulina de color.','El color se mezcla en el papel, por capas. Con pastel y ceras blandas se puede cubrir mucho y mezclar con el dedo.','Los pasteles se fijan como el carboncillo.'],
+  acuarela:['Acuarela','húmeda','Pastillas o tubos de acuarela, pinceles redondos y agua.','Papel de acuarela de 300 g, pegado con cinta para que no se ondule.','Es transparente. Se reserva el blanco del papel y se pinta de claro a oscuro. Húmedo sobre húmedo para manchas suaves, húmedo sobre seco para bordes nítidos.','Se limpia con agua.'],
+  tempera:['Témpera','húmeda','Témpera o gouache, pinceles planos y paleta.','Cartulina o papel de 200 g.','Es opaca. Se puede poner claro sobre oscuro y corregir. Ideal para colores planos y carteles.','Se limpia con agua.'],
+  tinta:['Tinta','húmeda','Tinta china, plumilla, pincel y rotuladores calibrados.','Papel liso de 200 g.','La plumilla da líneas finas y el pincel manchas. Con agua salen grises (aguadas).','La tinta china no se va de la ropa. Usa bata.']};
+ $i('tecChips').innerHTML=Object.entries(T).map(([k,v],i)=>`<button class="chip${i?'':' on'}" data-tc="${k}">${v[0]}</button>`).join('');
+ function draw(k){const t=T[k];card.innerHTML=`<p class="g-kick" style="margin:0 0 6px">Técnica ${t[1]}</p><h4 style="margin:0 0 10px">${t[0]}</h4><p><b>Material.</b> ${t[2]}</p><p><b>Soporte.</b> ${t[3]}</p><p><b>Cómo se trabaja.</b> ${t[4]}</p><p><b>Cuidado.</b> ${t[5]}</p>`;
+  const s=$i('tecSvg');let g='';
+  if(k==='acuarela'){for(let i=0;i<4;i++)g+=`<rect x="${30+i*45}" y="${40+i*12}" width="140" height="110" rx="20" fill="#2F6FB6" opacity=".28"/>`;g+=`<text x="20" y="205" font-family="Inter" font-size="11" fill="${GR}">Capas transparentes. Se ve lo de debajo.</text>`;}
+  else if(k==='tempera'){g+=`<rect x="30" y="40" width="160" height="120" fill="#2C3550"/><rect x="120" y="70" width="160" height="110" fill="#D8B04A"/><circle cx="110" cy="100" r="30" fill="#F4F6FA"/><text x="20" y="205" font-family="Inter" font-size="11" fill="${GR}">Opaca. El claro tapa al oscuro.</text>`;}
+  else if(k==='tinta'){for(let i=0;i<14;i++)g+=`<path d="M${40+i*14} 40 l20 120" stroke="#1F2A40" stroke-width="${i<7?1:2}"/>`;g+=`<rect x="250" y="40" width="80" height="120" fill="#1F2A40" opacity=".35"/><rect x="250" y="40" width="80" height="60" fill="#1F2A40" opacity=".5"/><text x="20" y="205" font-family="Inter" font-size="11" fill="${GR}">Líneas con plumilla y aguadas con pincel.</text>`;}
+  else{const c=k==='color'?['#C9483B','#D8B04A','#2F6FB6']:['#666','#333','#111'];for(let i=0;i<40;i++){const x=30+Math.random()*300,y=30+Math.random()*150;g+=`<path d="M${x} ${y} l${30+Math.random()*30} ${-8+Math.random()*16}" stroke="${c[i%3]}" stroke-width="${k==='carbon'?6:2}" stroke-linecap="round" opacity=".55"/>`;}g+=`<text x="20" y="205" font-family="Inter" font-size="11" fill="${GR}">${k==='color'?'Trazos superpuestos. El color se mezcla en el papel.':k==='carbon'?'Trazos anchos y negros que se difuminan.':'Trazos superpuestos. Cada capa oscurece el gris.'}</text>`;}
+  s.innerHTML=g;}
+ $i('tecChips').addEventListener('click',e=>{const b=e.target.closest('[data-tc]');if(!b)return;$i('tecChips').querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===b));draw(b.dataset.tc);});draw('grafito');
+ const G=['6H','4H','2H','H','HB','B','2B','4B','6B','8B'];$i('grafSvg').innerHTML=G.map((g,i)=>{const v=Math.round(205-i*20);return `<rect x="${10+i*54}" y="8" width="48" height="48" rx="6" fill="rgb(${v},${v},${v+6})"/><text x="${34+i*54}" y="78" text-anchor="middle" font-family="Inter" font-size="12" font-weight="700" fill="${NV}">${g}</text>`;}).join('');
+ /* cara */
+ let guias=false;const cs=$i('caraSvg');
+ function cara(){let s=`<ellipse cx="130" cy="150" rx="88" ry="122" fill="#F2DCC6" stroke="${NV}" stroke-width="2"/>`+
+  `<ellipse cx="94" cy="150" rx="18" ry="9" fill="#fff" stroke="${NV}"/><circle cx="94" cy="150" r="6" fill="${NV}"/><ellipse cx="166" cy="150" rx="18" ry="9" fill="#fff" stroke="${NV}"/><circle cx="166" cy="150" r="6" fill="${NV}"/>`+
+  `<path d="M76 134 q18 -9 36 0 M148 134 q18 -9 36 0" stroke="${NV}" stroke-width="3" fill="none"/><path d="M130 160 v42 q-12 6 -16 2 M130 211 q10 3 14 -4" stroke="${NV}" stroke-width="2" fill="none"/>`+
+  `<path d="M108 231 q22 12 44 0" stroke="${RD}" stroke-width="3" fill="none"/><path d="M42 140 q-14 18 0 66 M218 140 q14 18 0 66" stroke="${NV}" stroke-width="2" fill="#F2DCC6"/>`;
+  if(guias){const L=(y,t)=>`<line x1="20" x2="240" y1="${y}" y2="${y}" stroke="${BL}" stroke-dasharray="5 4"/><text x="22" y="${y-4}" font-family="Inter" font-size="10" fill="${BL}">${t}</text>`;
+   s+=L(28,'')+L(150,'ojos, a la mitad')+L(211,'nariz')+L(231,'boca')+L(272,'')+`<line x1="130" x2="130" y1="20" y2="280" stroke="${BL}" stroke-dasharray="5 4"/>`+`<rect x="112" y="141" width="36" height="18" fill="none" stroke="${RD}" stroke-dasharray="3 3"/>`;}
+  cs.innerHTML=s;$i('caraG').textContent=guias?'Ocultar guías':'Mostrar guías';}
+ $i('caraG').onclick=()=>{guias=!guias;cara();};cara();})();
+
+/* ---------- Lámpara poliédrica ---------- */
+(function(){const out=$i('lmpOut');if(!out)return;
+ const P={cubo:['Cubo',6,12,8,'6 cuadrados'],octa:['Octaedro',8,12,6,'8 triángulos'],ico:['Icosaedro',20,30,12,'20 triángulos'],dode:['Dodecaedro',12,30,20,'12 pentágonos'],cubo2:['Cuboctaedro',14,24,12,'8 triángulos y 6 cuadrados']};
+ const SH={cubo:'M90 80 L150 50 L210 80 L210 170 L150 200 L90 170Z M90 80 L150 110 L210 80 M150 110 V200',
+  octa:'M150 30 L90 130 L150 230 L210 130Z M150 30 L170 120 L150 230 M90 130 L170 120 L210 130',
+  ico:'M150 30 L90 75 L90 165 L150 215 L210 165 L210 75Z M150 30 L120 100 L180 100Z M120 100 L90 75 M180 100 L210 75 M120 100 L150 165 L180 100 M120 100 L90 165 M180 100 L210 165 M150 165 L150 215 M150 165 L90 165 M150 165 L210 165',
+  dode:'M150 30 L205 60 L220 125 L185 185 L115 185 L80 125 L95 60Z M150 70 L185 95 L172 140 L128 140 L115 95Z M150 30 L150 70 M205 60 L185 95 M220 125 L172 140 M185 185 L172 140 M115 185 L128 140 M80 125 L128 140 M95 60 L115 95',
+  cubo2:'M150 40 L210 75 L210 155 L150 190 L90 155 L90 75Z M120 57 L180 57 L210 115 L180 172 L120 172 L90 115Z M150 40 L120 57 M150 40 L180 57 M90 115 L120 172 M210 115 L180 172'};
+ $i('lmpChips').innerHTML=Object.entries(P).map(([k,v],i)=>`<button class="chip${i?'':' on'}" data-lp="${k}">${v[0]}</button>`).join('');
+ function draw(k){const p=P[k];out.innerHTML=`<table class="mini-tab" style="width:100%;border-collapse:collapse;margin:10px 0"><tbody>
+  <tr><th style="text-align:left;padding:4px 0">Caras</th><td>${p[1]} (${p[4]})</td></tr><tr><th style="text-align:left;padding:4px 0">Aristas</th><td>${p[2]}</td></tr><tr><th style="text-align:left;padding:4px 0">Vértices</th><td>${p[3]}</td></tr>
+  <tr><th style="text-align:left;padding:4px 0">Fórmula de Euler</th><td>${p[1]} + ${p[3]} − ${p[2]} = ${p[1]+p[3]-p[2]}</td></tr><tr><th style="text-align:left;padding:4px 0">Pestañas</th><td>${p[2]-p[1]+1} (una por cada arista que se pega)</td></tr></tbody></table>
+  <p class="note">El desarrollo tiene ${p[1]} caras unidas por ${p[1]-1} dobleces. Las otras ${p[2]-p[1]+1} aristas se cierran con pestañas.</p>`;
+  $i('lmpSvg').innerHTML=`<defs><radialGradient id="lmpG"><stop offset="0" stop-color="#FFF3C4"/><stop offset="1" stop-color="#D8B04A" stop-opacity="0"/></radialGradient></defs><circle cx="150" cy="125" r="120" fill="url(#lmpG)"/><path d="${SH[k]}" fill="#F7F1E1" fill-opacity=".6" stroke="${NV}" stroke-width="2.2" stroke-linejoin="round"/>`;}
+ $i('lmpChips').addEventListener('click',e=>{const b=e.target.closest('[data-lp]');if(!b)return;$i('lmpChips').querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===b));draw(b.dataset.lp);});draw('cubo');})();
+
+/* ---------- Edición: filtros SVG (funcionan en todos los navegadores) ---------- */
+(function(){const svg=$i('edSvg');if(!svg)return;const g=$i('edG');if(!g)return;
+ svg.insertAdjacentHTML('afterbegin',`<defs><filter id="edF" color-interpolation-filters="sRGB"><feColorMatrix id="edSat" type="saturate" values="1"/><feColorMatrix id="edTmp" type="matrix" values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 1 0"/><feComponentTransfer id="edBC"><feFuncR type="linear" slope="1" intercept="0"/><feFuncG type="linear" slope="1" intercept="0"/><feFuncB type="linear" slope="1" intercept="0"/></feComponentTransfer></filter></defs>`);
+ g.style.filter='';g.setAttribute('filter','url(#edF)');
+ function draw(){const L=+$i('edL').value/100,C=+$i('edC').value/100,S=+$i('edS').value/100,T=+$i('edT').value/100;
+  $i('edSat').setAttribute('values',S.toFixed(2));
+  $i('edTmp').setAttribute('values',`${1+T*.5} 0 0 0 ${(T*.06).toFixed(3)} 0 ${1+T*.12} 0 0 0 0 0 ${1-T*.5} 0 ${(-T*.06).toFixed(3)} 0 0 0 1 0`);
+  const sl=L*C,ic=(.5-.5*C)*L;$i('edBC').querySelectorAll('*').forEach(f=>{f.setAttribute('slope',sl.toFixed(3));f.setAttribute('intercept',ic.toFixed(3));});}
+ ['edL','edC','edS','edT'].forEach(k=>$i(k).addEventListener('input',()=>setTimeout(draw)));
+ ['edOrig','edBN'].forEach(k=>$i(k).addEventListener('click',()=>setTimeout(draw)));draw();})();
+
+/* ---------- Exposición: brillo con filtro SVG ---------- */
+(function(){const svg=$i('exSvg');if(!svg)return;
+ const fix=()=>{const g=svg.querySelector('g[style*="brightness"]');if(!g)return;const m=/brightness\(([\d.]+)\)/.exec(g.getAttribute('style'));const b=m?+m[1]:1;g.removeAttribute('style');
+  const defs=svg.querySelector('defs');defs.insertAdjacentHTML('beforeend',`<filter id="exL" color-interpolation-filters="sRGB"><feComponentTransfer><feFuncR type="linear" slope="${b}"/><feFuncG type="linear" slope="${b}"/><feFuncB type="linear" slope="${b}"/></feComponentTransfer></filter>`);g.setAttribute('filter','url(#exL)');};
+ new MutationObserver(fix).observe(svg,{childList:true});fix();})();
+
+/* ---------- Reto técnicas ---------- */
+if(RetoTxt)RetoTxt('rTec','Técnicas · Reto secas y húmedas',[['Lápiz de grafito 2B','Seca'],['Acuarela en pastilla','Húmeda'],['Carboncillo de sauce','Seca'],['Témpera','Húmeda'],['Pastel','Seca'],['Tinta china con plumilla','Húmeda'],['Ceras blandas','Seca'],['Acrílico','Húmeda']],['Seca','Húmeda'],6,'Material');
+
+/* ---------- Producto final de cada UD: dónde se trabaja ---------- */
+const PF={bach1:{1:'#trazados/tra-laminas',2:'#trazados/tra-laminas',3:'#trazados/tra-laminas',4:'#modulares2d/mod-laminas',5:'#trazados/tra-laminas',6:'#diedrico/die-laminas',7:'#normalizacion/nor-laminas',8:'#perspectivas/per-laminas',9:'#acotados/aco-proy',10:'#cad/cad-proy'},
+ eso1:{1:'#percepcion/per-proyecto',2:'#lenguaje/len-laminas',3:'#lenguaje/len-laminas',4:'#lenguaje/len-laminas',5:'#trazados/tra-laminas',6:'#trazados/tra-laminas',7:'#composicion/com-laminas',8:'#diseno/dis-laminas',9:'#audiovisual/av-laminas',10:'#patrimonio/pa-analisis'},
+ eso2:{1:'#trazados/tra-laminas',2:'#trazados/tra-mudejar',3:'#modulares2d/mod-laminas',4:'#vistas/vis-catalogo',5:'#lenguaje/len-laminas',6:'#lenguaje/len-laminas',7:'#composicion/com-laminas',8:'#diseno/dis-cartel',9:'#audiovisual/av-story',10:'#patrimonio/pa-analisis'},
+ eso4:{1:'#composicion/com-laminas',2:'#claroscuro/cla-secas',3:'#diseno/dis-grabado',4:'#modulares3d/m3-lampara',5:'#audiovisual/av-edicion',6:'#diseno/dis-cartel',7:'#audiovisual/av-publi',8:'#patrimonio/pa-contemp',9:'#audiovisual/av-corto3d'}};
+window.CP_PF=PF;
+const NOMC={bach1:'DT I',eso1:'1.º ESO',eso2:'2.º ESO',eso4:'4.º ESO'};
+function cajas(){if(typeof UDS==='undefined')return;const por={};
+ Object.entries(PF).forEach(([c,m])=>{const L=UDS[c];if(!Array.isArray(L))return;L.forEach(u=>{const h=m[u.n];if(h)(por[h]=por[h]||[]).push([c,u]);});});
+ Object.entries(por).forEach(([h,l])=>{const [v,id]=h.slice(1).split('/');const sec=$i('v-'+v),a=sec&&sec.querySelector('#'+id);if(!a||a.querySelector('.pf-box'))return;
+  const html=`<div class="pf-box" style="margin-top:18px;border:1.5px solid #E3D3A6;background:#FBF6E8;border-radius:18px;padding:14px 18px"><b style="display:block;margin-bottom:6px">Producto final que se trabaja aquí</b><ul style="margin:0;padding-left:18px">${l.map(([c,u])=>`<li data-cursos="${c}"><b>${NOMC[c]} · UD ${u.n} · ${u.ti}.</b> ${u.fin} <a href="#ud" data-pfud="${c}">Ver la unidad</a></li>`).join('')}</ul></div>`;
+  const ref=a.querySelector(':scope>.tools')||a.querySelector(':scope>.dcv-reto')||a.querySelector(':scope>.sx-next');ref?ref.insertAdjacentHTML('beforebegin',html):a.insertAdjacentHTML('beforeend',html);});
+ document.addEventListener('click',e=>{const x=e.target.closest('[data-pfud]');if(!x||typeof UD==='undefined')return;UD.c=x.dataset.pfud;});}
+setTimeout(cajas,0);
 })();
 
 /* ===== Programas por apartado: catálogo y tiras de enlaces ===== */
@@ -9939,7 +10120,7 @@ UDS.eso4=[
   ru:[['Composición','Sin intención','Intención poco clara','Composición con intención','Composición expresiva y muy pensada'],['Color','Color sin criterio','Armonía mejorable','Armonía adecuada','Armonía rica y expresiva'],['Explicación','No explica','Explica con ayuda','Explica sus decisiones','Explica y lo relaciona con referentes']]},
  {n:2,t:1,s:14,ti:'Dibujo y pintura, técnicas secas y húmedas',
   ap:['Experimentar con grafito, carboncillo, lápices de color y rotuladores','Pintar con acuarela, témpera y acrílico','Representar el volumen con luz y sombra'],
-  r:[['En preparación · técnicas secas y húmedas',''],['Técnicas del claroscuro','#claroscuro/cla-tecnicas'],['El claroscuro en el arte','#claroscuro/cla-arte'],['Proyecto · Sombrea tu bodegón','#claroscuro/cla-proyecto'],['La textura','#lenguaje/len-textura'],['El color, luz y pigmento','#lenguaje/len-color'],['Referentes','#referentes']],
+  r:[['Técnicas secas y húmedas','#claroscuro/cla-secas'],['Técnicas del claroscuro','#claroscuro/cla-tecnicas'],['El claroscuro en el arte','#claroscuro/cla-arte'],['Proyecto · Sombrea tu bodegón','#claroscuro/cla-proyecto'],['La textura','#lenguaje/len-textura'],['El color, luz y pigmento','#lenguaje/len-color'],['Referentes','#referentes']],
   fin:'Autorretrato resuelto con tres técnicas distintas.',
   ce:[1,2],cr:['1.2','2.1','2.2'],sb:['A'],
   sa:['Autorretrato en tres técnicas','El alumnado se fotografía con luz lateral y hace tres versiones de su autorretrato (carboncillo, acuarela y una técnica mixta), comparando lo que aporta cada una.'],
@@ -9957,7 +10138,7 @@ UDS.eso4=[
   ru:[['Diseño','Diseño confuso','Diseño mejorable','Diseño claro','Diseño original y adaptado a la técnica'],['Talla y estampación','Matriz o estampas defectuosas','Estampas irregulares','Estampas correctas','Serie limpia y homogénea'],['Seguridad y orden','No cuida el material','Cuida el material a veces','Trabaja con seguridad y orden','Ayuda a mantener el taller']]},
  {n:4,t:2,s:12,ti:'Volumen, geometría y espacio',
   ap:['Construir poliedros a partir de sus desarrollos','Representar formas tridimensionales en el plano','Modelar en 3D con el ordenador'],
-  r:[['Los cinco sólidos platónicos','#modulares3d/m3-plat'],['Desarrollos, del plano al volumen','#modulares3d/m3-desarrollo'],['Maquetas y estructuras modulares','#modulares3d/m3-maquetas'],['Simulador de vistas','#vistas/vis-sim'],['Construye la pieza en perspectiva','#perspectivas/per-iso'],['Abrir CreaPlástica CAD','3d/']],
+  r:[['Los cinco sólidos platónicos','#modulares3d/m3-plat'],['Desarrollos, del plano al volumen','#modulares3d/m3-desarrollo'],['Maquetas y estructuras modulares','#modulares3d/m3-maquetas'],['Simulador de vistas','#vistas/vis-sim'],['Construye la pieza en perspectiva','#perspectivas/per-iso'],['Proyecto · Lámpara poliédrica','#modulares3d/m3-lampara'],['Abrir CreaPlástica CAD','3d/']],
   fin:'Lámpara o escultura poliédrica de cartulina y su modelo en 3D.',
   ce:[2,4],cr:['2.1','2.2','4.1'],sb:['A'],
   sa:['Lámparas poliédricas','Por grupos diseñan una lámpara a partir de un poliedro, la modelan en CreaPlástica CAD, imprimen el desarrollo y la montan con cartulina y una luz LED.'],
@@ -10023,7 +10204,7 @@ UDS.eso2=[
   ru:[['Precisión','Trazos imprecisos','Precisión irregular','Trazos precisos con algún error','Trazos exactos y finos'],['Procedimiento','No sigue los pasos','Sigue los pasos con ayuda','Sigue los pasos','Explica los pasos a un compañero'],['Presentación','Lámina sucia o incompleta','Limpieza irregular','Limpia y ordenada','Limpia, ordenada y cuidada']]},
  {n:2,t:1,s:7,ti:'Polígonos, estrellas y tangencias',
   ap:['Construir polígonos regulares inscritos en una circunferencia','Trazar estrellados sencillos','Resolver tangencias básicas y el óvalo'],
-  r:[['Polígonos regulares y estrellados','#trazados/tra-estrella'],['Fichas de polígonos estrellados','fichas/Fichas_Poligonos_estrellados.pdf'],['La circunferencia y las tangencias','#trazados/tra-circ'],['Practica en la mesa de trazado','#trazados/tra-hazlo']],
+  r:[['Polígonos regulares y estrellados','#trazados/tra-estrella'],['Fichas de polígonos estrellados','fichas/Fichas_Poligonos_estrellados.pdf'],['La circunferencia y las tangencias','#trazados/tra-circ'],['Practica en la mesa de trazado','#trazados/tra-hazlo'],['Proyecto · La estrella mudéjar','#trazados/tra-mudejar']],
   fin:'Estrella mudéjar construida con regla y compás y coloreada.',
   ce:[1,5,6],cr:['1.2','5.2','6.2'],sb:['A','C'],
   sa:['La estrella mudéjar','A partir de los paños de las torres mudéjares de Aragón, el alumnado identifica polígonos y estrellas y reconstruye un motivo con regla y compás.'],
@@ -10041,7 +10222,7 @@ UDS.eso2=[
   ru:[['Módulo','Módulo mal encajado','Módulo encajado con errores','Módulo correcto','Módulo original y bien encajado'],['Ritmo','Repetición sin orden','Ritmo poco claro','Ritmo claro','Varios ritmos comparados'],['Presentación','Sin terminar','Limpieza irregular','Limpio y ordenado','Muy cuidado']]},
  {n:4,t:1,s:8,ti:'Vistas y perspectivas',
   ap:['Entender las vistas de una pieza en el sistema europeo','Dibujar piezas sencillas en perspectiva isométrica y caballera','Conocer la perspectiva cónica frontal'],
-  r:[['Fundamentos del sistema diédrico','#diedrico/die-fund'],['Las vistas en el sistema europeo','#vistas/vis-teoria'],['Simulador para dibujar las vistas','#vistas/vis-sim'],['Tipos de perspectiva','#perspectivas/per-tipos'],['Construye la pieza en perspectiva','#perspectivas/per-iso'],['Cónica frontal','#perspectivas/per-conica']],
+  r:[['Fundamentos del sistema diédrico','#diedrico/die-fund'],['Las vistas en el sistema europeo','#vistas/vis-teoria'],['Simulador para dibujar las vistas','#vistas/vis-sim'],['Tipos de perspectiva','#perspectivas/per-tipos'],['Construye la pieza en perspectiva','#perspectivas/per-iso'],['Cónica frontal','#perspectivas/per-conica'],['Proyecto · Catálogo de piezas','#vistas/vis-catalogo']],
   fin:'Catálogo de piezas con su perspectiva y sus vistas.',
   ce:[4,5],cr:['4.1','5.2'],sb:['C'],
   sa:['Reto de piezas','Por equipos construyen piezas con cubos encajables, las crean en el generador de la web y se retan entre sí. Un equipo dibuja las vistas y el otro reconstruye la pieza.'],
@@ -10156,7 +10337,7 @@ function udRender(){const el=$('#udBody');if(!el)return;
  L.map(u=>`<details class="udc"><summary><span class="udn">UD ${u.n}</span><span class="udt"><b>${u.ti}</b><small>${tri[u.t]} · ${u.s} sesiones</small></span></summary>
   <div class="udin"><div class="udcol"><h5>Lo que vas a aprender</h5><ul>${u.ap.map(x=>`<li>${x}</li>`).join('')}</ul>
    <h5>Tu ruta</h5><ol class="udr">${u.r.map(x=>x[1]?`<li><a href="${udLink(x[1])}"${/\.pdf$/.test(x[1])||/^3d\//.test(x[1])?' target="_blank" rel="noopener"':''}>${x[0]}</a></li>`:`<li class="udprep">${x[0]}</li>`).join('')}</ol>
-   <h5>Producto final</h5><p>${u.fin}</p></div>
+   <h5>Producto final</h5><p>${u.fin}${(window.CP_PF&&CP_PF[UD.c]&&CP_PF[UD.c][u.n])?` <a class="udpf" href="${CP_PF[UD.c][u.n]}">Dónde se trabaja →</a>`:''}</p></div>
   <div class="udcol solo-profe udpro"><span class="udtag">Ficha docente</span>
    <h5>Situación de aprendizaje · ${u.sa[0]}</h5><p>${u.sa[1]}</p>
    <h5>Competencias específicas</h5><ul>${u.ce.map(k=>`<li>${M.ce[k]}</li>`).join('')}</ul>
