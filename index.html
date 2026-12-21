@@ -8623,7 +8623,7 @@ const $i=id=>document.getElementById(id);
   <rect x="0" y="222" width="400" height="38" fill="#2E3D5E"/><rect x="318" y="190" width="5" height="34" fill="#1F2A40"/><path d="M320 150 L304 196 H336Z" fill="#1F2A40"/><rect x="58" y="200" width="4" height="24" fill="#1F2A40"/><path d="M60 172 L49 206 H71Z" fill="#1F2A40"/></g>`;
  const g=$i('edG');
  function draw(){const L=+$i('edL').value/100,C=+$i('edC').value/100,S=+$i('edS').value/100,T=+$i('edT').value;
-  g.style.filter=`brightness(${L}) contrast(${C}) saturate(${S}) ${T>0?`sepia(${T/100})`:''} hue-rotate(${T<0?T*.8:0}deg)`;}
+  if(window.cpEdPinta)cpEdPinta(L,C,S,T);}
  ['edL','edC','edS','edT'].forEach(k=>$i(k).addEventListener('input',draw));
  $i('edOrig').onclick=()=>{[['edL',100],['edC',100],['edS',100],['edT',0]].forEach(([k,v])=>$i(k).value=v);draw();};
  $i('edBN').onclick=()=>{$i('edS').value=0;$i('edC').value=130;draw();};draw();})();
@@ -8770,21 +8770,22 @@ const $i=id=>document.getElementById(id);
   $i('lmpSvg').innerHTML=`<defs><radialGradient id="lmpG"><stop offset="0" stop-color="#FFF3C4"/><stop offset="1" stop-color="#D8B04A" stop-opacity="0"/></radialGradient></defs><circle cx="150" cy="125" r="120" fill="url(#lmpG)"/><path d="${SH[k]}" fill="#F7F1E1" fill-opacity=".6" stroke="${NV}" stroke-width="2.2" stroke-linejoin="round"/>`;}
  $i('lmpChips').addEventListener('click',e=>{const b=e.target.closest('[data-lp]');if(!b)return;$i('lmpChips').querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===b));draw(b.dataset.lp);});draw('cubo');})();
 
-/* ---------- Edición: filtros SVG (funcionan en todos los navegadores) ---------- */
-(function(){const svg=$i('edSvg');if(!svg)return;const g=$i('edG');if(!g)return;
- svg.insertAdjacentHTML('afterbegin',`<defs><filter id="edF" color-interpolation-filters="sRGB"><feColorMatrix id="edSat" type="saturate" values="1"/><feColorMatrix id="edTmp" type="matrix" values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 1 0"/><feComponentTransfer id="edBC"><feFuncR type="linear" slope="1" intercept="0"/><feFuncG type="linear" slope="1" intercept="0"/><feFuncB type="linear" slope="1" intercept="0"/></feComponentTransfer></filter></defs>`);
- g.style.filter='';g.setAttribute('filter','url(#edF)');
- function draw(){const L=+$i('edL').value/100,C=+$i('edC').value/100,S=+$i('edS').value/100,T=+$i('edT').value/100;
-  $i('edSat').setAttribute('values',S.toFixed(2));
-  $i('edTmp').setAttribute('values',`${1+T*.5} 0 0 0 ${(T*.06).toFixed(3)} 0 ${1+T*.12} 0 0 0 0 0 ${1-T*.5} 0 ${(-T*.06).toFixed(3)} 0 0 0 1 0`);
-  const sl=L*C,ic=(.5-.5*C)*L;$i('edBC').querySelectorAll('*').forEach(f=>{f.setAttribute('slope',sl.toFixed(3));f.setAttribute('intercept',ic.toFixed(3));});}
- ['edL','edC','edS','edT'].forEach(k=>$i(k).addEventListener('input',()=>setTimeout(draw)));
- ['edOrig','edBN'].forEach(k=>$i(k).addEventListener('click',()=>setTimeout(draw)));draw();})();
+/* ---------- Edición: la escena de Niko, con filtro en el elemento svg (funciona también en Safari) ---------- */
+(function(){const svg=$i('edSvg');if(!svg||typeof sceneSVG!=='function')return;
+ svg.setAttribute('viewBox','250 300 1100 715');svg.innerHTML=`<g id="edG">${sceneSVG('frente3')}</g><rect id="edTmp" x="0" y="0" width="1600" height="1000" fill="#ff9a3c" opacity="0" pointer-events="none"/>`;
+ window.cpEdPinta=(L,C,S,T)=>{svg.style.filter=`brightness(${L}) contrast(${C}) saturate(${S})`;svg.style.webkitFilter=svg.style.filter;
+  const r=$i('edTmp');r.setAttribute('fill',T>=0?'#ff9a3c':'#3c8cff');r.setAttribute('opacity',(Math.abs(T)/40*.28).toFixed(3));};
+ const lee=()=>cpEdPinta(+$i('edL').value/100,+$i('edC').value/100,+$i('edS').value/100,+$i('edT').value);
+ ['edL','edC','edS','edT'].forEach(k=>{$i(k).addEventListener('input',lee);$i(k).addEventListener('change',lee);});
+ ['edOrig','edBN'].forEach(k=>$i(k).addEventListener('click',()=>setTimeout(lee)));lee();})();
 
-/* ---------- Exposición: brillo con filtro SVG ---------- */
-(function(){const svg=$i('exSvg');if(!svg)return;
- const fix=()=>{const g=svg.querySelector('g[style*="brightness"]');if(!g)return;const m=/brightness\(([\d.]+)\)/.exec(g.getAttribute('style'));const b=m?+m[1]:1;g.removeAttribute('style');
-  const defs=svg.querySelector('defs');defs.insertAdjacentHTML('beforeend',`<filter id="exL" color-interpolation-filters="sRGB"><feComponentTransfer><feFuncR type="linear" slope="${b}"/><feFuncG type="linear" slope="${b}"/><feFuncB type="linear" slope="${b}"/></feComponentTransfer></filter>`);g.setAttribute('filter','url(#exL)');};
+/* ---------- Exposición: luz con capas blanca o negra (sin filtros) ---------- */
+(function(){const svg=$i('exSvg');if(!svg)return;let ocupado=false;
+ const fix=()=>{if(ocupado)return;const g=svg.querySelector('g[style*="brightness"],g[filter]');if(!g)return;ocupado=true;
+  let b=1;const m=/brightness\(([\d.]+)\)/.exec(g.getAttribute('style')||'');if(m)b=+m[1];g.removeAttribute('style');g.removeAttribute('filter');
+  const ns='http://www.w3.org/2000/svg',r=document.createElementNS(ns,'rect');r.setAttribute('width','400');r.setAttribute('height','260');
+  if(b<1){r.setAttribute('fill','#000');r.setAttribute('opacity',String(Math.min(.92,1-b)));}else{r.setAttribute('fill','#fff');r.setAttribute('opacity',String(Math.min(.95,(b-1)/1.6)));}
+  g.appendChild(r);ocupado=false;};
  new MutationObserver(fix).observe(svg,{childList:true});fix();})();
 
 /* ---------- Reto técnicas ---------- */
