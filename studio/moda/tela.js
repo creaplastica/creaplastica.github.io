@@ -1,4 +1,4 @@
-// CreaPlástica Studio · Moda 3D · maniquí, malla de las piezas y simulación de tela (XPBD con pasos pequeños)
+// CreaStudio · Moda 3D · maniquí, malla de las piezas y simulación de tela (XPBD con pasos pequeños)
 // Rubén López Fernández · CC BY-NC-SA 4.0
 import {tramoLen, tramoMuestras} from './patrones.js?v=2';
 

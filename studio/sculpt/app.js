@@ -1,4 +1,4 @@
-// CreaPlástica Studio · Sculpt 3D · Rubén López Fernández · CC BY-NC-SA 4.0
+// CreaStudio · Sculpt 3D · Rubén López Fernández · CC BY-NC-SA 4.0
 // Interfaz propia sobre el motor de SculptGL (© Stéphane Ginier, licencia MIT, ver LICENSE-SculptGL.txt)
 import * as THREE from 'three';
 import {GLTFExporter} from 'three/addons/exporters/GLTFExporter.js';

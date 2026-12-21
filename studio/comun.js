@@ -1,4 +1,4 @@
-/* CreaPlástica Studio · módulo común (biblioteca, barra, Enviar a VR, entregar)
+/* CreaStudio · módulo común (biblioteca, barra, Enviar a VR, entregar)
    Rubén López Fernández · CC BY-NC-SA 4.0
    Todo se guarda en este navegador (IndexedDB). Nada sale del dispositivo salvo al entregar al profesor. */
 (function () {
@@ -135,8 +135,8 @@
     op = op || {};
     const el = document.createElement('header'); el.className = 'cps-bar';
     const nav = [['inicio', 'Inicio'], ['cad2d', 'CAD 2D'], ['cad3d', 'CAD 3D'], ['sculpt', 'Sculpt 3D'], ['moldes', 'Moldes 3D'], ['moda', 'Moda 3D'], ['vr', 'VR']];
-    el.innerHTML = `<a class="cps-b cps-back" href="/" title="Volver a la web CreaPlástica"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 6l-6 6 6 6M4 12h16"/></svg><span class="t">Web</span></a><a class="cps-logo" href="/studio/" title="Studio Crea">${LOGO}<span><b>Studio</b> Crea</span></a>
-<nav class="cps-nav" aria-label="Herramientas del Studio">${nav.map(([k, t]) => `<a href="${URLS[k]}"${k === activa ? ' aria-current="page"' : ''}>${t}</a>`).join('')}</nav>
+    el.innerHTML = `<a class="cps-b cps-back" href="/" title="Volver a la web CreaPlástica"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 6l-6 6 6 6M4 12h16"/></svg><span class="t">Web</span></a><a class="cps-logo" href="/studio/" title="CreaStudio">${LOGO}<span>Crea<b>Studio</b></span></a>
+<nav class="cps-nav" aria-label="Herramientas de CreaStudio">${nav.map(([k, t]) => `<a href="${URLS[k]}"${k === activa ? ' aria-current="page"' : ''}>${t}</a>`).join('')}</nav>
 <div class="cps-acts"><span class="cps-st" id="cpsEstado">${esc(op.estado || '')}</span>
 ${op.ayuda ? `<button class="cps-b" id="cpsAyuda" aria-label="Ayuda y atajos">${IC.help}</button>` : ''}
 <button class="cps-b" id="cpsLib">${IC.lib}<span class="t">Mi biblioteca</span></button>
@@ -187,7 +187,7 @@ ${op.vr ? `<button class="cps-b gold" id="cpsVR">${IC.vr}<span class="t">Enviar 
     const nota = document.createElement('p'); nota.className = 'cps-note'; nota.style.margin = '0';
     nota.textContent = 'Tus trabajos se guardan en este navegador. Descarga una copia de los importantes. Solo salen de aquí cuando los entregas a tu profesor.';
     const borrarT = document.createElement('button'); borrarT.className = 'cps-btn del'; borrarT.textContent = 'Borrar mis trabajos de este ordenador';
-    borrarT.onclick = async () => { if (confirm('¿Borrar todos tus trabajos del Studio en este navegador? No se puede deshacer.')) { await borrarTodo(); pintar(); toast('Biblioteca vaciada'); } };
+    borrarT.onclick = async () => { if (confirm('¿Borrar todos tus trabajos de CreaStudio en este navegador? No se puede deshacer.')) { await borrarTodo(); pintar(); toast('Biblioteca vaciada'); } };
     w.pie.style.justifyContent = 'space-between'; w.pie.append(nota, borrarT);
     async function pintar() {
       let L = [];
@@ -198,7 +198,7 @@ ${op.vr ? `<button class="cps-b gold" id="cpsVR">${IC.vr}<span class="t">Enviar 
       w.body.innerHTML = `<div class="cps-filt" role="group" aria-label="Herramienta">${herrs.map(h => `<button data-f="${h}" aria-pressed="${h === filtro}">${h === 'todo' ? 'Todo' : HERR[h]}</button>`).join('')}</div>
 ${asigs.length > 2 ? `<div class="cps-filt" role="group" aria-label="Asignatura">${asigs.map(a => `<button data-a="${esc(a)}" aria-pressed="${a === asig}">${a === 'todas' ? 'Todas las asignaturas' : esc(a)}</button>`).join('')}</div>` : ''}
 ${vis.length ? `<div class="cps-grid">${vis.map(p => `<div class="cps-card" data-id="${esc(p.id)}">${p.mini ? `<img src="${p.mini}" alt="">` : '<div class="ph"></div>'}<div class="ci"><b>${esc(p.nombre)}</b>${esc(HERR[p.herramienta] || '')} · ${fecha(p.actualizado)} · v${p.version}${p.medidas ? `<br>${p.medidas.map(v => String(v).replace('.', ',')).join(' × ')} ${esc(p.unidades || 'mm')}` : ''}<br>${esc(p.asignatura || 'Sin asignatura')}</div>
-<div class="ca">${op.onAbrir ? '<button class="gold" data-ac="usar">Abrir aquí</button>' : ''}<button data-ac="ir">Abrir en ${esc(HERR[p.herramienta] || 'su herramienta')}</button><button data-ac="vr">Enviar a VR</button><button data-ac="ver">Versiones</button><button data-ac="dl">Descargar</button><button data-ac="ren">Renombrar</button><button data-ac="asig">Asignatura</button><button data-ac="del" aria-label="Borrar ${esc(p.nombre)}">Borrar</button></div></div>`).join('')}</div>` : '<div class="cps-empty">Aún no hay trabajos guardados. Pulsa Guardar en cualquier herramienta del Studio.</div>'}`;
+<div class="ca">${op.onAbrir ? '<button class="gold" data-ac="usar">Abrir aquí</button>' : ''}<button data-ac="ir">Abrir en ${esc(HERR[p.herramienta] || 'su herramienta')}</button><button data-ac="vr">Enviar a VR</button><button data-ac="ver">Versiones</button><button data-ac="dl">Descargar</button><button data-ac="ren">Renombrar</button><button data-ac="asig">Asignatura</button><button data-ac="del" aria-label="Borrar ${esc(p.nombre)}">Borrar</button></div></div>`).join('')}</div>` : '<div class="cps-empty">Aún no hay trabajos guardados. Pulsa Guardar en cualquier herramienta de CreaStudio.</div>'}`;
       w.body.querySelectorAll('[data-f]').forEach(b => b.onclick = () => { filtro = b.dataset.f; pintar(); });
       w.body.querySelectorAll('[data-a]').forEach(b => b.onclick = () => { asig = b.dataset.a; pintar(); });
       w.body.querySelectorAll('.cps-card').forEach(c => c.querySelectorAll('[data-ac]').forEach(b => b.onclick = () => accion(c.dataset.id, b.dataset.ac)));
@@ -257,7 +257,7 @@ ${vis.length ? `<div class="cps-grid">${vis.map(p => `<div class="cps-card" data
       try { blob = await x.get(); } catch (e) { blob = null; }
       if (!blob) { msg('No hay nada que enviar todavía.'); go.disabled = false; return; }
       if (blob.size > 24e6) { msg('El archivo es demasiado grande para enviarlo. Descárgalo y entrégalo a mano, o envía una captura.'); go.disabled = false; return; }
-      const act = 'CreaPlástica Studio · ' + (HERR[o.herramienta] || '') + ' · ' + (v('#cpsA') || 'Trabajo');
+      const act = 'CreaStudio · ' + (HERR[o.herramienta] || '') + ' · ' + (v('#cpsA') || 'Trabajo');
       const d = {fecha: new Date().toLocaleString('es-ES'), nombre: n, grupo: g, codigo: c, actividad: act, resultado: 'Entregado',
         detalle: (o.detalle || '') + (v('#cpsM') ? '. Comentario ' + v('#cpsM') : ''), enlace: '', archivo: await b64(blob), mime: blob.type || 'application/octet-stream',
         eid: uid(), tok: tok()};

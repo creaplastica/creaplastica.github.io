@@ -1,4 +1,4 @@
-// CreaPlástica CAD · conexión con CreaPlástica Studio (biblioteca, Enviar a VR, importar GLB y OBJ)
+// CreaPlástica CAD · conexión con CreaStudio (biblioteca, Enviar a VR, importar GLB y OBJ)
 // Rubén López Fernández · CC BY-NC-SA 4.0
 import * as THREE from 'three';
 import {GLTFExporter} from './lib/GLTFExporter.js';
@@ -12,9 +12,9 @@ listo(() => {
   const es2d = () => { const c = document.getElementById('cad2d'); return c && !c.hidden; };
   /* botones en la cabecera */
   const ref = $('#bLib');
-  const html = `<div class="sep"></div><a class="ib" id="bStudio" href="/studio/" title="CreaPlástica Studio"><svg viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M15 10a3.5 3.5 0 1 0 0 4"/></svg></a>
-<button class="ib" id="bStuLib" title="Biblioteca del Studio"><svg viewBox="0 0 24 24"><path d="M3 6h6l2 2h10v11H3z"/></svg></button>
-<button class="ib" id="bStuSave" title="Guardar en la biblioteca del Studio (Ctrl+Mayús+S)"><svg viewBox="0 0 24 24"><path d="M5 3h11l3 3v15H5z"/><path d="M8 3v6h8V3M12 13v5M9.5 15.5L12 18l2.5-2.5"/></svg></button>
+  const html = `<div class="sep"></div><a class="ib" id="bStudio" href="/studio/" title="CreaStudio"><svg viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M15 10a3.5 3.5 0 1 0 0 4"/></svg></a>
+<button class="ib" id="bStuLib" title="Biblioteca de CreaStudio"><svg viewBox="0 0 24 24"><path d="M3 6h6l2 2h10v11H3z"/></svg></button>
+<button class="ib" id="bStuSave" title="Guardar en la biblioteca de CreaStudio (Ctrl+Mayús+S)"><svg viewBox="0 0 24 24"><path d="M5 3h11l3 3v15H5z"/><path d="M8 3v6h8V3M12 13v5M9.5 15.5L12 18l2.5-2.5"/></svg></button>
 <button class="ib" id="bStuVR" title="Enviar a CreaPlástica VR" style="background:#D8B04A;color:#1F2433"><svg viewBox="0 0 24 24"><path d="M3 8h18v9h-6l-3-3-3 3H3z"/><circle cx="8" cy="12" r="1.3"/><circle cx="16" cy="12" r="1.3"/></svg><span class="t">Enviar a VR</span></button>`;
   ref.insertAdjacentHTML('afterend', html);
   const svgOk = el => { el.querySelectorAll('svg').forEach(s => { s.setAttribute('fill', 'none'); s.setAttribute('stroke', 'currentColor'); s.setAttribute('stroke-width', '2'); }); };
@@ -38,7 +38,7 @@ listo(() => {
     try {
       const sz = C.bbSize();
       const id = await S.guardar({id: st.proyecto && st.proyecto.id, nombre, herramienta: 'cad3d', datos: await glb(), fuente: new Blob([C.serFull()], {type: 'application/json'}), fuenteTipo: 'cp3d', mini: mini(), medidas: sz.map(Number), unidades: 'mm', asignatura: 'Dibujo Técnico'});
-      st.proyecto = {id, nombre}; C.toast('Guardado en tu biblioteca del Studio'); return id;
+      st.proyecto = {id, nombre}; C.toast('Guardado en tu biblioteca de CreaStudio'); return id;
     } catch (e) { C.toast('No se ha podido guardar: ' + e.message); return null; }
   }
   /* malla externa → pieza del CAD (en mm, eje Z arriba) */

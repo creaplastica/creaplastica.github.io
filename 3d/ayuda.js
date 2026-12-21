@@ -71,10 +71,10 @@
     bSec: ['Vista', 'Sección', 'Corta la vista con un plano para ver el interior.', '', '', ''],
     bPlan: ['Vista', 'Plano de vistas', 'Saca alzado, planta y perfil con aristas ocultas.', '', '', ''],
     bPanel: ['Vista', 'Panel', 'Muestra u oculta el panel de la derecha para tener más espacio.', '', '', ''],
-    bStudio: ['Studio Crea', 'Studio Crea', 'Vuelve a la portada de Studio Crea, con todas sus herramientas.', '', '', ''],
-    bStuLib: ['Studio Crea', 'Biblioteca', 'Abre los trabajos que has guardado en cualquier herramienta del Studio.', '', '', ''],
-    bStuSave: ['Studio Crea', 'Guardar en la biblioteca', 'Guarda el modelo para abrirlo en Sculpt, Moldes o VR.', '', 'Ctrl+Mayús+S', ''],
-    bStuVR: ['Studio Crea', 'Enviar a VR', 'Abre la pieza en CreaPlástica VR para verla en una sala de exposición.', '', '', ''],
+    bStudio: ['CreaStudio', 'CreaStudio', 'Vuelve a la portada de CreaStudio, con todas sus herramientas.', '', '', ''],
+    bStuLib: ['CreaStudio', 'Biblioteca', 'Abre los trabajos que has guardado en cualquier herramienta del Studio.', '', '', ''],
+    bStuSave: ['CreaStudio', 'Guardar en la biblioteca', 'Guarda el modelo para abrirlo en Sculpt, Moldes o VR.', '', 'Ctrl+Mayús+S', ''],
+    bStuVR: ['CreaStudio', 'Enviar a VR', 'Abre la pieza en CreaPlástica VR para verla en una sala de exposición.', '', '', ''],
     bPrec: ['Modelado', 'Modo preciso', 'Sólidos exactos con un árbol de pasos que se puede editar, como en un programa profesional.', 'Redondeos, chaflanes, vaciados, agujeros y archivos STEP.', '', 'Para 1.º de Bachillerato y Escuelas de Arte.']
   };
   const VW = {

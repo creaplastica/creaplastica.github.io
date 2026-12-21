@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Moldes 3D · CreaPlástica Studio</title>
+<title>Moldes 3D · CreaStudio</title>
 <meta name="description" content="Diseña moldes de taceles para cerámica, escayola y vaciado, con llaves de registro, bebedero, análisis de contrasalidas y caja de contención. Gratis en el navegador.">
-<link rel="stylesheet" href="/studio/comun.css?v=4">
+<link rel="stylesheet" href="/studio/comun.css?v=5">
 <link rel="stylesheet" href="moldes.css?v=1">
 <style>
   input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:4px;background:#e2e8f0;border-radius:4px;outline:none;margin-top:8px}
@@ -59,7 +59,7 @@
 
       <div class="ctl mt-4"><div class="flex justify-between items-center"><label>Altura de la pieza</label><span class="val" data-for="H"></span></div><input type="range" data-p="H" min="35" max="150" step="1"></div>
 
-      <div class="sec-title">Desde el Studio</div>
+      <div class="sec-title">Desde CreaStudio</div>
       <button class="btn btn-sec w-full" id="libBtn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h6l2 2h10v11H3z"/></svg>Abrir una pieza de mi biblioteca</button>
       <p class="note mt-1.5">Esculturas de Sculpt 3D y piezas del CAD 3D. Las mallas muy densas se simplifican solas para calcular más rápido.</p>
       <div class="sec-title">Importar malla propia</div>
@@ -1025,7 +1025,7 @@ $('#centerBtn').onclick=centerCamera;
 
 /* ---------------- bucle de render ---------------- */
 function loop(){requestAnimationFrame(loop);const t=openTarget();if(Math.abs(state.openCur-t)>1e-4){state.openCur+=(t-state.openCur)*0.14;updateExplode();}controls.update();renderer.render(scene,camera);}
-/* ================= CreaPlástica Studio · añadidos ================= */
+/* ================= CreaStudio · añadidos ================= */
 /* simplificación por agrupación de vértices (mallas muy densas) */
 function simplify(t,target){target=target||90000;const n=t.length/9;if(n<=target)return t;
   let mn=[1e30,1e30,1e30],mx=[-1e30,-1e30,-1e30];for(let i=0;i<t.length;i+=3)for(let a=0;a<3;a++){const v=t[i+a];if(v<mn[a])mn[a]=v;if(v>mx[a])mx[a]=v;}
@@ -1161,6 +1161,6 @@ escUpdate();
 syncUI();centerCamera();loop();if(!abrirInicial())startBuild();
 window.__moldApp={P,state,startBuild,interferencias,useTris};
 </script>
-<script src="/studio/comun.js?v=5"></script>
+<script src="/studio/comun.js?v=7"></script>
 </body>
 </html>

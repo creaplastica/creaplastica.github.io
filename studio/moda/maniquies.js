@@ -1,4 +1,4 @@
-// CreaPlástica Studio · Moda 3D · maniquíes disponibles
+// CreaStudio · Moda 3D · maniquíes disponibles
 // Rubén López Fernández · CC BY-NC-SA 4.0
 // «basico»: maniquí geométrico propio. «realista»: cuerpo aportado para CreaPlástica, con campo de distancias precalculado.
 export const MANIQUIES = {

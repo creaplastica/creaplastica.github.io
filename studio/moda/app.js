@@ -1,4 +1,4 @@
-// CreaPlástica Studio · Moda 3D · interfaz, vista 3D, capas de ropa, patrón plano y biblioteca
+// CreaStudio · Moda 3D · interfaz, vista 3D, capas de ropa, patrón plano y biblioteca
 // Rubén López Fernández · CC BY-NC-SA 4.0
 import * as THREE from 'three';
 import {OrbitControls} from '/3d/lib/OrbitControls.js';
@@ -626,7 +626,7 @@ function dibujoPatron() {
 }
 function patronSVG() {
   const D = dibujoPatron(), pl = q => 'M' + q.map(v => v[0].toFixed(2) + ' ' + v[1].toFixed(2)).join('L') + 'Z';
-  let s = `<?xml version="1.0" encoding="UTF-8"?>\n<svg xmlns="http://www.w3.org/2000/svg" width="${D.W.toFixed(1)}cm" height="${D.H.toFixed(1)}cm" viewBox="0 0 ${D.W.toFixed(2)} ${D.H.toFixed(2)}">\n<title>Patrón ${esc(nombreCapa(L()))} · talla ${S.talla} · escala 1:1 · CreaPlástica Studio</title>\n<g fill="none" stroke="#000" stroke-width=".05">\n`;
+  let s = `<?xml version="1.0" encoding="UTF-8"?>\n<svg xmlns="http://www.w3.org/2000/svg" width="${D.W.toFixed(1)}cm" height="${D.H.toFixed(1)}cm" viewBox="0 0 ${D.W.toFixed(2)} ${D.H.toFixed(2)}">\n<title>Patrón ${esc(nombreCapa(L()))} · talla ${S.talla} · escala 1:1 · CreaStudio</title>\n<g fill="none" stroke="#000" stroke-width=".05">\n`;
   D.piezas.forEach(o => {
     if (o.out) s += `<path d="${pl(o.out)}"/>\n<path d="${pl(o.q)}" stroke-dasharray=".4 .25"/>\n`; else s += `<path d="${pl(o.q)}"/>\n`;
     s += `<path d="M${o.cx + 9} ${o.cy - 9}V${o.cy + 9}M${o.cx + 8.2} ${o.cy - 7.8}L${o.cx + 9} ${o.cy - 9}L${o.cx + 9.8} ${o.cy - 7.8}M${o.cx + 8.2} ${o.cy + 7.8}L${o.cx + 9} ${o.cy + 9}L${o.cx + 9.8} ${o.cy + 7.8}"/>\n`;

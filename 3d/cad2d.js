@@ -558,7 +558,7 @@ addEventListener('resize',()=>{if(!$('#cad2d').hidden)draw();});
 try{const s=JSON.parse(localStorage.getItem('cp2d')||'null');if(s&&Array.isArray(s.E)){E=s.E;CJ=Object.assign(CJ,s.CJ||{});PSZ=s.PSZ||'A4';PKIND=s.PKIND||'tec';POR=s.POR||'h';K=+s.K||1;$('#c2k').value=String(K);[['cjT','tit'],['cjN','nom'],['cjG','gru'],['cjL','num']].forEach(([id,k])=>$('#'+id).value=CJ[k]||'');}}catch(e){}
 setPaper(false);setKind(PKIND);setTool('seg');setRole('res');window.CP2D={setMode,E:()=>E,SEL:()=>SEL,state:()=>({RET,K,PAPER}),dump:()=>JSON.parse(JSON.stringify({E,CJ,PSZ,POR,K,PKIND})),restore:o=>{if(!o||!Array.isArray(o.E))return;push();E=o.E;CJ=Object.assign({tit:'',nom:'',gru:'',num:'1'},o.CJ||{});PSZ=o.PSZ||'A4';POR=o.POR||'h';K=+o.K||1;$('#c2k').value=String(K);[['cjT','tit'],['cjN','nom'],['cjG','gru'],['cjL','num']].forEach(([id,k])=>$('#'+id).value=CJ[k]||'');setPaper(false);setKind(o.PKIND||'tec');SEL.clear();RET=null;draw();}};
 
-/* ===== CreaPlástica Studio · DXF, SVG y PDF, construcciones rápidas y coordenadas ===== */
+/* ===== CreaStudio · DXF, SVG y PDF, construcciones rápidas y coordenadas ===== */
 (function(){
  const LAYN={aux1:['AUXILIAR',5],aux2:['AUXILIAR_VERDE',3],res:['RESULTADO',1],dat:['DATOS',7]};
  function dxf(){const o=[],g=(c,v)=>o.push(String(c),String(v)),k=1/K,P=(x,y)=>[+(x*k).toFixed(4),+(y*k).toFixed(4)];

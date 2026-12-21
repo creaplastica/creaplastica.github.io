@@ -1,4 +1,4 @@
-// CreaPlástica Studio · Moda 3D · patrones paramétricos (medidas en cm)
+// CreaStudio · Moda 3D · patrones paramétricos (medidas en cm)
 // Rubén López Fernández · CC BY-NC-SA 4.0
 // Cada pieza: pts (puntos clave, sentido de recorrido), seg[k] para el tramo pts[k] → pts[k+1]:
 //   null = recta, {c:[u,v]} = curva con punto de control, {arc:[r,a0,a1]} = arco centrado en el origen (grados).
