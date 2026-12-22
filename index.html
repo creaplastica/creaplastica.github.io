@@ -803,27 +803,10 @@ body.profe .udhint{display:none}.udprep{color:var(--muted,#777);font-style:itali
 .stx-go span{transition:transform .2s}.stx-go:hover span{transform:translateX(4px)}
 .stx-for{font-size:13px;color:#C9D2E3}
 .stx-stage{position:relative}
-.stx-svg{width:100%;height:auto;display:block;filter:drop-shadow(0 24px 40px rgba(0,0,0,.35))}
-.stx-svg .sx{opacity:0;transform:translateY(14px) scale(.96);transform-origin:260px 210px;transition:opacity .7s ease,transform .7s ease}
-.stx[data-s="0"] .s0,.stx[data-s="1"] .s1,.stx[data-s="2"] .s2,.stx[data-s="3"] .s3,.stx[data-s="4"] .s4,.stx[data-s="5"] .s5{opacity:1;transform:none}
-.stx-svg .sx-pl,.stx-svg .sx-pr{transition:transform 1s cubic-bezier(.2,.8,.2,1),opacity .6s .7s}.stx[data-s="5"] .sx-pl{transform:translateX(70px);opacity:0}.stx[data-s="5"] .sx-pr{transform:translateX(-70px);opacity:0}
-.stx-svg .sx-dress{opacity:0;transition:opacity .6s .9s}.stx[data-s="5"] .sx-dress{opacity:1}
-.stx-svg .sx-draw{stroke-dasharray:var(--l);stroke-dashoffset:var(--l)}
-.stx[data-s="0"] .sx-draw{animation:sxDraw 2.2s .2s ease forwards}
-@keyframes sxDraw{to{stroke-dashoffset:0}}
-.stx-svg .sx-pen{transform-box:fill-box;transform-origin:0 100%}
-.stx[data-s="0"] .sx-pen{animation:sxPen 2.4s ease-in-out infinite alternate}
-@keyframes sxPen{from{transform:translate(-20px,30px) rotate(-6deg)}to{transform:translate(0,0)}}
-.stx-svg .sx-rise{transform-box:fill-box;transform-origin:50% 100%}
-.stx[data-s="1"] .sx-rise{animation:sxRise 1.1s cubic-bezier(.2,.9,.3,1.2) both}
-@keyframes sxRise{from{transform:scaleY(.08)}to{transform:none}}
-.stx[data-s="2"] .sx-brush{animation:sxBrush 3s ease-in-out infinite}
-@keyframes sxBrush{0%{transform:translate(220px,170px)}35%{transform:translate(300px,190px)}70%{transform:translate(250px,240px)}100%{transform:translate(220px,170px)}}
-.stx-svg .sx-l,.stx-svg .sx-r{transition:transform .9s cubic-bezier(.2,.8,.2,1) .25s}
-.stx[data-s="3"] .sx-l{transform:translateX(-34px)}.stx[data-s="3"] .sx-r{transform:translateX(34px)}
-.stx[data-s="4"] .sx-spark{animation:sxSpark 1.6s ease-in-out infinite alternate}
-@keyframes sxSpark{from{opacity:.3}to{opacity:1}}
-.stx-cap{margin:6px 0 0;text-align:center;font-size:13px;color:#C9D2E3;height:20px;position:relative}
+.stx-fotos{position:relative;aspect-ratio:480/404;border-radius:24px;overflow:hidden;background:#272c43;box-shadow:0 24px 50px rgba(0,0,0,.38),0 0 0 1px rgba(255,255,255,.14)}
+.stx-fotos video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s ease;pointer-events:none}
+.stx[data-s="0"] [data-f="0"],.stx[data-s="1"] [data-f="1"],.stx[data-s="2"] [data-f="2"],.stx[data-s="3"] [data-f="3"],.stx[data-s="4"] [data-f="4"],.stx[data-s="5"] [data-f="5"]{opacity:1}
+.stx-cap{margin:14px 0 0;text-align:center;font-size:13px;color:#C9D2E3;height:20px;position:relative}
 .stx-cap span{position:absolute;left:0;right:0;opacity:0;transition:opacity .5s}
 .stx[data-s="0"] [data-c="0"],.stx[data-s="1"] [data-c="1"],.stx[data-s="2"] [data-c="2"],.stx[data-s="3"] [data-c="3"],.stx[data-s="4"] [data-c="4"],.stx[data-s="5"] [data-c="5"]{opacity:1}
 @media (max-width:900px){.stx-in{grid-template-columns:1fr}.stx-stage{order:-1;max-width:420px;margin:0 auto;width:100%}.stx-steps{grid-template-columns:repeat(6,minmax(0,1fr))}.stx-steps small{display:none}}
@@ -863,7 +846,7 @@ body.profe .udhint{display:none}.udprep{color:var(--muted,#777);font-style:itali
 .gm-a{left:0;top:0}.gm-b{right:0;bottom:0;border:4px solid #fff}
 .gm-pics:hover .gm-a{transform:translate(-6px,-6px)}.gm-pics:hover .gm-b{transform:translate(6px,6px)}
 @media (max-width:860px){.gm{grid-template-columns:1fr}.gm-list li{grid-template-columns:1fr;gap:2px}}
-@media (prefers-reduced-motion:reduce){.stx *,.stx-svg .sx{animation:none!important;transition:none!important}.stx-svg .sx-draw{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){.stx *{animation:none!important;transition:none!important}}
 .mega .mbtn{display:block;width:100%;text-align:left;background:none;border:0;padding:6px 0;font-size:15px;font-weight:500;font-family:inherit;color:#000;cursor:pointer}
 .mega .mbtn:hover{color:var(--blue)}
 .boardexit{position:fixed;right:18px;bottom:18px;z-index:90;display:none;background:var(--navy,#343A56);color:#fff;border:0;border-radius:999px;padding:12px 18px;font:600 15px Inter,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.25);cursor:pointer}
@@ -1090,85 +1073,8 @@ footer .ft p a{display:inline;min-height:0}
       <div class="stx-cta"><a class="stx-go" href="/studio/">Entrar en CreaStudio <span aria-hidden="true">→</span></a><span class="stx-for">ESO · Bachillerato · <a href="#escuelas" style="color:inherit">Escuelas de Arte</a></span></div>
     </div>
     <div class="stx-stage" aria-hidden="true">
-      <svg viewBox="0 0 520 420" class="stx-svg">
-        <defs>
-          <linearGradient id="sxBlue" x1="0" x2="1"><stop offset="0" stop-color="#C9D6EA"/><stop offset=".45" stop-color="#8FA6C4"/><stop offset="1" stop-color="#4E6E9E"/></linearGradient>
-          <linearGradient id="sxClay" x1="0" x2="1"><stop offset="0" stop-color="#E7C3A2"/><stop offset=".5" stop-color="#C08B66"/><stop offset="1" stop-color="#7D5238"/></linearGradient>
-          <linearGradient id="sxGold" x1="0" x2="1"><stop offset="0" stop-color="#F3D98C"/><stop offset="1" stop-color="#B08A2E"/></linearGradient>
-          <radialGradient id="sxGlow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#D8B04A" stop-opacity=".55"/><stop offset="1" stop-color="#D8B04A" stop-opacity="0"/></radialGradient>
-          <pattern id="sxGrid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#ffffff" stroke-opacity=".07"/></pattern>
-          <clipPath id="sxLens"><rect x="40" y="40" width="440" height="330" rx="70"/></clipPath>
-        </defs>
-        <rect width="520" height="420" fill="url(#sxGrid)"/>
-        <!-- 1 · CAD 2D -->
-        <g class="sx s0">
-          <rect x="120" y="40" width="280" height="340" rx="6" fill="#fff"/>
-          <path d="M260 60V360" stroke="#2453a6" stroke-dasharray="14 4 2 4" stroke-width="1.5"/>
-          <circle cx="260" cy="130" r="58" fill="none" stroke="#2453a6" stroke-width="1.2" class="sx-draw" style="--l:365"/>
-          <path class="sx-draw" style="--l:640" d="M260 340H322C330 340 334 334 330 326C318 300 296 286 296 256C296 216 340 196 340 156C340 120 314 96 300 86C292 80 292 72 300 70H260" fill="none" stroke="#d6402b" stroke-width="3" stroke-linejoin="round"/>
-          <path d="M270 360H330M270 355v10M330 355v10" stroke="#1F2433" stroke-width="1.2"/>
-          <text x="300" y="376" font-size="11" text-anchor="middle" fill="#1F2433" font-family="Inter,sans-serif">60</text>
-          <g class="sx-pen"><path d="M346 150l30-60 6 3-30 60z" fill="#D8B04A"/><path d="M346 150l-3 9 8-5z" fill="#1F2433"/></g>
-        </g>
-        <!-- 2 · CAD 3D -->
-        <g class="sx s1">
-          <g class="sx-rise">
-            <path d="M198 330C190 300 224 286 224 256C224 216 180 196 180 156C180 120 206 96 220 86H300C314 96 340 120 340 156C340 196 296 216 296 256C296 286 330 300 322 330Z" fill="url(#sxBlue)" stroke="#272c43" stroke-width="2.5" stroke-linejoin="round"/>
-            <ellipse cx="260" cy="86" rx="40" ry="11" fill="#E7EEF8" stroke="#272c43" stroke-width="2.5"/>
-            <ellipse cx="260" cy="86" rx="28" ry="7" fill="#4E6E9E"/>
-            <path d="M198 330C220 344 300 344 322 330" fill="none" stroke="#272c43" stroke-width="2.5"/>
-          </g>
-          <path d="M120 360L260 395L400 360" fill="none" stroke="#8FA6C4" stroke-opacity=".6"/>
-          <path d="M260 395V300" stroke="#4E6E9E" stroke-dasharray="4 4"/>
-        </g>
-        <!-- 3 · Sculpt -->
-        <g class="sx s2">
-          <path d="M198 330C190 300 224 286 224 256C224 216 180 196 180 156C180 120 206 96 220 86H300C314 96 340 120 340 156C340 196 296 216 296 256C296 286 330 300 322 330Z" fill="url(#sxClay)"/>
-          <ellipse cx="260" cy="86" rx="40" ry="11" fill="#E9C9A9"/><ellipse cx="260" cy="86" rx="28" ry="7" fill="#7D5238"/>
-          <path d="M214 160c18 10 74 10 92 0M206 190c22 14 86 14 108 0M232 238c10 6 46 6 56 0" fill="none" stroke="#6E4632" stroke-width="3" stroke-linecap="round" opacity=".55"/>
-          <circle cx="248" cy="176" r="9" fill="#F0D2B4" opacity=".7"/><circle cx="276" cy="176" r="9" fill="#F0D2B4" opacity=".7"/>
-          <g class="sx-brush"><circle r="34" fill="none" stroke="#fff" stroke-width="2"/><circle r="17" fill="none" stroke="#fff" stroke-width="1.5" stroke-dasharray="4 4"/></g>
-        </g>
-        <!-- 4 · Moldes -->
-        <g class="sx s3">
-          <g class="sx-l">
-            <path d="M150 70H258V350H150Z" fill="#8FA6C4" stroke="#272c43" stroke-width="2"/>
-            <path d="M258 86H220C206 96 180 120 180 156C180 196 224 216 224 256C224 286 190 300 198 330H258Z" fill="#E7EEF8" stroke="#272c43" stroke-width="2"/>
-            <circle cx="180" cy="110" r="7" fill="#272c43"/><circle cx="180" cy="310" r="7" fill="#272c43"/>
-          </g>
-          <g class="sx-r">
-            <path d="M262 70H370V350H262Z" fill="#4E6E9E" stroke="#272c43" stroke-width="2"/>
-            <path d="M262 86H300C314 96 340 120 340 156C340 196 296 216 296 256C296 286 330 300 322 330H262Z" fill="#C9D6EA" stroke="#272c43" stroke-width="2"/>
-            <circle cx="340" cy="110" r="7" fill="#D8B04A"/><circle cx="340" cy="310" r="7" fill="#D8B04A"/>
-          </g>
-          <path d="M236 40H284L268 70H252Z" fill="url(#sxGold)" stroke="#272c43" stroke-width="2"/>
-        </g>
-        <!-- 6 · Moda -->
-        <g class="sx s5">
-          <path d="M260 92c-14 0-22 10-22 22v8c-30 6-52 20-56 46l-6 60c18 10 38 14 58 16l-4 80h60l-4-80c20-2 40-6 58-16l-6-60c-4-26-26-40-56-46v-8c0-12-8-22-22-22z" fill="#3A4057" opacity=".55"/>
-          <path d="M260 352v26M226 384h68" stroke="#8FA6C4" stroke-width="4" stroke-linecap="round"/>
-          <g class="sx-pl"><path d="M120 120h70l8 60-14 70h-56l-14-70z" fill="#F3D98C" stroke="#B08A2E" stroke-width="2" stroke-dasharray="6 4"/><path d="M134 150h42M128 200h54" stroke="#B08A2E" stroke-opacity=".6"/></g>
-          <g class="sx-pr"><path d="M330 120h70l6 70-14 60h-56l-14-60z" fill="#F3D98C" stroke="#B08A2E" stroke-width="2" stroke-dasharray="6 4"/><path d="M344 150h42M338 200h54" stroke="#B08A2E" stroke-opacity=".6"/></g>
-          <path class="sx-dress" d="M236 126c8 8 40 8 48 0l26 18-10 34 8 10-6 16 30 108c-40 14-104 14-144 0l30-108-6-16 8-10-10-34z" fill="url(#sxGold)" stroke="#272c43" stroke-width="2.5" stroke-linejoin="round"/>
-          <path class="sx-dress" d="M216 204c30 8 58 8 88 0" fill="none" stroke="#272c43" stroke-width="2" stroke-dasharray="5 4"/>
-        </g>
-        <!-- 5 · VR -->
-        <g class="sx s4">
-          <g clip-path="url(#sxLens)">
-            <rect x="40" y="40" width="440" height="330" fill="#3A4057"/>
-            <path d="M40 300L260 230L480 300V370H40Z" fill="#C9B79C"/>
-            <path d="M260 230V40" stroke="#ffffff" stroke-opacity=".15"/><path d="M140 268L40 370M380 268L480 370M200 249L150 370M320 249L370 370" stroke="#8a7a62" stroke-opacity=".5"/>
-            <rect x="225" y="226" width="70" height="80" fill="#F5F3EE"/><path d="M225 226L240 218H310L295 226Z" fill="#fff"/><path d="M295 226L310 218V298L295 306Z" fill="#DCD8CF"/>
-            <circle cx="262" cy="150" r="90" fill="url(#sxGlow)"/>
-            <g transform="translate(262 226) scale(.42) translate(-260 -340)"><path d="M198 330C190 300 224 286 224 256C224 216 180 196 180 156C180 120 206 96 220 86H300C314 96 340 120 340 156C340 196 296 216 296 256C296 286 330 300 322 330Z" fill="url(#sxClay)"/><ellipse cx="260" cy="86" rx="40" ry="11" fill="#E9C9A9"/></g>
-            <rect x="80" y="150" width="56" height="70" fill="#F5F3EE" opacity=".8"/><rect x="384" y="150" width="56" height="70" fill="#F5F3EE" opacity=".8"/>
-          </g>
-          <rect x="40" y="40" width="440" height="330" rx="70" fill="none" stroke="#D8B04A" stroke-width="5"/>
-          <path d="M240 370q20-24 40 0" fill="none" stroke="#D8B04A" stroke-width="5"/>
-          <g class="sx-spark" fill="#F3D98C"><path d="M110 90l4 10 10 4-10 4-4 10-4-10-10-4 10-4z"/><path d="M420 110l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/><path d="M400 320l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/></g>
-        </g>
-      </svg>
-      <p class="stx-cap"><span data-c="0">Perfil con compás y cotas</span><span data-c="1">Sólido de revolución</span><span data-c="2">Detalles en arcilla digital</span><span data-c="3">Molde de dos taceles</span><span data-c="5">Prenda cosida sobre el maniquí</span><span data-c="4">En la sala de exposición VR</span></p>
+      <div class="stx-fotos"><video data-f="0" muted playsinline preload="none" tabindex="-1" disablepictureinpicture width="480" height="404" data-poster="/studio/fotos/cad2d.webp" src="/studio/fotos/cad2d.mp4"></video><video data-f="1" muted playsinline preload="none" tabindex="-1" disablepictureinpicture width="480" height="404" data-poster="/studio/fotos/cad3d.webp" src="/studio/fotos/cad3d.mp4"></video><video data-f="2" muted playsinline preload="none" tabindex="-1" disablepictureinpicture width="480" height="404" data-poster="/studio/fotos/sculpt.webp" src="/studio/fotos/sculpt.mp4"></video><video data-f="3" muted playsinline preload="none" tabindex="-1" disablepictureinpicture width="480" height="404" data-poster="/studio/fotos/moldes.webp" src="/studio/fotos/moldes.mp4"></video><video data-f="5" muted playsinline preload="none" tabindex="-1" disablepictureinpicture width="480" height="404" data-poster="/studio/fotos/moda.webp" src="/studio/fotos/moda.mp4"></video><video data-f="4" muted playsinline preload="none" tabindex="-1" disablepictureinpicture width="480" height="404" data-poster="/studio/fotos/vr.webp" src="/studio/fotos/vr.mp4"></video></div>
+      <p class="stx-cap"><span data-c="0">Perfil con compás y cotas</span><span data-c="1">De la malla al sólido</span><span data-c="2">Detalles en arcilla digital</span><span data-c="3">Molde de dos taceles</span><span data-c="5">Del boceto a la prenda</span><span data-c="4">En la sala de exposición VR</span></p>
     </div>
   </div>
   </section>
@@ -11070,12 +10976,16 @@ addEventListener('hashchange',()=>setTimeout(pend,60));addEventListener('focus',
 </script>
 <button type="button" class="boardexit" id="boardExit">Salir del modo pizarra</button>
 <script>
-(function(){var S=document.getElementById('home-studio');if(!S)return;var n=0,t=null,paused=false,red=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
-function show(i){n=i;S.setAttribute('data-s',String(i));}
-function run(){clearInterval(t);if(red)return;var O=[0,1,2,3,5,4];t=setInterval(function(){if(!paused&&!window.cpPausa)show(O[(O.indexOf(n)+1)%6]);},3400);}
-show(0);
-S.querySelectorAll('.stx-steps a').forEach(function(a){a.addEventListener('mouseenter',function(){paused=true;show(+a.dataset.s);});a.addEventListener('focus',function(){paused=true;show(+a.dataset.s);});a.addEventListener('mouseleave',function(){paused=false;});a.addEventListener('blur',function(){paused=false;});});
-if('IntersectionObserver' in window){new IntersectionObserver(function(e){if(e[0].isIntersecting){show(0);run();}else clearInterval(t);},{threshold:.25}).observe(S);}else run();
+(function(){var S=document.getElementById('home-studio');if(!S)return;var n=0,fijo=false,ver=false,red=matchMedia('(prefers-reduced-motion: reduce)').matches,O=[0,1,2,3,5,4],V={};
+S.querySelectorAll('.stx-fotos video').forEach(function(v){V[+v.dataset.f]=v;v.muted=true;v.addEventListener('ended',function(){if(+v.dataset.f!==n||!ver)return;if(fijo||para())toca();else show(O[(O.indexOf(n)+1)%6]);});});
+function para(){return red&&window.cpPausa!==false||window.cpPausa===true;}
+function foto(i){var v=V[i];if(v.dataset.poster){v.poster=v.dataset.poster;v.removeAttribute('data-poster');}}
+function toca(){Object.keys(V).forEach(function(k){if(+k!==n)V[k].pause();});var v=V[n];if(!ver||para()){v.pause();return;}if(v.ended||v.currentTime>5.9)v.currentTime=0;var p=v.play();p&&p.catch(function(){});}
+function show(i){var c=i!==n;n=i;foto(i);if(c&&V[i].readyState)V[i].currentTime=0;S.setAttribute('data-s',String(i));if(ver)foto(O[(O.indexOf(i)+1)%6]);toca();}
+S.setAttribute('data-s','0');
+S.querySelectorAll('.stx-steps a').forEach(function(a){['mouseenter','focus'].forEach(function(e){a.addEventListener(e,function(){fijo=true;show(+a.dataset.s);});});['mouseleave','blur'].forEach(function(e){a.addEventListener(e,function(){fijo=false;});});});
+var bp=document.getElementById('uxPausa');if(bp)bp.addEventListener('click',function(){setTimeout(toca,0);});
+new IntersectionObserver(function(e){ver=e[e.length-1].isIntersecting;if(ver)show(n);else toca();},{threshold:.2,rootMargin:'0px'}).observe(S);
 var bx=document.getElementById('boardExit');if(bx)bx.onclick=function(){var b=document.getElementById('boardBtn');if(b)b.click();};
 })();
 </script>
