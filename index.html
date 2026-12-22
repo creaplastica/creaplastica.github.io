@@ -2604,8 +2604,12 @@ footer .ft p a{display:inline;min-height:0}
       <div class="controls"><button class="btn primary" id="rPtoStart">Empezar el reto</button></div>
       <div id="rPtoStage" class="dcv-stage"></div><div id="rPtoOps" class="controls"></div><div class="msg" id="rPtoMsg" role="status"></div></div>
   </article>
+  <article class="topic" id="die-alfabeto"><span class="num">03</span><h3>Posiciones particulares del punto</h3>
+    <p>Pulsa una posición para verla en el interactivo de arriba.</p>
+    <div class="controls" id="dieAlf"></div>
+  </article>
 
-  <article class="topic" id="die-recta"><span class="num">03</span><h3>Representación de la recta</h3>
+  <article class="topic" id="die-recta"><span class="num">04</span><h3>Representación de la recta</h3>
     <div class="cols"><div>
       <p>Una recta queda definida por dos de sus puntos. Sus proyecciones <b>r₁</b> y <b>r₂</b> se obtienen uniendo las proyecciones de los puntos. Las <b>trazas</b> son los puntos donde la recta corta a los planos de proyección. <b>H</b> (traza horizontal) y <b>V</b> (traza vertical).</p>
       <p class="note" style="margin:0 0 6px">Punto A</p>
@@ -2623,7 +2627,7 @@ footer .ft p a{display:inline;min-height:0}
       <div id="rRecStage" class="dcv-stage"></div><div id="rRecOps" class="controls"></div><div class="msg" id="rRecMsg" role="status"></div></div>
   </article>
 
-  <article class="topic" id="die-plano"><span class="num">04</span><h3>Representación del plano</h3>
+  <article class="topic" id="die-plano"><span class="num">05</span><h3>Representación del plano</h3>
     <div class="cols"><div>
       <p>Un plano se representa por sus <b>trazas</b>. Las rectas en las que corta a los planos de proyección. <b>α₁</b> es la traza horizontal (en el PH) y <b>α₂</b> la traza vertical (en el PV). Ambas se cortan en un punto de la línea de tierra, salvo que sean paralelas a ella.</p>
       <div class="controls" id="plChips"></div>
@@ -2633,7 +2637,7 @@ footer .ft p a{display:inline;min-height:0}
       <div class="controls"><button class="btn primary" id="rPlnStart">Empezar el reto</button></div>
       <div id="rPlnStage" class="dcv-stage"></div><div id="rPlnOps" class="controls"></div><div class="msg" id="rPlnMsg" role="status"></div></div>
   </article>
-  <article class="topic" id="die-lab"><span class="num">05</span><h3>Laboratorio del triedro</h3>
+  <article class="topic" id="die-lab"><span class="num">06</span><h3>Laboratorio del triedro</h3>
     <p>Coloca un cuerpo en el triedro, proyéctalo sobre los tres planos y ábrelos hasta dejarlo todo en el papel. Después córtalo con planos en distintas posiciones y localiza las intersecciones. Ve paso a paso o explora libremente.</p>
     <div class="tlab">
       <div class="tlab-side">
@@ -2666,11 +2670,6 @@ footer .ft p a{display:inline;min-height:0}
       </div>
       <div class="tlab-stage"><canvas id="tlCv" aria-label="Triedro con la pieza y sus proyecciones"></canvas><p class="tlab-hint">Arrastra para girar · rueda o pellizco para acercar · doble clic para centrar</p></div>
     </div>
-  </article>
-
-  <article class="topic" id="die-alfabeto"><span class="num">06</span><h3>Posiciones particulares del punto</h3>
-    <p>Pulsa una posición para verla en el interactivo de arriba.</p>
-    <div class="controls" id="dieAlf"></div>
   </article>
   <article class="topic" id="die-laminas"><span class="num">07</span><h3>Láminas para imprimir</h3>
     <p>Imprime la lámina, resuélvela, escanéala con el móvil y entrégala en <a href="#laminas/lam-entrega">Entregar una lámina</a>.</p>
@@ -10016,7 +10015,7 @@ const UDS={bach1:[
   ru:[['Construcción','Curva a mano alzada','Puntos correctos pero curva irregular','Curva correcta por puntos','Curva exacta con focos, ejes y tangente'],['Relación con el entorno','Sin ejemplo real','Ejemplo poco claro','Ejemplo correcto','Ejemplo analizado y explicado'],['Presentación','Lámina sucia o incompleta','Limpieza irregular','Limpia y ordenada','Limpia, ordenada y con jerarquía de líneas']]},
  {n:6,t:2,s:18,ti:'Sistema diédrico I. Punto, recta y plano',
   ap:['Entender los planos de proyección y la línea de tierra','Representar el punto, la recta y el plano y sus posiciones','Resolver pertenencia, intersecciones y verdadera magnitud sencillas'],
-  r:[['Fundamentos','#diedrico/die-fund'],['Representación del punto','#diedrico/die-punto'],['Representación de la recta','#diedrico/die-recta'],['Representación del plano','#diedrico/die-plano'],['Laboratorio del triedro','#diedrico/die-lab'],['Posiciones particulares del punto','#diedrico/die-alfabeto'],['Láminas de diédrico','#diedrico/die-laminas']],
+  r:[['Fundamentos','#diedrico/die-fund'],['Representación del punto','#diedrico/die-punto'],['Posiciones particulares del punto','#diedrico/die-alfabeto'],['Representación de la recta','#diedrico/die-recta'],['Representación del plano','#diedrico/die-plano'],['Laboratorio del triedro','#diedrico/die-lab'],['Láminas de diédrico','#diedrico/die-laminas']],
   fin:'Cuaderno de láminas de diédrico y maqueta de los planos de proyección.',
   ce:[3],cr:['3.1','3.5'],sb:['B'],
   sa:['La caja de los planos','Por parejas construyen una maqueta de cartón con los planos de proyección, sitúan puntos y rectas con palillos y comprueban cómo se abate el plano horizontal.'],
