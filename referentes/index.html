@@ -11073,6 +11073,11 @@ const ALIAS={temas:'tema',retos:'reto',proyectos:'proyecto',laminas:'lamina',tes
 const CN={eso1:'1.º ESO',eso2:'2.º ESO',eso4:'4.º ESO',bach1:'DT I · 1.º Bach',bach2:'DT II · 2.º Bach'};
 $$('.dcv-reto').forEach(r=>{if(r.id)return;const b=r.querySelector('[id$="Start"]'),x=r.querySelector('h4');r.id=b?'reto-'+b.id.replace(/Start$/,'').toLowerCase():'act-'+cpNorm(x?x.textContent:'actividad').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');});
 let R=null;const E={t:'',c:'',q:'',v:''};
+/* curso de lo que no sale en ninguna ruta. Sin curso, solo aparece en «Todos» */
+const ESO=['eso1','eso2','eso4'],DTS=['bach1','bach2'],DEF={claroscuro:ESO,diseno:['eso2','eso4'],moda:['eso4'],producto:['eso4'],referentes:ESO,laminas:['eso2','eso4',...DTS],cad:DTS};
+const TCUR={'CAD 2D':[...ESO,...DTS],'CAD 3D':['eso2','eso4',...DTS],'VR':[...ESO,...DTS],'Sculpt 3D':['eso4'],'Moldes 3D':['eso4'],'Moda 3D':['eso4']};
+const deTexto=x=>[['1','eso1'],['2','eso2'],['4','eso4']].filter(([n])=>new RegExp(n+'\\.º[^·]*ESO').test(x)).map(z=>z[1]);
+const curDe=o=>{if(o.c.length)return o.c;if(o.v==='studio')return TCUR[o.t]||[];if(o.v==='proyectos'){const m=document.querySelector('#'+o.h.split('/')[1]+' .pj-meta span');return m?deTexto(m.textContent):[];}const x=deTexto(o.t);return x.length?x:(DEF[o.v]||[]);};
 function reune(){const O=[],vis=new Set();const secs=sxSecciones().concat('referentes');
  secs.forEach(v=>{const sec=document.getElementById('v-'+v);if(!sec)return;const st=cpSecTitle(v),blo=(sec.querySelector('.eyebrow')||{}).textContent||'';
   const secC=new Set();sec.querySelectorAll('article.topic[data-cursos]').forEach(a=>a.dataset.cursos.split(' ').forEach(c=>secC.add(c)));
@@ -11087,11 +11092,11 @@ function reune(){const O=[],vis=new Set();const secs=sxSecciones().concat('refer
  if(typeof FICHAS!=='undefined')FICHAS.forEach(f=>{const v=f.sec;O.push({k:'lamina',t:f.t+' · PDF completo',h:f.u,v,st:cpSecTitle(v),blo:(document.querySelector('#v-'+v+' .eyebrow')||{}).textContent||'',c:window.cpFichaCursos?cpFichaCursos(f.u):[],ext:1,n:cpNorm(f.t+' '+f.d)});});
  O.push({k:'lamina',t:'Láminas de vistas, por niveles',h:'#laminas/lam-repo',v:'laminas',st:cpSecTitle('laminas'),blo:'Dibujo técnico',c:['eso2','eso4','bach1','bach2'],n:'laminas de vistas alzado planta perfil'});
  if(typeof TOOLS!=='undefined')Object.entries(TOOLS).filter(([,T])=>T[3]==='propio'&&!T[6]).forEach(([,T])=>O.push({k:'herramienta',t:T[0].replace(/^CreaStudio\s*·\s*/,''),h:T[1],v:'studio',st:'CreaStudio',blo:'Herramientas propias',c:[],n:cpNorm(T[0]+' '+T[2]+' programa herramienta')}));
- return O;}
+ O.forEach(o=>{o.c=curDe(o);});return O;}
 function pinta(){const el=$('#idxList');if(!el)return;if(!R)R=reune();
  $$('#rcF [data-rt]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.rt===E.t)));$$('#rcF [data-rc]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.rc===E.c)));
  const tk=cpNorm(E.q).split(' ').filter(Boolean);
- const L=R.filter(o=>(!E.v||o.v===E.v)&&(!E.t||o.k===E.t)&&(!E.c||!o.c.length||o.c.includes(E.c))&&tk.every(t=>o.n.includes(t)));
+ const L=R.filter(o=>(!E.v||o.v===E.v)&&(!E.t||o.k===E.t)&&(!E.c||o.c.includes(E.c))&&tk.every(t=>o.n.includes(t)));
  const filtro=E.t||E.c||E.v||tk.length;
  $('#rcN').textContent=L.length?`${L.length} recurso${L.length>1?'s':''}${E.t?' · '+TIPOS.find(t=>t[0]===E.t)[1].toLowerCase():''}${E.v?' de '+cpSecTitle(E.v):''}${E.c?' · '+CN[E.c]:''}`:'No hay recursos con estos filtros. Prueba con otro curso o borra el texto.';
  $('#rcX').hidden=!filtro;
