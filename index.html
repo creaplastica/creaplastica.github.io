@@ -99,7 +99,27 @@ body.megaopen{overflow:hidden}
 }
 .mega{-webkit-hyphens:auto}
 @media(max-width:400px){.mega a.mhl svg{display:none}.mega a.mhl,.mega .ltmega{font-size:13.5px}}
-@media(max-width:350px){.topnav a.navud,.topnav a.navstu,.topnav .locktop,.topnav #srchBtn{min-width:40px;padding:5px 4px!important}#menuBtn{padding:0 8px!important;font-size:13px!important}}
+/* barra compacta con icono y nombre, de móvil a tableta (22/12/2026) */
+@media(max-width:1100px){
+ .topnav a.navrec,.topnav a.navud,.topnav a.navstu,.topnav .locktop,.topnav #srchBtn{display:inline-flex!important;flex-direction:column;align-items:center;justify-content:center;gap:3px!important;padding:5px 12px!important;border-radius:14px!important;height:46px;line-height:1;box-sizing:border-box;margin:0!important}
+ .topnav a.navrec>span,.topnav a.navud>span,.topnav a.navstu>span,.topnav .locktop>span,.topnav #srchBtn>span{display:none!important}
+ .topnav a.navrec::after,.topnav a.navud::after,.topnav a.navstu::after,.topnav .locktop::after,.topnav #srchBtn::after{content:attr(data-lab);font-size:12px;font-weight:600;letter-spacing:0}
+ .topnav{gap:6px}header .logo{flex-shrink:0}
+}
+@media(max-width:820px){.topnav a.navrec,.topnav a.navud,.topnav a.navstu,.topnav .locktop,.topnav #srchBtn{padding:5px 8px!important}}
+@media(max-width:600px){
+ header .logo{width:28px;overflow:hidden}header .logoimg{width:auto!important;max-width:none!important;height:30px!important}
+ .topnav a.navrec,.topnav a.navud,.topnav a.navstu,.topnav .locktop,.topnav #srchBtn{height:42px;padding:5px 6px!important;gap:2px!important;min-width:44px}
+ .topnav a.navrec::after,.topnav a.navud::after,.topnav a.navstu::after,.topnav .locktop::after,.topnav #srchBtn::after{font-size:9.5px}
+}
+@media(max-width:430px){
+ .topnav,body.profe .topnav{gap:3px!important}
+ .topnav a.navrec,.topnav a.navud,.topnav a.navstu,.topnav .locktop,.topnav #srchBtn,body.profe .topnav a.navrec{min-width:36px;padding:5px 3px!important}
+ #menuBtn{min-width:44px;padding:0 4px!important;font-size:13px!important}
+ body.profe .topnav a.navstu{display:none!important}
+}
+@media(max-width:379px){body.profe .topnav #srchBtn{display:none!important}body.profe .topnav a.aulabtn{width:40px}}
+@media(max-width:350px){body.profe .topnav .locktop,body.profe .topnav a.aulabtn{min-width:36px;width:36px}.topnav a.navstu{display:none!important}}
 </style>
 <style>
 :root{--paper:#F5F6F8;--ink:#1F2433;--body:#3D4256;--muted:#5C6175;--line:#E3E7EE;--card:#fff;--blue:#4E6E9E;--navy:#343A56;--red:#B5584A;--yellow:#D8B04A;--green:#4F6F65;
@@ -942,7 +962,7 @@ footer .ft p a{display:inline;min-height:0}
 .sx-bar[hidden]{display:none!important}
 /* unidades en dorado, recursos en verde */
 .topnav a.navrec{display:inline-flex;align-items:center;gap:7px;background:#E3EEE9;color:#234a3f;border:1px solid #9dbfb2;font-weight:600;margin-right:4px}
-@media(max-width:1100px){.topnav a.navrec{display:none}}
+
 .ux-t a.t-ud{background:#FBF3DC;border-color:#D8B04A}.ux-t a.t-ud svg{color:#7D5A0C}.ux-t a.t-re{background:#E9F2EE;border-color:#9dbfb2}.ux-t a.t-re svg{color:#2f5d50}
 .duda{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 20px;max-width:820px}
 .duda a,.duda div{display:flex;gap:12px;align-items:center;padding:12px 16px;border-radius:16px;border:1px solid #cfd6e2;background:#fff;color:#1F2433;text-decoration:none;font-size:14px;line-height:1.35}
@@ -972,7 +992,7 @@ footer .ft p a{display:inline;min-height:0}
   <div class="wrap bar">
     <a class="logo" href="#inicio" aria-label="CreaPlástica, inicio"><img src="img/logo.png" alt="CreaPlástica" class="logoimg"></a>
     <nav class="topnav" aria-label="Principal">
-      <a href="#indice" class="navrec" title="Todos los recursos sueltos, para buscar por tipo, curso o tema"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg>Recursos</a>
+      <a href="#indice" class="navrec" data-lab="Recursos" title="Todos los recursos sueltos, para buscar por tipo, curso o tema"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg><span class="rtx">Recursos</span></a>
       <a href="#ud" class="navud" data-lab="Unidades" title="Unidades didácticas"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z"/></svg><span class="hide-s">Unidades didácticas</span><span class="show-s">Unidades</span></a>
       <a href="/studio/" class="navstu" data-lab="Studio" title="CreaStudio, con CAD 2D y 3D, escultura, moldes, moda 3D y realidad virtual"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M15 10a3.5 3.5 0 1 0 0 4"/></svg><span class="stt">CreaStudio</span></a>
       <a href="#aula" class="solo-profe aulabtn">Tu aula</a>
