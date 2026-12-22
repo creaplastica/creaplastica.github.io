@@ -1,0 +1,109 @@
+WEBVTT
+
+NOTE Guía para el profesorado. El vídeo no tiene voz. Estos subtítulos recogen el texto de la pantalla y lo que ocurre.
+
+00:00.500 --> 00:06.000 line:3%
+Activa CreaPlástica con tus grupos. Entregas, enlace de
+clase y panel de seguimiento en 6 pasos.
+
+00:06.200 --> 00:10.300 line:3%
+Paso 1. Entra en tu Google Drive y crea una hoja de
+cálculo nueva, con Nuevo y Hojas de cálculo de Google.
+
+00:10.400 --> 00:14.300 line:3%
+Paso 1. Ponle un nombre, por ejemplo
+«Entregas CreaPlástica».
+
+00:14.400 --> 00:21.500 line:3%
+Paso 1. En el menú, abre Extensiones y
+después Apps Script. Se abre el editor.
+
+00:21.700 --> 00:26.900 line:3%
+Paso 2. En «Tu aula» de CreaPlástica, pulsa
+«Copiar código».
+
+00:27.200 --> 00:30.300 line:3%
+Paso 2. En Apps Script, borra lo que haya y
+pega el código.
+
+00:30.400 --> 00:34.600 line:3%
+Paso 2. En CODIGOS inventa un código para
+cada grupo.
+
+00:34.800 --> 00:38.300 line:3%
+Paso 2. En CLAVE_PANEL pon una clave tuya.
+No se la des al alumnado.
+
+00:38.400 --> 00:40.500 line:3%
+Paso 2. Guarda con el icono del disquete.
+
+00:41.300 --> 00:44.200 line:3%
+Paso 3. Pulsa Implementar y Nueva
+implementación.
+
+00:44.300 --> 00:48.300 line:3%
+Paso 3. En «Seleccionar tipo», elige
+Aplicación web.
+
+00:48.400 --> 00:52.800 line:3%
+Paso 3. En «Ejecutar como», elige Yo. En
+«Quién tiene acceso», Cualquier usuario.
+
+00:53.200 --> 00:55.900 line:3%
+Paso 3. Autoriza el acceso con tu cuenta.
+
+00:56.000 --> 00:58.800 line:3%
+Paso 3. Google avisa de que no ha verificado la
+aplicación. Es normal. Pulsa «Configuración avanzada» y
+continúa.
+
+00:59.200 --> 01:01.900 line:3%
+Paso 3. El script es tuyo y solo usa tu hoja
+y tu Drive. Pulsa Permitir.
+
+01:02.000 --> 01:05.500 line:3%
+Paso 3. Copia la URL que termina en /exec.
+
+01:05.700 --> 01:09.200 line:3%
+Paso 4. En CreaPlástica, entra en
+Profesorado, abre Tu aula y pega tu URL.
+
+01:09.400 --> 01:12.800 line:3%
+Paso 4. Escribe cómo te verá el alumnado y
+crea el enlace de clase.
+
+01:13.200 --> 01:17.700 line:3%
+Paso 4. Comparte el enlace por Classroom o
+con el código QR.
+
+01:17.800 --> 01:22.500 line:3%
+Paso 4. Proyecta el QR en clase y el
+alumnado lo escanea con el móvil.
+
+01:23.000 --> 01:27.900 line:3%
+Paso 5. Prueba como si fueras un alumno.
+Abre tu enlace de clase.
+
+01:28.000 --> 01:34.500 line:3%
+Paso 5. Haz un ejercicio y pulsa Entregar.
+Escribe nombre, grupo y código de clase.
+
+01:35.200 --> 01:40.000 line:3%
+Paso 5. La entrega llega al momento a tu
+hoja de cálculo.
+
+01:40.300 --> 01:46.300 line:3%
+Paso 6. Abre Menú, entra en Panel de
+seguimiento y pega tu URL y tu clave.
+
+01:46.500 --> 01:51.900 line:3%
+Paso 6. Aquí verás las entregas y el
+videojuego de tus grupos.
+
+01:52.000 --> 01:56.300 line:3%
+Paso 6. Solo tú ves tus datos. Se leen
+directamente de tu hoja.
+
+01:57.000 --> 02:03.500 line:3%
+¡Listo! Tu alumnado ya puede entregar y
+jugar, y tú lo ves todo en tu panel.
