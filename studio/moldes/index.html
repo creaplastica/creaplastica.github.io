@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Moldes 3D · CreaStudio</title>
 <meta name="description" content="Diseña moldes de taceles para cerámica, escayola y vaciado, con llaves de registro, bebedero, análisis de contrasalidas y caja de contención. Gratis en el navegador.">
-<link rel="stylesheet" href="/studio/comun.css?v=5">
+<link rel="stylesheet" href="/studio/comun.css?v=6">
 <link rel="stylesheet" href="moldes.css?v=1">
 <style>
   input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:4px;background:#e2e8f0;border-radius:4px;outline:none;margin-top:8px}
@@ -17,6 +17,7 @@
 <script type="importmap">
 {"imports":{"three":"/3d/lib/three.module.min.js","three/addons/":"/studio/lib/addons/"}}
 </script>
+<style>.sec-title{color:#56617a!important}.text-slate-500,[data-piece] p{color:#56617a!important}</style>
 </head>
 <body class="cps w-screen h-screen overflow-hidden flex flex-col bg-slate-100 text-slate-800">
 <div id="cpsbar"></div>
@@ -57,7 +58,7 @@
       </div>
       <button class="card w-full mt-2 hidden" data-piece="mesh" id="meshCard"><div class="flex items-center gap-2"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#e06d53" stroke-width="2"><path d="M12 2 3 7v10l9 5 9-5V7z"/></svg><div><h4 id="meshCardName">Malla importada</h4><p id="meshCardInfo">—</p></div></div></button>
 
-      <div class="ctl mt-4"><div class="flex justify-between items-center"><label>Altura de la pieza</label><span class="val" data-for="H"></span></div><input type="range" data-p="H" min="35" max="150" step="1"></div>
+      <div class="ctl mt-4"><div class="flex justify-between items-center"><label>Altura de la pieza</label><span class="val" data-for="H"></span></div><input type="range" aria-label="Altura de la pieza" data-p="H" min="35" max="150" step="1"></div>
 
       <div class="sec-title">Desde CreaStudio</div>
       <button class="btn btn-sec w-full" id="libBtn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h6l2 2h10v11H3z"/></svg>Abrir una pieza de mi biblioteca</button>
@@ -66,12 +67,12 @@
       <label class="flex flex-col items-center justify-center gap-1 border-2 border-dashed border-slate-300 rounded-lg py-4 cursor-pointer hover:border-indigo-400 hover:bg-indigo-50/40 transition" id="dropZone">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#6366f1" stroke-width="2"><path d="M12 16V4m0 0-4 4m4-4 4 4M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>
         <span class="text-[12px] font-medium text-slate-700">Subir .STL, .OBJ o .GLB</span>
-        <span class="text-[10.5px] text-slate-400">o arrastra el archivo aquí</span>
+        <span class="text-[10.5px] text-slate-600">o arrastra el archivo aquí</span>
         <input type="file" id="fileIn" accept=".stl,.obj,.glb" class="hidden">
       </label>
       <div class="grid grid-cols-2 gap-2 mt-2">
         <div><div class="text-[11px] text-slate-500 mb-1">Eje vertical del archivo</div><div class="seg" data-seg="upAxis"><button data-v="z">Z-up</button><button data-v="y">Y-up</button></div></div>
-        <div class="flex items-end pb-1.5 gap-2"><div class="switch" data-sw="scaleMesh"><span></span></div><span class="text-[11.5px] text-slate-600 leading-tight">Escalar a la altura</span></div>
+        <div class="flex items-end pb-1.5 gap-2"><div class="switch" data-sw="scaleMesh" role="switch" aria-label="Escalar a la altura"><span></span></div><span class="text-[11.5px] text-slate-600 leading-tight">Escalar a la altura</span></div>
       </div>
 
       <div class="mt-4 p-3 rounded-lg bg-slate-50 border border-slate-200">
@@ -195,8 +196,8 @@
   <footer class="border-t border-slate-200 p-3 bg-slate-50/70">
     <div class="flex items-center gap-2">
       <button class="btn btn-pri flex-1" id="genBtn"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 4v6h6M20 20v-6h-6"/><path d="M20 10a8 8 0 0 0-14.3-4.3L4 10m16 4-1.7 4.3A8 8 0 0 1 4 14"/></svg>Generar molde</button>
-      <div class="flex items-center gap-1.5 px-1"><div class="switch on" id="autoSw" role="switch" aria-label="Recalcular solo"><span></span></div><span class="text-[11px] text-slate-600">Auto</span></div>
-      <div class="flex items-center gap-1.5 px-1" title="Calcula más rápido mientras ajustas. Al descargar o guardar se calcula a calidad completa."><div class="switch on" id="fastSw" role="switch" aria-label="Vista previa rápida"><span></span></div><span class="text-[11px] text-slate-600">Rápida</span></div>
+      <div class="flex items-center gap-1.5 px-1"><div class="switch on" id="autoSw" role="switch" tabindex="0" aria-checked="true" aria-label="Recalcular solo"><span></span></div><span class="text-[11px] text-slate-600">Auto</span></div>
+      <div class="flex items-center gap-1.5 px-1" title="Calcula más rápido mientras ajustas. Al descargar o guardar se calcula a calidad completa."><div class="switch on" id="fastSw" role="switch" tabindex="0" aria-checked="true" aria-label="Vista previa rápida"><span></span></div><span class="text-[11px] text-slate-600">Rápida</span></div>
     </div>
     <div class="flex justify-between mt-2 text-[10.5px] font-mono text-slate-500"><span id="statusL">Listo</span><span id="statusR"></span></div>
   </footer>
@@ -215,7 +216,7 @@
     </div>
     <div class="flex items-center gap-1.5 px-2 border-l border-slate-200" id="openCtl">
       <span class="text-[11px] text-slate-500">Apertura</span>
-      <input type="range" id="openSl" min="0" max="100" value="55" class="w-20 !mt-0">
+      <input type="range" aria-label="Apertura del molde" id="openSl" min="0" max="100" value="55" class="w-20 !mt-0">
       <span class="font-mono text-[11px] w-8 text-slate-600" id="openVal">55%</span>
     </div>
     <div class="flex items-center gap-0.5 px-1 border-l border-slate-200" id="secBar">
@@ -223,7 +224,7 @@
       <button class="tb on" data-sec="off">Off</button>
       <button class="tb" data-sec="y">Horiz. Y</button>
       <button class="tb" data-sec="z">Vert. Z</button>
-      <input type="range" id="secSl" min="0" max="100" value="50" class="w-20 !mt-0 ml-1">
+      <input type="range" aria-label="Posición de la sección" id="secSl" min="0" max="100" value="50" class="w-20 !mt-0 ml-1">
     </div>
     <button class="tb border-l border-slate-200 rounded-none" id="centerBtn" title="Centrar cámara"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg></button>
   </div>
@@ -1016,6 +1017,8 @@ const dz=$('#dropZone');['dragover','dragenter'].forEach(ev=>dz.addEventListener
 dz.addEventListener('drop',e=>{const f=e.dataTransfer.files[0];if(f)loadFile(f);});
 $('#heatBtn').onclick=()=>{state.heat=!state.heat;updateHeat();applyMode();};
 $('#genBtn').onclick=()=>startBuild();
+/* interruptores: estado para lectores de pantalla y uso con teclado */
+$$('.switch').forEach(w=>{if(!w.hasAttribute('role'))w.setAttribute('role','switch');w.tabIndex=0;const y=()=>w.setAttribute('aria-checked',String(w.classList.contains('on')));y();new MutationObserver(y).observe(w,{attributes:true,attributeFilter:['class']});w.addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();w.click();}});});
 $('#autoSw').onclick=()=>{state.auto=!state.auto;$('#autoSw').classList.toggle('on',state.auto);};
 $$('#modeBar [data-mode]').forEach(b=>b.onclick=()=>{state.mode=b.dataset.mode;$$('#modeBar [data-mode]').forEach(x=>x.classList.toggle('on',x===b));applyMode();});
 $('#openSl').oninput=e=>{state.openPct=+e.target.value;$('#openVal').textContent=state.openPct+'%';};
@@ -1161,6 +1164,6 @@ escUpdate();
 syncUI();centerCamera();loop();if(!abrirInicial())startBuild();
 window.__moldApp={P,state,startBuild,interferencias,useTris};
 </script>
-<script src="/studio/comun.js?v=7"></script>
+<script src="/studio/comun.js?v=8"></script>
 </body>
 </html>

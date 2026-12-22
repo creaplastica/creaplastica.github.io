@@ -111,7 +111,7 @@ nav#tools .ib svg{width:26px;height:26px;stroke-width:1.5}
 #app{grid-template-columns:104px 1fr 300px}#app.nopanel{grid-template-columns:104px 1fr 0}
 nav#tools{display:block;padding:4px 0 12px}
 nav#tools .tg{padding:5px 8px 3px;border-bottom:1px solid var(--line)}
-nav#tools .tgl{display:block;font:600 9.5px Lexend,Inter,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:var(--gold2);margin:0 0 4px 3px}
+nav#tools .tgl{display:block;font:600 9.5px Lexend,Inter,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:#7D5A0C;margin:0 0 4px 3px}
 nav#tools .tgb{display:grid;grid-template-columns:repeat(2,42px);gap:2px 4px}
 nav#tools .ib{width:42px;height:36px}
 nav#tools .ib svg{width:25px;height:25px}
@@ -150,7 +150,8 @@ nav#tools .ib svg{width:25px;height:25px}
 #rpShield{position:fixed;inset:0;z-index:110;cursor:not-allowed}
 </style>
 <script type="importmap">{"imports":{"three":"./lib/three.module.min.js"}}</script>
-<link rel="stylesheet" href="/studio/comun.css?v=5">
+<link rel="stylesheet" href="/studio/comun.css?v=6">
+<style>@media (max-width:700px){header .brand>*:not(svg){display:none!important}header .wback span{display:none}header{gap:4px!important}}</style>
 </head>
 <body>
 <div id="app">
@@ -264,8 +265,8 @@ nav#tools .ib svg{width:25px;height:25px}
 <input type="file" id="fileIn" accept=".cp3d,.json" hidden>
 
 <script type="module" src="app.js?v=117"></script>
-<script type="module" src="cad2d.js?v=113"></script>
-<script src="/studio/comun.js?v=7"></script>
+<script type="module" src="cad2d.js?v=114"></script>
+<script src="/studio/comun.js?v=8"></script>
 <script src="ayuda.js?v=4"></script>
 <script type="module" src="studio.js?v=3"></script>
 <script type="module" src="preciso.js?v=1"></script>

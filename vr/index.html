@@ -66,7 +66,7 @@ select,input[type=number],input[type=text]{font:inherit;border:1px solid var(--l
 .ly .pn{flex:1;min-width:0;font-weight:600;color:var(--navy);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px}
 #gizP{position:absolute;left:50%;top:12px;transform:translateX(-50%);display:flex;gap:4px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:4px;box-shadow:0 4px 14px rgba(0,0,0,.1);z-index:5}
 #gizP[hidden]{display:none}#gizP button{border:0;background:none;border-radius:8px;padding:7px 12px;font:600 13px inherit;color:var(--navy);cursor:pointer}#gizP button.on{background:var(--navy);color:#fff}
-.ly .hold{font-size:10.5px;font-weight:700;border-radius:6px;padding:2px 5px;background:var(--paper);color:var(--gray)}.ly .hold.on{background:var(--must);color:var(--navy)}
+.ly .hold{font-size:10.5px;font-weight:700;border-radius:6px;padding:2px 5px;background:var(--paper);color:#4d5567}.ly .hold.on{background:var(--must);color:var(--navy)}
 .note{font-size:12.5px;color:var(--gray);margin:6px 0}
 footer#tl{grid-column:2;grid-row:3;border-top:1px solid var(--line);background:#fff;padding:8px 10px;display:flex;align-items:center;gap:8px;min-width:0}
 #frames{display:flex;gap:4px;overflow-x:auto;flex:1;padding:2px;scrollbar-width:thin}
@@ -100,7 +100,8 @@ dialog h3{font:600 18px Lexend;color:var(--navy);margin:0 0 8px}dialog li{margin
 .wback{display:inline-flex;align-items:center;gap:4px;height:38px;padding:0 10px;border:1px solid rgba(127,127,127,.35);border-radius:10px;font:600 13px Inter,sans-serif;color:inherit;text-decoration:none;flex:none}.wback:hover{background:rgba(127,127,127,.15)}
 </style>
 <script type="importmap">{"imports":{"three":"./lib/three.module.min.js"}}</script>
-<link rel="stylesheet" href="/studio/comun.css?v=5">
+<link rel="stylesheet" href="/studio/comun.css?v=6">
+<style>@media (max-width:700px){header .brand>span{display:none!important}header .wback span{display:none}}</style>
 </head>
 <body>
 <div id="app">
@@ -150,12 +151,12 @@ dialog h3{font:600 18px Lexend;color:var(--navy);margin:0 0 8px}dialog li{margin
    <button data-b="brillo" title="Brillo, trazo de luz"><svg viewBox="0 0 34 18"><path d="M3 12c6-9 12 4 17-3s9-2 11-4" stroke="#D8B04A" stroke-width="7" fill="none" opacity=".35" stroke-linecap="round"/><path d="M3 12c6-9 12 4 17-3s9-2 11-4" stroke="#fff6cc" stroke-width="2" fill="none"/></svg>Brillo</button>
   </div>
   <div class="row"><label>Opacidad</label><input type="range" id="opa" min="10" max="100" value="100" title="Transparencia del trazo, para cristal, agua o niebla"></div>
-  <div class="row"><label>Grosor</label><input type="range" id="size" min="2" max="80" value="18"></div>
+  <div class="row"><label for="size">Grosor</label><input type="range" id="size" min="2" max="80" value="18"></div>
   <div class="row"><label>Profundidad del lienzo</label><input type="range" id="depth" min="-150" max="150" value="0" title="Acerca o aleja el plano invisible donde pintas"></div>
-  <div class="row"><label title="Con una tableta gráfica (Huion, Wacom, XP-Pen) o un lápiz, el trazo es más grueso cuanto más aprietas">Presión del lápiz</label><input type="checkbox" id="press" checked></div>
-  <div class="row"><label>Simetría</label><select id="sym"><option value="0">Sin simetría</option><option value="1">Espejo izquierda / derecha</option></select></div>
+  <div class="row"><label for="press" title="Con una tableta gráfica (Huion, Wacom, XP-Pen) o un lápiz, el trazo es más grueso cuanto más aprietas">Presión del lápiz</label><input type="checkbox" id="press" checked></div>
+  <div class="row"><label for="sym">Simetría</label><select id="sym"><option value="0">Sin simetría</option><option value="1">Espejo izquierda / derecha</option></select></div>
   <div class="sw" id="sw"></div>
-  <div class="row"><label>Otro color</label><input type="color" id="col" value="#B5584A"></div>
+  <div class="row"><label for="col">Otro color</label><input type="color" id="col" value="#B5584A"></div>
  </details>
  <details id="shapeBox"><summary>Formas</summary>
   <div class="brushes" id="shapes"></div>
@@ -180,8 +181,8 @@ dialog h3{font:600 18px Lexend;color:var(--navy);margin:0 0 8px}dialog li{margin
   <p class="note">Las capas de abajo de la lista se ven <b>delante</b> de las de arriba cuando están a la misma profundidad, como en un programa de dibujo. «Fija» hace que la capa sea igual en todos los fotogramas. Úsala para el fondo y el decorado, y anima solo lo que se mueve.</p>
   <div style="border-top:1px solid var(--line);margin-top:8px;padding-top:6px"><b style="color:var(--navy);font-size:13px">Mover la capa con interpolación</b>
   <p class="note">Con Mover y nada seleccionado arrastras la capa entera y se guarda una clave en este fotograma. Pon claves en dos fotogramas y el programa calcula los de en medio. Funciona muy bien con capas fijas, por ejemplo una nube o un coche.</p>
-  <div class="row"><label>Giro</label><input type="range" id="kfR" min="-180" max="180" value="0"></div>
-  <div class="row"><label>Tamaño</label><input type="range" id="kfS" min="20" max="300" value="100"></div>
+  <div class="row"><label for="kfR">Giro</label><input type="range" id="kfR" min="-180" max="180" value="0"></div>
+  <div class="row"><label for="kfS">Tamaño</label><input type="range" id="kfS" min="20" max="300" value="100"></div>
   <div class="row"><label>Suavizar</label><input type="checkbox" id="kfEase" checked title="Arranca y frena despacio"></div>
   <div class="row"><label>Camino curvo</label><input type="checkbox" id="kfCurve" title="Con tres claves o más, el movimiento sigue una curva suave"></div>
   <p class="note" id="kfInfo"></p>
@@ -288,7 +289,7 @@ dialog h3{font:600 18px Lexend;color:var(--navy);margin:0 0 8px}dialog li{margin
 <button class="btn pri" onclick="this.closest('dialog').close()">Entendido</button></dialog>
 <script type="module" src="app.js?v=12"></script>
 <script type="module" src="dibujo.js?v=1"></script>
-<script src="/studio/comun.js?v=7"></script>
+<script src="/studio/comun.js?v=8"></script>
 <script type="module" src="studio.js?v=4"></script>
 </body>
 </html>

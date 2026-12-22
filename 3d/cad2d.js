@@ -36,7 +36,7 @@ const css=`#m2d{display:flex;gap:2px;background:#EEF1F6;border-radius:10px;paddi
 `;
 document.head.insertAdjacentHTML('beforeend','<style>'+css+'</style>');
 const brand=$('.brand');brand.querySelector('.b3').textContent='CAD';
-brand.insertAdjacentHTML('afterend','<div id="m2d" role="tablist"><button data-m="2d">2D</button><button data-m="3d" class="on">3D</button></div>');
+brand.insertAdjacentHTML('afterend','<div id="m2d" role="group" aria-label="Modo de trabajo"><button type="button" data-m="2d" aria-pressed="false">2D</button><button type="button" data-m="3d" class="on" aria-pressed="true">3D</button></div>');
 
 /* móvil: panel desplegable y aviso para girar */
 document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#bPanel')&&!$('#cad2d').hidden){e.stopPropagation();e.preventDefault();$('#cad2d').classList.toggle('side');}},true);
@@ -552,7 +552,7 @@ $('#c2to3').onclick=()=>{const L=loops();if(!L.length){hint.textContent='Los tra
  else o=C.add('ext',[0,0,0],{pts:loop.map(p=>[+(p[0]-cx).toFixed(2),+(p[1]-cy).toFixed(2)]),h:20});C.commit();C.select&&C.select(o);setMode('3d');setTimeout(()=>{const f=document.getElementById('bFit');if(f)f.click();},80);};
 /* modos y arranque */
 let fitted=false;
-function setMode(m){document.querySelectorAll('#m2d button').forEach(b=>b.classList.toggle('on',b.dataset.m===m));$('#cad2d').hidden=m!=='2d';if(m==='2d'){if(!fitted){fitted=true;requestAnimationFrame(fitPaper);}else draw();}else if(RP)stopReplay();}
+function setMode(m){document.querySelectorAll('#m2d button').forEach(b=>{b.classList.toggle('on',b.dataset.m===m);b.setAttribute('aria-pressed',String(b.dataset.m===m));});$('#cad2d').hidden=m!=='2d';if(m==='2d'){if(!fitted){fitted=true;requestAnimationFrame(fitPaper);}else draw();}else if(RP)stopReplay();}
 document.querySelectorAll('#m2d button').forEach(b=>b.onclick=()=>setMode(b.dataset.m));
 addEventListener('resize',()=>{if(!$('#cad2d').hidden)draw();});
 try{const s=JSON.parse(localStorage.getItem('cp2d')||'null');if(s&&Array.isArray(s.E)){E=s.E;CJ=Object.assign(CJ,s.CJ||{});PSZ=s.PSZ||'A4';PKIND=s.PKIND||'tec';POR=s.POR||'h';K=+s.K||1;$('#c2k').value=String(K);[['cjT','tit'],['cjN','nom'],['cjG','gru'],['cjL','num']].forEach(([id,k])=>$('#'+id).value=CJ[k]||'');}}catch(e){}

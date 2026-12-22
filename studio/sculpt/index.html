@@ -2,10 +2,10 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sculpt 3D · CreaStudio</title>
 <meta name="description" content="Escultura digital en el navegador, con pinceles de arcilla, simetría, máscaras, multirresolución, topología dinámica y presión del lápiz. Gratis, para el aula.">
-<link rel="stylesheet" href="/studio/comun.css?v=5">
+<link rel="stylesheet" href="/studio/comun.css?v=6">
 <style>
 html,body{margin:0;height:100%;overflow:hidden;background:#3A4057;font-family:Inter,system-ui,sans-serif;color:var(--ink);overscroll-behavior:none}
 .gui-topbar,.gui-sidebar,.gui-resize,.gui-label-side{display:none!important}
@@ -52,8 +52,9 @@ html,body{margin:0;height:100%;overflow:hidden;background:#3A4057;font-family:In
 #views{position:fixed;left:194px;bottom:16px;z-index:12;display:flex;gap:6px}
 #views button{height:36px;padding:0 12px;border-radius:8px;border:0;background:rgba(39,44,67,.85);color:#fff;font:500 13px Inter,sans-serif;cursor:pointer}
 #nogl{position:fixed;inset:120px 320px auto 200px;background:#fff;border-radius:12px;padding:20px;display:none;z-index:30}
-@media (max-width:1000px){#brushes{width:64px;padding:8px 4px}.br span,.br kbd,.h5{display:none}.br{justify-content:center;padding:0}#viewport{left:64px;right:0;bottom:200px}#side{top:auto;height:200px;width:auto;left:64px;border-left:0;border-top:1px solid var(--line);display:flex;gap:16px;overflow-x:auto}#side section{border:0;padding:0;min-width:240px}#chip,#views{left:80px}#views{bottom:216px}}
+@media (max-width:1000px){#brushes{width:76px;padding:8px 4px}.br kbd,.h5{display:none}.br{justify-content:center;padding:4px 0;flex-direction:column;gap:3px;height:auto;min-height:46px}.br span{flex-grow:0;font-size:10.5px;line-height:1.1;text-align:center}#viewport{left:76px;right:0;bottom:200px}#side{top:auto;height:200px;width:auto;left:76px;border-left:0;border-top:1px solid var(--line);display:flex;gap:16px;overflow-x:auto}#side section{border:0;padding:0;min-width:240px}#chip,#views{left:92px}#views{bottom:216px}}
 </style>
+<style>@media(max-width:1000px){#lec{height:auto!important;min-height:44px;white-space:normal;line-height:1.2;flex:0 0 104px!important;width:104px!important;align-self:flex-start;padding:8px}}</style>
 </head>
 <body class="cps">
 <div id="top"></div>
@@ -110,7 +111,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#3A4057;font-family:In
 <div class="tip">Mayús suaviza mientras esculpes. Alt hunde en lugar de añadir. Ctrl pinta la máscara. Con el botón derecho o con dos dedos giras la vista.</div>
 </aside>
 <div id="nogl"><b>Tu navegador no puede mostrar gráficos 3D.</b><p>Prueba con Chrome, Edge o Firefox actualizados, o activa la aceleración por hardware.</p></div>
-<script src="/studio/comun.js?v=7"></script>
+<script src="/studio/comun.js?v=8"></script>
 <script>window.CPS_EMBED = true;</script>
 <script src="sculptgl.js?v=3"></script>
 <script type="importmap">{"imports":{"three":"/3d/lib/three.module.min.js","three/addons/":"/studio/lib/addons/"}}</script>
