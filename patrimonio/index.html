@@ -3682,7 +3682,30 @@ footer .ft p a{display:inline;min-height:0}
     </div>
   </article>
 
-  <article class="topic" id="vis-modelado"><span class="num">05</span><h3>Modelado en 3D a partir de las vistas</h3>
+  <article class="topic" id="vis-bach"><span class="num">05</span><h3>Simulador de vistas de Bachillerato</h3>
+    <p>Piezas con planos inclinados y oblicuos, huecos y aristas ocultas. Se puede trabajar en los dos sentidos, dibujar las vistas de una pieza o dibujar la pieza a partir de sus vistas.</p>
+    <div class="controls" role="group" aria-label="Elige el ejercicio" style="margin-top:0"><button type="button" class="chip on" data-vbm="v" aria-pressed="true">De la pieza a las vistas</button><button type="button" class="chip" data-vbm="p" aria-pressed="false">De las vistas a la pieza</button></div>
+    <div class="controls" role="group" aria-label="Elige el nivel"><button type="button" class="chip on" data-vbn="0" aria-pressed="true">1 · Planos inclinados</button><button type="button" class="chip" data-vbn="1" aria-pressed="false">2 · Planos oblicuos</button><button type="button" class="chip" data-vbn="2" aria-pressed="false">3 · Nivel de examen</button></div>
+    <p class="note" id="vbTxN" style="margin:8px 0 0"></p>
+    <div class="exbar" id="vbEx"></div>
+    <div class="sim">
+      <div>
+        <div id="vbDad" hidden><div class="stage"><svg id="vbVi" style="width:100%;max-width:560px" role="img" aria-label="Alzado, planta y perfil izquierdo de la pieza"></svg></div></div>
+        <div id="vb3d"><div class="stage"><svg id="vbPz" viewBox="0 0 520 430" tabindex="0" role="application" aria-label="Pieza en 3D. Arrastra para girarla o usa las flechas del teclado." style="width:100%;cursor:grab;touch-action:none"></svg></div>
+        <div class="controls"><button type="button" class="btn" id="vbIs">Isométrica</button><label class="note" style="display:flex;gap:6px;align-items:center;min-height:40px"><input type="checkbox" id="vbHu"> Ver el volumen complementario</label></div></div>
+        <div class="controls"><label class="note" style="display:flex;gap:6px;align-items:center;min-height:40px"><input type="checkbox" id="vbCo"> Colorear las caras</label><label class="note" id="vbHoc" style="display:flex;gap:6px;align-items:center;min-height:40px"><input type="checkbox" id="vbOc" checked> Con aristas ocultas</label></div>
+      </div>
+      <div>
+        <div class="controls" role="group" aria-label="Herramienta de dibujo" style="margin-top:0"><button type="button" class="chip on" data-vbh="v" aria-pressed="true">Arista vista</button><button type="button" class="chip" data-vbh="o" aria-pressed="false">Arista oculta</button><button type="button" class="chip" data-vbh="g" aria-pressed="false">Goma</button></div>
+        <p class="note" id="vbAy" style="margin:8px 0"></p>
+        <div class="stage"><svg id="vbTb" tabindex="0" role="application" aria-label="Tablero de dibujo. Con el teclado, muévete con las flechas, marca los puntos con Intro y cambia de vista con las teclas 1, 2 y 3." style="width:100%;cursor:crosshair;touch-action:manipulation"></svg></div>
+        <div class="controls"><button type="button" class="btn primary" id="vbCk">Comprobar</button><button type="button" class="btn" id="vbDe">Deshacer</button><button type="button" class="btn" id="vbBo">Borrar todo</button><button type="button" class="btn" id="vbSo">Ver solución</button><button type="button" class="btn" id="vbSi">Siguiente →</button><button type="button" class="btn" id="vbEn">Entregar</button></div>
+        <div class="msg" id="vbMs" role="status"></div>
+      </div>
+    </div>
+  </article>
+
+  <article class="topic" id="vis-modelado"><span class="num">06</span><h3>Modelado en 3D a partir de las vistas</h3>
     <p>El camino inverso. A partir del alzado, la planta y el perfil, construye la pieza en perspectiva. Pulsa cada casilla de la cuadrícula (que es la planta vista desde arriba) para apilar cubos.</p>
     <div class="controls" style="margin-top:0"><button class="chip on" data-mlv="e">Elemental · 2×2×2</button><button class="chip" data-mlv="m">Medio · 3×3×3</button></div>
     <div class="exbar" id="modEx"></div>
@@ -3699,7 +3722,7 @@ footer .ft p a{display:inline;min-height:0}
     <div class="tools" data-tools="cp3d,tinkercad,sketchup,ingetrazo"></div>
   </article>
 
-  <article class="topic" id="vis-gen"><span class="num">06</span><h3>Generador de piezas · 4×4×4</h3>
+  <article class="topic" id="vis-gen"><span class="num">07</span><h3>Generador de piezas · 4×4×4</h3>
     <div class="cols"><div>
       <p>Crea tus propias piezas sobre una red de 4×4×4 cubos y conviértelas en un ejercicio. Cada pieza tiene un <b>código</b> que puedes compartir. Quien lo escriba aquí obtendrá la misma pieza.</p>
       <div style="display:flex;gap:18px;align-items:flex-start;flex-wrap:wrap"><div><p class="note" style="margin:0 0 6px">Fondo ↑ · Frente ↓</p><div class="hgrid" id="genGrid"></div></div>
@@ -7045,6 +7068,126 @@ HERO.exp=EXPERT[2];heroDraw();
 
 function expDraw(){const pc=EXPERT[EXP.i],multi=pc.parts.length>1;if(!multi)EXP.ex=0;drawExpert($('#expCv'),pc,EXP.view,{explode:EXP.ex||0});const b=$('#expExpl');if(b)b.hidden=!multi;}
 (function(){const r=$('#expExR');if(!r)return;r.oninput=()=>{EXP.ex=+r.value/100;expDraw();};})();
+
+/* ===== Simulador de vistas de Bachillerato ===== */
+(function(){
+/*VB-INI*/
+/* --- motor de sólidos. x derecha, y fondo (0 delante), z arriba --- */
+const vb=(()=>{const E=1e-6,sub=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]],dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],cru=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],uni=a=>{const m=Math.hypot(...a);return a.map(v=>v/m);},mix=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*t);
+const pol=v=>{const n=uni(cru(sub(v[1],v[0]),sub(v[2],v[0])));return {v,n,w:dot(n,v[0])};},flip=p=>({v:p.v.slice().reverse(),n:p.n.map(x=>-x),w:-p.w});
+/* corta un polígono por un plano */
+const parte=(P,q,cf,cb,f,b)=>{let ty=0;const T=q.v.map(v=>{const d=dot(P.n,v)-P.w,k=d<-E*50?2:d>E*50?1:0;ty|=k;return k;});if(ty===0){(dot(P.n,q.n)>0?cf:cb).push(q);return;}if(ty===1){f.push(q);return;}if(ty===2){b.push(q);return;}const F=[],B=[];q.v.forEach((v,i)=>{const j=(i+1)%q.v.length,w=q.v[j],a=T[i],c=T[j];if(a!==2)F.push(v);if(a!==1)B.push(v);if((a|c)===3){const m=mix(v,w,(P.w-dot(P.n,v))/dot(P.n,sub(w,v)));F.push(m);B.push(m);}});if(F.length>2)f.push({v:F,n:q.n,w:q.w});if(B.length>2)b.push({v:B,n:q.n,w:q.w});};
+const nodo=L=>{const o={P:null,f:null,b:null,L:[]};if(L&&L.length)mete(o,L);return o;};
+const mete=(o,L)=>{if(!L.length)return;if(!o.P)o.P={n:L[0].n,w:L[0].w};const f=[],b=[];L.forEach(q=>parte(o.P,q,o.L,o.L,f,b));if(f.length){o.f=o.f||nodo();mete(o.f,f);}if(b.length){o.b=o.b||nodo();mete(o.b,b);}};
+const inv=o=>{o.L=o.L.map(flip);o.P={n:o.P.n.map(x=>-x),w:-o.P.w};if(o.f)inv(o.f);if(o.b)inv(o.b);[o.f,o.b]=[o.b,o.f];},quita=(o,L)=>{if(!o.P)return L.slice();let f=[],b=[];L.forEach(q=>parte(o.P,q,f,b,f,b));if(o.f)f=quita(o.f,f);b=o.b?quita(o.b,b):[];return f.concat(b);},recorta=(o,q)=>{o.L=quita(q,o.L);if(o.f)recorta(o.f,q);if(o.b)recorta(o.b,q);},todos=o=>o.L.concat(o.f?todos(o.f):[],o.b?todos(o.b):[]);
+const une=(A,B)=>{const a=nodo(A),b=nodo(B);recorta(a,b);recorta(b,a);inv(b);recorta(b,a);inv(b);mete(a,todos(b));return todos(a);},resta=(A,B)=>{const a=nodo(A),b=nodo(B);inv(a);recorta(a,b);recorta(b,a);inv(b);recorta(b,a);inv(b);mete(a,todos(b));inv(a);return todos(a);};
+/* envolvente convexa de unos puntos */
+const conv=V=>{const F=[],K={};for(let i=0;i<V.length;i++)for(let j=i+1;j<V.length;j++)for(let k=j+1;k<V.length;k++){let n=cru(sub(V[j],V[i]),sub(V[k],V[i]));if(Math.hypot(...n)<E)continue;n=uni(n);const d=V.map(q=>dot(n,sub(q,V[i])));if(Math.max(...d)>E){if(Math.min(...d)<-E)continue;n=n.map(x=>-x);}const I=V.map((_,q)=>q).filter(q=>Math.abs(d[q])<E),h=I.join();if(K[h])continue;K[h]=1;const c=[0,1,2].map(a=>I.reduce((s,q)=>s+V[q][a],0)/I.length),u=uni(sub(V[I[0]],c)),w=cru(n,u);I.sort((a,b)=>Math.atan2(dot(sub(V[a],c),w),dot(sub(V[a],c),u))-Math.atan2(dot(sub(V[b],c),w),dot(sub(V[b],c),u)));/* sin puntos alineados */const v=I.map(q=>V[q]).filter((p,a,L)=>{const x=L[(a+L.length-1)%L.length],y=L[(a+1)%L.length];return Math.hypot(...cru(sub(p,x),sub(y,p)))>E;});F.push({v,n,w:dot(n,v[0])});}return F;};
+const caja=(a,b,c,d,e,f)=>conv([a,d].flatMap(x=>[b,e].flatMap(y=>[c,f].map(z=>[x,y,z]))));
+/* prisma recto. eje x, polígono en (y,z). eje y, en (x,z). eje z, en (x,y) */
+const pri=(ej,P,a,b)=>conv([a,b].flatMap(k=>P.map(([p,q])=>ej==='x'?[k,p,q]:ej==='y'?[p,k,q]:[p,q,k])));
+const SOL={c:a=>caja(...a),x:a=>pri('x',a[0],a[1],a[2]),y:a=>pri('y',a[0],a[1],a[2]),z:a=>pri('z',a[0],a[1],a[2]),h:a=>conv(a)};
+const hace=L=>L.reduce((A,[op,t,...a])=>{const B=SOL[t](t==='c'?a:t==='h'?a[0]:a);return !A?B:op==='+'?une(A,B):resta(A,B);},null);
+/* suma de tramos con signo sobre una recta */
+const tramos=(L)=>{const c=[...new Set(L.flatMap(s=>[s[0],s[1]]).map(v=>Math.round(v*1e4)/1e4))].sort((a,b)=>a-b),R=[];for(let i=0;i<c.length-1;i++){const m=(c[i]+c[i+1])/2,k=L.reduce((s,q)=>s+(q[0]<m&&q[1]>m?q[2]:0),0);if(k&&c[i+1]-c[i]>1e-3){const u=R[R.length-1];if(u&&Math.abs(u[1]-c[i])<1e-3)u[1]=c[i+1];else R.push([c[i],c[i+1]]);}}return R;};
+const recta=(a,b)=>{let d=uni(b.map((v,i)=>v-a[i]));const i=d.findIndex(v=>Math.abs(v)>1e-5);if(d[i]<0)d=d.map(v=>-v);const k=a.reduce((s,v,j)=>s+v*d[j],0),o=a.map((v,j)=>v-k*d[j]);return {d,o,key:d.concat(o).map(v=>Math.round(v*500)||0).join()};};
+const par=(r,p)=>p.reduce((s,v,j)=>s+v*r.d[j],0),en=(r,t)=>r.o.map((v,j)=>v+t*r.d[j]);
+const igual=(p,q)=>p.d.every((v,i)=>Math.abs(v-q.d[i])<4e-3)&&p.o.every((v,i)=>Math.abs(v-q.o[i])<2e-2);
+const junta=(S,f)=>{const R=[];S.forEach(([a,b,x])=>{if(Math.hypot(...a.map((v,i)=>v-b[i]))<1e-3)return;const r=recta(a,b);let g=R.find(q=>igual(q.r,r));if(!g)R.push(g={r,L:[]});const p=par(g.r,a),q=par(g.r,b);g.L.push(f(p,q,x));});return R;};
+/* aristas reales, sin las de las caras partidas */
+const aristas=F=>{const G=[];F.forEach(q=>{let g=G.find(o=>dot(o.n,q.n)>1-1e-6&&Math.abs(o.w-q.w)<1e-4);if(!g)G.push(g={n:q.n,w:q.w,S:[]});q.v.forEach((v,i)=>g.S.push([v,q.v[(i+1)%q.v.length]]));});const A=[];G.forEach(g=>junta(g.S,(p,q)=>p<q?[p,q,1]:[q,p,-1]).forEach(o=>tramos(o.L).forEach(t=>A.push([en(o.r,t[0]),en(o.r,t[1])]))));return junta(A,(p,q)=>[Math.min(p,q),Math.max(p,q),1]).flatMap(o=>{const c=[...new Set(o.L.flatMap(t=>[t[0],t[1]]).map(v=>Math.round(v*1e3)/1e3))].sort((a,b)=>a-b),R=[];for(let i=0;i<c.length-1;i++){const m=(c[i]+c[i+1])/2;if(o.L.some(t=>t[0]<m&&t[1]>m)&&c[i+1]-c[i]>2e-3)R.push([en(o.r,c[i]),en(o.r,c[i+1])]);}return R;});};
+/* cámara. d hacia quien mira, r derecha, u arriba. s, unidades */
+const CAM={A:{d:[0,-1,0],r:[1,0,0],u:[0,0,1]},P:{d:[0,0,1],r:[1,0,0],u:[0,1,0]},L:{d:[-1,0,0],r:[0,-1,0],u:[0,0,1]},I:{d:uni([-1,-1,1]),r:[Math.sqrt(3)/2,-Math.sqrt(3)/2,0],u:[.5,.5,1]}};
+const gira=(yaw,p)=>{const d=[Math.sin(yaw)*Math.cos(p)*-1,-Math.cos(yaw)*Math.cos(p),Math.sin(p)],r=[Math.cos(yaw),-Math.sin(yaw),0],k=1.2247;return {d,r:r.map(v=>v*k),u:cru(d,r).map(v=>v*k)};};
+const pro=(C,p)=>[dot(C.r,p),dot(C.u,p)];
+/* líneas vistas y ocultas desde una cámara */
+const lineas=(F,A,C)=>{const Q=F.filter(q=>Math.abs(dot(q.n,C.d))>1e-4).map(q=>({v:q.v.map(p=>pro(C,p)),n:q.n,w:q.w,p0:q.v[0]})),X=C.r,U=C.u,orto=(p)=>{/* punto 3D del plano del cuadro */const rr=dot(X,X),uu=dot(U,U),ru=dot(X,U);if(Math.abs(ru)<1e-9)return [0,1,2].map(i=>X[i]*p[0]/rr+U[i]*p[1]/uu);const D=rr*uu-ru*ru,a=(p[0]*uu-p[1]*ru)/D,b=(p[1]*rr-p[0]*ru)/D;return [0,1,2].map(i=>X[i]*a+U[i]*b);};
+ const den=(P,x,y)=>{let s=0;for(let i=0;i<P.length;i++){const a=P[i],b=P[(i+1)%P.length],k=(b[0]-a[0])*(y-a[1])-(b[1]-a[1])*(x-a[0]);if(Math.abs(k)<1e-9)return false;if(!s)s=Math.sign(k);else if(Math.sign(k)!==s)return false;}return true;};
+ const tapa=(x,y,z)=>Q.some(q=>{if(!den(q.v,x,y))return false;const o=orto([x,y]),t=(q.w-dot(q.n,o))/dot(q.n,C.d);return t>z+2e-3;});
+ const O=[];A.forEach(([a,b])=>{const p=pro(C,a),q=pro(C,b),dx=q[0]-p[0],dy=q[1]-p[1],L=Math.hypot(dx,dy);if(L<1e-3)return;const T=[0,1];Q.forEach(o=>o.v.forEach((e,i)=>{const f=o.v[(i+1)%o.v.length],ex=f[0]-e[0],ey=f[1]-e[1],D=dx*ey-dy*ex;if(Math.abs(D)<1e-9)return;const t=((e[0]-p[0])*ey-(e[1]-p[1])*ex)/D,s=((e[0]-p[0])*dy-(e[1]-p[1])*dx)/D;if(t>1e-4&&t<1-1e-4&&s>-1e-4&&s<1+1e-4)T.push(t);}));T.sort((x,y)=>x-y);
+  for(let i=0;i<T.length-1;i++){if(T[i+1]-T[i]<1e-4)continue;const m=T[i]+(T[i+1]-T[i])*.4837,x=p[0]+dx*m,y=p[1]+dy*m,z=dot(C.d,mix(a,b,m)),nx=-dy/L*1.3e-4,ny=dx/L*1.3e-4,h=tapa(x+nx,y+ny,z)&&tapa(x-nx,y-ny,z);O.push([[p[0]+dx*T[i],p[1]+dy*T[i]],[p[0]+dx*T[i+1],p[1]+dy*T[i+1]],h]);}});
+ return limpia(O);};
+/* une lo alineado. la vista manda sobre la oculta */
+const limpia=O=>{const V=[],H=[];junta(O,(p,q,h)=>[Math.min(p,q),Math.max(p,q),h]).forEach(o=>{const v=tramos(o.L.filter(t=>!t[2]).map(t=>[t[0],t[1],1])),h=quitaT(tramos(o.L.filter(t=>t[2]).map(t=>[t[0],t[1],1])),v);v.forEach(t=>V.push([en(o.r,t[0]),en(o.r,t[1])]));h.forEach(t=>H.push([en(o.r,t[0]),en(o.r,t[1])]));});return {V,H};};
+const quitaT=(A,B)=>{let R=A.map(t=>t.slice(0,2));B.forEach(b=>{R=R.flatMap(a=>b[1]<=a[0]||b[0]>=a[1]?[a]:[[a[0],b[0]],[b[1],a[1]]].filter(t=>t[1]-t[0]>1e-3));});return R;};
+/* lo que hay en S y no en T. listas de segmentos 2D */
+const falta=(S,T,tol=.09)=>{const R=junta(S.map(s=>[...s,0]).concat(T.map(s=>[...s,1])),(p,q,k)=>[Math.min(p,q),Math.max(p,q),k]);return R.flatMap(o=>quitaT(tramos(o.L.filter(t=>!t[2]).map(t=>[t[0],t[1],1])),tramos(o.L.filter(t=>t[2]).map(t=>[t[0],t[1],1]))).filter(t=>t[1]-t[0]>tol).map(t=>[en(o.r,t[0]),en(o.r,t[1])]));};
+/* caras de atrás adelante, con árbol */
+const orden=F=>{const o=nodo(F),R=d=>{const S=[];(function a(n){if(!n)return;const k=dot(n.P.n,d);a(k>0?n.b:n.f);n.L.forEach(q=>{if(dot(q.n,d)>1e-6)S.push(q);});a(k>0?n.f:n.b);})(o);return S;};return R;};
+const vol=F=>F.reduce((s,q)=>{for(let i=1;i<q.v.length-1;i++)s+=dot(q.v[0],cru(q.v[i],q.v[i+1]))/6;return s;},0);
+return {hace,resta,caja,aristas,lineas,falta,limpia,orden,CAM,gira,pro,dot,vol,uni};})();
+/* piezas propias de nivel de Bachillerato. c caja, x y z prismas, h envolvente de puntos */
+const VB_NIV=[['Cortes y planos inclinados','Las caras inclinadas son paralelas a un eje. En una de las vistas se ven como una línea.'],['Planos oblicuos','Hay caras que cortan a los tres ejes. Se ven deformadas en las tres vistas.'],['Nivel de examen','Combinan planos oblicuos, huecos y aristas ocultas.']];
+const VB_P=[
+{n:0,b:[4,4,4],s:[['+','c',0,0,0,4,4,1],['+','c',0,2,1,4,4,4],['+','x',[[0,1],[2,1],[2,3]],1,3]]},
+{n:0,b:[5,4,4],s:[['+','c',0,0,0,5,4,4],['-','y',[[3,4],[5,4],[5,2]],0,4],['-','c',0,0,2,2,2,4]]},
+{n:0,b:[4,4,4],s:[['+','c',0,0,0,4,4,4],['-','x',[[0,4],[0,2],[2,4]],0,4],['-','c',1,0,0,3,4,1]]},
+{n:0,b:[5,4,4],s:[['+','c',0,0,0,5,4,4],['-','c',0,0,2,5,2,4],['-','y',[[0,4],[0,2],[2,4]],2,4],['-','c',3,0,1,5,2,2]]},
+{n:0,b:[4,4,4],s:[['+','c',0,0,0,4,4,1],['+','c',0,2,1,2,4,4],['+','y',[[2,1],[4,1],[2,3]],2,4],['+','c',0,0,1,1,2,2]]},
+{n:0,b:[5,4,4],s:[['+','c',0,0,0,5,4,4],['-','y',[[1,4],[4,4],[3,2],[2,2]],0,4],['-','c',0,0,2,5,1,4]]},
+{n:1,b:[4,4,4],s:[['+','c',0,0,0,4,4,4],['-','h',[[0,0,4],[3,0,4],[0,3,4],[0,0,1]]],['-','c',2,2,2,4,4,4]]},
+{n:1,b:[4,4,4],s:[['+','c',0,0,0,4,4,4],['-','h',[[0,0,1],[0,0,4],[4,0,3],[4,0,4],[0,4,3],[0,4,4],[4,2,4],[2,4,4]]]]},
+{n:1,b:[4,4,4],s:[['+','c',0,0,0,4,4,1],['+','h',[[0,0,1],[4,0,1],[4,4,1],[0,4,1],[2,2,4],[2,4,4]]]]},
+{n:1,b:[4,4,5],s:[['+','c',0,0,0,4,4,5],['-','y',[[0,1],[0,5],[4,5]],0,4],['-','x',[[0,1],[0,5],[4,5]],0,4]]},
+{n:1,b:[4,4,4],s:[['+','c',0,0,0,4,4,2],['+','c',2,2,2,4,4,4],['+','h',[[0,2,2],[2,2,2],[2,4,2],[0,4,2],[2,2,4],[2,4,4]]],['-','h',[[0,0,2],[2,0,2],[0,2,2],[0,0,0]]]]},
+{n:1,b:[5,4,4],s:[['+','c',0,0,0,5,4,4],['-','h',[[5,0,4],[1,0,4],[5,4,4],[5,0,0]]],['-','c',0,0,2,1,2,4]]},
+{n:2,b:[5,4,4],s:[['+','c',0,0,0,5,4,4],['-','c',0,0,2,3,2,4],['-','h',[[5,0,4],[3,0,4],[5,2,4],[5,0,2]]],['-','c',1,0,0,2,4,1]]},
+{n:2,b:[6,4,4],s:[['+','c',0,0,0,6,4,2],['+','x',[[0,2],[4,2],[2,4]],0,6],['+','y',[[2,2],[4,2],[3,3]],0,1],['-','c',4,0,0,5,1,1]]},
+{n:2,b:[4,4,4],s:[['+','c',0,0,0,4,4,4],['-','h',[[0,0,4],[4,0,4],[0,4,4],[0,0,0]]],['-','c',2,2,0,4,4,2]]},
+{n:2,b:[6,4,4],s:[['+','c',0,0,0,6,4,4],['-','x',[[1,4],[3,4],[3,2],[2,2]],0,4],['-','c',4,0,2,6,4,4],['-','h',[[0,0,2],[0,0,0],[2,0,0],[0,2,0]]],['-','c',4,1,0,6,3,1]]},
+{n:2,b:[4,4,4],s:[['+','c',0,0,0,4,4,4],['-','y',[[0,4],[4,4],[2,2]],0,4],['-','c',1,0,0,3,2,1],['-','h',[[0,0,4],[0,0,2],[2,0,2],[0,2,4]]]]},
+{n:2,b:[5,5,4],s:[['+','c',0,0,0,5,5,1],['+','h',[[1,1,1],[5,1,1],[5,5,1],[1,5,1],[3,3,4],[5,3,4],[5,5,4],[3,5,4]]],['-','c',4,3,2,5,5,4]]}];
+if($('#vbPz')){const st={m:'v',nv:0,i:0,y:Math.PI/4,p:.6155,h:'v',S:{A:[],P:[],L:[],I:[]},hi:[],ini:null,cur:null,modo:'',sol:false},C=['#8fb4f0','#f3c178','#9ed3a8','#e6a3bd','#b9a6e6','#8fd0d6','#e9da7c','#d9a58c','#a9b7c9','#c6d98a'],T='#1d1b18',K={};
+const done=()=>store('ap.bachdone')||{},lista=()=>VB_P.map((q,i)=>i).filter(i=>VB_P[i].n===st.nv),pz=()=>{const n=lista()[st.i];if(!K[n]){const P=VB_P[n],F=vb.hace(P.s),A=vb.aristas(F),X=vb.resta(vb.caja(0,0,0,...P.b),F),v={};Object.keys(vb.CAM).forEach(k=>v[k]=vb.lineas(F,A,vb.CAM[k]));K[n]={n,b:P.b,F,A,R:vb.orden(F),v,X:{F:X,A:vb.aristas(X),R:vb.orden(X)}};}return K[n];};
+const ln=(a,b,c,w,d='')=>`<line x1="${a[0].toFixed(1)}" y1="${a[1].toFixed(1)}" x2="${b[0].toFixed(1)}" y2="${b[1].toFixed(1)}" stroke="${c}" stroke-width="${w}" stroke-linecap="round" ${d?`stroke-dasharray="${d}"`:''}/>`,tx=(p,s,z=13,c='#4a4a4a')=>`<text x="${p[0].toFixed(1)}" y="${p[1].toFixed(1)}" text-anchor="middle" font-family="Inter,sans-serif" font-size="${z}" font-weight="600" fill="${c}">${s}</text>`;
+const col=q=>{const k=[...q.n.map(v=>Math.round(v*100)),Math.round(q.w*100)].join(),P=pz();P.c=P.c||{};if(!(k in P.c))P.c[k]=Object.keys(P.c).length;return C[P.c[k]%C.length];},luz=(q,hex)=>{const k=.72+.28*Math.max(0,vb.dot(q.n,vb.uni([-.35,-.55,.76])));return `rgb(${[1,3,5].map(i=>Math.round(parseInt(hex.slice(i,i+2),16)*k)).join()})`;};
+const caras=(R,cam,f,color)=>R(cam.d).map(q=>{const c=luz(q,color?col(q):'#c3d5f7');return `<polygon points="${q.v.map(v=>f(vb.pro(cam,v)).map(n=>n.toFixed(1)).join()).join(' ')}" fill="${c}" stroke="${c}" stroke-width=".8"/>`;}).join('');
+/* pieza en 3D */
+function pieza(){const P=pz(),[X,Yy,Z]=P.b,cam=vb.gira(st.y,st.p),W=520,H=430,hu=$('#vbHu').checked,o=hu?P.X:P,s=Math.min(46,300/Math.hypot(X,Yy,Z)*1.02),c=vb.pro(cam,[X/2,Yy/2,Z/2]),f=q=>[W/2+(q[0]-c[0])*s,H/2+10-(q[1]-c[1])*s],e=(x,y,z)=>f(vb.pro(cam,[x,y,z]));let g='';
+ for(let i=0;i<=X;i++)g+=ln(e(i,0,0),e(i,Yy,0),'#e4e4e4',1);for(let i=0;i<=Yy;i++)g+=ln(e(0,i,0),e(X,i,0),'#e4e4e4',1);
+ g+=caras(o.R,cam,f,$('#vbCo').checked);const L=vb.lineas(o.F,o.A,cam);if($('#vbOc').checked)g+=L.H.map(([a,b])=>ln(f(a),f(b),'#5b6478',1.3,'5 4')).join('');g+=L.V.map(([a,b])=>ln(f(a),f(b),T,2.6)).join('');
+ if(hu){const q=[[0,0,0],[X,0,0],[X,Yy,0],[0,Yy,0]];q.forEach((a,i)=>{const b=q[(i+1)%4];g+=ln(e(...a),e(...b),'#9aa3b5',1,'2 4')+ln(e(a[0],a[1],Z),e(b[0],b[1],Z),'#9aa3b5',1,'2 4')+ln(e(...a),e(a[0],a[1],Z),'#9aa3b5',1,'2 4');});}
+ const fl=(a,b,n,p)=>{const u=e(...a),v=e(...b),an=Math.atan2(v[1]-u[1],v[0]-u[0]);if(Math.hypot(v[0]-u[0],v[1]-u[1])<9)return '';return ln(u,v,'#4a4a4a',2)+`<polygon points="${[[0,0],[-.42,1],[.42,1]].map(([d,k])=>[v[0]-k*10*Math.cos(an+d),v[1]-k*10*Math.sin(an+d)].map(n=>n.toFixed(1)).join()).join(' ')}" fill="#4a4a4a"/>`+tx([e(...p)[0],e(...p)[1]+4],n,12);};
+ g+=fl([X/2,-1.9,0],[X/2,-.4,0],'ALZADO',[X/2,-2.5,0])+fl([-1.9,Yy/2,0],[-.4,Yy/2,0],'PERFIL',[-2.6,Yy/2,0]);$('#vbPz').innerHTML=g;}
+/* tablero */
+let G=null;const S3=Math.sqrt(3)/2;
+function geo(){const [X,Yy,Z]=pz().b,m=st.m;if(m==='v'){const s=36,g=52,p=22;return {W:p*2+(X+Yy)*s+g,H:p*2+26+(Z+Yy)*s+g,s,V:{A:{o:[p,p+14+Z*s],w:[0,X],h:[0,Z],n:'ALZADO'},L:{o:[p+X*s+g+Yy*s,p+14+Z*s],w:[-Yy,0],h:[0,Z],n:'PERFIL IZQUIERDO'},P:{o:[p,p+14+Z*s+g+Yy*s],w:[0,X],h:[0,Yy],n:'PLANTA'}}};}const s=40,p=20;return {W:p*2+(X+Yy)*S3*s,H:p*2+((X+Yy)/2+Z)*s,s,V:{I:{o:[p+Yy*S3*s,p+((X+Yy)/2+Z)*s],n:''}}};}
+const aP=(v,q)=>[G.V[v].o[0]+q[0]*G.s,G.V[v].o[1]-q[1]*G.s];
+/* puntos donde se puede enganchar. fuertes, los de la trama. en la isométrica, también los intermedios */
+function nudos(v){const [X,Yy,Z]=pz().b,R=[];if(v!=='I'){const {w,h}=G.V[v];for(let a=w[0];a<=w[1];a++)for(let b=h[0];b<=h[1];b++)R.push([a,b,1]);return R;}for(let k=-Yy;k<=X;k++)for(let j=0;j<=X+Yy+2*Z;j++){const lo=Math.abs(k),hi=k>=0?X+Math.min(Yy,X-k):Yy+Math.min(X,Yy+k),mx=(k>=0?2*Math.min(Yy,X-k)+k:2*Math.min(X,Yy+k)-k)+2*Z;if(j<lo||j>mx)continue;R.push([k*S3,j/2,(j-k)%2===0?1:0]);}return R;}
+const cruces=v=>{const L=st.S[v],R=[];for(let i=0;i<L.length;i++)for(let j=i+1;j<L.length;j++){const [a,b]=L[i],[c,d]=L[j],D=(b[0]-a[0])*(d[1]-c[1])-(b[1]-a[1])*(d[0]-c[0]);if(Math.abs(D)<1e-9)continue;const t=((c[0]-a[0])*(d[1]-c[1])-(c[1]-a[1])*(d[0]-c[0]))/D,s=((c[0]-a[0])*(b[1]-a[1])-(c[1]-a[1])*(b[0]-a[0]))/D;if(t>=-1e-6&&t<=1+1e-6&&s>=-1e-6&&s<=1+1e-6)R.push([a[0]+t*(b[0]-a[0]),a[1]+t*(b[1]-a[1]),.5]);}return R;};
+const suel=v=>{const L=st.S[v],a=vb.limpia(L.map(q=>[q[0],q[1],q[2]]));return a;};
+const pinta1=(v,L,c,w)=>L.V.map(([a,b])=>ln(aP(v,a),aP(v,b),c,w)).join('')+L.H.map(([a,b])=>ln(aP(v,a),aP(v,b),c,Math.max(1.8,w*.6),'6 5')).join('');
+const oculta=()=>st.m==='v'&&$('#vbOc').checked,res=v=>{const s=pz().v[v],t=suel(v),o=oculta();return {f:{V:vb.falta(s.V,t.V),H:o?vb.falta(s.H,t.H):[]},x:{V:vb.falta(t.V,s.V),H:o?vb.falta(t.H,s.H):t.H},t,s:{V:s.V,H:o?s.H:[]}};};
+function trama(v){return v==='I'?nudos(v).filter(q=>q[2]).map(q=>{const p=aP(v,q);return `<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="1.9" fill="#a7adba"/>`;}).join(''):(()=>{const {w,h,n}=G.V[v];let g='';for(let a=w[0];a<=w[1];a++)g+=ln(aP(v,[a,h[0]]),aP(v,[a,h[1]]),'#e0e3ea',1);for(let b=h[0];b<=h[1];b++)g+=ln(aP(v,[w[0],b]),aP(v,[w[1],b]),'#e0e3ea',1);const p=aP(v,[(w[0]+w[1])/2,h[1]]);return g+tx([p[0],p[1]-9],n,12);})();}
+function tablero(){G=geo();const e=$('#vbTb');e.setAttribute('viewBox',`0 0 ${G.W.toFixed(0)} ${G.H.toFixed(0)}`);e.style.maxWidth=(st.m==='v'?560:470)+'px';let g='';const ce=(st.sol||st.modo==='ok')&&$('#vbCo').checked;Object.keys(G.V).forEach(v=>{if(ce)g+=caras(pz().R,vb.CAM[v],q=>aP(v,q),true);g+=trama(v);if(st.sol)g+=pinta1(v,res(v).s,'#2f7d5b',5);if(st.modo==='rev'){const r=res(v);g+=pinta1(v,r.t,T,3.2)+pinta1(v,r.x,'#e8a400',4.4)+pinta1(v,r.f,'#d6402b',4);}else g+=pinta1(v,suel(v),T,3.2);});
+ const pt=(o,c,r)=>{const p=aP(o.v,o.q);return `<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="${r}" fill="none" stroke="${c}" stroke-width="2.4"/>`;};if(st.ini)g+=pt(st.ini,'#007aff',6)+`<circle cx="${aP(st.ini.v,st.ini.q)[0]}" cy="${aP(st.ini.v,st.ini.q)[1]}" r="3" fill="#007aff"/>`;if(st.cur&&document.activeElement===e)g+=pt(st.cur,'#b8600f',9);e.innerHTML=g+'<line id="vbGo" stroke="#007aff" stroke-width="2" stroke-dasharray="4 4" visibility="hidden"/>';}
+/* vistas dadas */
+function dadas(){const s=st.m;st.m='v';G=geo();const e=$('#vbVi'),P=pz();e.setAttribute('viewBox',`0 0 ${G.W.toFixed(0)} ${G.H.toFixed(0)}`);e.innerHTML=Object.keys(G.V).map(v=>($('#vbCo').checked?caras(P.R,vb.CAM[v],q=>aP(v,q),true):'')+trama(v)+pinta1(v,P.v[v],T,3.2)).join('');st.m=s;G=geo();}
+function todo(){const D=done(),L=lista();$('#vbEx').innerHTML=L.map((n,i)=>`<button type="button" class="${i===st.i?'on':''} ${D[st.m+n]&&i!==st.i?'done':''}" data-i="${i}" aria-label="Pieza ${i+1}${D[st.m+n]?', resuelta':''}">${i+1}</button>`).join('');$('#vbTxN').textContent=VB_NIV[st.nv][1];
+ const p=st.m==='p';$('#vbDad').hidden=!p;$('#vb3d').hidden=p&&!st.sol&&st.modo!=='ok';$('#vbHoc').hidden=p;$('[data-vbh="o"]').hidden=p;$('#vb3d').style.marginTop=p?'14px':'';$('#vbAy').textContent=p?'Dibuja la pieza en la trama isométrica, solo con aristas vistas. El alzado va a la derecha y el perfil izquierdo, a la izquierda. Pulsa el primer punto y después el segundo.':'Dibuja las tres vistas. Pulsa el primer punto y después el segundo. Con el ratón también puedes arrastrar.';if(p)dadas();if(!$('#vb3d').hidden)pieza();tablero();}
+const limpio=()=>{st.S={A:[],P:[],L:[],I:[]};st.hi=[];st.ini=null;st.modo='';st.sol=false;$('#vbSo').textContent='Ver solución';$('#vbMs').className='msg';},carga=(nv,i)=>{st.nv=nv;st.i=i;st.y=Math.PI/4;st.p=.6155;limpio();$$('[data-vbn]').forEach(b=>{const o=+b.dataset.vbn===nv;b.classList.toggle('on',o);b.setAttribute('aria-pressed',o);});todo();};
+const marca=(sel,b)=>$$(sel).forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b);});
+$$('[data-vbn]').forEach(b=>b.onclick=()=>carga(+b.dataset.vbn,0));$$('[data-vbm]').forEach(b=>b.onclick=()=>{marca('[data-vbm]',b);st.m=b.dataset.vbm;st.h='v';marca('[data-vbh]',$('[data-vbh="v"]'));carga(st.nv,st.i);});$$('[data-vbh]').forEach(b=>b.onclick=()=>{marca('[data-vbh]',b);st.h=b.dataset.vbh;st.ini=null;tablero();});
+$('#vbEx').onclick=e=>{const b=e.target.closest('button');if(b)carga(st.nv,+b.dataset.i);};
+/* dibujar */
+const E=$('#vbTb'),pos=e=>{const r=E.getBoundingClientRect(),k=G.W/r.width;return [(e.clientX-r.left)*k,(e.clientY-r.top)*k,k];},cerca=e=>{const [x,y,k]=pos(e);let R=null,m=24*k;Object.keys(G.V).forEach(v=>nudos(v).concat(cruces(v)).forEach(q=>{const p=aP(v,q),d=Math.hypot(p[0]-x,p[1]-y)+(q[2]===1?0:4*k);if(d<m){m=d;R={v,q:[q[0],q[1]]};}}));return R;},mismo=(a,b)=>a&&b&&a.v===b.v&&Math.hypot(a.q[0]-b.q[0],a.q[1]-b.q[1])<1e-3;
+const quieto=()=>{if(st.modo){st.modo='';$('#vbMs').className='msg';}},traza=(a,b)=>{quieto();st.hi.push(JSON.stringify(st.S));st.S[a.v].push([a.q,b.q,st.h==='o']);st.ini=null;},toca=o=>{if(!o){st.ini=null;return;}if(!st.ini||st.ini.v!==o.v)st.ini=o;else if(mismo(st.ini,o))st.ini=null;else traza(st.ini,o);},goma=e=>{const [x,y,k]=pos(e);let R=null,m=18*k;Object.keys(G.V).forEach(v=>st.S[v].forEach((s,i)=>{const a=aP(v,s[0]),b=aP(v,s[1]),L=(b[0]-a[0])**2+(b[1]-a[1])**2,t=Math.max(0,Math.min(1,((x-a[0])*(b[0]-a[0])+(y-a[1])*(b[1]-a[1]))/L)),d=Math.hypot(a[0]+t*(b[0]-a[0])-x,a[1]+t*(b[1]-a[1])-y);if(d<=m){m=d;R=[v,i];}}));if(R){quieto();st.hi.push(JSON.stringify(st.S));st.S[R[0]].splice(R[1],1);}};
+let ab=null;E.addEventListener('pointerdown',e=>{if(e.button)return;ab=st.h==='g'?{}:{o:cerca(e)};});E.addEventListener('pointermove',e=>{const o=st.ini||(ab&&ab.o);if(!o||st.h==='g'||e.pointerType==='touch')return;const g=$('#vbGo'),c=cerca(e),p=aP(o.v,o.q),q=c&&c.v===o.v?aP(c.v,c.q):pos(e);if(g){g.setAttribute('x1',p[0]);g.setAttribute('y1',p[1]);g.setAttribute('x2',q[0]);g.setAttribute('y2',q[1]);g.setAttribute('visibility','visible');}});
+E.addEventListener('pointerup',e=>{if(!ab)return;if(st.h==='g')goma(e);else{const o=cerca(e);if(ab.o&&o&&ab.o.v===o.v&&!mismo(ab.o,o))traza(ab.o,o);else toca(o);}ab=null;tablero();});E.addEventListener('pointercancel',()=>{ab=null;});
+E.addEventListener('focus',()=>{if(!st.cur||!G.V[st.cur.v])st.cur=st.m==='v'?{v:'A',q:[0,0]}:{v:'I',q:[0,0]};if(E.matches(':focus-visible'))tablero();});E.addEventListener('blur',()=>tablero());
+E.addEventListener('keydown',e=>{if(!st.cur||!G.V[st.cur.v])st.cur=st.m==='v'?{v:'A',q:[0,0]}:{v:'I',q:[0,0]};const c=st.cur,I=c.v==='I',d={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,1],ArrowDown:[0,-1]}[e.key];if(d){const q=[c.q[0]+d[0]*(I?S3:1),c.q[1]+d[1]*(I?.5:1)];if(nudos(c.v).some(n=>Math.hypot(n[0]-q[0],n[1]-q[1])<1e-3))c.q=q;}else if(!I&&'123'.includes(e.key)&&e.key){const v='ALP'[+e.key-1];st.cur={v,q:v==='L'?[-pz().b[1],0]:[0,0]};}else if(e.key==='Enter'||e.key===' '){if(st.h!=='g')toca({v:c.v,q:c.q.slice()});}else if(e.key==='Backspace'||e.key==='Delete')$('#vbDe').click();else if(e.key==='Escape')st.ini=null;else return;e.preventDefault();tablero();});
+/* girar */
+const D3=$('#vbPz');let dr=null;D3.addEventListener('pointerdown',e=>{dr=[e.clientX,e.clientY];D3.setPointerCapture(e.pointerId);});D3.addEventListener('pointermove',e=>{if(!dr)return;st.y-=(e.clientX-dr[0])*-.011;st.p=Math.max(-1.2,Math.min(1.5,st.p+(e.clientY-dr[1])*.01));dr=[e.clientX,e.clientY];pieza();});['pointerup','pointercancel'].forEach(n=>D3.addEventListener(n,()=>dr=null));D3.addEventListener('keydown',e=>{const d={ArrowLeft:[-.15,0],ArrowRight:[.15,0],ArrowUp:[0,-.12],ArrowDown:[0,.12]}[e.key];if(!d)return;e.preventDefault();st.y+=d[0];st.p=Math.max(-1.2,Math.min(1.5,st.p+d[1]));pieza();});
+$('#vbIs').onclick=()=>{st.y=Math.PI/4;st.p=.6155;pieza();};$('#vbCo').onchange=$('#vbHu').onchange=$('#vbOc').onchange=()=>{if(st.modo)quieto();todo();};
+$('#vbDe').onclick=()=>{quieto();if(st.ini)st.ini=null;else if(st.hi.length)st.S=JSON.parse(st.hi.pop());tablero();};
+$('#vbBo').onclick=()=>{limpio();todo();};$('#vbSi').onclick=()=>{const L=lista().length;if(st.i+1<L)carga(st.nv,st.i+1);else carga((st.nv+1)%VB_NIV.length,0);};$('#vbSo').onclick=()=>{st.sol=!st.sol;$('#vbSo').textContent=st.sol?'Ocultar solución':'Ver solución';todo();};
+const juzga=()=>{const N={A:'el alzado',P:'la planta',L:'el perfil',I:'la perspectiva'},M=[];let f=0,x=0,n=0,d=0;Object.keys(G.V).forEach(v=>{const r=res(v);n+=r.s.V.length+r.s.H.length;const a=r.f.V.length+r.f.H.length,b=r.x.V.length+r.x.H.length;f+=a;x+=b;d+=st.S[v].length;if(a+b)M.push(N[v]);});return {f,x,n,d,M};};
+$('#vbCk').onclick=()=>{const r=juzga();if(!r.d){msg($('#vbMs'),'ko','Dibuja primero. Pulsa un punto y después otro para trazar una arista.');return;}if(!r.f&&!r.x){const D=done();D[st.m+pz().n]=1;store('ap.bachdone',D);st.modo='ok';msg($('#vbMs'),'ok',st.m==='v'?(oculta()?'¡Correcto! Las tres vistas están bien, también las aristas ocultas.':'¡Correcto! Las tres vistas están bien. Prueba ahora con las aristas ocultas.'):'¡Correcto! Has resuelto la pieza. Ahora puedes girarla.');if(typeof awardCheck==='function')awardCheck();todo();}else{st.modo='rev';msg($('#vbMs'),'ko',`Revisa ${r.M.join(', ').replace(/, ([^,]*)$/,' y $1')}. En rojo, lo que falta. En amarillo, lo que sobra o lo que no es del tipo de línea correcto.`);tablero();}};
+$('#vbEn').onclick=()=>{const r=juzga();if(!r.d){msg($('#vbMs'),'ko','Dibuja la solución antes de entregarla.');return;}entregar(`Vistas de Bachillerato · ${st.m==='v'?'de la pieza a las vistas':'de las vistas a la pieza'} · nivel ${st.nv+1}, pieza ${st.i+1}`,!r.f&&!r.x?'Correcta':`Faltan ${r.f} aristas y sobran ${r.x}`,'','',$('#vbMs'));};
+BADGES.push(['bachvistas','📐','Vistas de Bachillerato','6 piezas del simulador de Bachillerato',()=>Object.keys(store('ap.bachdone')||{}).length>=6]);window.VBst=st;window.VBpz=pz;carga(0,0);}
+/*VB-FIN*/
+})();
 
 /* --- cabecera de láminas personalizable --- */
 const CREA_LOGO_T='<svg width="26" height="26" viewBox="0 0 34 34"><defs><linearGradient id="lgpID" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a7ff2"/><stop offset=".55" stop-color="#7b7ed8"/><stop offset="1" stop-color="#c98ab5"/></linearGradient></defs><circle cx="17" cy="17" r="17" fill="url(#lgpID)"/><rect x="9" y="9" width="8" height="8" fill="#fff"/><circle cx="21.5" cy="13" r="4" fill="#fff" opacity=".85"/><polygon points="9,25 17,25 13,18.5" fill="#fff" opacity=".85"/><rect x="18.5" y="18.5" width="6.5" height="6.5" fill="none" stroke="#fff" stroke-width="1.6"/></svg>';
@@ -10686,7 +10829,7 @@ const UDS={bach1:[
   ru:[['Visión espacial','No relaciona proyecciones y espacio','Relaciona con ayuda de la maqueta','Relaciona proyecciones y espacio','Imagina y explica la posición en el espacio'],['Notación y trazado','Sin notación','Notación incompleta','Notación correcta','Notación correcta y trazado muy preciso'],['Resolución','No resuelve','Resuelve casos sencillos','Resuelve los casos trabajados','Resuelve casos nuevos razonando']]},
  {n:7,t:3,s:10,ti:'Normalización, vistas y acotación',
   ap:['Obtener las vistas de una pieza en el sistema europeo','Acotar según las normas UNE e ISO','Usar formatos, tipos de línea y escalas normalizadas'],
-  r:[['Las vistas en el sistema europeo','#vistas/vis-teoria'],['Simulador para dibujar las vistas','#vistas/vis-sim'],['Nivel experto','#vistas/vis-experto'],['Formatos y tipos de línea','#normalizacion/nor-formatos'],['Acotación','#normalizacion/nor-acot'],['Repositorio de láminas de vistas','#laminas/lam-repo'],['Láminas de normalización','#normalizacion/nor-laminas']],
+  r:[['Las vistas en el sistema europeo','#vistas/vis-teoria'],['Simulador para dibujar las vistas','#vistas/vis-sim'],['Nivel experto','#vistas/vis-experto'],['Simulador de vistas de Bachillerato','#vistas/vis-bach'],['Formatos y tipos de línea','#normalizacion/nor-formatos'],['Acotación','#normalizacion/nor-acot'],['Repositorio de láminas de vistas','#laminas/lam-repo'],['Láminas de normalización','#normalizacion/nor-laminas']],
   fin:'Plano normalizado y acotado de una pieza propia, del croquis a la lámina final.',
   ce:[3,4],cr:['4.1','4.2','3.5'],sb:['C'],
   sa:['Diseña un objeto útil','Cada alumno diseña un soporte para el móvil o un perchero. Hace bocetos, un croquis acotado y el plano final a escala en formato normalizado.'],
@@ -10695,7 +10838,7 @@ const UDS={bach1:[
   ru:[['Vistas','Vistas incorrectas o mal situadas','Vistas correctas con errores','Vistas correctas y bien situadas','Vistas correctas, mínimas y suficientes'],['Acotación','Sin cotas o mal colocadas','Cotas incompletas','Acotación correcta','Acotación completa, clara y normalizada'],['Croquis','Sin croquis','Croquis poco proporcionado','Croquis claro','Croquis proporcionado y útil para el plano']]},
  {n:8,t:3,s:24,ti:'Sistemas axonométrico y cónico',
   ap:['Distinguir los tipos de perspectiva','Dibujar piezas en isométrica y caballera','Construir perspectiva cónica frontal y oblicua'],
-  r:[['Tipos de perspectiva','#perspectivas/per-tipos'],['La misma pieza en distintas perspectivas','#perspectivas/per-compara'],['Construye la pieza en perspectiva','#perspectivas/per-iso'],['Cónica frontal','#perspectivas/per-conica'],['Cónica oblicua','#perspectivas/per-conica2'],['Láminas de perspectivas','#perspectivas/per-laminas']],
+  r:[['Simulador de vistas de Bachillerato','#vistas/vis-bach'],['Tipos de perspectiva','#perspectivas/per-tipos'],['La misma pieza en distintas perspectivas','#perspectivas/per-compara'],['Construye la pieza en perspectiva','#perspectivas/per-iso'],['Cónica frontal','#perspectivas/per-conica'],['Cónica oblicua','#perspectivas/per-conica2'],['Láminas de perspectivas','#perspectivas/per-laminas']],
   fin:'Lámina de una pieza en isométrica a partir de sus vistas y dibujo de una calle en cónica.',
   ce:[1,3],cr:['3.2','3.4','3.5'],sb:['B'],
   sa:['Mi calle en perspectiva','El alumnado fotografía una calle de su localidad, localiza la línea de horizonte y el punto de fuga sobre la foto y después la dibuja en cónica.'],
@@ -11099,7 +11242,7 @@ const NOM={eso1:'1.º ESO',eso2:'2.º ESO',eso4:'4.º ESO',bach1:'DT I · 1.º B
 const mas2=a=>a.includes('bach1')&&!a.includes('bach2')?a.concat('bach2'):a;
 window.cpChips=cs=>{const d=cs.includes('bach1')&&cs.includes('bach2');return cs.filter(c=>!(d&&c==='bach2')).map(c=>`<span class="cur cur-${c}">${d&&c==='bach1'?'DT I y II · Bach':NOM[c]||''}</span>`).join('');};
 /* lo que no sale en las rutas de las UD, o que se repasa en más cursos */
-const EXTRA={'tra-basicos':['eso4'],'tra-estrella':['eso4'],'tra-proyecto':['eso1','eso2','eso4'],'vis-modelado':['eso4','bach1'],'vis-gen':['eso2','eso4','bach1'],'per-conica3':['bach1'],'nor-lineas':['eso2','bach1'],'nor-conjunto':['bach1'],'cad-xyz':['bach1'],'cad-fab':['bach1'],'m3-laminas':['eso2','eso4'],'mod-laminas@modulares2d':['eso2']};
+const EXTRA={'vis-bach':['bach1'],'tra-basicos':['eso4'],'tra-estrella':['eso4'],'tra-proyecto':['eso1','eso2','eso4'],'vis-modelado':['eso4','bach1'],'vis-gen':['eso2','eso4','bach1'],'per-conica3':['bach1'],'nor-lineas':['eso2','bach1'],'nor-conjunto':['bach1'],'cad-xyz':['bach1'],'cad-fab':['bach1'],'m3-laminas':['eso2','eso4'],'mod-laminas@modulares2d':['eso2']};
 /* láminas por ficha, por el enlace del PDF */
 const FICHA=[[/\/Diedrico_[567]/,['bach2']],[/\/Diedrico_[1234]/,['bach1']],[/onicas/,['bach2']],[/Curvas_/,['bach1']],[/Homologia_/,['bach2']],[/Transformaciones_4/,['bach2']],[/Transformaciones\.pdf#page=2[0-5]/,['bach2']],[/Transformaciones/,['bach1']],[/Planificacion_sesiones_Bach/,['bach1']],[/\/TF_\d/,['bach1']],[/Apolonio/,['bach2']],[/Trazados_fundamentales\.pdf/,['bach1']],[/Fichas_Trazados_1ESO\.pdf/,['eso1']],[/Fichas_Trazados_2ESO_complementarias\.pdf/,['eso2']],[/Fichas_Trazados_4ESO\.pdf/,['eso4']],[/Teoria_Tangencias/,['bach1']],[/Fichas_Trazados_II\.pdf#page=6/,['bach1']],[/Fichas_Trazados_II\.pdf/,['eso2']],[/Fichas_Tangencias\.pdf/,['eso2','bach1']],[/Fichas_Poligonos_regulares\.pdf/,['eso1','eso2','eso4']],[/Fichas_Poligonos_estrellados\.pdf/,['eso4','bach1']],[/_DT1\.pdf/,['bach1']],[/Fichas_Perspectivas\.pdf#page=[34]/,['eso4','bach1']],[/Fichas_Perspectivas\.pdf#page=5/,['eso4']],[/Fichas_Perspectivas\.pdf/,['eso2','eso4']],[/Fichas_Normalizacion\.pdf#page=[45]/,['eso2','eso4','bach1']],[/Fichas_Normalizacion\.pdf/,['eso2','eso4']],[/Fichas_Modulares2D\.pdf/,['eso2']],[/Fichas_Modulares3D\.pdf/,['eso2','eso4']],[/Fichas_Diedrico\.pdf/,['bach1']]].map(([r,c])=>[r,mas2(c)]);
 const K='cp.curso';let cur='';try{cur=localStorage.getItem(K)||''}catch(e){}
