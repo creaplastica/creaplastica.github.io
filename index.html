@@ -2652,8 +2652,8 @@ footer .ft p a{display:inline;min-height:0}
           <div class="controls"><button class="chip on" data-tlc="no">Sin plano</button><button class="chip" data-tlc="hor">Horizontal</button><button class="chip" data-tlc="fro">Frontal</button><button class="chip" data-tlc="per">De perfil</button><button class="chip" data-tlc="ph">Proyectante horizontal</button><button class="chip" data-tlc="pv">Proyectante vertical</button><button class="chip" data-tlc="obl">Oblicuo</button></div>
           <label class="rng" id="tlRowPos">Posición <input type="range" id="tlPos" min="-100" max="100" value="0"></label>
           <label class="rng" id="tlRowAng">Ángulo con la LT <input type="range" id="tlAng" min="15" max="165" value="50"></label>
-          <label class="rng" id="tlRowInc">Inclinación <input type="range" id="tlInc" min="20" max="70" value="40"></label>
-          <label class="rng" id="tlRowGir">Giro <input type="range" id="tlGir" min="15" max="75" value="35"></label>
+          <label class="rng" id="tlRowInc">Inclinación <input type="range" id="tlInc" min="20" max="70" value="55"></label>
+          <label class="rng" id="tlRowGir">Giro <input type="range" id="tlGir" min="15" max="75" value="65"></label>
           <div class="controls" id="tlCutOpts"><button class="chip" data-tlo="trazas">Trazas del plano</button><button class="chip" data-tlo="vm">Sección en verdadera magnitud</button><button class="chip" data-tlo="quitar">Quitar la parte cortada</button></div>
           <p class="tl-txt" id="tlCutTxt"></p>
         </details>
@@ -9163,7 +9163,7 @@ const SUB={pla:'₁',alz:'₂',per:'₃'};
 const COL={pv:'78,110,158',ph:'94,130,119',pp:'181,88,74',gold:'216,176,74',navy:'52,58,86',red:'200,60,50'};
 const ART={cubo:'El cubo',p3:'El prisma triangular',p5:'El prisma pentagonal',p6:'El prisma hexagonal',pir:'La pirámide',cil:'El cilindro',cono:'El cono',esf:'La esfera'};
 const S={step:1,solid:'cubo',giro:20,incl:0,show:{alz:1,pla:1,per:1,ray:1,lab:1,ref:1,hid:1},
- cut:{tipo:'no',pos:0,ang:50,inc:40,gir:35,quitar:0,trazas:1,vm:1},
+ cut:{tipo:'no',pos:0,ang:50,inc:55,gir:65,quitar:0,trazas:1,vm:1},
  yaw:38,pitch:24,zoom:1,proj:0,unf:0,orto:0,projT:0,unfT:0,ortoT:0,sel:null,reto:null,score:[0,0]};
 const $i=id=>document.getElementById(id);
 
@@ -9327,7 +9327,7 @@ function draw(){if(!W||!M)return;const ue=sm(S.unf);ca=Math.cos(ue*PI/2);sa=Math
  if(M.sec&&S.cut.vm){const s=M.sec,q=s.pts.map(o=>[dot(sub(o.p,s.c),s.u),-dot(sub(o.p,s.c),s.v)]);
   const bw=Math.min(210,W*.4),bh=bw*.82,x0=W-bw-12,y0=12;ctx.fillStyle='rgba(255,255,255,.95)';ctx.strokeStyle='#d5dae3';ctx.lineWidth=1;
   ctx.beginPath();if(ctx.roundRect)ctx.roundRect(x0,y0,bw,bh,14);else ctx.rect(x0,y0,bw,bh);ctx.fill();ctx.stroke();
-  ctx.font='600 11px Inter,system-ui,sans-serif';ctx.fillStyle='#5C6175';ctx.textAlign='left';ctx.textBaseline='top';ctx.fillText('Sección en verdadera magnitud',x0+12,y0+9);
+  ctx.font='600 11px Inter,system-ui,sans-serif';ctx.fillStyle='#5C6175';ctx.textAlign='left';ctx.textBaseline='top';ctx.fillText('Sección en verdadera magnitud',x0+10,y0+9,146);
   let mnx=1e9,mny=1e9,mxx=-1e9,mxy=-1e9;q.forEach(p=>{mnx=Math.min(mnx,p[0]);mxx=Math.max(mxx,p[0]);mny=Math.min(mny,p[1]);mxy=Math.max(mxy,p[1]);});
   const k=Math.min((bw-44)/(mxx-mnx||1),(bh-58)/(mxy-mny||1)),ox=x0+bw/2-(mnx+mxx)/2*k,oy=y0+30+(bh-38)/2-(mny+mxy)/2*k;
   ctx.beginPath();q.forEach((p,i)=>{const a=ox+p[0]*k,b=oy+p[1]*k;i?ctx.lineTo(a,b):ctx.moveTo(a,b);});ctx.closePath();ctx.fillStyle=`rgba(${COL.gold},.55)`;ctx.fill();ctx.strokeStyle='rgb(150,110,20)';ctx.lineWidth=1.6;ctx.stroke();
