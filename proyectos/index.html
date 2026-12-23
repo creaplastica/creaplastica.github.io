@@ -11625,6 +11625,23 @@ function lPiece(ox,oy,k){const P=(x,y,z)=>{const q=iso(x,y,z);return [ox+q[0]*k,
  return poly([P(0,0,0),P(60,0,0),P(60,0,20),P(30,0,20),P(30,0,40),P(0,0,40)],'#DCE5F2')+poly([P(0,0,40),P(30,0,40),P(30,30,40),P(0,30,40)],'#fff')+poly([P(30,0,20),P(60,0,20),P(60,30,20),P(30,30,20)],'#fff')+
   poly([P(30,0,20),P(30,0,40),P(30,30,40),P(30,30,20)],'#B9C9E2')+poly([P(60,0,0),P(60,30,0),P(60,30,20),P(60,0,20)],'#B9C9E2');}
 
+/* paso de cebra en 3D, anamorfosis calculada. Cada bloque se proyecta sobre el suelo desde el ojo del conductor (V) y ese dibujo plano se mira desde la cámara (C) */
+function zebra3d(s){
+ const V=[0,-9,1.7],k=s*s*(3-2*s),C=[0,2.6-11.6*Math.sin(k*Math.PI/2),1.7+13.3*Math.cos(k*Math.PI/2)],T=[0,4.2-2.6*k,.1];
+ const sub=(a,b)=>a.map((v,i)=>v-b[i]),dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],un=a=>{const l=Math.hypot(...a);return a.map(v=>v/l);},cr=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+ const f=un(sub(T,C)),r=un(cr(f,[0,0,1])),u=cr(r,f),F=225+185*k;
+ const cam=p=>{const d=sub(p,C);return [dot(d,r),dot(d,u),dot(d,f)];};
+ const pol=(pts,c,o)=>{let q=pts.map(cam),z=.4,out=[];q.forEach((a,i)=>{const b=q[(i+1)%q.length];if(a[2]>z)out.push(a);if((a[2]>z)!==(b[2]>z)){const t=(z-a[2])/(b[2]-a[2]);out.push(a.map((v,n)=>v+t*(b[n]-v)));}});
+  return out.length<3?'':`<polygon points="${out.map(p=>(150+F*p[0]/p[2]).toFixed(1)+','+(112-F*p[1]/p[2]).toFixed(1)).join(' ')}" fill="${c}"${o?` opacity="${o}"`:` stroke="${c}" stroke-width=".4"`}/>`;};
+ const g=(x0,x1,y0,y1,c,o)=>pol([[x0,y0,0],[x1,y0,0],[x1,y1,0],[x0,y1,0]],c,o);
+ const pin=p=>{const t=V[2]/(V[2]-p[2]);return [V[0]+t*(p[0]-V[0]),V[1]+t*(p[1]-V[1]),0];};
+ const W=.54,H0=.34,H1=.6,Y0=0,Y1=3.4,X=[-2.88,-1.92,-.96,0,.96,1.92,2.88];
+ let h=g(-60,60,-40,90,'#C9C3B6')+g(-4.9,4.9,-40,90,'#59606E')+g(-5.1,-4.9,-40,90,'#EDEAE2')+g(4.9,5.1,-40,90,'#EDEAE2');
+ for(let y=-30;y<60;y+=4)if(y<-3||y>10)h+=g(-.06,.06,y,y+2,'#D9DCE3');
+ h+=X.map(x=>g(x-W/2+.05,x+W/2+.05,Y0+.05,Y1+.05,'#23272F',.55)).join('');
+ [...X].sort((a,b)=>Math.abs(b)-Math.abs(a)).forEach(x=>{const a=x-W/2,b=x+W/2,q=(L,c)=>{h+=pol(L.map(pin),c);},e=x>0?a:b;if(x) q([[e,Y0,H0],[e,Y1,H0],[e,Y1,H1],[e,Y0,H1]],'#7F8796');q([[a,Y0,H1],[b,Y0,H1],[b,Y1,H1],[a,Y1,H1]],'#FBFAF6');q([[a,Y0,H0],[b,Y0,H0],[b,Y0,H1],[a,Y0,H1]],'#B4BAC6');});
+ return `<svg viewBox="0 0 300 220" role="img" aria-label="${s>.95?'Desde el sitio del conductor, las franjas del paso de cebra parecen bloques blancos que flotan sobre el asfalto':'Un paso de cebra pintado en el suelo, visto desde arriba, con las franjas estiradas y torcidas'}"><rect width="300" height="220" fill="#BFD3E6"/>${h}${s>.95?`<rect x="58" y="192" width="184" height="21" rx="10.5" fill="#fff"/>`+tx(150,206.5,'¡Ahora parece que flotan!',{c:'#A2402F',s:12}):''}</svg>`;}
+
 const NIKO_COMPO='media/a99574a16f0f.webp';
 const GG={
  diedrico:{t:'Dos dibujos, una pieza',q:'Una fábrica de muebles recibe solo estos dos dibujos planos. Sin fotos y sin maqueta. ¿Te imaginas cómo es la pieza que tiene que fabricar?',b:'Ver la pieza',
@@ -11634,11 +11651,9 @@ const GG={
    <g stroke="${SK}" stroke-dasharray="3 3"><line x1="20" y1="90" x2="20" y2="118"/><line x1="70" y1="57" x2="70" y2="118"/><line x1="120" y1="90" x2="120" y2="118"/></g>
    ${s?`<g style="animation:ggIn .6s ease">${lPiece(168,150,1.3)}${tx(225,212,'LA PIEZA EN 3D',{c:B})}</g>`:''}</svg>`,
   a:'La fábrica no necesita una foto. Con el alzado y la planta colocados a uno y otro lado de la línea de tierra, cada punto de la pieza queda fijado por su altura y su alejamiento. Ese es el sistema diédrico, el idioma con el que se entienden quienes diseñan y quienes fabrican.'},
- perspectivas:{t:'El agujero que no existe',q:'En el suelo de una plaza hay pintado este dibujo tan raro. Mueve el deslizador para caminar hasta el punto exacto desde el que hay que mirarlo.',slider:'Camina',
-  st:s=>{const k=1-0.6*s,e=3.2-2.2*s,cy=110;return `<svg viewBox="0 0 300 220"><rect width="300" height="220" fill="#E9E4DA"/><g stroke="#D6CFC2">${[...Array(9)].map((_,i)=>`<line x1="0" y1="${cy+(i-4)*40*k}" x2="300" y2="${cy+(i-4)*40*k}"/>`).join('')}</g>
-   <g transform="translate(150 ${cy}) scale(0.8 ${e*0.8})"><ellipse rx="62" ry="62" fill="#2A2522"/><path d="M-62 0 A62 62 0 0 1 62 0 A62 40 0 0 0 -62 0Z" fill="#6E5F54"/><path d="M-62 0 A62 40 0 0 0 62 0 A62 30 0 0 1 -62 0Z" fill="#14100E"/>
-   <ellipse rx="62" ry="62" fill="none" stroke="#9C8D7E" stroke-width="5"/></g>${s>.95?tx(150,206,'¡Ahora parece un agujero de verdad!',{c:R,s:12}):''}</svg>`;},
-  a:'Es una anamorfosis. El dibujo está estirado a propósito para que, visto desde un único punto, la perspectiva lo encoja y parezca tener profundidad. Artistas callejeros como Julian Beever, Tracy Lee Stum o Edgar Müller pintan así con tiza en el suelo. Detrás hay las mismas reglas de la perspectiva que vas a aprender aquí.'},
+ perspectivas:{t:'El paso de cebra que flota',q:'Visto desde arriba, este paso de cebra parece mal pintado. Las franjas son demasiado largas y se tuercen por abajo. Mueve el deslizador para bajar a la calle y colócate donde lo ve quien conduce.',slider:'Baja a la calle',
+  st:zebra3d,
+  a:'Las franjas son planas. Es una <b>anamorfosis</b>, un dibujo deformado a propósito para que se vea bien desde un solo punto. Ahí parecen bloques flotando y quien conduce levanta el pie. Las artistas Saumya Pandya Thakkar y su madre, Shakuntala Pandya, pintaron uno en Ahmedabad, en la India, y en 2017 la idea llegó a Ísafjörður, un pueblo de Islandia. Con la misma trampa pintan agujeros en el suelo Julian Beever, Tracy Lee Stum o Edgar Müller. Detrás están las reglas de la perspectiva que vas a aprender aquí.'},
  normalizacion:{t:'El tornillo que encaja en todas partes',q:'Este tornillo se ha fabricado en China y la tuerca en Zaragoza. Nunca se han visto antes y, sin embargo, encajan a la perfección. ¿Cómo es posible?',b:'Descubrir el secreto',
   st:s=>`<svg viewBox="0 0 300 220"><rect x="40" y="70" width="40" height="60" rx="4" fill="#B9C9E2" stroke="${N}" stroke-width="2"/>
    <rect x="80" y="86" width="130" height="28" fill="#DCE5F2" stroke="${N}" stroke-width="2"/>${[...Array(13)].map((_,i)=>`<line x1="${86+i*10}" y1="86" x2="${80+i*10}" y2="114" stroke="${N}" stroke-width="1.2"/>`).join('')}
