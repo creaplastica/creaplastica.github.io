@@ -999,6 +999,10 @@ footer .ft p a{display:inline;min-height:0}
 .cua-dl{display:grid;grid-template-columns:240px 1fr;margin:0 0 8px}.cua-dl dt,.cua-dl dd{margin:0;padding:12px 0;border-top:1px solid var(--line)}.cua-dl dt{padding-right:18px;font-size:15px;line-height:1.4}.cua-dl dt b{display:block}.cua-dl dd p{margin:0 0 8px}.cua-dl dd p:last-child{margin:0}
 .cua-ud li{margin-bottom:6px}.cua-tb th[scope=row]{width:auto!important;text-align:left!important;min-width:110px}.cua-tb th[scope=row] .note{display:block;font-weight:400;font-size:13.5px;text-transform:none;letter-spacing:0}.tal-pro .cua-tb th:not(:first-child),.tal-pro .cua-tb td{width:auto!important;text-align:left!important;font-size:14px;vertical-align:top}
 @media(max-width:820px){.cua-pg{grid-template-columns:1fr 1fr}}@media(max-width:600px){.cua-dl{grid-template-columns:1fr}.cua-dl dt{padding-bottom:4px}.cua-dl dd{border-top:0;padding-top:0}.tal-pro .cua-tb th,.tal-pro .cua-tb td{min-width:128px}}
+/* ===== Movimientos artísticos ===== */
+.tal-js.abierta>#movLista{display:none}.mov-h{font:600 24px/1.2 Lexend,Inter,sans-serif;color:#000;margin:30px 0 4px}.tal-grid.mov-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.mov-card img{aspect-ratio:4/3}
+.mov-c{align-items:start}.mov-fig{margin:0 0 18px}.mov-fig img{max-width:100%;width:auto;height:auto;max-height:620px;border-radius:14px;display:block}.mov-fig figcaption{font-size:14px;color:var(--muted);margin-top:8px}.mov-pi li{margin-bottom:5px}.mov-ref{margin-top:16px}.mov-ar{margin:12px 0}.mov-nav{justify-content:space-between;margin-top:22px}
+@media(max-width:1000px){.tal-grid.mov-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:700px){.tal-grid.mov-grid{grid-template-columns:1fr 1fr;gap:12px}.mov-grid .tal-tx{padding:10px 12px 12px}.mov-grid .tal-tx b{font-size:15.5px;overflow-wrap:anywhere;hyphens:auto}.mov-fig img{max-height:480px}}
 /* ===== Fechas para crear ===== */
 .tal-js.abierta>#fecLista{display:none}
 .fec-dia{display:inline-flex;flex-wrap:wrap;align-items:center;gap:8px;font-weight:700;font-size:15px;color:#8F2E22;margin:0}.fec-ar{font-size:12.5px;font-weight:700;background:#FBF1D3;color:#5E4708;border-radius:99px;padding:3px 10px;white-space:nowrap}
@@ -1059,7 +1063,7 @@ footer .ft p a{display:inline;min-height:0}
   <div class="mega" id="mega" role="navigation" aria-label="Menú completo"><a class="mtal" href="#taller"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12"/></svg>Experiencias de taller</a><div class="wrap cols3">
     <div><h4>Lenguaje visual</h4><a href="#percepcion">Visión y percepción</a><a href="#lenguaje">Elementos del lenguaje visual</a><a href="#composicion">La composición</a><a href="#claroscuro">La luz y el claroscuro</a></div>
     <div><h4>Diseño y comunicación visual</h4><a href="#diseno">Diseño gráfico</a><a href="#moda">Diseño de moda</a><a href="#producto">Diseño de producto</a><a href="#audiovisual">Imagen y audiovisual</a></div>
-    <div><h4>Patrimonio y referentes</h4><a href="#patrimonio">Patrimonio artístico</a><a href="#referentes">Referentes</a></div>
+    <div><h4>Patrimonio y referentes</h4><a href="#patrimonio">Patrimonio artístico</a><a href="#movimientos">Movimientos artísticos</a><a href="#referentes">Referentes</a></div>
     <div><h4>Geometría y forma</h4><a href="#trazados">Trazados geométricos</a><a href="#modulares2d">Estructuras modulares 2D</a><a href="#modulares3d">Estructuras modulares 3D</a></div>
     <div><h4>Dibujo técnico</h4><a href="#diedrico">Sistema diédrico</a><a href="#vistas">Vistas de piezas</a><a href="#perspectivas">Perspectivas</a><a href="#normalizacion">Normalización</a><a href="#acotados">Planos acotados</a><a href="#cad">CAD</a><a href="#laminas">Láminas de vistas</a></div>
     <div class="mt"><div><h4>Para trabajar</h4><a class="mdes d-tal" href="#taller">Experiencias de taller</a><a href="#fechas">Fechas para crear</a><a href="#cuaderno">Cuaderno de artista</a><a href="#ud">Unidades didácticas por curso</a><a href="#indice/retos">Retos para practicar</a><a href="#indice/laminas">Láminas para imprimir</a><a href="#indice/tests">Tests</a><a href="#laminas/lam-entrega">Entregar una lámina</a><a class="mdes d-pro" href="#progreso">Mi progreso y mis trabajos</a></div>
@@ -2326,6 +2330,7 @@ footer .ft p a{display:inline;min-height:0}
 
   <article class="topic" id="pa-linea"><span class="num">01</span><h3>Línea del tiempo</h3>
     <p>Recorre los grandes momentos del arte. Cada etapa enlaza con la sección de la web donde aparecen sus ideas.</p>
+    <a class="llevalo" href="#movimientos" style="margin:0 0 14px"><span><b>Movimientos artísticos, de la Prehistoria a hoy</b>Treinta y dos fichas para reconocer cada estilo</span></a>
     <div id="tlBar" style="display:flex;gap:8px;overflow-x:auto;padding:6px 2px 14px;scroll-snap-type:x mandatory"></div>
     <div id="tlCard" class="stage" style="display:block;padding:26px;text-align:left"></div>
       <div class="dcv-reto"><h4>Reto · ¿Qué época es?</h4><p>Lee la descripción y reconoce la época o el estilo.</p>
@@ -4150,6 +4155,370 @@ footer .ft p a{display:inline;min-height:0}
       <p class="tal-seg"><b>A tener en cuenta.</b> Es un cuaderno de clase, no un diario personal. Avisa de que lo vas a leer y de que nadie tiene que contar su vida.</p>
       <div class="controls"><a class="btn" href="fichas/Cuaderno_profesorado.pdf" target="_blank" rel="noopener">Ficha del profesorado (PDF)</a></div></section>
   </article>
+</section>
+
+<!-- ================= MOVIMIENTOS ARTÍSTICOS ================= -->
+<section class="view" id="v-movimientos">
+  <p class="eyebrow">Para consultar</p>
+  <h2 class="title">Movimientos artísticos</h2>
+  <p class="lead">De las cuevas a las pantallas. Treinta y dos fichas para saber cuándo fue cada uno, cómo se reconoce y con cuál se suele confundir.</p>
+  <div id="movLista"><div class="controls" style="margin:0 0 8px"><a class="btn primary" href="fichas/Movimientos_artisticos.pdf" target="_blank" rel="noopener">Todas las fichas y la chuleta (PDF, 18 páginas)</a><a class="btn" href="#patrimonio/pa-linea">Línea del tiempo</a></div>
+  <h3 class="mov-h">Del origen al siglo XVIII</h3><div class="tal-grid mov-grid"><a class="tal-card mov-card" href="#movimientos/mov-prehistoria"><img src="media/movimientos/prehistoria-m.webp" alt="" width="560" height="420" loading="lazy" decoding="async"><span class="tal-tx"><b>Prehistoria</b><small>hacia 40000 a 3000 a. C.</small></span></a><a class="tal-card mov-card" href="#movimientos/mov-egipto"><img src="media/movimientos/egipto-m.webp" alt="" width="560" height="420" loading="lazy" decoding="async"><span class="tal-tx"><b>Egipto</b><small>hacia 3000 a 30 a. C.</small></span></a><a class="tal-card mov-card" href="#movimientos/mov-grecia"><img src="media/movimientos/grecia-m.webp" alt="" width="560" height="420" loading="lazy" decoding="async"><span class="tal-tx"><b>Grecia</b><small>siglos VIII a I a. C.</small></span></a><a class="tal-card mov-card" href="#movimientos/mov-roma"><img src="media/movimientos/roma-m.webp" alt="" width="560" height="420" loading="lazy" decoding="async"><span class="tal-tx"><b>Roma</b><small>siglo VIII a. C. a V d. C.</small></span></a><a class="tal-card mov-card" href="#movimientos/mov-romanico"><img src="media/movimientos/romanico-m.webp" alt="" width="560" height="420" loading="lazy" decoding="async"><span class="tal-tx"><b>Románico</b><small>siglos XI a XIII</small></span></a><a class="tal-card mov-card" href="#movimientos/mov-gotico"><img src="media/movimientos/gotico-m.webp" alt="" width="560" height="420" loading="lazy" decoding="async"><span class="tal-tx"><b>Gótico</b><small>siglos XII a XV</small></span></a><a class="tal-card mov-card" href="#movimientos/mov-mudejar"><img src="media/movimientos/mudejar-m.webp" alt="" width="560" height="420" loading="lazy" decoding="async"><span class="tal-tx"><b>Mudéjar</b><small>siglos XII a XVII</small></span></a><a class="tal-card mov-card" href="#movimientos/mov-renacimiento"><img src="media/movimientos/renacimiento-m.webp" alt="" width="560" height="420" loading="lazy" decoding="async"><span class="tal-tx"><b>Renacimiento</b><small>siglos XV y XVI</small></span></a><a class="tal-card mov-card" href="#movimientos/mov-manierismo"><img src="media/movimientos/manierismo-m.webp" alt="" width="560" height="420" loading="lazy" decoding="async"><span class="tal-tx"><b>Manierismo</b><small>hacia 1520 a 1600</small></span></a><a class="tal-card mov-card" href="#movimientos/mov-barroco"><img src="media/movimientos/barroco-m.webp" alt="" width="560" height="420" loading="lazy" decoding="async"><span class="tal-tx"><b>Barroco</b><small>siglo XVII</small></span></a><a class="tal-card mov-card" href="#movimientos/mov-rococo"><img src="media/movimientos/rococo-m.webp" alt="" width="560" height="420" loading="lazy" decoding="async"><span class="tal-tx"><b>Rococó</b><small>hacia 1715 a 1780</small></span></a><a class="tal-card mov-card" href="#movimientos/mov-neoclasicismo"><img src="media/movimientos/neoclasicismo-m.webp" alt="" width="560" height="420" loading="lazy" decoding="async"><span class="tal-tx"><b>Neoclasicismo</b><small>hacia 1750 a 1830</small></span></a></div><h3 class="mov-h">El siglo XIX</h3><div class="tal-grid mov-grid"><a class="tal-card mov-card" href="#movimientos/mov-romanticismo"><img src="media/movimientos/romanticismo-m.webp" alt="" width="560" height="420" loading="lazy" decoding="async"><span class="tal-tx"><b>Romanticismo</b><small>hacia 1790 a 1850</small></span></a><a class="tal-card mov-card" href="#movimientos/mov-realismo"><img src="media/movimientos/realismo-m.webp" alt="" width="560" height="420" loading="lazy" decoding="async"><span class="tal-tx"><b>Realismo</b><small>hacia 1840 a 1880</small></span></a><a class="tal-card mov-card" href="#movimientos/mov-impresionismo"><img src="media/movimientos/impresionismo-m.webp" alt="" width="560" height="420" loading="lazy" decoding="async"><span class="tal-tx"><b>Impresionismo</b><small>hacia 1870 a 1890</small></span></a><a class="tal-card mov-card" href="#movimientos/mov-postimpresionismo"><img src="media/movimientos/postimpresionismo-m.webp" alt="" width="560" height="420" loading="lazy" decoding="async"><span class="tal-tx"><b>Postimpresionismo</b><small>hacia 1886 a 1905</small></span></a><a class="tal-card mov-card" href="#movimientos/mov-modernismo"><img src="media/movimientos/modernismo-m.webp" alt="" width="560" height="420" loading="lazy" decoding="async"><span class="tal-tx"><b>Modernismo</b><small>hacia 1890 a 1910</small></span></a></div><h3 class="mov-h">Las vanguardias</h3><div class="tal-grid mov-grid"><a class="tal-card mov-card" href="#movimientos/mov-fauvismo"><img src="media/movimientos/fauvismo-m.webp" alt="" width="560" height="420" loading="lazy" decoding="async"><span class="tal-tx"><b>Fauvismo</b><small>hacia 1905 a 1908</small></span></a><a class="tal-card mov-card" href="#movimientos/mov-expresionismo"><img src="media/movimientos/expresionismo-m.webp" alt="" width="560" height="420" loading="lazy" decoding="async"><span class="tal-tx"><b>Expresionismo</b><small>hacia 1905 a 1930</small></span></a><a class="tal-card mov-card" href="#movimientos/mov-cubismo"><img src="media/movimientos/cubismo-m.webp" alt="" width="560" height="420" loading="lazy" decoding="async"><span class="tal-tx"><b>Cubismo</b><small>hacia 1907 a 1920</small></span></a><a class="tal-card mov-card" href="#movimientos/mov-futurismo"><img src="media/movimientos/futurismo-m.webp" alt="" width="560" height="420" loading="lazy" decoding="async"><span class="tal-tx"><b>Futurismo</b><small>hacia 1909 a 1920</small></span></a><a class="tal-card mov-card" href="#movimientos/mov-dadaismo"><img src="media/movimientos/dadaismo-m.webp" alt="" width="560" height="420" loading="lazy" decoding="async"><span class="tal-tx"><b>Dadaísmo</b><small>1916 a 1924</small></span></a><a class="tal-card mov-card" href="#movimientos/mov-abstraccion"><img src="media/movimientos/abstraccion-m.webp" alt="" width="560" height="420" loading="lazy" decoding="async"><span class="tal-tx"><b>Abstracción</b><small>desde 1910</small></span></a><a class="tal-card mov-card" href="#movimientos/mov-surrealismo"><img src="media/movimientos/surrealismo-m.webp" alt="" width="560" height="420" loading="lazy" decoding="async"><span class="tal-tx"><b>Surrealismo</b><small>desde 1924</small></span></a></div><h3 class="mov-h">De 1945 a hoy</h3><div class="tal-grid mov-grid"><a class="tal-card mov-card" href="#movimientos/mov-informalismo"><img src="media/movimientos/informalismo-m.webp" alt="" width="560" height="420" loading="lazy" decoding="async"><span class="tal-tx"><b>Expresionismo abstracto e Informalismo</b><small>hacia 1945 a 1960</small></span></a><a class="tal-card mov-card" href="#movimientos/mov-pop"><img src="media/movimientos/pop-m.webp" alt="" width="560" height="420" loading="lazy" decoding="async"><span class="tal-tx"><b>Pop Art</b><small>hacia 1955 a 1970</small></span></a><a class="tal-card mov-card" href="#movimientos/mov-opart"><img src="media/movimientos/opart-m.webp" alt="" width="560" height="420" loading="lazy" decoding="async"><span class="tal-tx"><b>Op Art y arte cinético</b><small>hacia 1955 a 1970</small></span></a><a class="tal-card mov-card" href="#movimientos/mov-minimalismo"><img src="media/movimientos/minimalismo-m.webp" alt="" width="560" height="420" loading="lazy" decoding="async"><span class="tal-tx"><b>Minimalismo</b><small>desde los años 60</small></span></a><a class="tal-card mov-card" href="#movimientos/mov-conceptual"><img src="media/movimientos/conceptual-m.webp" alt="" width="560" height="420" loading="lazy" decoding="async"><span class="tal-tx"><b>Arte conceptual</b><small>desde los años 60</small></span></a><a class="tal-card mov-card" href="#movimientos/mov-instalacion"><img src="media/movimientos/instalacion-m.webp" alt="" width="560" height="420" loading="lazy" decoding="async"><span class="tal-tx"><b>Instalación y videoarte</b><small>desde los años 60</small></span></a><a class="tal-card mov-card" href="#movimientos/mov-urbano"><img src="media/movimientos/urbano-m.webp" alt="" width="560" height="420" loading="lazy" decoding="async"><span class="tal-tx"><b>Arte urbano</b><small>desde los años 70</small></span></a><a class="tal-card mov-card" href="#movimientos/mov-digital"><img src="media/movimientos/digital-m.webp" alt="" width="560" height="420" loading="lazy" decoding="async"><span class="tal-tx"><b>Arte digital</b><small>desde los años 60 hasta hoy</small></span></a></div>
+  <p class="note">Debajo de cada obra real pone quién la hizo y dónde está. Son obras en dominio público o fotografías de Wikimedia Commons. Casi todo lo hecho desde 1945 tiene derechos y no se puede publicar. En esas fichas, y en algunas más, hay una pintura nuestra a la manera del estilo, y te decimos qué obra buscar. Las fechas son aproximadas, porque un movimiento no empieza ni acaba en un día.</p>
+  <p class="note"><b>Para el profesorado.</b> Sirve para los criterios 1.1 y 3.1 de EPVA y el 1.1 de Expresión Artística.</p></div>
+
+  <article class="topic tal" id="mov-prehistoria" data-tcur="eso1 eso2 eso4"><a class="tal-volver" href="#movimientos">← Todos los movimientos</a><h3>Prehistoria</h3><p class="fec-dia">hacia 40000 a 3000 a. C.</p>
+    <div class="cols mov-c"><div><figure class="mov-fig"><img src="media/movimientos/prehistoria.webp" alt="Pinturas del abrigo de Val del Charco del Agua Amarga, Alcañiz (Teruel)." width="800" height="500" loading="lazy" decoding="async"><figcaption>Pinturas del abrigo de Val del Charco del Agua Amarga, Alcañiz (Teruel).</figcaption></figure></div><div><p>Los grupos humanos pintan en cuevas y en abrigos al aire libre. No sabemos con seguridad para qué lo hacían, quizá por creencias, por la caza o para contar algo.</p>
+      <h4>Cómo reconocerlo</h4><ul class="mov-pi"><li>Animales, manos y escenas de caza</li><li>Colores de tierra, ocre, rojo y negro</li><li>Aprovechan los bultos de la roca</li><li>Figuras humanas pequeñas y esquemáticas</li></ul>
+      <h4>Artistas</h4><ul><li>No conocemos nombres. Muchas de las manos pintadas pueden ser de mujeres.</li></ul>
+      <p class="mov-ref"><b>Busca esta obra.</b> Bisontes de la cueva de Altamira, Santillana del Mar (Cantabria).</p>
+      <p class="mov-ar"><span class="fec-ar">En Aragón</span> Los abrigos de Albarracín, el Bajo Aragón y el río Vero son Patrimonio Mundial.</p>
+      <p class="tal-seg"><b>No lo confundas.</b> Rupestre quiere decir hecho sobre la roca. No todo lo prehistórico es rupestre, también hay pequeñas esculturas.</p>
+      <div class="controls"><a class="btn" href="#lenguaje/len-linea">La línea en CreaPlástica</a></div></div></div>
+    <div class="controls mov-nav"><a class="btn" href="#movimientos/mov-egipto">Egipto →</a></div>
+  </article>
+
+  <article class="topic tal" id="mov-egipto" data-tcur="eso1 eso2 eso4"><a class="tal-volver" href="#movimientos">← Todos los movimientos</a><h3>Egipto</h3><p class="fec-dia">hacia 3000 a 30 a. C.</p>
+    <div class="cols mov-c"><div><figure class="mov-fig"><img src="media/movimientos/egipto.webp" alt="Pintura propia a la manera de este estilo, Egipto. Cabeza y piernas de perfil, ojo y hombros de frente." width="1100" height="825" loading="lazy" decoding="async"><figcaption>Pintura nuestra, hecha a la manera de este estilo.</figcaption></figure></div><div><p>El arte sirve a los dioses, al faraón y a la vida después de la muerte. Las normas apenas cambian en tres mil años.</p>
+      <h4>Cómo reconocerlo</h4><ul class="mov-pi"><li>Cabeza y piernas de perfil, ojo y hombros de frente</li><li>Los personajes importantes, más grandes</li><li>Colores planos, sin sombras</li><li>Escritura y dibujo en la misma pared</li></ul>
+      <h4>Artistas</h4><ul><li>Tutmose, escultor</li><li>Casi todo el trabajo era de taller y sin firma.</li></ul>
+      <p class="mov-ref"><b>Busca esta obra.</b> La caza en los pantanos, pintura de la tumba de Nebamun, Museo Británico, Londres.</p>
+      
+      <p class="tal-seg"><b>No lo confundas.</b> Con Grecia. En Egipto las figuras están quietas y siguen una norma. En Grecia empiezan a moverse.</p>
+      <div class="controls"><a class="btn" href="#lenguaje/len-plano">El plano y la forma en CreaPlástica</a></div></div></div>
+    <div class="controls mov-nav"><a class="btn" href="#movimientos/mov-prehistoria">← Prehistoria</a><a class="btn" href="#movimientos/mov-grecia">Grecia →</a></div>
+  </article>
+
+  <article class="topic tal" id="mov-grecia" data-tcur="eso1 eso2 eso4"><a class="tal-volver" href="#movimientos">← Todos los movimientos</a><h3>Grecia</h3><p class="fec-dia">siglos VIII a I a. C.</p>
+    <div class="cols mov-c"><div><figure class="mov-fig"><img src="media/movimientos/grecia.webp" alt="Pintura propia a la manera de este estilo, Grecia. Cuerpos proporcionados y en movimiento." width="1100" height="825" loading="lazy" decoding="async"><figcaption>Pintura nuestra, hecha a la manera de este estilo.</figcaption></figure></div><div><p>Las ciudades griegas ponen a las personas en el centro. Buscan la belleza con medidas y proporciones.</p>
+      <h4>Cómo reconocerlo</h4><ul class="mov-pi"><li>Cuerpos proporcionados y en movimiento</li><li>Templos con columnas dóricas, jónicas o corintias</li><li>Vasos con figuras negras o rojas</li><li>Escenas de dioses, héroes y atletas</li></ul>
+      <h4>Artistas</h4><ul><li>Exequias, ceramista y pintor</li><li>De la pintora Timarete solo quedan noticias escritas.</li></ul>
+      <p class="mov-ref"><b>Busca esta obra.</b> Aquiles y Áyax jugando a los dados, ánfora de Exequias, Museos Vaticanos.</p>
+      
+      <p class="tal-seg"><b>No lo confundas.</b> Con Roma. Los griegos construyen con columnas y dinteles. Los romanos añaden el arco y la bóveda.</p>
+      <div class="controls"><a class="btn" href="#composicion/com-elem">Peso visual, equilibrio y ritmo en CreaPlástica</a></div></div></div>
+    <div class="controls mov-nav"><a class="btn" href="#movimientos/mov-egipto">← Egipto</a><a class="btn" href="#movimientos/mov-roma">Roma →</a></div>
+  </article>
+
+  <article class="topic tal" id="mov-roma" data-tcur="eso1 eso2 eso4"><a class="tal-volver" href="#movimientos">← Todos los movimientos</a><h3>Roma</h3><p class="fec-dia">siglo VIII a. C. a V d. C.</p>
+    <div class="cols mov-c"><div><figure class="mov-fig"><img src="media/movimientos/roma.webp" alt="Pintura propia a la manera de este estilo, Roma. Arcos, bóvedas y hormigón." width="1100" height="825" loading="lazy" decoding="async"><figcaption>Pintura nuestra, hecha a la manera de este estilo.</figcaption></figure></div><div><p>Un imperio enorme necesita calzadas, puentes, teatros y termas. El arte también sirve para mostrar poder.</p>
+      <h4>Cómo reconocerlo</h4><ul class="mov-pi"><li>Arcos, bóvedas y hormigón</li><li>Retratos con arrugas, muy parecidos a la persona</li><li>Mosaicos hechos con piedras pequeñas</li><li>Pinturas que imitan ventanas y jardines</li></ul>
+      <h4>Artistas</h4><ul><li>Apolodoro de Damasco, arquitecto</li><li>Iaia de Cícico, pintora de retratos citada por Plinio.</li></ul>
+      <p class="mov-ref"><b>Busca esta obra.</b> El Panteón de Agripa, Roma.</p>
+      <p class="mov-ar"><span class="fec-ar">En Aragón</span> Zaragoza conserva el teatro, el foro, las termas y el puerto de Caesaraugusta.</p>
+      <p class="tal-seg"><b>No lo confundas.</b> Con Grecia. Si hay un arco de medio punto muy grande o un retrato con arrugas, piensa en Roma.</p>
+      <div class="controls"><a class="btn" href="#modulares2d/mod-redes">Módulos y redes en CreaPlástica</a></div></div></div>
+    <div class="controls mov-nav"><a class="btn" href="#movimientos/mov-grecia">← Grecia</a><a class="btn" href="#movimientos/mov-romanico">Románico →</a></div>
+  </article>
+
+  <article class="topic tal" id="mov-romanico" data-tcur="eso1 eso2 eso4"><a class="tal-volver" href="#movimientos">← Todos los movimientos</a><h3>Románico</h3><p class="fec-dia">siglos XI a XIII</p>
+    <div class="cols mov-c"><div><figure class="mov-fig"><img src="media/movimientos/romanico.webp" alt="Pintura propia a la manera de este estilo, Románico. Arcos de medio punto y muros muy gruesos." width="1100" height="825" loading="lazy" decoding="async"><figcaption>Pintura nuestra, hecha a la manera de este estilo.</figcaption></figure></div><div><p>La mayoría de la gente no sabe leer, y las imágenes de las iglesias cuentan las historias de la Biblia.</p>
+      <h4>Cómo reconocerlo</h4><ul class="mov-pi"><li>Arcos de medio punto y muros muy gruesos</li><li>Figuras de frente, rígidas y con ojos grandes</li><li>Línea negra alrededor y colores planos</li><li>Lo más importante, más grande y en el centro</li></ul>
+      <h4>Artistas</h4><ul><li>Maestro de Taüll</li><li>Ende, que un poco antes iluminó el Beato de Gerona.</li></ul>
+      <p class="mov-ref"><b>Busca esta obra.</b> Pantocrátor de Sant Climent de Taüll, Museu Nacional d’Art de Catalunya, Barcelona.</p>
+      <p class="mov-ar"><span class="fec-ar">En Aragón</span> La catedral de Jaca y el monasterio de San Juan de la Peña.</p>
+      <p class="tal-seg"><b>No lo confundas.</b> Con el Gótico. El Románico es bajo, grueso y oscuro. El Gótico es alto, fino y lleno de luz.</p>
+      <div class="controls"><a class="btn" href="#composicion/com-axial">La simetría axial en CreaPlástica</a></div></div></div>
+    <div class="controls mov-nav"><a class="btn" href="#movimientos/mov-roma">← Roma</a><a class="btn" href="#movimientos/mov-gotico">Gótico →</a></div>
+  </article>
+
+  <article class="topic tal" id="mov-gotico" data-tcur="eso1 eso2 eso4"><a class="tal-volver" href="#movimientos">← Todos los movimientos</a><h3>Gótico</h3><p class="fec-dia">siglos XII a XV</p>
+    <div class="cols mov-c"><div><figure class="mov-fig"><img src="media/movimientos/gotico.webp" alt="Pintura propia a la manera de este estilo, Gótico. Arcos apuntados y edificios muy altos." width="1100" height="825" loading="lazy" decoding="async"><figcaption>Pintura nuestra, hecha a la manera de este estilo.</figcaption></figure></div><div><p>Las ciudades crecen y compiten por tener la catedral más alta. La luz de color se entiende como algo divino.</p>
+      <h4>Cómo reconocerlo</h4><ul class="mov-pi"><li>Arcos apuntados y edificios muy altos</li><li>Vidrieras y rosetones</li><li>Figuras más humanas, con gestos y ternura</li><li>Fondos dorados en las tablas</li></ul>
+      <h4>Artistas</h4><ul><li>Jaume Huguet</li><li>Teresa Díez, que firmó pinturas murales en Toro.</li></ul>
+      <p class="mov-ref"><b>Busca esta obra.</b> Vidrieras de la catedral de León.</p>
+      <p class="mov-ar"><span class="fec-ar">En Aragón</span> La Seo de Zaragoza y su retablo mayor.</p>
+      <p class="tal-seg"><b>No lo confundas.</b> Con el Románico. Mira el arco. Si acaba en punta, es Gótico.</p>
+      <div class="controls"><a class="btn" href="#composicion/com-radial">La simetría radial en CreaPlástica</a></div></div></div>
+    <div class="controls mov-nav"><a class="btn" href="#movimientos/mov-romanico">← Románico</a><a class="btn" href="#movimientos/mov-mudejar">Mudéjar →</a></div>
+  </article>
+
+  <article class="topic tal" id="mov-mudejar" data-tcur="eso1 eso2 eso4"><a class="tal-volver" href="#movimientos">← Todos los movimientos</a><h3>Mudéjar</h3><p class="fec-dia">siglos XII a XVII</p>
+    <div class="cols mov-c"><div><figure class="mov-fig"><img src="media/movimientos/mudejar.webp" alt="Torre de El Salvador, Teruel (siglo XIV)." width="800" height="500" loading="lazy" decoding="async"><figcaption>Torre de El Salvador, Teruel (siglo XIV).</figcaption></figure></div><div><p>Artesanos de tradición islámica trabajan en territorio cristiano. Mezclan las dos culturas con materiales sencillos.</p>
+      <h4>Cómo reconocerlo</h4><ul class="mov-pi"><li>Ladrillo que dibuja rombos, arcos y lazos</li><li>Cerámica verde y blanca en las torres</li><li>Estrellas y polígonos que se repiten</li><li>Techos de madera pintada</li></ul>
+      <h4>Artistas</h4><ul><li>Mahoma Rami, maestro de obras</li><li>Trabajo de talleres y familias, casi siempre sin firma.</li></ul>
+      <p class="mov-ref"><b>Busca esta obra.</b> La techumbre de la catedral de Teruel.</p>
+      <p class="mov-ar"><span class="fec-ar">En Aragón</span> El Mudéjar de Aragón es Patrimonio Mundial. Está en Teruel, Zaragoza, Calatayud, Tobed y Cervera de la Cañada.</p>
+      <p class="tal-seg"><b>No lo confundas.</b> Con el arte islámico. El Mudéjar usa sus formas, pero en edificios cristianos.</p>
+      <div class="controls"><a class="btn" href="#trazados">Polígonos y estrellados en CreaPlástica</a></div></div></div>
+    <div class="controls mov-nav"><a class="btn" href="#movimientos/mov-gotico">← Gótico</a><a class="btn" href="#movimientos/mov-renacimiento">Renacimiento →</a></div>
+  </article>
+
+  <article class="topic tal" id="mov-renacimiento" data-tcur="eso1 eso2 eso4"><a class="tal-volver" href="#movimientos">← Todos los movimientos</a><h3>Renacimiento</h3><p class="fec-dia">siglos XV y XVI</p>
+    <div class="cols mov-c"><div><figure class="mov-fig"><img src="media/movimientos/renacimiento.webp" alt="Sandro Botticelli, El nacimiento de Venus (hacia 1485). Galería Uffizi, Florencia." width="960" height="603" loading="lazy" decoding="async"><figcaption>Sandro Botticelli, El nacimiento de Venus (hacia 1485). Galería Uffizi, Florencia.</figcaption></figure><figure class="mov-fig"><img src="media/movimientos/renacimiento-2.webp" alt="Sofonisba Anguissola, La partida de ajedrez (1555). Museo Nacional de Poznań." width="960" height="758" loading="lazy" decoding="async"><figcaption>Sofonisba Anguissola, La partida de ajedrez (1555). Museo Nacional de Poznań.</figcaption></figure></div><div><p>Se redescubren Grecia y Roma, y el ser humano pasa a ser la medida de todo. Artistas y científicos trabajan juntos.</p>
+      <h4>Cómo reconocerlo</h4><ul class="mov-pi"><li>Perspectiva con un punto de fuga</li><li>Composición equilibrada, a menudo en triángulo</li><li>Cuerpos estudiados con anatomía</li><li>Luz suave y paisaje al fondo</li></ul>
+      <h4>Artistas</h4><ul><li>Sandro Botticelli</li><li>Sofonisba Anguissola</li></ul>
+      <p class="mov-ref"><b>Busca esta obra.</b> La escuela de Atenas, Rafael, Museos Vaticanos.</p>
+      <p class="mov-ar"><span class="fec-ar">En Aragón</span> El retablo mayor del Pilar de Zaragoza, de Damián Forment, une Gótico y Renacimiento.</p>
+      <p class="tal-seg"><b>No lo confundas.</b> Con el Barroco. El Renacimiento está en calma. El Barroco se mueve y tiene mucha sombra.</p>
+      <div class="controls"><a class="btn" href="#perspectivas/per-conica">La perspectiva cónica frontal en CreaPlástica</a></div></div></div>
+    <div class="controls mov-nav"><a class="btn" href="#movimientos/mov-mudejar">← Mudéjar</a><a class="btn" href="#movimientos/mov-manierismo">Manierismo →</a></div>
+  </article>
+
+  <article class="topic tal" id="mov-manierismo" data-tcur="eso1 eso2 eso4"><a class="tal-volver" href="#movimientos">← Todos los movimientos</a><h3>Manierismo</h3><p class="fec-dia">hacia 1520 a 1600</p>
+    <div class="cols mov-c"><div><figure class="mov-fig"><img src="media/movimientos/manierismo.webp" alt="Pintura propia a la manera de este estilo, Manierismo. Figuras muy alargadas." width="1100" height="825" loading="lazy" decoding="async"><figcaption>Pintura nuestra, hecha a la manera de este estilo.</figcaption></figure></div><div><p>Los artistas ya dominan las reglas del Renacimiento y empiezan a romperlas a propósito.</p>
+      <h4>Cómo reconocerlo</h4><ul class="mov-pi"><li>Figuras muy alargadas</li><li>Posturas retorcidas y difíciles</li><li>Colores fríos o que no esperas</li><li>Espacios raros, sin un centro claro</li></ul>
+      <h4>Artistas</h4><ul><li>El Greco</li><li>Lavinia Fontana</li></ul>
+      <p class="mov-ref"><b>Busca esta obra.</b> El entierro del señor de Orgaz, El Greco, iglesia de Santo Tomé, Toledo.</p>
+      
+      <p class="tal-seg"><b>No lo confundas.</b> Con el Renacimiento. Si las proporciones parecen estiradas y la escena inquieta, es Manierismo.</p>
+      <div class="controls"><a class="btn" href="#composicion/com-elem">El peso visual y el equilibrio en CreaPlástica</a></div></div></div>
+    <div class="controls mov-nav"><a class="btn" href="#movimientos/mov-renacimiento">← Renacimiento</a><a class="btn" href="#movimientos/mov-barroco">Barroco →</a></div>
+  </article>
+
+  <article class="topic tal" id="mov-barroco" data-tcur="eso1 eso2 eso4"><a class="tal-volver" href="#movimientos">← Todos los movimientos</a><h3>Barroco</h3><p class="fec-dia">siglo XVII</p>
+    <div class="cols mov-c"><div><figure class="mov-fig"><img src="media/movimientos/barroco.webp" alt="Diego Velázquez, Las meninas (1656). Museo del Prado, Madrid." width="869" height="1000" loading="lazy" decoding="async"><figcaption>Diego Velázquez, Las meninas (1656). Museo del Prado, Madrid.</figcaption></figure><figure class="mov-fig"><img src="media/movimientos/barroco-2.webp" alt="Artemisia Gentileschi, Autorretrato como alegoría de la Pintura (hacia 1638). Royal Collection, Londres." width="740" height="1000" loading="lazy" decoding="async"><figcaption>Artemisia Gentileschi, Autorretrato como alegoría de la Pintura (hacia 1638). Royal Collection, Londres.</figcaption></figure></div><div><p>Reyes, Iglesia y comerciantes ricos encargan obras que impresionen. La pintura quiere emocionar y parecer real.</p>
+      <h4>Cómo reconocerlo</h4><ul class="mov-pi"><li>Una luz fuerte que deja mucho en sombra</li><li>Diagonales y sensación de movimiento</li><li>Personas de verdad, con arrugas y gestos</li><li>Escenas que te meten dentro del cuadro</li></ul>
+      <h4>Artistas</h4><ul><li>Diego Velázquez</li><li>Artemisia Gentileschi</li></ul>
+      <p class="mov-ref"><b>Busca esta obra.</b> La vocación de san Mateo, Caravaggio, San Luis de los Franceses, Roma.</p>
+      
+      <p class="tal-seg"><b>No lo confundas.</b> Con el Renacimiento. Allí todo está en equilibrio y la luz es suave. Aquí hay contraste y teatro.</p>
+      <div class="controls"><a class="btn" href="#claroscuro/cla-arte">El claroscuro en el arte en CreaPlástica</a></div></div></div>
+    <div class="controls mov-nav"><a class="btn" href="#movimientos/mov-manierismo">← Manierismo</a><a class="btn" href="#movimientos/mov-rococo">Rococó →</a></div>
+  </article>
+
+  <article class="topic tal" id="mov-rococo" data-tcur="eso1 eso2 eso4"><a class="tal-volver" href="#movimientos">← Todos los movimientos</a><h3>Rococó</h3><p class="fec-dia">hacia 1715 a 1780</p>
+    <div class="cols mov-c"><div><figure class="mov-fig"><img src="media/movimientos/rococo.webp" alt="Francisco de Goya, El quitasol (1777). Museo del Prado, Madrid. Es un modelo para tapiz, de su primera época." width="960" height="665" loading="lazy" decoding="async"><figcaption>Francisco de Goya, El quitasol (1777). Museo del Prado, Madrid. Es un modelo para tapiz, de su primera época.</figcaption></figure><figure class="mov-fig"><img src="media/movimientos/rococo-2.webp" alt="Élisabeth Vigée Le Brun, Autorretrato con sombrero de paja (1782)." width="720" height="1000" loading="lazy" decoding="async"><figcaption>Élisabeth Vigée Le Brun, Autorretrato con sombrero de paja (1782).</figcaption></figure></div><div><p>La aristocracia decora sus palacios y quiere escenas alegres, de fiesta y de campo.</p>
+      <h4>Cómo reconocerlo</h4><ul class="mov-pi"><li>Colores claros y pastel</li><li>Escenas de juego, amor y paseo</li><li>Curvas, flores y mucho adorno</li><li>Ropa lujosa y ambiente ligero</li></ul>
+      <h4>Artistas</h4><ul><li>Jean-Honoré Fragonard</li><li>Rosalba Carriera</li></ul>
+      <p class="mov-ref"><b>Busca esta obra.</b> El columpio, Fragonard, Wallace Collection, Londres.</p>
+      <p class="mov-ar"><span class="fec-ar">En Aragón</span> El Goya joven de los tapices todavía es rococó. Después cambiará por completo.</p>
+      <p class="tal-seg"><b>No lo confundas.</b> Con el Barroco. El Barroco impresiona. El Rococó quiere agradar.</p>
+      <div class="controls"><a class="btn" href="#lenguaje/len-circulo">Armonías de color en CreaPlástica</a></div></div></div>
+    <div class="controls mov-nav"><a class="btn" href="#movimientos/mov-barroco">← Barroco</a><a class="btn" href="#movimientos/mov-neoclasicismo">Neoclasicismo →</a></div>
+  </article>
+
+  <article class="topic tal" id="mov-neoclasicismo" data-tcur="eso1 eso2 eso4"><a class="tal-volver" href="#movimientos">← Todos los movimientos</a><h3>Neoclasicismo</h3><p class="fec-dia">hacia 1750 a 1830</p>
+    <div class="cols mov-c"><div><figure class="mov-fig"><img src="media/movimientos/neoclasicismo.webp" alt="Pintura propia a la manera de este estilo, Neoclasicismo. Formas claras, con el dibujo muy marcado." width="1100" height="825" loading="lazy" decoding="async"><figcaption>Pintura nuestra, hecha a la manera de este estilo.</figcaption></figure></div><div><p>Es la época de la Ilustración. Se excavan Pompeya y Herculano, y se vuelve a mirar a Grecia y Roma para hablar de razón y deber.</p>
+      <h4>Cómo reconocerlo</h4><ul class="mov-pi"><li>Formas claras, con el dibujo muy marcado</li><li>Orden y simetría</li><li>Templos, columnas y túnicas</li><li>Temas de héroes y ejemplo moral</li></ul>
+      <h4>Artistas</h4><ul><li>Jacques-Louis David</li><li>Angelica Kauffmann</li></ul>
+      <p class="mov-ref"><b>Busca esta obra.</b> El juramento de los Horacios, Jacques-Louis David, Louvre, París.</p>
+      
+      <p class="tal-seg"><b>No lo confundas.</b> Con Grecia y Roma. Copia sus formas, pero se hizo dos mil años después.</p>
+      <div class="controls"><a class="btn" href="#composicion/com-elem">Peso visual, equilibrio y ritmo en CreaPlástica</a></div></div></div>
+    <div class="controls mov-nav"><a class="btn" href="#movimientos/mov-rococo">← Rococó</a><a class="btn" href="#movimientos/mov-romanticismo">Romanticismo →</a></div>
+  </article>
+
+  <article class="topic tal" id="mov-romanticismo" data-tcur="eso1 eso2 eso4"><a class="tal-volver" href="#movimientos">← Todos los movimientos</a><h3>Romanticismo</h3><p class="fec-dia">hacia 1790 a 1850</p>
+    <div class="cols mov-c"><div><figure class="mov-fig"><img src="media/movimientos/romanticismo.webp" alt="Caspar David Friedrich, El caminante sobre el mar de nubes (hacia 1818). Kunsthalle, Hamburgo." width="781" height="1000" loading="lazy" decoding="async"><figcaption>Caspar David Friedrich, El caminante sobre el mar de nubes (hacia 1818). Kunsthalle, Hamburgo.</figcaption></figure><figure class="mov-fig"><img src="media/movimientos/romanticismo-2.webp" alt="Francisco de Goya, El 3 de mayo de 1808 en Madrid (1814). Museo del Prado, Madrid." width="960" height="702" loading="lazy" decoding="async"><figcaption>Francisco de Goya, El 3 de mayo de 1808 en Madrid (1814). Museo del Prado, Madrid.</figcaption></figure></div><div><p>Hay revoluciones, guerras y fábricas. Los artistas defienden la libertad, los sentimientos y la naturaleza salvaje.</p>
+      <h4>Cómo reconocerlo</h4><ul class="mov-pi"><li>Paisajes enormes y personas pequeñas</li><li>Tormentas, ruinas, noche y niebla</li><li>Color y emoción por encima del dibujo</li><li>Luchas y héroes de su propio tiempo</li></ul>
+      <h4>Artistas</h4><ul><li>Caspar David Friedrich</li><li>Rosario Weiss</li></ul>
+      <p class="mov-ref"><b>Busca esta obra.</b> La libertad guiando al pueblo, Delacroix, Louvre, París.</p>
+      <p class="mov-ar"><span class="fec-ar">En Aragón</span> Francisco de Goya, nacido en Fuendetodos, abre el camino.</p>
+      <p class="tal-seg"><b>No lo confundas.</b> Con el Realismo. El Romanticismo exagera para emocionar. El Realismo cuenta lo que hay.</p>
+      <div class="controls"><a class="btn" href="#claroscuro/cla-arte">El claroscuro en el arte en CreaPlástica</a></div></div></div>
+    <div class="controls mov-nav"><a class="btn" href="#movimientos/mov-neoclasicismo">← Neoclasicismo</a><a class="btn" href="#movimientos/mov-realismo">Realismo →</a></div>
+  </article>
+
+  <article class="topic tal" id="mov-realismo" data-tcur="eso1 eso2 eso4"><a class="tal-volver" href="#movimientos">← Todos los movimientos</a><h3>Realismo</h3><p class="fec-dia">hacia 1840 a 1880</p>
+    <div class="cols mov-c"><div><figure class="mov-fig"><img src="media/movimientos/realismo.webp" alt="Rosa Bonheur, La feria de caballos (1852-1855). Museo Metropolitano, Nueva York." width="960" height="455" loading="lazy" decoding="async"><figcaption>Rosa Bonheur, La feria de caballos (1852-1855). Museo Metropolitano, Nueva York.</figcaption></figure></div><div><p>La industria cambia el trabajo y las ciudades. Hay artistas que deciden pintar la vida corriente, sin adornarla.</p>
+      <h4>Cómo reconocerlo</h4><ul class="mov-pi"><li>Gente trabajando, en el campo o en el taller</li><li>Colores de tierra</li><li>Nada idealizado</li><li>Observación directa, con mucho detalle</li></ul>
+      <h4>Artistas</h4><ul><li>Gustave Courbet</li><li>Rosa Bonheur</li></ul>
+      <p class="mov-ref"><b>Busca esta obra.</b> Las espigadoras, Millet, Museo de Orsay, París.</p>
+      
+      <p class="tal-seg"><b>No lo confundas.</b> Con una obra realista cualquiera. Realismo, con mayúscula, es este movimiento del siglo XIX.</p>
+      <div class="controls"><a class="btn" href="#claroscuro/cla-secas">Técnicas secas y húmedas en CreaPlástica</a></div></div></div>
+    <div class="controls mov-nav"><a class="btn" href="#movimientos/mov-romanticismo">← Romanticismo</a><a class="btn" href="#movimientos/mov-impresionismo">Impresionismo →</a></div>
+  </article>
+
+  <article class="topic tal" id="mov-impresionismo" data-tcur="eso1 eso2 eso4"><a class="tal-volver" href="#movimientos">← Todos los movimientos</a><h3>Impresionismo</h3><p class="fec-dia">hacia 1870 a 1890</p>
+    <div class="cols mov-c"><div><figure class="mov-fig"><img src="media/movimientos/impresionismo.webp" alt="Claude Monet, Impresión, sol naciente (1872). Museo Marmottan Monet, París." width="960" height="745" loading="lazy" decoding="async"><figcaption>Claude Monet, Impresión, sol naciente (1872). Museo Marmottan Monet, París.</figcaption></figure><figure class="mov-fig"><img src="media/movimientos/impresionismo-2.webp" alt="Berthe Morisot, La cuna (1872). Museo de Orsay, París." width="777" height="1000" loading="lazy" decoding="async"><figcaption>Berthe Morisot, La cuna (1872). Museo de Orsay, París.</figcaption></figure></div><div><p>La fotografía ya copia la realidad y la pintura en tubo permite salir a la calle. Se pinta cómo cambia la luz.</p>
+      <h4>Cómo reconocerlo</h4><ul class="mov-pi"><li>Pinceladas sueltas, que se ven</li><li>Colores claros y sombras de color</li><li>Escenas al aire libre y de la vida moderna</li><li>Parece un instante, como una foto</li></ul>
+      <h4>Artistas</h4><ul><li>Claude Monet</li><li>Berthe Morisot</li></ul>
+      <p class="mov-ref"><b>Busca esta obra.</b> Baile en el Moulin de la Galette, Renoir, Museo de Orsay, París.</p>
+      
+      <p class="tal-seg"><b>No lo confundas.</b> Con el Postimpresionismo. Aquí importa la luz del momento. Después importará lo que siente o piensa el artista.</p>
+      <div class="controls"><a class="btn" href="#lenguaje/len-color">El color, luz y pigmento en CreaPlástica</a></div></div></div>
+    <div class="controls mov-nav"><a class="btn" href="#movimientos/mov-realismo">← Realismo</a><a class="btn" href="#movimientos/mov-postimpresionismo">Postimpresionismo →</a></div>
+  </article>
+
+  <article class="topic tal" id="mov-postimpresionismo" data-tcur="eso1 eso2 eso4"><a class="tal-volver" href="#movimientos">← Todos los movimientos</a><h3>Postimpresionismo</h3><p class="fec-dia">hacia 1886 a 1905</p>
+    <div class="cols mov-c"><div><figure class="mov-fig"><img src="media/movimientos/postimpresionismo.webp" alt="Vincent van Gogh, La noche estrellada (1889). MoMA, Nueva York." width="960" height="760" loading="lazy" decoding="async"><figcaption>Vincent van Gogh, La noche estrellada (1889). MoMA, Nueva York.</figcaption></figure><figure class="mov-fig"><img src="media/movimientos/postimpresionismo-2.webp" alt="Georges Seurat, Tarde de domingo en la isla de la Grande Jatte (1884-1886). Art Institute, Chicago. Está hecha con puntos de color." width="960" height="639" loading="lazy" decoding="async"><figcaption>Georges Seurat, Tarde de domingo en la isla de la Grande Jatte (1884-1886). Art Institute, Chicago. Está hecha con puntos de color.</figcaption></figure></div><div><p>Varios artistas parten del Impresionismo y cada uno busca su camino, con el color, la forma o la emoción.</p>
+      <h4>Cómo reconocerlo</h4><ul class="mov-pi"><li>Color inventado, no copiado</li><li>Pincelada muy personal, a veces en puntos</li><li>Formas simplificadas y contornos marcados</li><li>El cuadro cuenta cómo se siente el artista</li></ul>
+      <h4>Artistas</h4><ul><li>Vincent van Gogh</li><li>Suzanne Valadon</li></ul>
+      <p class="mov-ref"><b>Busca esta obra.</b> Los jugadores de cartas, Cézanne, Museo de Orsay, París.</p>
+      
+      <p class="tal-seg"><b>No lo confundas.</b> Con el Expresionismo. Van Gogh lo anuncia, pero el Expresionismo deforma mucho más.</p>
+      <div class="controls"><a class="btn" href="#lenguaje/len-punto">El punto en CreaPlástica</a></div></div></div>
+    <div class="controls mov-nav"><a class="btn" href="#movimientos/mov-impresionismo">← Impresionismo</a><a class="btn" href="#movimientos/mov-modernismo">Modernismo →</a></div>
+  </article>
+
+  <article class="topic tal" id="mov-modernismo" data-tcur="eso1 eso2 eso4"><a class="tal-volver" href="#movimientos">← Todos los movimientos</a><h3>Modernismo</h3><p class="fec-dia">hacia 1890 a 1910</p>
+    <div class="cols mov-c"><div><figure class="mov-fig"><img src="media/movimientos/modernismo.webp" alt="Gustav Klimt, El beso (1907-1908). Belvedere, Viena." width="960" height="963" loading="lazy" decoding="async"><figcaption>Gustav Klimt, El beso (1907-1908). Belvedere, Viena.</figcaption></figure></div><div><p>Frente a lo que sale igual de las fábricas, se busca que todo sea bello, desde un edificio hasta una cuchara.</p>
+      <h4>Cómo reconocerlo</h4><ul class="mov-pi"><li>Curvas que recuerdan a plantas</li><li>Flores, insectos y figuras femeninas</li><li>Adorno en edificios, muebles, carteles y joyas</li><li>Oro, vidrio, hierro y cerámica</li></ul>
+      <h4>Artistas</h4><ul><li>Gustav Klimt</li><li>Margaret Macdonald</li></ul>
+      <p class="mov-ref"><b>Busca esta obra.</b> La Casa Batlló, Antoni Gaudí, Barcelona.</p>
+      <p class="mov-ar"><span class="fec-ar">En Aragón</span> La Casa Juncosa y el quiosco de la música en Zaragoza, y varias fachadas del centro de Teruel.</p>
+      <p class="tal-seg"><b>No lo confundas.</b> Con lo moderno en general. Modernismo es este estilo de curvas. En otros países se llama Art Nouveau.</p>
+      <div class="controls"><a class="btn" href="#modulares2d/mod-emb">Embaldosados y ritmos en CreaPlástica</a></div></div></div>
+    <div class="controls mov-nav"><a class="btn" href="#movimientos/mov-postimpresionismo">← Postimpresionismo</a><a class="btn" href="#movimientos/mov-fauvismo">Fauvismo →</a></div>
+  </article>
+
+  <article class="topic tal" id="mov-fauvismo" data-tcur="eso1 eso2 eso4"><a class="tal-volver" href="#movimientos">← Todos los movimientos</a><h3>Fauvismo</h3><p class="fec-dia">hacia 1905 a 1908</p>
+    <div class="cols mov-c"><div><figure class="mov-fig"><img src="media/movimientos/fauvismo.webp" alt="Pintura propia a la manera de este estilo, Fauvismo. Colores puros, tal como salen del tubo." width="1100" height="825" loading="lazy" decoding="async"><figcaption>Pintura nuestra, hecha a la manera de este estilo.</figcaption></figure></div><div><p>Un grupo de jóvenes expone en París cuadros con colores tan fuertes que un crítico los llama fieras, «fauves» en francés.</p>
+      <h4>Cómo reconocerlo</h4><ul class="mov-pi"><li>Colores puros, tal como salen del tubo</li><li>El color no copia, un árbol puede ser rojo</li><li>Formas simples y pocas sombras</li><li>Pinceladas grandes y rápidas</li></ul>
+      <h4>Artistas</h4><ul><li>Henri Matisse</li><li>Émilie Charmy</li></ul>
+      <p class="mov-ref"><b>Busca esta obra.</b> La raya verde, Matisse, Statens Museum for Kunst, Copenhague.</p>
+      
+      <p class="tal-seg"><b>No lo confundas.</b> Con el Expresionismo. El Fauvismo es alegre. El Expresionismo suele angustiar.</p>
+      <div class="controls"><a class="btn" href="#lenguaje/len-cualidades">Cualidades del color en CreaPlástica</a></div></div></div>
+    <div class="controls mov-nav"><a class="btn" href="#movimientos/mov-modernismo">← Modernismo</a><a class="btn" href="#movimientos/mov-expresionismo">Expresionismo →</a></div>
+  </article>
+
+  <article class="topic tal" id="mov-expresionismo" data-tcur="eso1 eso2 eso4"><a class="tal-volver" href="#movimientos">← Todos los movimientos</a><h3>Expresionismo</h3><p class="fec-dia">hacia 1905 a 1930</p>
+    <div class="cols mov-c"><div><figure class="mov-fig"><img src="media/movimientos/expresionismo.webp" alt="Paula Modersohn-Becker, Niña con cordero (hacia 1904). Es una de las pioneras." width="804" height="1000" loading="lazy" decoding="async"><figcaption>Paula Modersohn-Becker, Niña con cordero (hacia 1904). Es una de las pioneras.</figcaption></figure></div><div><p>Europa va hacia la Primera Guerra Mundial. Los artistas pintan el miedo, la soledad y la rabia.</p>
+      <h4>Cómo reconocerlo</h4><ul class="mov-pi"><li>Rostros y cuerpos deformados</li><li>Colores que chocan</li><li>Trazos bruscos y contornos negros</li><li>Importa lo que se siente, no lo que se ve</li></ul>
+      <h4>Artistas</h4><ul><li>Ernst Ludwig Kirchner</li><li>Gabriele Münter</li></ul>
+      <p class="mov-ref"><b>Busca esta obra.</b> Metrópolis, George Grosz, Museo Thyssen, Madrid.</p>
+      
+      <p class="tal-seg"><b>No lo confundas.</b> Con el Fauvismo. Los dos usan color fuerte, pero aquí el tono es duro y dramático.</p>
+      <div class="controls"><a class="btn" href="#lenguaje/len-circulo">Color y emoción en CreaPlástica</a></div></div></div>
+    <div class="controls mov-nav"><a class="btn" href="#movimientos/mov-fauvismo">← Fauvismo</a><a class="btn" href="#movimientos/mov-cubismo">Cubismo →</a></div>
+  </article>
+
+  <article class="topic tal" id="mov-cubismo" data-tcur="eso1 eso2 eso4"><a class="tal-volver" href="#movimientos">← Todos los movimientos</a><h3>Cubismo</h3><p class="fec-dia">hacia 1907 a 1920</p>
+    <div class="cols mov-c"><div><figure class="mov-fig"><img src="media/movimientos/cubismo.webp" alt="Pintura propia a la manera de este estilo, Cubismo. Un objeto visto desde varios sitios a la vez." width="818" height="1000" loading="lazy" decoding="async"><figcaption>Pintura nuestra, hecha a la manera de este estilo.</figcaption></figure><figure class="mov-fig"><img src="media/movimientos/cubismo-2.webp" alt="Pablo Gargallo, El profeta (1933), detalle. Museo Pablo Gargallo, Zaragoza." width="800" height="500" loading="lazy" decoding="async"><figcaption>Pablo Gargallo, El profeta (1933), detalle. Museo Pablo Gargallo, Zaragoza.</figcaption></figure></div><div><p>La fotografía ya copia lo que vemos. Los artistas buscan contar lo que sabemos de un objeto, por delante, por detrás y por dentro.</p>
+      <h4>Cómo reconocerlo</h4><ul class="mov-pi"><li>Un objeto visto desde varios sitios a la vez</li><li>Formas rotas en planos con aristas</li><li>Pocos colores, ocres y grises al principio</li><li>Letras, papeles pegados y objetos corrientes</li></ul>
+      <h4>Artistas</h4><ul><li>Juan Gris</li><li>María Blanchard</li></ul>
+      <p class="mov-ref"><b>Busca esta obra.</b> La botella de anís, Juan Gris, Museo Reina Sofía, Madrid.</p>
+      <p class="mov-ar"><span class="fec-ar">En Aragón</span> Pablo Gargallo, de Maella, llevó estas ideas a la escultura usando el hueco como si fuera materia.</p>
+      <p class="tal-seg"><b>No lo confundas.</b> Con la Abstracción. En el Cubismo todavía hay un objeto. Búscalo y lo encontrarás.</p>
+      <div class="controls"><a class="btn" href="#taller/tal-19">Mira desde varios puntos de vista en CreaPlástica</a></div></div></div>
+    <div class="controls mov-nav"><a class="btn" href="#movimientos/mov-expresionismo">← Expresionismo</a><a class="btn" href="#movimientos/mov-futurismo">Futurismo →</a></div>
+  </article>
+
+  <article class="topic tal" id="mov-futurismo" data-tcur="eso1 eso2 eso4"><a class="tal-volver" href="#movimientos">← Todos los movimientos</a><h3>Futurismo</h3><p class="fec-dia">hacia 1909 a 1920</p>
+    <div class="cols mov-c"><div><figure class="mov-fig"><img src="media/movimientos/futurismo.webp" alt="Pintura propia a la manera de este estilo, Futurismo. Figuras repetidas para mostrar movimiento." width="1100" height="825" loading="lazy" decoding="async"><figcaption>Pintura nuestra, hecha a la manera de este estilo.</figcaption></figure></div><div><p>Italia descubre el coche, el tren y la electricidad. Los futuristas adoran la velocidad y las máquinas, y algunos también la guerra.</p>
+      <h4>Cómo reconocerlo</h4><ul class="mov-pi"><li>Figuras repetidas para mostrar movimiento</li><li>Líneas de fuerza y diagonales</li><li>Coches, trenes, bicicletas y ciudades</li><li>Mucho ruido visual</li></ul>
+      <h4>Artistas</h4><ul><li>Umberto Boccioni</li><li>Benedetta Cappa</li></ul>
+      <p class="mov-ref"><b>Busca esta obra.</b> Formas únicas de continuidad en el espacio, Boccioni, MoMA, Nueva York.</p>
+      
+      <p class="tal-seg"><b>No lo confundas.</b> Con el Cubismo. El Cubismo da la vuelta a un objeto quieto. El Futurismo lo pone en marcha.</p>
+      <div class="controls"><a class="btn" href="#percepcion/per-mov">El movimiento en CreaPlástica</a></div></div></div>
+    <div class="controls mov-nav"><a class="btn" href="#movimientos/mov-cubismo">← Cubismo</a><a class="btn" href="#movimientos/mov-dadaismo">Dadaísmo →</a></div>
+  </article>
+
+  <article class="topic tal" id="mov-dadaismo" data-tcur="eso1 eso2 eso4"><a class="tal-volver" href="#movimientos">← Todos los movimientos</a><h3>Dadaísmo</h3><p class="fec-dia">1916 a 1924</p>
+    <div class="cols mov-c"><div><figure class="mov-fig"><img src="media/movimientos/dadaismo.webp" alt="Pintura propia a la manera de este estilo, Dadaísmo. Fotomontajes y papeles recortados." width="1100" height="825" loading="lazy" decoding="async"><figcaption>Pintura nuestra, hecha a la manera de este estilo.</figcaption></figure></div><div><p>En plena guerra mundial, un grupo de artistas refugiados en Zúrich decide reírse de todo, también del arte.</p>
+      <h4>Cómo reconocerlo</h4><ul class="mov-pi"><li>Fotomontajes y papeles recortados</li><li>Objetos corrientes presentados como arte</li><li>El azar y el absurdo</li><li>Letras mezcladas y frases sin sentido</li></ul>
+      <h4>Artistas</h4><ul><li>Marcel Duchamp</li><li>Hannah Höch</li></ul>
+      <p class="mov-ref"><b>Busca esta obra.</b> Corte con el cuchillo de cocina, Hannah Höch, Neue Nationalgalerie, Berlín.</p>
+      
+      <p class="tal-seg"><b>No lo confundas.</b> Con el Surrealismo. Dadá se burla y no busca sentido. El Surrealismo busca lo que hay en los sueños.</p>
+      <div class="controls"><a class="btn" href="#taller/tal-06">Una realidad imposible en CreaPlástica</a></div></div></div>
+    <div class="controls mov-nav"><a class="btn" href="#movimientos/mov-futurismo">← Futurismo</a><a class="btn" href="#movimientos/mov-abstraccion">Abstracción →</a></div>
+  </article>
+
+  <article class="topic tal" id="mov-abstraccion" data-tcur="eso1 eso2 eso4"><a class="tal-volver" href="#movimientos">← Todos los movimientos</a><h3>Abstracción</h3><p class="fec-dia">desde 1910</p>
+    <div class="cols mov-c"><div><figure class="mov-fig"><img src="media/movimientos/abstraccion.webp" alt="Vasili Kandinsky, Composición VIII (1923). Museo Guggenheim, Nueva York." width="960" height="665" loading="lazy" decoding="async"><figcaption>Vasili Kandinsky, Composición VIII (1923). Museo Guggenheim, Nueva York.</figcaption></figure><figure class="mov-fig"><img src="media/movimientos/abstraccion-2.webp" alt="Liubov Popova, Pintura arquitectónica (1917)." width="717" height="1000" loading="lazy" decoding="async"><figcaption>Liubov Popova, Pintura arquitectónica (1917).</figcaption></figure></div><div><p>Algunos artistas se preguntan si un cuadro necesita representar algo. Quieren que el color y la forma hablen solos, como la música.</p>
+      <h4>Cómo reconocerlo</h4><ul class="mov-pi"><li>No se reconoce ningún objeto</li><li>Líneas, formas y color como protagonistas</li><li>Puede ser geométrica o muy libre</li><li>Muchas veces, títulos con números</li></ul>
+      <h4>Artistas</h4><ul><li>Vasili Kandinsky</li><li>Liubov Popova</li></ul>
+      <p class="mov-ref"><b>Busca esta obra.</b> Broadway Boogie Woogie, Mondrian, MoMA, Nueva York.</p>
+      
+      <p class="tal-seg"><b>No lo confundas.</b> Con el Cubismo. En la Abstracción no hay nada que descubrir, solo color y forma.</p>
+      <div class="controls"><a class="btn" href="#composicion/com-mondrian">Composición con rectángulos en CreaPlástica</a></div></div></div>
+    <div class="controls mov-nav"><a class="btn" href="#movimientos/mov-dadaismo">← Dadaísmo</a><a class="btn" href="#movimientos/mov-surrealismo">Surrealismo →</a></div>
+  </article>
+
+  <article class="topic tal" id="mov-surrealismo" data-tcur="eso1 eso2 eso4"><a class="tal-volver" href="#movimientos">← Todos los movimientos</a><h3>Surrealismo</h3><p class="fec-dia">desde 1924</p>
+    <div class="cols mov-c"><div><figure class="mov-fig"><img src="media/movimientos/surrealismo.webp" alt="Pintura propia a la manera de este estilo, Surrealismo. Cosas reales en lugares imposibles." width="1100" height="825" loading="lazy" decoding="async"><figcaption>Pintura nuestra, hecha a la manera de este estilo.</figcaption></figure></div><div><p>El psicoanálisis habla de los sueños y del inconsciente. Los artistas quieren pintar ese mundo.</p>
+      <h4>Cómo reconocerlo</h4><ul class="mov-pi"><li>Cosas reales en lugares imposibles</li><li>Sensación de sueño</li><li>Tamaños y materiales cambiados</li><li>A veces, una técnica muy detallada</li></ul>
+      <h4>Artistas</h4><ul><li>Salvador Dalí</li><li>Remedios Varo</li></ul>
+      <p class="mov-ref"><b>Busca esta obra.</b> La persistencia de la memoria, Dalí, MoMA, Nueva York.</p>
+      <p class="mov-ar"><span class="fec-ar">En Aragón</span> Luis Buñuel, de Calanda, llevó el Surrealismo al cine con «Un perro andaluz».</p>
+      <p class="tal-seg"><b>No lo confundas.</b> Con la fantasía. En el Surrealismo cada objeto es normal. Lo raro es dónde está o qué le pasa.</p>
+      <div class="controls"><a class="btn" href="#taller/tal-06">Una realidad imposible en CreaPlástica</a></div></div></div>
+    <div class="controls mov-nav"><a class="btn" href="#movimientos/mov-abstraccion">← Abstracción</a><a class="btn" href="#movimientos/mov-informalismo">Expresionismo abstracto e Informalismo →</a></div>
+  </article>
+
+  <article class="topic tal" id="mov-informalismo" data-tcur="eso1 eso2 eso4"><a class="tal-volver" href="#movimientos">← Todos los movimientos</a><h3>Expresionismo abstracto e Informalismo</h3><p class="fec-dia">hacia 1945 a 1960</p>
+    <div class="cols mov-c"><div><figure class="mov-fig"><img src="media/movimientos/informalismo.webp" alt="Pintura propia a la manera de este estilo, Expresionismo abstracto e Informalismo. Manchas, goteos y brochazos." width="1100" height="825" loading="lazy" decoding="async"><figcaption>Pintura nuestra, hecha a la manera de este estilo.</figcaption></figure></div><div><p>Después de la Segunda Guerra Mundial, muchos artistas creen que ya no se puede pintar como antes. El gesto pasa a ser la obra.</p>
+      <h4>Cómo reconocerlo</h4><ul class="mov-pi"><li>Manchas, goteos y brochazos</li><li>Cuadros muy grandes</li><li>Arena, tela rota o madera pegadas al cuadro</li><li>Se nota el movimiento de quien lo hizo</li></ul>
+      <h4>Artistas</h4><ul><li>Jackson Pollock</li><li>Juana Francés</li></ul>
+      <p class="mov-ref"><b>Busca esta obra.</b> Grito n.º 7, Antonio Saura, Museo Reina Sofía, Madrid.</p>
+      <p class="mov-ar"><span class="fec-ar">En Aragón</span> Antonio Saura, de Huesca, participó en el grupo El Paso, y en Zaragoza nació el Grupo Pórtico, pionero de la abstracción en España.</p>
+      <p class="tal-seg"><b>No lo confundas.</b> Con un garabato. Detrás hay decisiones sobre el ritmo, el peso y el color.</p>
+      <div class="controls"><a class="btn" href="#lenguaje/len-linea">La línea en CreaPlástica</a></div></div></div>
+    <div class="controls mov-nav"><a class="btn" href="#movimientos/mov-surrealismo">← Surrealismo</a><a class="btn" href="#movimientos/mov-pop">Pop Art →</a></div>
+  </article>
+
+  <article class="topic tal" id="mov-pop" data-tcur="eso1 eso2 eso4"><a class="tal-volver" href="#movimientos">← Todos los movimientos</a><h3>Pop Art</h3><p class="fec-dia">hacia 1955 a 1970</p>
+    <div class="cols mov-c"><div><figure class="mov-fig"><img src="media/movimientos/pop.webp" alt="Pintura propia a la manera de este estilo, Pop Art. Productos, famosos y viñetas de cómic." width="1100" height="825" loading="lazy" decoding="async"><figcaption>Pintura nuestra, hecha a la manera de este estilo.</figcaption></figure></div><div><p>Llegan la televisión, los supermercados y la publicidad. El arte toma sus imágenes de ahí.</p>
+      <h4>Cómo reconocerlo</h4><ul class="mov-pi"><li>Productos, famosos y viñetas de cómic</li><li>Colores planos y muy vivos</li><li>La misma imagen repetida</li><li>Puntos de imprenta y contornos negros</li></ul>
+      <h4>Artistas</h4><ul><li>Andy Warhol</li><li>Rosalyn Drexler</li></ul>
+      <p class="mov-ref"><b>Busca esta obra.</b> Latas de sopa Campbell, Andy Warhol, MoMA, Nueva York.</p>
+      
+      <p class="tal-seg"><b>No lo confundas.</b> Con la publicidad. Usa sus trucos, pero para que pensemos en ella.</p>
+      <div class="controls"><a class="btn" href="#audiovisual/av-publi">Publicidad y estereotipos en CreaPlástica</a></div></div></div>
+    <div class="controls mov-nav"><a class="btn" href="#movimientos/mov-informalismo">← Expresionismo abstracto e Informalismo</a><a class="btn" href="#movimientos/mov-opart">Op Art y arte cinético →</a></div>
+  </article>
+
+  <article class="topic tal" id="mov-opart" data-tcur="eso1 eso2 eso4"><a class="tal-volver" href="#movimientos">← Todos los movimientos</a><h3>Op Art y arte cinético</h3><p class="fec-dia">hacia 1955 a 1970</p>
+    <div class="cols mov-c"><div><figure class="mov-fig"><img src="media/movimientos/opart.webp" alt="Pintura propia a la manera de este estilo, Op Art y arte cinético. Dibujos geométricos que parecen vibrar." width="1100" height="825" loading="lazy" decoding="async"><figcaption>Pintura nuestra, hecha a la manera de este estilo.</figcaption></figure></div><div><p>Artistas interesados por la ciencia de la visión crean obras que engañan al ojo o que se mueven de verdad.</p>
+      <h4>Cómo reconocerlo</h4><ul class="mov-pi"><li>Dibujos geométricos que parecen vibrar</li><li>Mucho contraste, a menudo blanco y negro</li><li>Módulos que cambian de tamaño poco a poco</li><li>Cambia si te mueves tú</li></ul>
+      <h4>Artistas</h4><ul><li>Eusebio Sempere</li><li>Bridget Riley</li></ul>
+      <p class="mov-ref"><b>Busca esta obra.</b> Movimiento en cuadrados, Bridget Riley, Arts Council Collection, Londres.</p>
+      
+      <p class="tal-seg"><b>No lo confundas.</b> Con la Abstracción geométrica. Si el dibujo parece moverse, es Op Art.</p>
+      <div class="controls"><a class="btn" href="#percepcion/per-ilusiones">Ilusiones ópticas en CreaPlástica</a></div></div></div>
+    <div class="controls mov-nav"><a class="btn" href="#movimientos/mov-pop">← Pop Art</a><a class="btn" href="#movimientos/mov-minimalismo">Minimalismo →</a></div>
+  </article>
+
+  <article class="topic tal" id="mov-minimalismo" data-tcur="eso1 eso2 eso4"><a class="tal-volver" href="#movimientos">← Todos los movimientos</a><h3>Minimalismo</h3><p class="fec-dia">desde los años 60</p>
+    <div class="cols mov-c"><div><figure class="mov-fig"><img src="media/movimientos/minimalismo.webp" alt="Pintura propia a la manera de este estilo, Minimalismo. Formas geométricas muy simples." width="1100" height="825" loading="lazy" decoding="async"><figcaption>Pintura nuestra, hecha a la manera de este estilo.</figcaption></figure></div><div><p>Cansados de tanto gesto, algunos artistas quitan todo lo que sobra.</p>
+      <h4>Cómo reconocerlo</h4><ul class="mov-pi"><li>Formas geométricas muy simples</li><li>Piezas iguales, repetidas</li><li>Materiales industriales, acero o madera</li><li>El espacio de alrededor también cuenta</li></ul>
+      <h4>Artistas</h4><ul><li>Donald Judd</li><li>Anne Truitt</li></ul>
+      <p class="mov-ref"><b>Busca esta obra.</b> Equal-Parallel, Guernica-Bengasi, Richard Serra, Museo Reina Sofía, Madrid.</p>
+      
+      <p class="tal-seg"><b>No lo confundas.</b> Con la decoración sencilla. En arte, la pieza no representa nada y no adorna.</p>
+      <div class="controls"><a class="btn" href="#modulares2d/mod-conc">Módulo, red y ritmo en CreaPlástica</a></div></div></div>
+    <div class="controls mov-nav"><a class="btn" href="#movimientos/mov-opart">← Op Art y arte cinético</a><a class="btn" href="#movimientos/mov-conceptual">Arte conceptual →</a></div>
+  </article>
+
+  <article class="topic tal" id="mov-conceptual" data-tcur="eso1 eso2 eso4"><a class="tal-volver" href="#movimientos">← Todos los movimientos</a><h3>Arte conceptual</h3><p class="fec-dia">desde los años 60</p>
+    <div class="cols mov-c"><div><figure class="mov-fig"><img src="media/movimientos/conceptual.webp" alt="Pintura propia a la manera de este estilo, Arte conceptual. Textos, instrucciones, fotos o planos." width="1100" height="825" loading="lazy" decoding="async"><figcaption>Pintura nuestra, hecha a la manera de este estilo.</figcaption></figure></div><div><p>¿Y si la obra fuera la idea? El objeto pasa a segundo plano, y a veces ni existe.</p>
+      <h4>Cómo reconocerlo</h4><ul class="mov-pi"><li>Textos, instrucciones, fotos o planos</li><li>La idea importa más que la habilidad</li><li>Hace preguntas sobre qué es arte</li><li>Incluye acciones y performance</li></ul>
+      <h4>Artistas</h4><ul><li>Joseph Kosuth</li><li>Esther Ferrer</li></ul>
+      <p class="mov-ref"><b>Busca esta obra.</b> Una y tres sillas, Joseph Kosuth, MoMA, Nueva York.</p>
+      
+      <p class="tal-seg"><b>No lo confundas.</b> Con el Dadaísmo, que es su antepasado. Dadá provoca. El arte conceptual razona.</p>
+      <div class="controls"><a class="btn" href="#patrimonio/pa-contemp">Arte contemporáneo en CreaPlástica</a></div></div></div>
+    <div class="controls mov-nav"><a class="btn" href="#movimientos/mov-minimalismo">← Minimalismo</a><a class="btn" href="#movimientos/mov-instalacion">Instalación y videoarte →</a></div>
+  </article>
+
+  <article class="topic tal" id="mov-instalacion" data-tcur="eso1 eso2 eso4"><a class="tal-volver" href="#movimientos">← Todos los movimientos</a><h3>Instalación y videoarte</h3><p class="fec-dia">desde los años 60</p>
+    <div class="cols mov-c"><div><figure class="mov-fig"><img src="media/movimientos/instalacion.webp" alt="Pintura propia a la manera de este estilo, Instalación y videoarte. Entras en la obra y la recorres." width="1100" height="825" loading="lazy" decoding="async"><figcaption>Pintura nuestra, hecha a la manera de este estilo.</figcaption></figure><figure class="mov-fig"><img src="media/movimientos/instalacion-2.webp" alt="IAACC Pablo Serrano, Zaragoza, un buen sitio para ver arte contemporáneo." width="800" height="500" loading="lazy" decoding="async"><figcaption>IAACC Pablo Serrano, Zaragoza, un buen sitio para ver arte contemporáneo.</figcaption></figure></div><div><p>El arte sale del marco. La sala entera es la obra, y la televisión y el vídeo se convierten en material.</p>
+      <h4>Cómo reconocerlo</h4><ul class="mov-pi"><li>Entras en la obra y la recorres</li><li>Luz, sonido, pantallas y objetos</li><li>Muchas veces solo dura lo que la exposición</li><li>Tu cuerpo forma parte de la experiencia</li></ul>
+      <h4>Artistas</h4><ul><li>Nam June Paik</li><li>Yayoi Kusama</li></ul>
+      <p class="mov-ref"><b>Busca esta obra.</b> Electronic Superhighway, Nam June Paik, Smithsonian American Art Museum, Washington.</p>
+      <p class="mov-ar"><span class="fec-ar">En Aragón</span> El IAACC Pablo Serrano, en Zaragoza, y el CDAN, en Huesca.</p>
+      <p class="tal-seg"><b>No lo confundas.</b> Con una escultura. La escultura la rodeas. En la instalación entras.</p>
+      <div class="controls"><a class="btn" href="#patrimonio/pa-contemp">Arte contemporáneo en CreaPlástica</a></div></div></div>
+    <div class="controls mov-nav"><a class="btn" href="#movimientos/mov-conceptual">← Arte conceptual</a><a class="btn" href="#movimientos/mov-urbano">Arte urbano →</a></div>
+  </article>
+
+  <article class="topic tal" id="mov-urbano" data-tcur="eso1 eso2 eso4"><a class="tal-volver" href="#movimientos">← Todos los movimientos</a><h3>Arte urbano</h3><p class="fec-dia">desde los años 70</p>
+    <div class="cols mov-c"><div><figure class="mov-fig"><img src="media/movimientos/urbano.webp" alt="Pintura propia a la manera de este estilo, Arte urbano. Está en la calle, a la vista de todos." width="1100" height="825" loading="lazy" decoding="async"><figcaption>Pintura nuestra, hecha a la manera de este estilo.</figcaption></figure></div><div><p>Empieza con las firmas en los trenes de Nueva York y acaba en murales de edificios enteros. Es arte para quien pasa por la calle.</p>
+      <h4>Cómo reconocerlo</h4><ul class="mov-pi"><li>Está en la calle, a la vista de todos</li><li>Espray, plantillas, papel pegado o pintura</li><li>Tamaño grande y mensaje directo</li><li>Puede desaparecer en cualquier momento</li></ul>
+      <h4>Artistas</h4><ul><li>Keith Haring</li><li>Lady Pink</li></ul>
+      <p class="mov-ref"><b>Busca esta obra.</b> Todos juntos podemos parar el sida, Keith Haring, junto al MACBA, Barcelona.</p>
+      <p class="mov-ar"><span class="fec-ar">En Aragón</span> El festival Asalto llena de murales los barrios de Zaragoza.</p>
+      <p class="tal-seg"><b>No lo confundas.</b> Con pintar sin permiso. Un mural se pacta con quien tiene la pared.</p>
+      <div class="controls"><a class="btn" href="#diseno/dis-cartel">Proyecto de cartel en CreaPlástica</a></div></div></div>
+    <div class="controls mov-nav"><a class="btn" href="#movimientos/mov-instalacion">← Instalación y videoarte</a><a class="btn" href="#movimientos/mov-digital">Arte digital →</a></div>
+  </article>
+
+  <article class="topic tal" id="mov-digital" data-tcur="eso1 eso2 eso4"><a class="tal-volver" href="#movimientos">← Todos los movimientos</a><h3>Arte digital</h3><p class="fec-dia">desde los años 60 hasta hoy</p>
+    <div class="cols mov-c"><div><figure class="mov-fig"><img src="media/movimientos/digital.webp" alt="Pintura propia a la manera de este estilo, Arte digital. Hecho con código, 3D o imagen digital." width="1100" height="825" loading="lazy" decoding="async"><figcaption>Pintura nuestra, hecha a la manera de este estilo.</figcaption></figure><figure class="mov-fig"><img src="media/movimientos/digital-2.webp" alt="Zaha Hadid, Pabellón Puente (2008), Zaragoza. Un edificio diseñado con ayuda del ordenador." width="750" height="383" loading="lazy" decoding="async"><figcaption>Zaha Hadid, Pabellón Puente (2008), Zaragoza. Un edificio diseñado con ayuda del ordenador.</figcaption></figure></div><div><p>El ordenador pasa de ser una máquina de calcular a una herramienta para crear. Primero con programas propios, después con 3D, videojuegos y realidad virtual.</p>
+      <h4>Cómo reconocerlo</h4><ul class="mov-pi"><li>Hecho con código, 3D o imagen digital</li><li>Puede moverse y responder a quien lo mira</li><li>Se ve en pantallas, proyecciones o gafas</li><li>No siempre hay un original único</li></ul>
+      <h4>Artistas</h4><ul><li>Colectivo teamLab</li><li>Vera Molnár</li></ul>
+      <p class="mov-ref"><b>Busca esta obra.</b> teamLab Borderless, museo de arte digital, Tokio.</p>
+      
+      <p class="tal-seg"><b>No lo confundas.</b> Con cualquier foto retocada. En el arte digital el medio forma parte de la idea.</p>
+      <div class="controls"><a class="btn" href="#cad">Modelado en 3D en CreaPlástica</a></div></div></div>
+    <div class="controls mov-nav"><a class="btn" href="#movimientos/mov-urbano">← Arte urbano</a></div>
+  </article>
+
 </section>
 
 <!-- ================= FECHAS ================= -->
@@ -6190,7 +6559,7 @@ const CURR_EXTRA={
   sda:['Repuestos para el instituto','Por parejas, el alumnado localiza una pieza rota o perdida del centro (un tirador, un tapón, un soporte de estantería, una pieza de un juego de mesa), la mide, dibuja su croquis acotado y la modela en CAD combinando primitivas. Después se reparten las piezas de un objeto más complejo y se ensamblan en un modelo común.','Producto final. Piezas impresas en 3D y entregadas al centro, con su plano normalizado y una ficha de fabricación.']},
  patrimonio:{c:['ep1','ep2','ea4'],ce:['CE.EPVA.1','CE.EPVA.3','CE.EPVA.6','CE.EA.1'],cr:['EPVA 1.1','EPVA 1.2','EPVA 3.1','EPVA 6.2','EA 1.1'],s:['EPVA A · Los géneros artísticos','EPVA A · Manifestaciones culturales y artísticas, incluidas las contemporáneas y las del patrimonio local','EA A · Técnicas mixtas y alternativas de las vanguardias'],
   sda:['Guías de nuestro patrimonio','Cada grupo investiga un monumento o un artista de su comarca y elabora una guía visual con infografía, fotografías propias y una audioguía breve.','Producto final. Ruta patrimonial con códigos QR que enlazan a las guías del alumnado.']}};
-const SECN_EXTRA={ud:'Unidades didácticas',taller:'Experiencias de taller',fechas:'Fechas para crear',cuaderno:'Cuaderno de artista',proyectos:'Proyectos transversales',escuelas:'Escuelas de Arte',acotados:'Sistema de planos acotados',cad:'Diseño asistido por ordenador',moda:'Diseño de moda',producto:'Diseño de producto',audiovisual:'Imagen y audiovisual',patrimonio:'Patrimonio artístico'};
+const SECN_EXTRA={ud:'Unidades didácticas',taller:'Experiencias de taller',fechas:'Fechas para crear',cuaderno:'Cuaderno de artista',movimientos:'Movimientos artísticos',proyectos:'Proyectos transversales',escuelas:'Escuelas de Arte',acotados:'Sistema de planos acotados',cad:'Diseño asistido por ordenador',moda:'Diseño de moda',producto:'Diseño de producto',audiovisual:'Imagen y audiovisual',patrimonio:'Patrimonio artístico'};
 const CRL_EXTRA={'DT 5.1':'Crear figuras planas y tridimensionales mediante programas de dibujo vectorial, usando sus herramientas y técnicas','DT 5.2':'Recrear virtualmente piezas en tres dimensiones aplicando operaciones algebraicas entre primitivas para la presentación de proyectos en grupo','EA 4.1':'Crear un producto artístico diseñando sus fases para un público determinado','EA 4.2':'Exponer el resultado y valorar el desarrollo del proceso, las dificultades y los logros','EA 3.2':'Realizar producciones audiovisuales con tecnologías digitales e intención expresiva','EPVA 1.1':'Reconocer los factores históricos y sociales, funciones y finalidades de las producciones artísticas'};
 
 /* funciones de la imagen */
@@ -6343,10 +6712,11 @@ const TL=[
  ['Bauhaus','1919 – 1933','Bauhaus y diseño','Escuela alemana que une arte, artesanía e industria. Formas geométricas, colores primarios y la idea de que la forma sigue a la función.','','diseno','Diseño gráfico'],
  ['Op y pop','años 50 – 60','Op-art y pop-art','El op-art juega con la percepción y las ilusiones ópticas; el pop-art toma imágenes de la publicidad, el cómic y el consumo.','','percepcion','Percepción e ilusiones'],
  ['Hoy','s. XX – XXI','Arte contemporáneo y digital','Instalación, videoarte, arte urbano, diseño y modelado 3D: nuevas técnicas y nuevos soportes.','El IAACC Pablo Serrano de Zaragoza, dedicado al escultor turolense, acoge arte contemporáneo.','vistas','Del dibujo a la pieza']];
+const TL_MOV=['prehistoria','egipto','grecia','roma','romanico','gotico','mudejar','renacimiento','barroco','romanticismo','impresionismo','','cubismo','','pop','instalacion'];
 const TL_URL=['https://es.wikipedia.org/wiki/Arte_rupestre', 'https://es.wikipedia.org/wiki/Especial:Buscar?search=Arte+del+Antiguo+Egipto', 'https://es.wikipedia.org/wiki/Especial:Buscar?search=Arte+de+la+Antigua+Grecia', 'https://es.wikipedia.org/wiki/Especial:Buscar?search=Arte+de+la+Antigua+Roma', 'https://es.wikipedia.org/wiki/Arte_románico', 'https://es.wikipedia.org/wiki/Arte_gótico', 'https://es.wikipedia.org/wiki/Especial:Buscar?search=Arquitectura+mudéjar+de+Aragón', 'https://es.wikipedia.org/wiki/Especial:Buscar?search=Arte+del+Renacimiento', 'https://es.wikipedia.org/wiki/Arte_barroco', 'https://es.wikipedia.org/wiki/Francisco_de_Goya', 'https://es.wikipedia.org/wiki/Impresionismo', 'https://es.wikipedia.org/wiki/Historia_del_cine', 'https://es.wikipedia.org/wiki/Vanguardismo', 'https://es.wikipedia.org/wiki/Bauhaus', 'https://es.wikipedia.org/wiki/Op_art', 'https://es.wikipedia.org/wiki/Arte_contemporáneo'];
 let tlSel=6;
 function tlDraw(){$('#tlBar').innerHTML=TL.map((e,i)=>`<button class="chip ${i===tlSel?'on':''}" data-tl="${i}" style="flex:none;scroll-snap-align:start;display:flex;flex-direction:column;align-items:flex-start;gap:0;padding:8px 14px;border-radius:16px"><span>${e[0]}</span><span style="font-size:12px;font-weight:400">${e[1]}</span></button>`).join('');
-  const e=TL[tlSel];$('#tlCard').innerHTML=`<p class="eyebrow" style="margin:0 0 8px">${e[1]}</p><h4 style="font-family:var(--serif);font-weight:400;font-size:34px;line-height:1;margin:0 0 14px;color:#000">${e[2]}</h4><p style="max-width:720px">${e[3]}</p>${e[4]?`<p style="max-width:720px"><span class="ctag ep" style="margin-right:6px">En Aragón</span>${e[4]}</p>`:''}<div class="controls" style="margin-top:6px"><a class="btn" href="#${e[5]}">${e[6]} en esta web →</a><a class="btn" href="${TL_URL[tlSel]}" target="_blank" rel="noopener">Saber más en Wikipedia ↗</a></div>`;}
+  const e=TL[tlSel];$('#tlCard').innerHTML=`<p class="eyebrow" style="margin:0 0 8px">${e[1]}</p><h4 style="font-family:var(--serif);font-weight:400;font-size:34px;line-height:1;margin:0 0 14px;color:#000">${e[2]}</h4><p style="max-width:720px">${e[3]}</p>${e[4]?`<p style="max-width:720px"><span class="ctag ep" style="margin-right:6px">En Aragón</span>${e[4]}</p>`:''}<div class="controls" style="margin-top:6px">${TL_MOV[tlSel]?`<a class="btn primary" href="#movimientos/mov-${TL_MOV[tlSel]}">Ver la ficha</a>`:''}<a class="btn" href="#${e[5]}">${e[6]} en esta web →</a><a class="btn" href="${TL_URL[tlSel]}" target="_blank" rel="noopener">Saber más en Wikipedia ↗</a></div>`;}
 $('#tlBar').addEventListener('click',e=>{const b=e.target.closest('[data-tl]');if(b){tlSel=+b.dataset.tl;tlDraw();}});tlDraw();
 const AR=[['Mudéjar de Aragón','Patrimonio Mundial','Torres de ladrillo decoradas con cerámica y lacerías en Teruel, Zaragoza y Calatayud.','Actividad. Reconstruir un motivo de lacería con regla y compás.','<rect width="180" height="105" fill="#e9c9a4"/>'+(()=>{let s='';for(let i=0;i<6;i++)for(let j=0;j<4;j++){const x=15+i*30,y=12+j*26;s+=`<polygon points="${x},${y+8} ${x+8},${y} ${x+16},${y+8} ${x+8},${y+16}" fill="${(i+j)%2?'#2f7d5b':'#f7f2e8'}" stroke="#8b4a2b" stroke-width="1.5"/>`;}return s;})()],
  ['Arte rupestre','Patrimonio Mundial','Abrigos con pinturas levantinas y esquemáticas en las tres provincias aragonesas.','Actividad. Pintar con pigmentos naturales sobre papel kraft arrugado.','<rect width="180" height="105" fill="#d8b98a"/><g fill="#8b2f1c"><path d="M40 70 q10 -20 30 -14 l10 -8 l4 6 l-6 6 q4 12 -4 18 l-2 14 h-4 l0 -12 h-14 l-4 12 h-4 l2 -14 q-12 -2 -8 -8z"/><g stroke="#8b2f1c" stroke-width="3" stroke-linecap="round"><line x1="120" y1="40" x2="120" y2="70"/><line x1="120" y1="70" x2="112" y2="88"/><line x1="120" y1="70" x2="128" y2="88"/><line x1="120" y1="48" x2="104" y2="56"/><line x1="120" y1="48" x2="140" y2="36"/><circle cx="120" cy="34" r="5"/><line x1="140" y1="36" x2="160" y2="20"/></g></g>'],
@@ -7721,7 +8091,7 @@ $('#sdaList').innerHTML=Object.entries(CURR).map(([id,d])=>`<a href="#${id}" cla
 $$('section.view').forEach(sec=>{if(sec.id==='v-inicio'||sec.id==='v-profesorado')return;const d=document.createElement('div');d.className='byline';
   d.innerHTML='<span class="mono">RLF</span><div class="who"><b>Rubén López Fernández</b>Docente de Secundaria y Artes · CreaPlástica</div><a class="more" href="https://createescay.com" target="_blank" rel="noopener">Más sobre el autor →</a>';sec.appendChild(d);});
 /* ================== NAVEGACIÓN ================== */
-const VIEWS=['inicio','ud','taller','fechas','cuaderno','proyectos','escuelas','acotados','percepcion','lenguaje','composicion','claroscuro','diseno','moda','producto','audiovisual','patrimonio','trazados','modulares2d','modulares3d','diedrico','vistas','laminas','perspectivas','normalizacion','cad','referentes','galeria','descargas','profesorado','aula','progreso','juego','legal','indice','novedades','panel'];
+const VIEWS=['inicio','ud','taller','fechas','cuaderno','movimientos','proyectos','escuelas','acotados','percepcion','lenguaje','composicion','claroscuro','diseno','moda','producto','audiovisual','patrimonio','trazados','modulares2d','modulares3d','diedrico','vistas','laminas','perspectivas','normalizacion','cad','referentes','galeria','descargas','profesorado','aula','progreso','juego','legal','indice','novedades','panel'];
 $$('section.view').forEach(sec=>{const nav=sec.querySelector('.subnav');if(!nav)return;nav.innerHTML=[...sec.querySelectorAll('.topic')].map(t=>`<button data-go="${t.id}">${t.querySelector('h3').textContent}</button>`).join('');});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b){document.getElementById(b.dataset.go).scrollIntoView({behavior:'smooth'});}
   const a=e.target.closest('a[data-scroll]');if(a){setTimeout(()=>document.getElementById(a.dataset.scroll).scrollIntoView({behavior:'smooth'}),60);}});
@@ -12621,7 +12991,7 @@ function run(){
  if(typeof UDS==='undefined')return;const map={};
  $$('[data-cursos~="bach1"]').forEach(e=>{e.dataset.cursos=mas2(e.dataset.cursos.split(' ')).join(' ');});$$('[data-cursos-fijo~="bach1"]').forEach(e=>{e.dataset.cursosFijo=mas2(e.dataset.cursosFijo.split(' ')).join(' ');});
  Object.keys(UDS).forEach(c=>{if(!NOM[c]||!Array.isArray(UDS[c]))return;UDS[c].forEach(u=>(u.r||[]).forEach(([,h])=>{const m=/^#([a-z0-9]+)\/([a-z0-9-]+)$/.exec(h||'');if(!m)return;const k=m[1]+'/'+m[2];(map[k]=map[k]||new Set()).add(c);}));});
- $$('section.view').forEach(sec=>{if(sec.id==='v-taller'||sec.id==='v-fechas'||sec.id==='v-cuaderno')return;const v=sec.id.slice(2),present=new Set();
+ $$('section.view').forEach(sec=>{if(sec.id==='v-taller'||sec.id==='v-fechas'||sec.id==='v-cuaderno'||sec.id==='v-movimientos')return;const v=sec.id.slice(2),present=new Set();
   sec.querySelectorAll('article.topic[id]').forEach(a=>{const k=v+'/'+a.id;const set=new Set(map[k]||[]);(EXTRA[a.id+'@'+v]||EXTRA[a.id]||[]).forEach(c=>set.add(c));if(set.has('bach1'))set.add('bach2');
    const fset=new Set();a.querySelectorAll('a[href*="fichas/"]').forEach(l=>{const f=FICHA.find(([re])=>re.test(l.getAttribute('href')));if(!f)return;const box=l.closest('.mini')||l;box.dataset.cursos=f[1].join(' ');f[1].forEach(c=>{fset.add(c);present.add(c);});
      if(box.classList.contains('mini')&&!box.querySelector('.cur-chips'))box.querySelector('b,small')?.insertAdjacentHTML('beforebegin',`<span class="cur-chips cur-mini">${cpChips(ORD.filter(c=>f[1].includes(c)))}</span>`);});
@@ -13041,8 +13411,8 @@ const SX_BLOQUES={diedrico:[
 function sxBloque(v,k){const S=SX[v],B=SX_BLOQUES[v];if(!S||!B||!S.blq)return;S.blo=k;
   S.blq.querySelectorAll('[data-sxb]').forEach(b=>{const on=+b.dataset.sxb===k;b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on));});
   [...S.panes[0].children].forEach(x=>{const i=x.id?B.findIndex(b=>b[1].includes(x.id)):-1;x.classList.toggle('sx-fuera',(i<0?0:i)!==k);});}
-function sxSecciones(){return [...document.querySelectorAll('#mega .cols3 a[href^="#"]')].map(a=>a.getAttribute('href').slice(1)).filter((v,i,a)=>a.indexOf(v)===i&&VIEWS.includes(v)&&!['taller','fechas','cuaderno','progreso','indice','novedades','juego','panel','aula','profesorado','legal','referentes','galeria','descargas','inicio'].includes(v));}
-function sxMontar(v){const sec=document.getElementById('v-'+v);if(v==='taller'||v==='fechas'||v==='cuaderno'||!sec||sec.dataset.sx)return;
+function sxSecciones(){return [...document.querySelectorAll('#mega .cols3 a[href^="#"]')].map(a=>a.getAttribute('href').slice(1)).filter((v,i,a)=>a.indexOf(v)===i&&VIEWS.includes(v)&&!['taller','fechas','cuaderno','movimientos','progreso','indice','novedades','juego','panel','aula','profesorado','legal','referentes','galeria','descargas','inicio'].includes(v));}
+function sxMontar(v){const sec=document.getElementById('v-'+v);if(v==='taller'||v==='fechas'||v==='cuaderno'||v==='movimientos'||!sec||sec.dataset.sx)return;
   const topics=[...sec.querySelectorAll(':scope > article.topic')];if(topics.length<2)return;sec.dataset.sx='1';
   const marca=document.createComment('sx');(sec.querySelector(':scope > .lamband')||topics[0]).before(marca);
   const panes=[[],[],[]],mas=[];
@@ -13187,7 +13557,7 @@ const ESO=['eso1','eso2','eso4'],DTS=['bach1','bach2'],DEF={claroscuro:ESO,disen
 const TCUR={'CAD 2D':[...ESO,...DTS],'CAD 3D':['eso2','eso4',...DTS],'VR':[...ESO,...DTS],'Sculpt 3D':['eso4'],'Moldes 3D':['eso4'],'Moda 3D':['eso4']};
 const deTexto=x=>[['1','eso1'],['2','eso2'],['4','eso4']].filter(([n])=>new RegExp(n+'\\.º[^·]*ESO').test(x)).map(z=>z[1]);
 const curDe=o=>{if(o.c.length)return o.c;if(o.v==='studio')return TCUR[o.t]||[];if(o.v==='proyectos'){const m=document.querySelector('#'+o.h.split('/')[1]+' .pj-meta span');return m?deTexto(m.textContent):[];}const x=deTexto(o.t);return x.length?x:(DEF[o.v]||[]);};
-function reune(){const O=[],vis=new Set();const secs=sxSecciones().concat('referentes','taller','fechas','cuaderno');
+function reune(){const O=[],vis=new Set();const secs=sxSecciones().concat('referentes','taller','fechas','cuaderno','movimientos');
  secs.forEach(v=>{const sec=document.getElementById('v-'+v);if(!sec)return;const st=cpSecTitle(v),blo=(sec.querySelector('.eyebrow')||{}).textContent||'';
   const secC=new Set();sec.querySelectorAll('article.topic[data-cursos]').forEach(a=>a.dataset.cursos.split(' ').forEach(c=>secC.add(c)));
   const add=(k,t,h,c,ext)=>{t=t.replace(/\s+/g,' ').trim();if(!t||vis.has(k+h))return;vis.add(k+h);O.push({k,t,h,v,st,blo:blo.trim(),c:c||[],ext,n:cpNorm(t+' '+st+' '+NT[k])});};
@@ -14187,6 +14557,11 @@ S.addEventListener('click',e=>{const b=e.target.closest('[data-cuab]');if(b)pon(
 setTimeout(()=>{const s=$('#leSheet');if(!s)return;const o=document.createElement('option');o.textContent='Cuaderno de artista · mis tres páginas';s.insertBefore(o,s.lastElementChild);},0);
 })();
 
+/* ===== Movimientos artísticos ===== */
+(function(){const S=$('#v-movimientos');if(!S)return;S.classList.add('tal-js');
+const ver=()=>{const [v,t]=location.hash.slice(1).split('/');if(v!=='movimientos')return;const a=t&&S.querySelector('article.tal[id="'+t+'"]');S.classList.toggle('abierta',!!a);S.querySelectorAll('article.tal').forEach(x=>x.classList.toggle('ab',x===a));if(a)document.title=a.querySelector('h3').textContent+' · CreaPlástica';};
+addEventListener('hashchange',ver);ver();})();
+
 /* ===== Fechas para crear ===== */
 (function(){
 const S=$('#v-fechas');if(!S)return;S.classList.add('tal-js');
@@ -14286,7 +14661,7 @@ window.udAbrir=(c,n)=>{UD.c=c;const ir=()=>{udRender();const d=[...document.quer
 
 /* --- ruta de navegación --- */
 $$('section.view:not(#v-inicio):not(#v-juego)').forEach(s=>{const h=s.querySelector(':scope>h2.title');if(!h)return;const eb=s.querySelector(':scope>.eyebrow');const n=document.createElement('nav');n.className='migas';n.setAttribute('aria-label','Ruta');(eb||h).before(n);});
-const PADRE={ud:0,taller:0,fechas:0,cuaderno:0,indice:0,proyectos:0,escuelas:0,progreso:0,novedades:0,legal:0,galeria:0,descargas:0,profesorado:'Profesorado',aula:'Profesorado',panel:'Profesorado'};
+const PADRE={ud:0,taller:0,fechas:0,cuaderno:0,movimientos:0,indice:0,proyectos:0,escuelas:0,progreso:0,novedades:0,legal:0,galeria:0,descargas:0,profesorado:'Profesorado',aula:'Profesorado',panel:'Profesorado'};
 window.cpMigas=function(v){const s=document.getElementById('v-'+v),n=s&&s.querySelector(':scope>.migas');if(!n)return;const eb=(s.querySelector(':scope>.eyebrow')||{}).textContent||'',S=SX[v],u=deUd(v),L=[];
  L.push('<a href="#inicio">Inicio</a>');
  if(u)L.push(`<a class="mud" href="#ud">${NC[u.c]} · UD ${u.n}</a>`);
