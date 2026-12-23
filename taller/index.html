@@ -1300,6 +1300,7 @@ footer .ft p a{display:inline;min-height:0}
   </article>
 
   <article class="topic" id="per-ilusiones"><span class="num">06</span><h3>Ilusiones ópticas</h3>
+    <div class="pre-tema solo-profe"><span><b>Presentación para explicarlo en clase.</b> 23 diapositivas, unos 25 minutos, con notas para ti.</span><a class="btn primary" href="presentaciones/Presentacion_Ilusiones_opticas.pptx" download>Descargar (PowerPoint)</a></div>
     <p>Las ilusiones ópticas demuestran que la percepción se puede engañar. Pulsa cada imagen para comprobar la realidad.</p>
     <div class="mini-grid" id="ilusGrid" style="grid-template-columns:repeat(auto-fill,minmax(230px,1fr))"></div>
     <div style="margin-top:24px"><h4 style="margin:0 0 8px">Reto · ¿Verdad o ilusión?</h4><p>Ocho pruebas. A veces las figuras son iguales y a veces de verdad son distintas. Decide antes de medir. Después se comprueba con la regla.</p>
@@ -6118,7 +6119,7 @@ footer .ft p a{display:inline;min-height:0}
     <ul><li><b>Modo presentación en la web.</b> El botón «▶ Presentar en clase» de cada sección la convierte en diapositivas a pantalla completa con los interactivos funcionando en directo. Se avanza con las flechas del teclado o un presentador, y Esc para salir. También funciona sin conexión con la web descargada.</li>
     <li><b>Presentación por temas.</b> Para explicar un contenido con obras y preguntas.</li><li><b>Resumen editable en PowerPoint.</b> Uno por sección, con portada, índice, un apartado por diapositiva con la captura de su interactivo y enlace a la web, el test (respuestas en las notas del orador), la ficha curricular, la situación de aprendizaje y los recursos. Se abre con PowerPoint, Google Slides, Keynote o LibreOffice.</li></ul>
     <h4>Por temas, para explicar</h4><p>Muy visuales y con poco texto. En las notas tienes qué preguntar, la respuesta y el tiempo. Solo se ven en modo profesorado.</p>
-    <div class="dl"><div><b>La Gestalt</b><span>PowerPoint · 21 diapositivas, unos 30 minutos</span></div><a class="btn" href="presentaciones/Presentacion_La_Gestalt.pptx" download>Descargar .pptx</a></div>
+    <div class="dl"><div><b>La Gestalt</b><span>PowerPoint · 21 diapositivas, unos 30 minutos</span></div><a class="btn" href="presentaciones/Presentacion_La_Gestalt.pptx" download>Descargar .pptx</a></div><div class="dl"><div><b>Ilusiones ópticas</b><span>PowerPoint · 23 diapositivas, unos 25 minutos</span></div><a class="btn" href="presentaciones/Presentacion_Ilusiones_opticas.pptx" download>Descargar .pptx</a></div>
     <h4>Por secciones, como resumen</h4><div id="presList" style="margin-top:10px"></div>
   </article>
 
@@ -13539,7 +13540,7 @@ function reune(){const O=[],vis=new Set();const secs=sxSecciones().concat('refer
  if(typeof FICHAS!=='undefined')FICHAS.forEach(f=>{const v=f.sec;O.push({k:'lamina',t:f.t+' · PDF completo',h:f.u,v,st:cpSecTitle(v),blo:(document.querySelector('#v-'+v+' .eyebrow')||{}).textContent||'',c:window.cpFichaCursos?cpFichaCursos(f.u):[],ext:1,n:cpNorm(f.t+' '+f.d)});});
  O.push({k:'lamina',t:'Láminas de vistas, por niveles',h:'#laminas/lam-repo',v:'laminas',st:cpSecTitle('laminas'),blo:'Dibujo técnico',c:['eso2','eso4','bach1','bach2'],n:'laminas de vistas alzado planta perfil'});
  if(typeof TOOLS!=='undefined')Object.entries(TOOLS).filter(([,T])=>T[3]==='propio'&&!T[6]).forEach(([,T])=>O.push({k:'herramienta',t:T[0].replace(/^CreaStudio\s*·\s*/,''),h:T[1],v:'studio',st:'CreaStudio',blo:'Herramientas propias',c:[],n:cpNorm(T[0]+' '+T[2]+' programa herramienta')}));
- [["presentaciones/Presentacion_La_Gestalt.pptx", "La Gestalt", "percepcion", ["eso1", "eso2"]]].forEach(([h,t,v,c])=>O.push({k:'presentacion',t,h,v,st:cpSecTitle(v),blo:((document.querySelector('#v-'+v+' .eyebrow')||{}).textContent||'').trim(),c,ext:2,n:cpNorm(t+' '+cpSecTitle(v)+' presentacion powerpoint diapositivas')}));
+ [["presentaciones/Presentacion_La_Gestalt.pptx", "La Gestalt", "percepcion", ["eso1", "eso2"]],["presentaciones/Presentacion_Ilusiones_opticas.pptx", "Ilusiones ópticas", "percepcion", ["eso1", "eso2"]]].forEach(([h,t,v,c])=>O.push({k:'presentacion',t,h,v,st:cpSecTitle(v),blo:((document.querySelector('#v-'+v+' .eyebrow')||{}).textContent||'').trim(),c,ext:2,n:cpNorm(t+' '+cpSecTitle(v)+' presentacion powerpoint diapositivas')}));
  O.forEach(o=>{o.c=curDe(o);});return O;}
 function pinta(){const el=$('#idxList');if(!el)return;if(!R)R=reune();
  $$('#rcF [data-rt]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.rt===E.t)));$$('#rcF [data-rc]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.rc===E.c)));
