@@ -1004,7 +1004,11 @@ footer .ft p a{display:inline;min-height:0}
 @media(max-width:385px){body.profe .topnav #srchBtn{display:none!important}#menuBtn,body.profe #menuBtn{min-width:40px;padding:0 2px!important;font-size:12.5px!important}body.profe .topnav a.aulabtn{width:38px}}
 @media(max-width:340px){.topnav a::after,.topnav button::after{font-size:9px!important}}
 @media(max-width:819px){body.profe header .logo{width:28px;overflow:hidden}body.profe header .logoimg{width:auto!important;max-width:none!important;height:30px!important}}
-.mega a.mtal{display:none}@media(max-width:820px){.mega a.mtal{display:flex;align-items:center;gap:9px;background:#FBE9DD;color:#7A3412;border-radius:12px;padding:11px 14px;margin:0 0 12px;font-weight:600;min-height:44px}}
+.mega a.mdes{padding:8px 11px;margin:4px 0;border:1px solid;border-radius:10px;font-weight:600}.mega .mt h4+a.mdes{margin-top:0}
+.mega a.d-tal{background:#FBE9DD;color:#7A3412;border-color:#EFCDB8}.mega a.d-pro{background:#E3EEE9;color:#234A3F;border-color:#B5D0C5}.mega a.d-stu{background:#E1EFF8;color:#17507F;border-color:#B4D6EA}.mega a.d-jue{background:#FBF1D3;color:#5E4708;border-color:#E6D08C}.mega a.d-aul{background:#E6EDF8;color:#2C4672;border-color:#BFCFE8}
+.mega a.mdes:hover{color:#000;border-color:currentColor}.mega a.mdes.mlock::after{color:inherit}
+@media(max-width:700px){.mega .mt a.mdes{padding:10px 12px!important;margin:6px 0!important}}
+.mega a.mtal{display:none}@media(max-width:700px){.mega a.mtal{display:flex;align-items:center;gap:9px;background:#FBE9DD;color:#7A3412;border-radius:12px;padding:11px 14px;margin:0 0 12px;font-weight:600;min-height:44px}}
 .tal-pil{list-style:none;margin:18px 0 22px;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.tal-pil li{border-left:4px solid #C2622F;padding:4px 0 4px 12px}.tal-pil b{display:block;font:600 16px Lexend,Inter,sans-serif}.tal-pil span{font-size:14.5px;color:var(--muted)}
 .tal-f{display:flex;flex-wrap:wrap;gap:12px;background:#fff;border-radius:18px;padding:14px 16px;box-shadow:0 0 0 1px var(--line)}.tal-f label{flex:1 1 170px;font-size:14px;font-weight:600;color:var(--ink)}.tal-f select{display:block;width:100%;margin-top:4px;min-height:44px}
 .tal-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:14px 0 24px}.tal-card{display:flex;flex-direction:column;background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 0 0 1px var(--line);text-decoration:none;color:var(--ink);transition:box-shadow .2s}.tal-card:hover{box-shadow:0 0 0 2px #C2622F,0 12px 26px rgba(31,36,51,.12)}.tal-card[hidden]{display:none}
@@ -1042,10 +1046,10 @@ footer .ft p a{display:inline;min-height:0}
     <div><h4>Diseño y comunicación visual</h4><a href="#diseno">Diseño gráfico</a><a href="#moda">Diseño de moda</a><a href="#producto">Diseño de producto</a><a href="#audiovisual">Imagen y audiovisual</a></div>
     <div><h4>Patrimonio y referentes</h4><a href="#patrimonio">Patrimonio artístico</a><a href="#referentes">Referentes</a></div>
     <div><h4>Geometría y forma</h4><a href="#trazados">Trazados geométricos</a><a href="#modulares2d">Estructuras modulares 2D</a><a href="#modulares3d">Estructuras modulares 3D</a></div>
-    <div><h4>Dibujo técnico</h4><a href="#diedrico">Sistema diédrico</a><a href="#vistas">Vistas de piezas</a><a href="#laminas">Láminas de vistas</a><a href="#perspectivas">Perspectivas</a><a href="#normalizacion">Normalización</a><a href="#acotados">Planos acotados</a><a href="#cad">CAD</a></div>
-    <div class="mt"><div><h4>Para trabajar</h4><a href="#taller">Experiencias de taller</a><a href="#ud">Unidades por curso</a><a href="#indice/retos">Retos para practicar</a><a href="#indice/laminas">Láminas para imprimir</a><a href="#indice/tests">Tests</a><a href="#laminas/lam-entrega">Entregar una lámina</a><a href="#progreso">Mi progreso y mis trabajos</a></div>
-    <div><h4>Para crear</h4><a href="/studio/">CreaStudio</a><a href="#proyectos">Proyectos transversales</a><a href="#escuelas">Escuelas de Arte</a><a href="#juego">El videojuego</a><a href="#galeria">Galería</a></div>
-    <div><h4>Profesorado</h4><a class="mlock" href="#aula">Tu aula</a><a class="mlock" href="#panel">Panel de seguimiento</a><a class="mlock" href="#profesorado">Información docente</a><a href="#descargas">Descargas en PDF</a><button type="button" class="mbtn" id="boardBtn" aria-pressed="false">Modo pizarra digital</button></div>
+    <div><h4>Dibujo técnico</h4><a href="#diedrico">Sistema diédrico</a><a href="#vistas">Vistas de piezas</a><a href="#perspectivas">Perspectivas</a><a href="#normalizacion">Normalización</a><a href="#acotados">Planos acotados</a><a href="#cad">CAD</a><a href="#laminas">Láminas de vistas</a></div>
+    <div class="mt"><div><h4>Para trabajar</h4><a class="mdes d-tal" href="#taller">Experiencias de taller</a><a href="#ud">Unidades didácticas por curso</a><a href="#indice/retos">Retos para practicar</a><a href="#indice/laminas">Láminas para imprimir</a><a href="#indice/tests">Tests</a><a href="#laminas/lam-entrega">Entregar una lámina</a><a class="mdes d-pro" href="#progreso">Mi progreso y mis trabajos</a></div>
+    <div><h4>Para crear</h4><a class="mdes d-stu" href="/studio/">CreaStudio</a><a href="#proyectos">Proyectos transversales</a><a href="#escuelas">Escuelas de Arte</a><a class="mdes d-jue" href="#juego">El videojuego</a><a href="#galeria">Galería</a></div>
+    <div><h4>Profesorado</h4><a class="mlock mdes d-aul" href="#aula">Tu aula</a><a class="mlock mdes d-aul" href="#panel">Panel de seguimiento</a><a class="mlock" href="#profesorado">Información docente</a><a href="#descargas">Descargas en PDF</a><button type="button" class="mbtn" id="boardBtn" aria-pressed="false">Modo pizarra digital</button></div>
     <div data-lt><h4>La web</h4><a href="#indice">Todos los recursos</a><a href="#novedades">Novedades</a><a href="#legal/lg-accesibilidad">Accesibilidad</a><a href="#legal">Aviso legal y privacidad</a></div></div>
   </div></div>
 </header>
@@ -1105,11 +1109,11 @@ footer .ft p a{display:inline;min-height:0}
       <h3><svg width="12" height="12"><polygon points="6,0 12,12 0,12" fill="#000"/></svg>Dibujo técnico</h3>
       <a href="#diedrico">Sistema diédrico <small>punto · recta · plano</small></a>
       <a href="#vistas">Vistas de piezas <small>simulador 3D</small></a>
-      <a href="#laminas">Láminas de vistas <small>imprimir y entregar</small></a>
       <a href="#perspectivas">Perspectivas <small>isométrica · caballera · cónica</small></a>
       <a href="#normalizacion">Normalización <small>formatos · escalas · acotación</small></a>
       <a href="#acotados">Sistema de planos acotados <small>cotas · pendiente · curvas de nivel</small></a>
       <a href="#cad">Diseño asistido por ordenador <small>CAD · 3D · impresión</small></a>
+      <a href="#laminas">Láminas de vistas <small>imprimir y entregar</small></a>
     </div>
   </div>
 
