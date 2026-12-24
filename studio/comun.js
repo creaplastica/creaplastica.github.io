@@ -5,8 +5,8 @@
   'use strict';
   if (window.CPS) return;
   const DBN = 'creaplastica-studio', MAXV = 12;
-  const HERR = {cad2d: 'CAD 2D', cad3d: 'CAD 3D', sculpt: 'Sculpt 3D', moldes: 'Moldes 3D', moda: 'Moda 3D', vr: 'VR'};
-  const URLS = {inicio: '/studio/', cad2d: '/3d/#2d', cad3d: '/3d/', sculpt: '/studio/sculpt/', moldes: '/studio/moldes/', moda: '/studio/moda/', vr: '/vr/'};
+  const HERR = {cad2d: 'CAD 2D', cad3d: 'CAD 3D', sculpt: 'Sculpt 3D', moldes: 'Moldes 3D', moda: 'Moda 3D', diseno: 'Diseño', vr: 'VR'};
+  const URLS = {inicio: '/studio/', cad2d: '/3d/#2d', cad3d: '/3d/', sculpt: '/studio/sculpt/', moldes: '/studio/moldes/', moda: '/studio/moda/', diseno: '/studio/diseno/', vr: '/vr/'};
   const ASIG = ['Sin asignatura', 'Dibujo Técnico', 'Educación Plástica', 'Volumen', 'Diseño', 'Cerámica', 'Proyectos'];
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
   const $ = (s, r) => (r || document).querySelector(s);
@@ -134,7 +134,7 @@
   function barra(activa, op) {
     op = op || {};
     const el = document.createElement('header'); el.className = 'cps-bar';
-    const nav = [['inicio', 'Inicio'], ['cad2d', 'CAD 2D'], ['cad3d', 'CAD 3D'], ['sculpt', 'Sculpt 3D'], ['moldes', 'Moldes 3D'], ['moda', 'Moda 3D'], ['vr', 'VR']];
+    const nav = [['inicio', 'Inicio'], ['diseno', 'Diseño'], ['cad2d', 'CAD 2D'], ['cad3d', 'CAD 3D'], ['sculpt', 'Sculpt 3D'], ['moldes', 'Moldes 3D'], ['moda', 'Moda 3D'], ['vr', 'VR']];
     el.innerHTML = `<a class="cps-b cps-back" href="/" data-s="Web" aria-label="Volver a la web CreaPlástica" title="Volver a la web CreaPlástica"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 6l-6 6 6 6M4 12h16"/></svg><span class="t">Web</span></a><a class="cps-logo" href="/studio/" title="CreaStudio" aria-label="CreaStudio, inicio">${LOGO}<span>Crea<b>Studio</b></span></a>
 <nav class="cps-nav" aria-label="Herramientas de CreaStudio">${nav.map(([k, t]) => `<a href="${URLS[k]}"${k === activa ? ' aria-current="page"' : ''}>${t}</a>`).join('')}</nav>
 <div class="cps-acts"><span class="cps-st" id="cpsEstado">${esc(op.estado || '')}</span>
@@ -198,7 +198,7 @@ ${op.vr ? `<button class="cps-b gold" id="cpsVR" data-s="A VR" aria-label="Envia
       w.body.innerHTML = `<div class="cps-filt" role="group" aria-label="Herramienta">${herrs.map(h => `<button data-f="${h}" aria-pressed="${h === filtro}">${h === 'todo' ? 'Todo' : HERR[h]}</button>`).join('')}</div>
 ${asigs.length > 2 ? `<div class="cps-filt" role="group" aria-label="Asignatura">${asigs.map(a => `<button data-a="${esc(a)}" aria-pressed="${a === asig}">${a === 'todas' ? 'Todas las asignaturas' : esc(a)}</button>`).join('')}</div>` : ''}
 ${vis.length ? `<div class="cps-grid">${vis.map(p => `<div class="cps-card" data-id="${esc(p.id)}">${p.mini ? `<img src="${p.mini}" alt="">` : '<div class="ph"></div>'}<div class="ci"><b>${esc(p.nombre)}</b>${esc(HERR[p.herramienta] || '')} · ${fecha(p.actualizado)} · v${p.version}${p.medidas ? `<br>${p.medidas.map(v => String(v).replace('.', ',')).join(' × ')} ${esc(p.unidades || 'mm')}` : ''}<br>${esc(p.asignatura || 'Sin asignatura')}</div>
-<div class="ca">${op.onAbrir ? '<button class="gold" data-ac="usar">Abrir aquí</button>' : ''}<button data-ac="ir">Abrir en ${esc(HERR[p.herramienta] || 'su herramienta')}</button><button data-ac="vr">Enviar a VR</button><button data-ac="ver">Versiones</button><button data-ac="dl">Descargar</button><button data-ac="ren">Renombrar</button><button data-ac="asig">Asignatura</button><button data-ac="del" aria-label="Borrar ${esc(p.nombre)}">Borrar</button></div></div>`).join('')}</div>` : '<div class="cps-empty">Aún no hay trabajos guardados. Pulsa Guardar en cualquier herramienta de CreaStudio.</div>'}`;
+<div class="ca">${op.onAbrir ? '<button class="gold" data-ac="usar">Abrir aquí</button>' : ''}<button data-ac="ir">Abrir en ${esc(HERR[p.herramienta] || 'su herramienta')}</button>${p.herramienta === 'diseno' ? '' : '<button data-ac="vr">Enviar a VR</button>'}<button data-ac="ver">Versiones</button><button data-ac="dl">Descargar</button><button data-ac="ren">Renombrar</button><button data-ac="asig">Asignatura</button><button data-ac="del" aria-label="Borrar ${esc(p.nombre)}">Borrar</button></div></div>`).join('')}</div>` : '<div class="cps-empty">Aún no hay trabajos guardados. Pulsa Guardar en cualquier herramienta de CreaStudio.</div>'}`;
       w.body.querySelectorAll('[data-f]').forEach(b => b.onclick = () => { filtro = b.dataset.f; pintar(); });
       w.body.querySelectorAll('[data-a]').forEach(b => b.onclick = () => { asig = b.dataset.a; pintar(); });
       w.body.querySelectorAll('.cps-card').forEach(c => c.querySelectorAll('[data-ac]').forEach(b => b.onclick = () => accion(c.dataset.id, b.dataset.ac)));
