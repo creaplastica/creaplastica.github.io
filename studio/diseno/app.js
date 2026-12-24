@@ -148,7 +148,7 @@ async function guardar(otro) {
 async function abrir(p) {
   try {
     if (p.fuenteTipo === 'creadis' && p.fuente) { await carga(await p.fuente.text(), p.id); S.doc.nom = p.nombre; }
-    else if (p.formato === 'svg' && p.datos) { nuevoDoc('Libre', 297, 210, 'mm'); entraSVG(await p.datos.text()); S.doc.nom = p.nombre; }
+    else if (p.formato === 'svg' && p.datos) { nuevoDoc('Libre', 297, 210, 'mm'); await entraSVG(await p.datos.text()); S.doc.nom = p.nombre; }
     else return aviso('Ese trabajo se abre en ' + (C.HERR[p.herramienta] || 'otra herramienta') + '.');
     menu(); aviso('Abierto «' + p.nombre + '»'); C.estado('');
   } catch (e) { console.error(e); aviso('No se ha podido abrir ese trabajo.'); }
@@ -608,19 +608,26 @@ async function vectoriza(n, blanco, det) {
   vectDe(g).forEach(p => { const q = p.fillColor; if (p.clipMask || !q || Math.abs(p.area) < 4 || (blanco && lum(hex(q)) > .85)) return; p.fillColor = rgba(hex(q)); p.strokeColor = blanco ? null : rgba(hex(q)); p.strokeWidth = blanco ? 0 : .6; p.data = {}; G.addChild(p); });
   if (!G.children.length) return aviso('No ha salido ninguna forma. Prueba con más colores.'); const m = r.matrix; xf(G, new Matrix(m.a / k, m.b / k, m.c / k, m.d / k, m.tx, m.ty).translate(new Point(-c.width / 2, -c.height / 2))); G.data = {nom: 'Vectorizado', id: nid()}; r.replaceWith(G); S.sel = [G]; commit(); aviso('Hecho. Son ' + G.children.length + ' formas que puedes editar.');
 }
-function entraSVG(t) {
+/* cada texto de un SVG pasa a ser un texto del programa, con la tipografía propia más parecida */
+const parecida = (f, w) => { f = String(f || '').toLowerCase(); const d = D.FUENTES.find(x => f.includes(x[1].toLowerCase())); if (/arial black|impact/.test(f) && !/inter/.test(f)) return ['archivo-black', 0]; return [d ? d[0] : /mono|courier/.test(f) ? 'space-mono' : /times|georgia|garamond|(^|[^-])serif/.test(f) && !/sans/.test(f) ? 'lora' : 'inter', +w >= 600 || w === 'bold' || w === 'bolder' ? 1 : 0]; };
+async function entraSVG(t, tal) {
   if (!libre()) return;
   try {
     const x = new DOMParser().parseFromString(t, 'image/svg+xml'); if (x.querySelector('parsererror')) throw new Error('svg'); x.querySelectorAll('script,foreignObject,image').forEach(e => e.remove());
-    const g = P.project.importSVG(x.documentElement, {insert: false, expandShapes: true, applyMatrix: true}), G = new Group({insert: false}); (g.children ? g.children.slice() : [g]).forEach(i => { if (i.clipMask) i.remove(); else G.addChild(i); });
-    (function limpia(i) { i.data = {}; i.name = null; if (i instanceof P.PointText || i instanceof P.SymbolItem) return i.remove(); if (i instanceof CompoundPath) return; if (i.children) i.children.slice().forEach(limpia); })(G); const b = G.bounds;
-    if (!vectDe(G).length || !(b.width || b.height)) return aviso('Ese SVG no tiene formas que se puedan editar.'); const k = Math.min(S.doc.w * .85 / Math.max(b.width, .1), S.doc.h * .85 / Math.max(b.height, .1)); if (k < 1 || Math.max(b.width, b.height) < 60) xf(G, new Matrix().scale(k)); G.position = hoja().center;
+    const g = P.project.importSVG(x.documentElement, {insert: false, expandShapes: true, applyMatrix: true}), G = new Group({insert: false}), tx = []; (g.children ? g.children.slice() : [g]).forEach(i => { if (i.clipMask) i.remove(); else G.addChild(i); });
+    (function limpia(i) { i.data = {}; i.name = null; if (i instanceof P.SymbolItem) return i.remove(); if (i instanceof P.PointText) return i.content.trim() ? tx.push(i) : i.remove(); if (i instanceof CompoundPath) return; if (i.children) i.children.slice().forEach(limpia); })(G);
+    await Promise.all(tx.map(i => fuente(...parecida(i.fontFamily, i.fontWeight)))); tx.forEach(i => {
+      const [f, b] = parecida(i.fontFamily, i.fontWeight), d = {t: i.content, f, b, s: i.fontSize, al: i.justification || 'left', ls: 0, lh: 1.2}, m = i.matrix, q = haceTxt(d); q.data = {txt: d, m: M6(m)}; q.transform(m); const an = i.fillColor ? i.fillColor.clone() : new Color('#000'); q.fillColor = an; q.opacity = i.opacity; i.replaceWith(q);
+    });
+    const b = G.bounds; if (!vectDe(G).length || !(b.width || b.height)) return aviso('Ese SVG no tiene formas que se puedan editar.');
+    if (tal) { xf(G, new Matrix().scale(tal)); S.sel = []; const L = G.children.slice(); L.forEach(function f(i) { if (esG(i) && !i.clipped) return i.children.slice().forEach(f); mete(i); }); cuadra(L.filter(i => i.parent)); return commit(); }
+    const k = Math.min(S.doc.w * .85 / Math.max(b.width, .1), S.doc.h * .85 / Math.max(b.height, .1)); if (k < 1 || Math.max(b.width, b.height) < 60) xf(G, new Matrix().scale(k)); mover([G], hoja().center.subtract(G.bounds.center));
     let u = G; while (esG(u) && u.children.length === 1 && !u.clipped) u = u.children[0]; mete(u); if (u === G) G.data = {...G.data, nom: 'SVG importado'}; S.sel = [u]; commit(); herr('sel');
   } catch (e) { console.error(e); aviso('No se ha podido leer ese SVG.'); }
 }
 async function entra(f) {
   if (!f) return; if (/\.(creadis|json)$/i.test(f.name)) { try { await carga(await f.text()); aviso('Diseño abierto'); } catch (e) { console.error(e); aviso('Ese archivo no es un diseño de CreaStudio.'); } }
-  else if (/svg/i.test(f.type) || /\.svg$/i.test(f.name)) entraSVG(await f.text()); else if (/^image\//.test(f.type)) await meteImagen(f); else aviso('Ese tipo de archivo no se puede abrir aquí.');
+  else if (/svg/i.test(f.type) || /\.svg$/i.test(f.name)) await entraSVG(await f.text()); else if (/^image\//.test(f.type)) await meteImagen(f); else aviso('Ese tipo de archivo no se puede abrir aquí.');
 }
 
 /* ================= órdenes ================= */
@@ -813,7 +820,16 @@ const lecciones = () => C.lecciones('Lecciones de Diseño', 'diseno', D.LECCIONE
 const ayuda = () => C.ayuda('Ayuda y atajos', D.ATAJOS, 'Un dibujo vectorial está hecho de nodos y curvas, no de píxeles. Por eso se puede ampliar todo lo que quieras sin que se vea borroso.');
 function encargos() {
   const w = C.ventana('Encargos', `<p class="mut" style="margin-top:0">Cada encargo abre una hoja del tamaño adecuado. En la pestaña Revisar tienes lo que pide el cliente.</p><div class="gd" style="grid-template-columns:repeat(auto-fill,minmax(250px,1fr))">${D.ENCARGOS.map((e, i) => `<button data-e="${i}"><span><b>${e.t}</b><span>${e.b}</span><br><span style="color:#7a5c14">${e.nivel}</span></span></button>`).join('')}</div>`, false);
-  $$('[data-e]', w.body).forEach(b => { b.onclick = () => { w.close(); const i = +b.dataset.e; conCuidado(() => { nuevoDoc(...D.ENCARGOS[i].f, {enc: i}); S.tab = 'rev'; $('#pn').classList.add('ab'); panel(); }); }; });
+  $$('[data-e]', w.body).forEach(b => { b.onclick = () => { w.close(); conCuidado(() => abreEnc(+b.dataset.e)); }; });
+}
+function abreEnc(i) { nuevoDoc(...D.ENCARGOS[i].f, {enc: i}); S.tab = 'rev'; $('#pn').classList.add('ab'); panel(); }
+const ENC_CARTEL = D.ENCARGOS.findIndex(e => e.id === 'cartel');
+/* boceto que llega desde el simulador de carteles de la web */
+async function delBoceto() {
+  let o = null; try { o = JSON.parse(localStorage.getItem('cps.dis.entra')); localStorage.removeItem('cps.dis.entra'); } catch (e) {} if (!o || !o.svg) return abreEnc(ENC_CARTEL);
+  const m = 15; nuevoDoc('Cartel', o.w, o.h, o.u, {enc: ENC_CARTEL}); S.doc.nom = String(o.nom || 'Cartel').slice(0, 60); S.guias = [{o: 'v', p: px(m)}, {o: 'v', p: px(o.w - m)}, {o: 'h', p: px(m)}, {o: 'h', p: px(o.h - m)}]; await entraSVG(o.svg, S.doc.w / o.w);
+  const f = todos()[0]; if (f && f.fillColor && f.bounds.width >= S.doc.w - 1 && f.bounds.height >= S.doc.h - 1) { S.doc.bg = hex(f.fillColor); f.remove(); pintaFondo(); }
+  S.h = []; S.hi = -1; commit(); herr('sel'); di('Este es tu boceto. Cambia lo que quieras.');
 }
 
 /* ================= probar el diseño ================= */
@@ -1035,10 +1051,15 @@ $('#zm').onclick = () => zoomEn(lz.clientWidth / 2, lz.clientHeight / 2, .8); $(
 $('#bar').replaceWith(C.barra('diseno', {guardar: () => guardar(), entregar, ayuda, onAbrir: abrir}));
 capaUI(); barraH(); mide(); let anc = lz.clientWidth; new ResizeObserver(() => { mide(); if (Math.abs(lz.clientWidth - anc) > 120 && !op) encaja(); anc = lz.clientWidth; }).observe(lz);
 nuevoDoc('Publicación cuadrada', 1080, 1080, 'px'); clearTimeout(commit.t); C.estado(''); dib();
-window.CPDIS = {S, P, D, carga, serie, svgTxt, lienzo, pdf, mosaico, boole, sel, commit, herr, abreReto, retoNota, OBJ, FORMA, nuevoDoc, vectoriza, meteImagen, entraSVG, circulo, cuadricula, contorno, hace: haceTxt, trazoForma, txtCurva, recorta, desagrupa, agrupa, nuevoTxt, cambiaTxt, REC, MASK, abreRec, quitaColor, repinta, pinta, todos, examen, probar, enTrazado, separa, simplifica, deshacer, rehacer, estilo, mete, p2s, encaja, guardar, abrir, exportar, entregar, retos, encargos, lecciones, nuevo, panel, MENUS};
+window.CPDIS = {S, P, D, carga, serie, svgTxt, lienzo, pdf, mosaico, boole, sel, commit, herr, abreReto, retoNota, OBJ, FORMA, nuevoDoc, vectoriza, meteImagen, entraSVG, circulo, cuadricula, contorno, hace: haceTxt, trazoForma, txtCurva, recorta, desagrupa, agrupa, nuevoTxt, cambiaTxt, REC, MASK, abreRec, quitaColor, repinta, pinta, todos, examen, probar, hoja, enTrazado, separa, simplifica, deshacer, rehacer, estilo, mete, p2s, encaja, guardar, abrir, exportar, entregar, retos, encargos, lecciones, nuevo, panel, MENUS};
 (async () => {
   const ab = C.param('abrir'); if (ab) { const p = await C.obtener(ab).catch(() => null); if (p) return abrir(p); aviso('Ese trabajo no está en la biblioteca de este navegador.'); }
-  const h = location.hash.slice(1), v = {retos, encargos, lecciones}[h]; let a = null; try { a = JSON.parse(localStorage.getItem('cps.dis.auto')); } catch (e) {}
-  if (a && a.t) { try { await carga(a.t, a.pid); if (!v) return aviso('Aquí tienes tu último diseño', 3500); } catch (e) { console.error(e); nuevoDoc('Publicación cuadrada', 1080, 1080, 'px'); } } (v || (() => nuevo(1)))();
+  const h = location.hash.slice(1), en = /^encargo-(\d)$/.exec(h), v = h === 'cartel' ? delBoceto : en && D.ENCARGOS[en[1]] ? () => abreEnc(+en[1]) : {retos, encargos, lecciones}[h]; let a = null; try { a = JSON.parse(localStorage.getItem('cps.dis.auto')); } catch (e) {}
+  if (a && a.t) {
+    try { await carga(a.t, a.pid); if (!v) return aviso('Aquí tienes tu último diseño', 3500); } catch (e) { console.error(e); nuevoDoc('Publicación cuadrada', 1080, 1080, 'px'); }
+    /* si se llega con un encargo o un boceto, lo que había sin guardar no se pierde */
+    if ((h === 'cartel' || en) && todos().length) { const n = S.doc.nom; S.doc.nom = n === 'Sin título' ? 'Diseño sin terminar' : n; S.pid = S.pid || 'd' + Date.now().toString(36); try { const c = await lienzo(420 / Math.max(S.doc.w, S.doc.h), {}), ya = await C.obtener(S.pid).catch(() => null); await C.guardar({id: ya ? S.pid : null, nombre: S.doc.nom, herramienta: 'diseno', formato: 'svg', datos: new Blob([svgTxt()], {type: 'image/svg+xml'}), fuente: new Blob([serie()], {type: 'application/json'}), fuenteTipo: 'creadis', mini: C.miniDe(c), medidas: [uni(S.doc.w), uni(S.doc.h)], unidades: S.doc.u, asignatura: 'Educación Plástica'}); aviso('Tu diseño anterior está en Mi biblioteca', 4500); } catch (e) { console.error(e); return aviso('Guarda antes el diseño que tienes abierto.', 5000); } }
+  }
+  if (v && h) history.replaceState(null, '', location.pathname); (v || (() => nuevo(1)))();
 })();
 })();
