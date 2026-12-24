@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diseño · dibujo vectorial para carteles y logotipos · CreaStudio</title>
+<meta name="description" content="Diseña carteles, logotipos e ilustraciones con vectores en el navegador. Pluma, nodos, operaciones con formas, texto, degradados, capas y retos. Gratis y sin cuenta.">
+<link rel="canonical" href="https://creaplastica.es/studio/diseno/">
+<meta property="og:title" content="CreaStudio · Diseño">
+<meta property="og:description" content="Carteles, logotipos e ilustración vectorial en el navegador.">
+<link rel="stylesheet" href="/studio/comun.css?v=6">
+<link rel="stylesheet" href="diseno.css?v=1">
+</head>
+<body class="cps">
+<div id="bar"></div>
+<nav aria-label="Menú de Diseño" class="menu" id="menu"></nav>
+<div class="work">
+<nav class="tb" id="tb" aria-label="Herramientas de dibujo"></nav>
+<main class="lz" id="lz"><h1 class="sr">CreaStudio Diseño, dibujo vectorial</h1><div class="sr" id="voz" role="status"></div><canvas id="cv" aria-hidden="true"></canvas><canvas id="ov" tabindex="0" role="application" aria-label="Lienzo de dibujo. Las flechas mueven lo seleccionado y el tabulador pasa al objeto siguiente"></canvas>
+<div class="pist" id="pist"></div>
+<div class="zoom"><button id="zm" aria-label="Alejar">−</button><button id="zt">100 %</button><button id="zp" aria-label="Acercar">+</button></div>
+</main>
+<aside class="pn" id="pn" aria-label="Paneles"><h2 class="sr">Paneles</h2><div class="tabs" role="tablist"><button role="tab" data-t="dis" id="tdis" aria-controls="pb">Diseño</button><button role="tab" data-t="cap" id="tcap" aria-controls="pb">Capas</button><button role="tab" data-t="rev" id="trev" aria-controls="pb">Revisar</button></div><div class="pb" id="pb" role="tabpanel"></div></aside>
+</div>
+<input type="file" id="fi" hidden accept=".svg,.png,.jpg,.jpeg,.webp,.json,.creadis">
+<script src="lib/paper-core.min.js"></script>
+<script src="lib/paperjs-offset.min.js"></script>
+<script src="lib/opentype.min.js"></script>
+<script src="/studio/comun.js?v=9"></script>
+<script src="datos.js?v=1"></script>
+<script src="app.js?v=1"></script>
+</body>
+</html>

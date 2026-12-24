@@ -820,13 +820,13 @@ body.profe .udhint{display:none}.udprep{color:var(--muted,#777);font-style:itali
 @keyframes stxPulse{50%{box-shadow:0 0 0 8px rgba(216,176,74,.18)}}
 .stx h2{margin:0;font:600 clamp(30px,3.6vw,46px)/1.08 Lexend,Inter,sans-serif;letter-spacing:-.01em;color:#fff}
 .stx-p{margin:16px 0 22px;font-size:16.5px;line-height:1.55;color:#D6DCE8;max-width:560px}
-.stx-steps{list-style:none;margin:0 0 26px;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;counter-reset:none}
+.stx-steps{list-style:none;margin:0 0 26px;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;counter-reset:none}
 .stx-steps a{display:flex;flex-direction:column;gap:8px;padding:12px 10px;border-radius:14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);color:#fff;text-decoration:none;transition:background .3s,border-color .3s,transform .3s;height:100%;box-sizing:border-box}
 .stx-steps a:hover,.stx-steps a:focus-visible{background:rgba(255,255,255,.14);transform:translateY(-2px)}
 .stx-steps i{font-style:normal;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:700;background:rgba(255,255,255,.12);color:#fff;transition:background .3s,color .3s}
 .stx-steps b{display:block;font:600 15px Lexend,Inter,sans-serif;color:#fff}.stx-steps small{display:block;font-size:11.5px;color:#C9D2E3;margin-top:2px}
-.stx[data-s="0"] [data-s="0"],.stx[data-s="1"] [data-s="1"],.stx[data-s="2"] [data-s="2"],.stx[data-s="3"] [data-s="3"],.stx[data-s="4"] [data-s="4"],.stx[data-s="5"] [data-s="5"]{background:rgba(216,176,74,.16);border-color:#D8B04A}
-.stx[data-s="0"] [data-s="0"] i,.stx[data-s="1"] [data-s="1"] i,.stx[data-s="2"] [data-s="2"] i,.stx[data-s="3"] [data-s="3"] i,.stx[data-s="4"] [data-s="4"] i,.stx[data-s="5"] [data-s="5"] i{background:#D8B04A;color:#1F2433}
+.stx[data-s="0"] [data-s="0"],.stx[data-s="1"] [data-s="1"],.stx[data-s="2"] [data-s="2"],.stx[data-s="3"] [data-s="3"],.stx[data-s="4"] [data-s="4"],.stx[data-s="5"] [data-s="5"],.stx[data-s="6"] [data-s="6"]{background:rgba(216,176,74,.16);border-color:#D8B04A}
+.stx[data-s="0"] [data-s="0"] i,.stx[data-s="1"] [data-s="1"] i,.stx[data-s="2"] [data-s="2"] i,.stx[data-s="3"] [data-s="3"] i,.stx[data-s="4"] [data-s="4"] i,.stx[data-s="5"] [data-s="5"] i,.stx[data-s="6"] [data-s="6"] i{background:#D8B04A;color:#1F2433}
 .stx-cta{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
 .stx-go{display:inline-flex;align-items:center;gap:10px;background:#D8B04A;color:#1F2433;font:700 16px Inter,sans-serif;text-decoration:none;padding:14px 24px;border-radius:999px;box-shadow:0 10px 30px rgba(216,176,74,.35);transition:transform .2s,box-shadow .2s}
 .stx-go:hover{transform:translateY(-2px);box-shadow:0 14px 36px rgba(216,176,74,.5)}
@@ -835,11 +835,11 @@ body.profe .udhint{display:none}.udprep{color:var(--muted,#777);font-style:itali
 .stx-stage{position:relative}
 .stx-fotos{position:relative;aspect-ratio:480/404;border-radius:24px;overflow:hidden;background:#272c43;box-shadow:0 24px 50px rgba(0,0,0,.38),0 0 0 1px rgba(255,255,255,.14)}
 .stx-fotos video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s ease;pointer-events:none}
-.stx[data-s="0"] [data-f="0"],.stx[data-s="1"] [data-f="1"],.stx[data-s="2"] [data-f="2"],.stx[data-s="3"] [data-f="3"],.stx[data-s="4"] [data-f="4"],.stx[data-s="5"] [data-f="5"]{opacity:1}
+.stx[data-s="0"] [data-f="0"],.stx[data-s="1"] [data-f="1"],.stx[data-s="2"] [data-f="2"],.stx[data-s="3"] [data-f="3"],.stx[data-s="4"] [data-f="4"],.stx[data-s="5"] [data-f="5"],.stx[data-s="6"] [data-f="6"]{opacity:1}
 .stx-cap{margin:14px 0 0;text-align:center;font-size:13px;color:#C9D2E3;height:20px;position:relative}
 .stx-cap span{position:absolute;left:0;right:0;opacity:0;transition:opacity .5s}
-.stx[data-s="0"] [data-c="0"],.stx[data-s="1"] [data-c="1"],.stx[data-s="2"] [data-c="2"],.stx[data-s="3"] [data-c="3"],.stx[data-s="4"] [data-c="4"],.stx[data-s="5"] [data-c="5"]{opacity:1}
-@media (max-width:900px){.stx-in{grid-template-columns:1fr}.stx-stage{order:-1;max-width:420px;margin:0 auto;width:100%}.stx-steps{grid-template-columns:repeat(6,minmax(0,1fr))}.stx-steps small{display:none}}
+.stx[data-s="0"] [data-c="0"],.stx[data-s="1"] [data-c="1"],.stx[data-s="2"] [data-c="2"],.stx[data-s="3"] [data-c="3"],.stx[data-s="4"] [data-c="4"],.stx[data-s="5"] [data-c="5"],.stx[data-s="6"] [data-c="6"]{opacity:1}
+@media (max-width:900px){.stx-in{grid-template-columns:1fr}.stx-stage{order:-1;max-width:420px;margin:0 auto;width:100%}.stx-steps{grid-template-columns:repeat(4,minmax(0,1fr))}.stx-steps small{display:none}}
 @media (max-width:560px){.stx{border-radius:20px}.stx-steps{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .px-low td{background:#fff4ef}
 .dcv-reto{margin-top:24px}.dcv-fotos{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:8px 0}.dcv-foto{display:flex;flex-direction:column;gap:6px;padding:10px;border:1px dashed #c9c3b5;border-radius:10px;font-size:13px;font-weight:600}.dcv-reto h4{margin:0 0 8px}.dcv-stage{max-width:560px}.dcv-svg{width:100%;height:auto;display:block;border-radius:12px}.dcv-card{background:var(--paper,#f7f4ee);border-left:4px solid #2453a6;border-radius:10px;padding:14px 16px;font-size:16px;line-height:1.45}
@@ -1149,20 +1149,21 @@ footer .ft p a{display:inline;min-height:0}
     <div class="stx-txt">
       <p class="stx-eye"><span class="stx-new">Nuevo</span> CreaStudio</p>
       <h2 id="stx-t">Del primer trazo<br>a la sala de exposición</h2>
-      <p class="stx-p">Dibuja el perfil en 2D, levántalo en 3D, esculpe los detalles, diseña su molde, crea la ropa de tus personajes y exponlo todo en realidad virtual. Seis herramientas conectadas que guardan en la misma biblioteca, gratis y sin instalar nada.</p>
-      <ol class="stx-steps" aria-label="Las seis herramientas de CreaStudio">
+      <p class="stx-p">Dibuja el perfil en 2D, levántalo en 3D, esculpe los detalles, diseña su molde, crea la ropa de tus personajes, prepara el cartel y exponlo todo en realidad virtual. Siete herramientas conectadas que guardan en la misma biblioteca, gratis y sin instalar nada.</p>
+      <ol class="stx-steps" aria-label="Las siete herramientas de CreaStudio">
         <li><a href="/3d/#2d" data-s="0"><i>1</i><span><b>Dibuja</b><small>CAD 2D</small></span></a></li>
         <li><a href="/3d/" data-s="1"><i>2</i><span><b>Modela</b><small>CAD 3D</small></span></a></li>
         <li><a href="/studio/sculpt/" data-s="2"><i>3</i><span><b>Esculpe</b><small>Sculpt 3D</small></span></a></li>
         <li><a href="/studio/moldes/" data-s="3"><i>4</i><span><b>Moldea</b><small>Moldes 3D</small></span></a></li>
         <li><a href="/studio/moda/" data-s="5"><i>5</i><span><b>Viste</b><small>Moda 3D</small></span></a></li>
-        <li><a href="/vr/" data-s="4"><i>6</i><span><b>Expón</b><small>Realidad virtual</small></span></a></li>
+        <li><a href="/studio/diseno/" data-s="6"><i>6</i><span><b>Comunica</b><small>Diseño</small></span></a></li>
+        <li><a href="/vr/" data-s="4"><i>7</i><span><b>Expón</b><small>Realidad virtual</small></span></a></li>
       </ol>
       <div class="stx-cta"><a class="stx-go" href="/studio/">Entrar en CreaStudio <span aria-hidden="true">→</span></a><span class="stx-for">ESO · Bachillerato · <a href="#escuelas" style="color:inherit">Escuelas de Arte</a></span></div>
     </div>
     <div class="stx-stage" aria-hidden="true">
-      <div class="stx-fotos"><video data-f="0" muted playsinline preload="none" tabindex="-1" disablepictureinpicture width="480" height="404" data-poster="/studio/fotos/cad2d.webp" src="/studio/fotos/cad2d.mp4"></video><video data-f="1" muted playsinline preload="none" tabindex="-1" disablepictureinpicture width="480" height="404" data-poster="/studio/fotos/cad3d.webp" src="/studio/fotos/cad3d.mp4"></video><video data-f="2" muted playsinline preload="none" tabindex="-1" disablepictureinpicture width="480" height="404" data-poster="/studio/fotos/sculpt.webp" src="/studio/fotos/sculpt.mp4"></video><video data-f="3" muted playsinline preload="none" tabindex="-1" disablepictureinpicture width="480" height="404" data-poster="/studio/fotos/moldes.webp" src="/studio/fotos/moldes-fija.mp4"></video><video data-f="5" muted playsinline preload="none" tabindex="-1" disablepictureinpicture width="480" height="404" data-poster="/studio/fotos/moda.webp" src="/studio/fotos/moda.mp4"></video><video data-f="4" muted playsinline preload="none" tabindex="-1" disablepictureinpicture width="480" height="404" data-poster="/studio/fotos/vr.webp" src="/studio/fotos/vr.mp4"></video></div>
-      <p class="stx-cap"><span data-c="0">Perfil con compás y cotas</span><span data-c="1">De la malla al sólido</span><span data-c="2">Detalles en arcilla digital</span><span data-c="3">Molde de dos taceles</span><span data-c="5">Del boceto a la prenda</span><span data-c="4">En la sala de exposición VR</span></p>
+      <div class="stx-fotos"><video data-f="0" muted playsinline preload="none" tabindex="-1" disablepictureinpicture width="480" height="404" data-poster="/studio/fotos/cad2d.webp" src="/studio/fotos/cad2d.mp4"></video><video data-f="1" muted playsinline preload="none" tabindex="-1" disablepictureinpicture width="480" height="404" data-poster="/studio/fotos/cad3d.webp" src="/studio/fotos/cad3d.mp4"></video><video data-f="2" muted playsinline preload="none" tabindex="-1" disablepictureinpicture width="480" height="404" data-poster="/studio/fotos/sculpt.webp" src="/studio/fotos/sculpt.mp4"></video><video data-f="3" muted playsinline preload="none" tabindex="-1" disablepictureinpicture width="480" height="404" data-poster="/studio/fotos/moldes.webp" src="/studio/fotos/moldes-fija.mp4"></video><video data-f="5" muted playsinline preload="none" tabindex="-1" disablepictureinpicture width="480" height="404" data-poster="/studio/fotos/moda.webp" src="/studio/fotos/moda.mp4"></video><video data-f="6" muted playsinline preload="none" tabindex="-1" disablepictureinpicture width="480" height="404" data-poster="/studio/fotos/diseno.webp" src="/studio/fotos/diseno.mp4"></video><video data-f="4" muted playsinline preload="none" tabindex="-1" disablepictureinpicture width="480" height="404" data-poster="/studio/fotos/vr.webp" src="/studio/fotos/vr.mp4"></video></div>
+      <p class="stx-cap"><span data-c="0">Perfil con compás y cotas</span><span data-c="1">De la malla al sólido</span><span data-c="2">Detalles en arcilla digital</span><span data-c="3">Molde de dos taceles</span><span data-c="5">Del boceto a la prenda</span><span data-c="6">El cartel de la exposición</span><span data-c="4">En la sala de exposición VR</span></p>
     </div>
   </div>
   </section>
@@ -1790,6 +1791,7 @@ footer .ft p a{display:inline;min-height:0}
 
   <article class="topic" id="dis-cartel"><span class="num">06</span><h3>Proyecto de cartel en Inkscape</h3>
     <p>Un cartel tiene que verse y entenderse en pocos segundos, a varios metros de distancia. Lo vamos a diseñar con <b>Inkscape</b>, un programa de dibujo vectorial libre y gratuito. Las formas y los textos se pueden ampliar sin perder calidad, así que sirve igual para la pantalla que para imprimir en grande.</p>
+    <p>Si no puedes instalar Inkscape, haz el mismo proyecto con <a href="/studio/diseno/">CreaStudio Diseño</a>. Funciona en el navegador, tiene el formato A3 preparado y revisa el margen, el tamaño del texto y el contraste.</p>
     <div class="cols"><div>
       <p class="note" style="margin:6px 0 4px">Tema del cartel <span class="note">(lo decide el departamento cada curso; estos son ejemplos)</span></p>
       <div class="controls" style="margin-top:0" id="ctTemas"></div>
@@ -5991,7 +5993,8 @@ footer .ft p a{display:inline;min-height:0}
   <h2 class="title">Novedades</h2>
   <p class="lead">CreaPlástica se actualiza con frecuencia con nuevos apartados, actividades y herramientas para el aula, y cada mejora se publica en cuanto está lista.</p>
   <article class="topic" id="nov-dic"><h3>Diciembre de 2026</h3>
-    <ul><li><b>Presentaciones para explicar.</b> 26 temas de 1.º, 2.º y 4.º de ESO, en PowerPoint y editables. Están en el modo profesorado.</li>
+    <ul><li><b><a href="/studio/diseno/">CreaStudio Diseño</a>.</b> Un programa propio para carteles, logotipos e ilustración vectorial, con lecciones, encargos y ocho retos que se corrigen solos.</li>
+    <li><b>Presentaciones para explicar.</b> 26 temas de 1.º, 2.º y 4.º de ESO, en PowerPoint y editables. Están en el modo profesorado.</li>
     <li><b>Rutas por evaluación.</b> Qué hacer en cada sesión en 1.º, 2.º y 4.º de ESO, para el profesorado.</li>
     <li><b><a href="#taller">Taller</a>.</b> 32 propuestas para trabajar con las manos.</li>
     <li><b><a href="#cuaderno">Cuaderno de artista</a>.</b> Cómo se fabrica y cómo se llena, con sus plantillas.</li>
@@ -6023,7 +6026,7 @@ footer .ft p a{display:inline;min-height:0}
     <li><b>Conexión a la clase.</b> La dirección de entregas de tu docente y su nombre, si has abierto su enlace de clase.</li>
     <li><b>Preferencias.</b> Los ajustes de lectura, el curso que eliges ver, el modo pizarra, si has ocultado el aviso de pruebas y, en ordenadores compartidos, la hora de la última actividad.</li>
     <li><b>Videojuego.</b> Su progreso se guarda en el almacenamiento del navegador del propio juego.</li>
-    <li><b>CreaStudio.</b> Las piezas, dibujos y proyectos de CAD 2D y 3D, Sculpt 3D, Moldes 3D, Moda 3D y VR se guardan en la biblioteca del propio navegador (Mi biblioteca).</li>
+    <li><b>CreaStudio.</b> Las piezas, dibujos y proyectos de CAD 2D y 3D, Diseño, Sculpt 3D, Moldes 3D, Moda 3D y VR se guardan en la biblioteca del propio navegador (Mi biblioteca).</li>
     <li><b>Profesorado.</b> La huella cifrada del PIN, la configuración de tu aula y del panel (dirección de tu hoja y tu clave) y la personalización de las láminas.</li></ul>
     <p>Puedes borrarlo todo cuando quieras desde <a href="#progreso">Mi progreso</a> o borrando los datos del sitio en tu navegador.</p>
   </article>
@@ -11443,7 +11446,7 @@ setTimeout(cajas,0);
 const TOOLS={
  cpvr:['CreaStudio · VR','/vr/','Pinta en el espacio y anima fotograma a fotograma en 3D, con capas, papel cebolla, cámara de rodaje y vídeo. En el ordenador, en el móvil o con visor.','propio',0,'Sin cuenta.'],
  cp2d:['CreaStudio · CAD 2D','/3d/#2d','Dibujo técnico y geométrico en la lámina, con compás, escuadra y cartabón, paralelas, perpendiculares, polígonos, tangencias, elipses y cotas. Exporta a PNG, SVG y DXF.','propio',0,'Sin cuenta.'],
- cpdis:['CreaStudio · Diseño','/studio/','Dibujo vectorial y retoque de imagen para carteles, logotipos, ilustración y fotomontaje.','propio',0,'Sin cuenta.','dev'],
+ cpdis:['CreaStudio · Diseño','/studio/diseno/','Dibujo vectorial para carteles, logotipos e ilustración, con pluma, texto, capas, ajustes de foto y retos que se corrigen solos. Exporta a PNG, SVG y PDF.','propio',0,'Sin cuenta.'],
  cp3d:['CreaStudio · CAD 3D','/3d/','Modelado 3D con sólidos, operaciones, barrido y solevado. Saca vistas, perspectivas, cortes y desarrollos, y exporta a STL para imprimir.','propio',0,'Sin cuenta.'],
  cpsculpt:['CreaStudio · Sculpt 3D','/studio/sculpt/','Escultura digital como si fuera arcilla, con pinceles, simetría y color. Ideal para personajes y formas orgánicas.','propio',0,'Sin cuenta.'],
  cpmoldes:['CreaStudio · Moldes 3D','/studio/moldes/','Convierte tu pieza en un molde de dos partes, con bebedero y llaves, listo para imprimir y colar.','propio',0,'Sin cuenta.'],
@@ -13620,7 +13623,7 @@ $$('.dcv-reto').forEach(r=>{if(r.id)return;const b=r.querySelector('[id$="Start"
 let R=null;const E={t:'',c:'',q:'',v:''};
 /* curso de lo que no sale en ninguna ruta. Sin curso, solo aparece en «Todos» */
 const ESO=['eso1','eso2','eso4'],DTS=['bach1','bach2'],DEF={claroscuro:ESO,diseno:['eso2','eso4'],moda:['eso4'],producto:['eso4'],referentes:ESO,laminas:['eso2','eso4',...DTS],cad:DTS};
-const TCUR={'CAD 2D':[...ESO,...DTS],'CAD 3D':['eso2','eso4',...DTS],'VR':[...ESO,...DTS],'Sculpt 3D':['eso4'],'Moldes 3D':['eso4'],'Moda 3D':['eso4']};
+const TCUR={'CAD 2D':[...ESO,...DTS],'CAD 3D':['eso2','eso4',...DTS],'VR':[...ESO,...DTS],'Sculpt 3D':['eso4'],'Moldes 3D':['eso4'],'Moda 3D':['eso4'],'Diseño':ESO};
 const deTexto=x=>[['1','eso1'],['2','eso2'],['4','eso4']].filter(([n])=>new RegExp(n+'\\.º[^·]*ESO').test(x)).map(z=>z[1]);
 const curDe=o=>{if(o.c.length)return o.c;if(o.v==='studio')return TCUR[o.t]||[];if(o.v==='proyectos'){const m=document.querySelector('#'+o.h.split('/')[1]+' .pj-meta span');return m?deTexto(m.textContent):[];}const x=deTexto(o.t);return x.length?x:(DEF[o.v]||[]);};
 function reune(){const O=[],vis=new Set();const secs=sxSecciones().concat('referentes','taller','fechas','cuaderno','movimientos');
@@ -14851,7 +14854,7 @@ addEventListener('hashchange',()=>setTimeout(pend,60));addEventListener('focus',
 </script>
 <button type="button" class="boardexit" id="boardExit">Salir del modo pizarra</button>
 <script>
-(function(){var S=document.getElementById('home-studio');if(!S)return;var n=0,fijo=false,ver=false,red=matchMedia('(prefers-reduced-motion: reduce)').matches,O=[0,1,2,3,5,4],V={};
+(function(){var S=document.getElementById('home-studio');if(!S)return;var n=0,fijo=false,ver=false,red=matchMedia('(prefers-reduced-motion: reduce)').matches,O=[0,1,2,3,5,6,4],V={};
 S.querySelectorAll('.stx-fotos video').forEach(function(v){V[+v.dataset.f]=v;v.muted=true;v.addEventListener('ended',function(){if(+v.dataset.f!==n||!ver)return;if(fijo||para())toca();else show(O[(O.indexOf(n)+1)%6]);});});
 function para(){return red&&window.cpPausa!==false||window.cpPausa===true;}
 function foto(i){var v=V[i];if(v.dataset.poster){v.poster=v.dataset.poster;v.removeAttribute('data-poster');}}
