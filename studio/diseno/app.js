@@ -11,11 +11,13 @@ const MM = 96 / 25.4, RG = 22, AZ = '#2F6FDE', MG = '#D6006C';
 const IMG = {}, FONT = {};
 /* las fotos nunca se pintan encima, así que las copias comparten la imagen y ocupan mucho menos */
 Raster.prototype.copyContent = function (o) { const im = o._image || o._canvas; if (im) this._setImage(im); };
+/* el motor recicla el lienzo anterior al cambiar de imagen. Aquí puede estar en uso por otra copia, así que solo se suelta */
+const ponIm = Raster.prototype._setImage; Raster.prototype._setImage = function (im) { this._canvas = null; return ponIm.call(this, im); };
 const tdu = Raster.prototype.toDataURL;
 Raster.prototype.toDataURL = function () {
   const i = this.data && IMG[this.data.img]; if (!i) return tdu.call(this);
   if (!hayAdj(this.data.adj) || !this._canvas) return i.src;
-  return this._canvas.toDataURL(i.alfa ? 'image/png' : 'image/jpeg', .9);
+  return this._canvas.toDataURL(i.alfa || this.data.adj.mk ? 'image/png' : 'image/jpeg', .9);
 };
 const liso = (c, a) => ({t: 'liso', c, a: a == null ? 1 : a}), NO = {t: 'no'};
 const S = {doc: {w: 1080, h: 1080, u: 'px', bg: '#FFFFFF', nom: 'Sin título'}, sel: [], ns: [], nit: null, tool: 'sel', tab: 'dis', pt: 'fill',
@@ -69,7 +71,10 @@ function nuevoDoc(nom, w, h, u, mas) {
 }
 
 /* ================= historial ================= */
-function foto() { return {capas: capas().map(l => l.clone({insert: false})), doc: {...S.doc}, guias: S.guias.map(g => ({...g})), sel: S.sel.map(i => i.data.id), act: S.capa && S.capa.data.id}; }
+const fotosDe = (p, f) => p.children.forEach(i => { if (esR(i)) f(i); else if (esG(i)) fotosDe(i, f); });
+/* en el historial cada foto guarda la original y sus ajustes, no el resultado, que se rehace al volver */
+const ligera = l => { const c = l.clone({insert: false}); fotosDe(c, i => { const g = IMG[i.data.img]; if (g && hayAdj(i.data.adj)) { const m = i.matrix.clone(); i.setImage(g.el); i.matrix = m; } }); return c; };
+function foto() { return {capas: capas().map(ligera), doc: {...S.doc}, guias: S.guias.map(g => ({...g})), sel: S.sel.map(i => i.data.id), act: S.capa && S.capa.data.id}; }
 function commit() {
   todos().forEach(function f(i) { if (!i.data.id) i.data.id = nid(); if (esG(i)) i.children.forEach(f); });
   S.h = S.h.slice(0, S.hi + 1); S.h.push(foto()); if (S.h.length > 60) S.h.shift(); S.hi = S.h.length - 1;
@@ -77,17 +82,17 @@ function commit() {
 }
 function pon(f) {
   cierraTxt(true); vaciar(); S.doc = {...f.doc}; S.guias = f.guias.map(g => ({...g}));
-  f.capas.forEach(l => P.project.addLayer(l.clone({insert: false})));
+  f.capas.forEach(l => P.project.addLayer(l.clone({insert: false}))); capas().forEach(l => fotosDe(l, i => { if (hayAdj(i.data.adj)) ajusta(i); }));
   S.capa = capas().find(l => l.data.id === f.act) || capas()[0]; S.capa.activate();
   S.sel = todos().filter(i => f.sel.includes(i.data.id)); if (S.tool === 'nod' && S.sel[0]) ponNodos(S.sel[0]);
-  pintaFondo(); menu(); panel(); pinta(); clearTimeout(commit.t); commit.t = setTimeout(autoguarda, 900);
+  if (S.tool === 'rec' && !recFoto()) herr('sel'); pintaFondo(); menu(); panel(); repinta(); clearTimeout(commit.t); commit.t = setTimeout(autoguarda, 900);
 }
 function deshacer() { if (pen) return finPluma(true); if (S.hi > 0) { pon(S.h[--S.hi]); di('Deshecho'); } }
 function rehacer() { if (S.hi < S.h.length - 1) { pon(S.h[++S.hi]); di('Rehecho'); } }
 
 /* ================= guardar y abrir ================= */
 function serie() {
-  const im = {};
+  const im = {}, mk = {};
   const L = capas().map(l => {
     const c = l.clone({insert: false});
     (function f(p) {
@@ -95,18 +100,18 @@ function serie() {
         if (esR(i)) {
           const r = new Path.Rectangle({point: [0, 0], size: [1, 1], insert: false}), m = i.matrix;
           r.data = {...i.data, ras: [m.a, m.b, m.c, m.d, m.tx, m.ty], op: i.opacity, bl: i.blendMode, vi: i.visible, lk: i.locked};
-          if (IMG[i.data.img]) im[i.data.img] = {s: IMG[i.data.img].src, a: IMG[i.data.img].alfa}; i.replaceWith(r);
+          if (IMG[i.data.img]) im[i.data.img] = {s: IMG[i.data.img].src, a: IMG[i.data.img].alfa}; const q = i.data.adj && i.data.adj.mk; if (q && MASK[q]) mk[q] = maskSrc(q); i.replaceWith(r);
         } else if (esG(i)) f(i);
       });
     })(c);
     const h = c.children.map(i => i.exportJSON({asString: false, precision: 4}));
     return {d: c.data, v: c.visible, k: c.locked, h};
   });
-  return JSON.stringify({creadis: 1, doc: S.doc, guias: S.guias, id: S.id, enc: S.enc, n: todos().length, img: im, capas: L});
+  return JSON.stringify({creadis: 1, doc: S.doc, guias: S.guias, id: S.id, enc: S.enc, n: todos().length, img: im, mas: mk, capas: L});
 }
 async function carga(txt, pid) {
   const j = JSON.parse(txt); if (!j.creadis || !j.doc || !j.capas) throw new Error('formato');
-  await Promise.all(Object.entries(j.img || {}).map(([k, v]) => /^data:image\//.test(v.s) ? cargaImg(k, v.s, v.a) : null));
+  await Promise.all(Object.entries(j.img || {}).map(([k, v]) => /^data:image\//.test(v.s) ? cargaImg(k, v.s, v.a) : null)); await Promise.all(Object.entries(j.mas || {}).map(([k, v]) => /^data:image\/png/.test(v) ? cargaMask(k, v) : null));
   cierraTxt(); vaciar(); S.reto = null; barraReto(); S.doc = j.doc; S.guias = j.guias || []; S.id = Math.max(S.id, j.id || 1); S.enc = j.enc == null ? null : j.enc; S.pid = pid || null; S.txt.s = Math.round(S.doc.h / 12);
   j.capas.forEach(k => {
     const l = new Layer(); l.data = k.d || {nom: 'Capa', id: nid()};
@@ -224,7 +229,12 @@ function haceTxt(t) {
       const h = new CompoundPath({pathData: d, insert: false}); h.transform(new Matrix().translate(p).rotate(a.angle, C0).translate(new Point(-o.w / 2, -(t.sep || 0) * t.s / 100))); r.addChildren(h.removeChildren());
     });
   } else {
-    let d = ''; t.t.split('\n').forEach((s, n) => { const L = linea(s), x0 = t.al === 'center' ? -L.w / 2 : t.al === 'right' ? -L.w : 0; L.g.forEach(o => { d += o.g.getPath(x0 + o.x, n * t.s * t.lh, t.s).toPathData(3); }); });
+    let d = ''; const an = t.an || 0, F2 = [];
+    t.t.split('\n').forEach(s => {
+      if (!an) return F2.push([s, 1]); let q = ''; const P2 = s.split(/ +/);
+      P2.forEach(w => { if (!q || linea(q + ' ' + w).w <= an) q = q ? q + ' ' + w : w; else { F2.push([q, 0]); q = w; } while (q.length > 1 && linea(q).w > an) { let k = q.length - 1; while (k > 1 && linea(q.slice(0, k)).w > an) k--; F2.push([q.slice(0, k), 1]); q = q.slice(k); } }); F2.push([q, 1]);
+    });
+    F2.forEach(([s, ult], n) => { const L = linea(s), h = s.split(' ').length - 1, ex = an && t.al === 'just' && !ult && h ? (an - L.w) / h : 0, x0 = t.al === 'center' ? (an - L.w) / 2 : t.al === 'right' ? an - L.w : 0; let e2 = 0, pj = 0; L.g.forEach(o => { d += o.g.getPath(x0 + o.x + e2, n * t.s * t.lh, t.s).toPathData(3); if (ex && o.g.unicode === 32 && pj < h) { e2 += ex; pj++; } }); });
     if (d) r.pathData = d;
   }
   r.fillRule = 'nonzero'; return r;
@@ -234,7 +244,7 @@ const M6 = m => [m.a, m.b, m.c, m.d, m.tx, m.ty];
 function pliega(i) {
   const d = i.data, [a, b, c, e, x, y] = d.m, k1 = Math.hypot(a, b), k2 = Math.hypot(c, e); if (!k1 || !k2) return;
   if (d.shape && Math.abs(a * c + b * e) < 1e-4 * k1 * k2) i.data = {...d, shape: {...d.shape, w: d.shape.w * k1, h: d.shape.h * k2}, m: [a / k1, b / k1, c / k2, e / k2, x, y]};
-  else if (d.txt && !d.txt.curva && Math.abs(k1 - k2) < 1e-3 * k1 && Math.abs(a * c + b * e) < 1e-4 * k1 * k2) i.data = {...d, txt: {...d.txt, s: d.txt.s * k1}, m: [a / k1, b / k1, c / k1, e / k1, x, y]};
+  else if (d.txt && !d.txt.curva && Math.abs(k1 - k2) < 1e-3 * k1 && Math.abs(a * c + b * e) < 1e-4 * k1 * k2) i.data = {...d, txt: {...d.txt, s: d.txt.s * k1, ...(d.txt.an ? {an: d.txt.an * k1} : {})}, m: [a / k1, b / k1, c / k1, e / k1, x, y]};
 }
 /* rehace una forma o un texto a partir de sus datos */
 function rehace(i) {
@@ -246,6 +256,7 @@ function rehace(i) {
 function xf(i, m) {
   const k = Math.sqrt(Math.abs(m.a * m.d - m.b * m.c));
   (function f(q) { if (q.data.m) q.data = {...q.data, m: M6(m.appended(new Matrix(...q.data.m)))}; if (esG(q)) q.children.forEach(f); else if (S.escT && q instanceof PathItem && Math.abs(k - 1) > 1e-9) { const d = q.dashArray; q.strokeWidth *= k; if (d && d.length) q.dashArray = d.map(v => v * k); } })(i);
+  if (Math.abs(k - 1) > 1e-9) (function f(q) { const s = q.data.so; if (s) q.data = {...q.data, so: {...s, d: s.d * k, b: s.b * k}}; if (esG(q)) q.children.forEach(f); })(i);
   i.transform(m);
 }
 const mover = (L, v) => { const m = new Matrix().translate(v); L.forEach(i => xf(i, m)); };
@@ -316,13 +327,14 @@ function dib() {
   if (S.dentro && S.dentro.parent) { const b = S.dentro.bounds, a = p2s(b.topLeft), c = p2s(b.bottomRight); ox.setLineDash([5, 4]); ox.strokeStyle = '#8A6A1E'; ox.lineWidth = 1.5; ox.strokeRect(a.x - 9, a.y - 9, c.x - a.x + 18, c.y - a.y + 18); ox.setLineDash([]); }
   if (S.tool === 'nod' && S.nit && S.nit.parent) dibNodos();
   else if (S.sel.length && !pen) {
-    if (S.sel.length < 40) S.sel.forEach(i => trz(i, AZ, 1.2)); const b = bb(), a = p2s(b.topLeft), c = p2s(b.bottomRight); ox.strokeStyle = AZ; ox.lineWidth = 1; ox.strokeRect(a.x - 6, a.y - 6, c.x - a.x + 12, c.y - a.y + 12);
+    if (S.sel.length < 40 && S.tool !== 'rec') S.sel.forEach(i => trz(i, AZ, 1.2)); const b = bb(), a = p2s(b.topLeft), c = p2s(b.bottomRight); ox.strokeStyle = AZ; ox.lineWidth = 1; ox.strokeRect(a.x - 6, a.y - 6, c.x - a.x + 12, c.y - a.y + 12);
+    if (S.sel.length === 1 && esT(S.sel[0]) && S.sel[0].data.txt.an) { const q = S.sel[0].data, m = new Matrix(...q.m), t = q.txt, n = Math.max(1, Math.round((S.sel[0].bounds.height) / (t.s * t.lh))), e = [[0, -t.s], [t.an, -t.s], [t.an, (n - 1) * t.s * t.lh + t.s * .35], [0, (n - 1) * t.s * t.lh + t.s * .35]].map(v => p2s(m.transform(new Point(v)))); e.forEach((v, k) => linea(v, e[(k + 1) % 4], '#8A6A1E', 1.2, [5, 4])); }
     if (S.tool === 'sel') { const g = giro(b); linea(g, {x: g.x, y: a.y - 6}, AZ); cuadro(g, 6, 0, 1); ASAS.forEach(k => { if (verAsa(b, k)) cuadro(asa(b, k), 4.5); }); }
     if (op && (op.k === 'esc' || op.k === 'crea')) etiq(num(uni(b.width)) + ' × ' + num(uni(b.height)) + ' ' + S.doc.u, c.x + 14, c.y + 18);
     if (op && op.k === 'gir') etiq(num(op.a, 0) + '°', giro(b).x + 14, giro(b).y);
     const g = gradAsas(); if (g) { linea(g[1], g[2], '#fff', 4); linea(g[1], g[2], '#1F2433', 1.6); const st = g[0].gradient.stops; [[g[1], st[0]], [g[2], st[st.length - 1]]].forEach(([p, s]) => { cuadro(p, 7, 0, 1, '#1F2433'); ox.beginPath(); ox.arc(p.x, p.y, 5, 0, 7); ox.fillStyle = hex(s.color); ox.fill(); }); }
   }
-  if (pen) dibPluma();
+  if (S.tool === 'rec') dibRec(); if (pen) dibPluma();
   if (op && op.marco) { const a = p2s(op.marco.topLeft), c = p2s(op.marco.bottomRight); ox.fillStyle = 'rgba(47,111,222,.1)'; ox.strokeStyle = AZ; ox.lineWidth = 1; ox.fillRect(a.x, a.y, c.x - a.x, c.y - a.y); ox.strokeRect(a.x, a.y, c.x - a.x, c.y - a.y); }
   sg.forEach(([o, v]) => vh(o, v, MG)); if (S.reglas) dibReglas(W, H);
 }
@@ -388,13 +400,13 @@ const TOOLS = [
   ['rect', 'Rectángulo', 'R', '<rect x="4" y="6" width="16" height="12" rx="1"/>', 'Arrastra para dibujar. Con Mayús sale un cuadrado. Con Alt crece desde el centro.'],
   ['elip', 'Elipse', 'E', '<ellipse cx="12" cy="12" rx="9" ry="7"/>', 'Arrastra para dibujar. Con Mayús sale un círculo. Con Alt crece desde el centro.'],
   ['form', 'Más formas', 'F', '<path d="M12 3l2.600 5.600 6 .7-4.500 4.100 1.200 6L12 16.400 6.700 19.400l1.200-6L3.400 9.300l6-.7z"/>', 'Elige la forma en el panel y arrastra en la hoja. Con Mayús mantiene la proporción.'],
-  ['txt', 'Texto', 'T', '<path d="M5 6V4h14v2M12 4v16M9 20h6"/>', 'Pulsa en la hoja y escribe.'],
+  ['txt', 'Texto', 'T', '<path d="M5 6V4h14v2M12 4v16M9 20h6"/>', 'Pulsa en la hoja y escribe. Si arrastras, sale una caja y el texto salta de línea solo.'],
   ['cue', 'Cuentagotas', 'I', '<path d="M13 6l5 5M14 9l-8 8-2 3 3-2 8-8M15 5l1.500-1.500a2 2 0 0 1 3 0l1 1a2 2 0 0 1 0 3L19 9z"/>', 'Pulsa un objeto para copiar su color y su trazo a lo que tengas seleccionado.'],
   ['man', 'Mover la vista', 'H', '<path d="M12 3v18M3 12h18M12 3L9.500 5.500M12 3l2.500 2.500M12 21l-2.500-2.500M12 21l2.500-2.500M3 12l2.500-2.500M3 12l2.500 2.500M21 12l-2.500-2.500M21 12l-2.500 2.500"/>', 'Arrastra para mover la hoja. También con la barra espaciadora o con dos dedos.']
 ];
 const ic = p => '<svg class="i" viewBox="0 0 24 24" aria-hidden="true">' + p + '</svg>';
 function herr(t) {
-  if (pen && t !== 'plu') finPluma(); cierraTxt(); S.tool = t; S.ns = []; S.nit = null; $('#pist').textContent = TOOLS.find(x => x[0] === t)[4]; if (t === 'nod' && S.sel[0]) ponNodos(S.sel[0]);
+  if (pen && t !== 'plu') finPluma(); cierraTxt(); S.tool = t; S.ns = []; S.nit = null; $('#pist').textContent = t === 'rec' ? 'Pulsa sobre el color que quieras quitar o repasa con el pincel. Pulsa Esc cuando termines.' : TOOLS.find(x => x[0] === t)[4]; if (t === 'nod' && S.sel[0]) ponNodos(S.sel[0]);
   $$('#tb [data-h]').forEach(b => b.setAttribute('aria-pressed', b.dataset.h === t)); cursor(); panel(); pinta();
 }
 function cursor(c) { ov.style.cursor = c || (espacio || S.tool === 'man' ? 'grab' : S.tool === 'sel' || S.tool === 'nod' ? 'default' : S.tool === 'txt' ? 'text' : 'crosshair'); }
@@ -415,7 +427,13 @@ function opMover(p0, alt) {
     const q = iman(b.topLeft.add(d), lin, [[0, b.width / 2, b.width], [0, b.height / 2, b.height]]).subtract(b.topLeft); mover(L, q.subtract(v)); v = q; pinta();
   }, end() { if (ya) commit(); }, cancel() { if (copia1) { L.forEach(i => i.remove()); S.sel = []; } else mover(L, v.multiply(-1)); }};
 }
+function opCaja(a) {
+  const it = S.sel[0]; pliega(it); const d0 = it.data, an0 = d0.txt.an; let p0 = null, ya = false;
+  const pon1 = (an, dx) => { const i = S.sel[0]; i.data = {...d0, txt: {...d0.txt, an}, m: [...d0.m.slice(0, 4), d0.m[4] + dx, d0.m[5]]}; rehace(i); };
+  return {k: 'esc', move(e, p) { if (!p0) p0 = p; ya = true; const an = Math.max(d0.txt.s, an0 + (p.x - p0.x) * a[0]); pon1(an, a[0] < 0 ? an0 - an : 0); }, end() { if (ya) commit(); }, cancel() { pon1(an0, 0); }};
+}
 function opEscala(a) {
+  const u = S.sel[0]; if (S.sel.length === 1 && esT(u) && u.data.txt.an && !a[1] && Math.abs(u.data.m[1]) < 1e-6 && u.data.m[0] > 0) return opCaja(a);
   const L = S.sel, b = bb(L), lin = lineas(L), prop0 = L.every(i => esR(i) || esT(i) || esG(i)), as = new Point(b.center.x + a[0] * b.width / 2, b.center.y + a[1] * b.height / 2); let pm = new Matrix(), ya = false, p0 = null;
   const pon1 = m => { const dl = m.appended(pm.inverted()); L.forEach(i => xf(i, dl)); pm = m; };
   return {k: 'esc', move(e, p) {
@@ -503,10 +521,10 @@ function abajo(e) {
   if ($('#edTxt')) { cierraTxt(); if (t === 'txt') { herr('sel'); return null; } }
   if (e.button === 1 || espacio || t === 'man') { cursor('grabbing'); return opVista(sx, sy); }
   if (S.reglas && (sx < RG || sy < RG)) { if (sx < RG && sy < RG) return null; const g = {o: sx < RG ? 'v' : 'h', p: -1e6}; S.guias.push(g); return opGuia(g, 1); }
-  if (t === 'sel') return abajoSel(e, p, sp, tol); if (t === 'nod') return abajoNod(e, p, sp, tol);
+  if (t === 'rec') return abajoRec(e, p); if (t === 'sel') return abajoSel(e, p, sp, tol); if (t === 'nod') return abajoNod(e, p, sp, tol);
   if (t === 'cue') { const h = golpe(p, 5); if (!h || !(h instanceof PathItem)) return null; const L = S.sel; tomaEstilo(h); if (L.length && !L.includes(h)) { L.forEach(i => vect(i).forEach(v => estilo(v))); commit(); } else panel(); return null; }
   if (!libre()) return null;
-  if (t === 'txt') { const i = coge(p, 5); if (esT(i)) { sel([i]); editaTxt(i); } else nuevoTxt(p); return null; }
+  if (t === 'txt') { const i = coge(p, 5); if (esT(i)) { sel([i]); editaTxt(i); return null; } sel([], 1); return opMarco(p, m => { if (m && m.width * z() > 24) nuevoTxt(m.topLeft, null, m.width); else nuevoTxt(p); }); }
   if (t === 'plu') return abajoPlu(e, p, sp, tol); if (t === 'lap') return opLapiz(p); if (t === 'pin') return opPincel(p, e); if (t === 'lin') return opLinea(p);
   return opForma(t === 'form' ? S.forma : t, p);
 }
@@ -539,8 +557,8 @@ ov.addEventListener('wheel', e => { e.preventDefault(); const [x, y] = xy(e); if
 ov.addEventListener('contextmenu', e => { e.preventDefault(); if (pen) return; const [x, y] = xy(e), i = coge(s2p(x, y), 5); if (i && !S.sel.includes(i)) sel([i]); abrePop(MENUS.obj(), e.clientX, e.clientY); });
 
 /* ================= editar texto ================= */
-async function nuevoTxt(p, texto) {
-  const t = {t: texto || 'Texto', ...S.txt}; try { await fuente(t.f, t.b); } catch (e) { return; }
+async function nuevoTxt(p, texto, an) {
+  const t = {t: texto || (an ? 'Escribe aquí el texto de la caja' : 'Texto'), ...S.txt}; if (!an && t.al === 'just') t.al = 'left'; if (an) { t.an = an; t.s = Math.min(t.s, Math.max(S.doc.h / 60, an / 9)); p = p.add(new Point(0, t.s)); } try { await fuente(t.f, t.b); } catch (e) { return; }
   const i = haceTxt(t); i.data = {txt: t, m: [1, 0, 0, 1, p.x, p.y], id: nid()}; i.translate(p); mete(i); estilo(i); i.strokeColor = null; if (!i.fillColor) i.fillColor = '#1F2433'; sel([i]); if (texto) commit(); else editaTxt(i, 1); return i;
 }
 function editaTxt(i, nuevo) {
@@ -554,13 +572,13 @@ function cierraTxt(calla) {
   if (!i.data.txt.t.trim()) { i.remove(); S.sel = []; if (ini == null) { menu(); panel(); pinta(); return; } } if (i.data.txt.t !== ini) commit();
 }
 async function cambiaTxt(o, fin) {
-  Object.assign(S.txt, o); const t0 = S.sel.filter(esT); for (const i of t0) { const t = {...i.data.txt, ...o}; try { await fuente(t.f, t.b); } catch (e) { return; } }
+  Object.assign(S.txt, o); delete S.txt.an; const t0 = S.sel.filter(esT); for (const i of t0) { const t = {...i.data.txt, ...o}; try { await fuente(t.f, t.b); } catch (e) { return; } }
   S.sel.filter(esT).forEach(i => { i.data = {...i.data, txt: {...i.data.txt, ...o}}; rehace(i); }); if (fin && t0.length) commit(); else { pinta(); if (fin) panel(); }
 }
 
 /* ================= imágenes ================= */
 function cargaImg(id, src, alfa) { return new Promise((ok, ko) => { const e = new Image(); e.onload = () => { IMG[id] = {src, el: e, alfa}; ok(IMG[id]); }; e.onerror = ko; e.src = src; }); }
-const hayAdj = a => !!a && !!(a.br || a.co || a.sa || a.gr || a.du);
+const hayAdj = a => !!a && !!(a.br || a.co || a.sa || a.gr || a.du || a.en || a.mk);
 async function meteImagen(file) {
   if (!libre()) return;
   try {
@@ -569,11 +587,17 @@ async function meteImagen(file) {
     const id = 'i' + Date.now().toString(36) + (S.id++), g = await cargaImg(id, c.toDataURL(alfa ? 'image/png' : 'image/jpeg', .88), alfa), r = new Raster({insert: false}); r.setImage(g.el); r.data = {img: id, id: nid()}; r.scale(Math.min(S.doc.w * .8 / c.width, S.doc.h * .8 / c.height)); r.position = hoja().center; mete(r); S.sel = [r]; commit(); herr('sel');
   } catch (e) { console.error(e); aviso('No se ha podido leer esa imagen.'); }
 }
-function ajusta(r) {
-  const g = IMG[r.data.img], a = r.data.adj || {}; if (!g) return; const m = r.matrix.clone(); if (!hayAdj(a)) { r.setImage(g.el); r.matrix = m; return pinta(); }
-  const c = document.createElement('canvas'); c.width = g.el.naturalWidth; c.height = g.el.naturalHeight; const x = c.getContext('2d'); x.drawImage(g.el, 0, 0); const d = x.getImageData(0, 0, c.width, c.height), q = d.data, br = (a.br || 0) * 1.6, co = Math.pow(1 + (a.co || 0) / 100, 1.6), sa = a.gr ? 0 : 1 + (a.sa || 0) / 100, h = s => { const k = new Color(s); return [k.red * 255, k.green * 255, k.blue * 255]; }, A = a.du && h(a.du[0]), B = a.du && h(a.du[1]);
+/* color y enfoque primero, recorte después. El paso intermedio se guarda porque al borrar con el pincel se usa en cada movimiento */
+function ajusta(r, soloBase) {
+  const g = IMG[r.data.img], a = r.data.adj || {}; if (!g) return; const m = r.matrix.clone(), kb = JSON.stringify([r.data.img, a.br || 0, a.co || 0, a.sa || 0, a.gr || 0, a.du || 0, a.en || 0]); let c;
+  if (baseC && baseC.k === kb) c = baseC.c; else { c = colorea(g, a); baseC = {k: kb, c}; } if (soloBase) return c;
+  if (!hayAdj(a)) r.setImage(g.el); else r.setImage(a.mk && MASK[a.mk] ? conM(c, lienzoM(MASK[a.mk])) : c); r.matrix = m; pinta();
+}
+function colorea(g, a) {
+  const c = document.createElement('canvas'); c.width = g.el.naturalWidth; c.height = g.el.naturalHeight; const x = c.getContext('2d', {willReadFrequently: true}); x.drawImage(g.el, 0, 0); if (!(a.br || a.co || a.sa || a.gr || a.du)) return enfoca(c, a.en || 0);
+  const d = x.getImageData(0, 0, c.width, c.height), q = d.data, br = (a.br || 0) * 1.6, co = Math.pow(1 + (a.co || 0) / 100, 1.6), sa = a.gr ? 0 : 1 + (a.sa || 0) / 100, h = s => { const k = new Color(s); return [k.red * 255, k.green * 255, k.blue * 255]; }, A = a.du && h(a.du[0]), B = a.du && h(a.du[1]);
   for (let i = 0; i < q.length; i += 4) { const l = .299 * q[i] + .587 * q[i + 1] + .114 * q[i + 2]; let v0 = (l + (q[i] - l) * sa - 128) * co + 128 + br, v1 = (l + (q[i + 1] - l) * sa - 128) * co + 128 + br, v2 = (l + (q[i + 2] - l) * sa - 128) * co + 128 + br; if (A) { const t = Math.max(0, Math.min(1, (.299 * v0 + .587 * v1 + .114 * v2) / 255)); v0 = A[0] + (B[0] - A[0]) * t; v1 = A[1] + (B[1] - A[1]) * t; v2 = A[2] + (B[2] - A[2]) * t; } q[i] = v0; q[i + 1] = v1; q[i + 2] = v2; }
-  x.putImageData(d, 0, 0); r.setImage(c); r.matrix = m; pinta();
+  x.putImageData(d, 0, 0); return enfoca(c, a.en || 0);
 }
 const guion = u => guion[u] || (guion[u] = new Promise((ok, ko) => { const s = document.createElement('script'); s.src = u; s.onload = ok; s.onerror = () => { delete guion[u]; ko(new Error(u)); }; document.head.appendChild(s); }));
 const vectDe = g => { const o = []; (function f(i) { if (i instanceof PathItem) o.push(i); else if (i.children) i.children.slice().forEach(f); })(g); return o; };
@@ -653,14 +677,86 @@ function trazoForma() {
     r.strokeColor = null; r.fillColor = v.strokeColor; r.fillRule = 'nonzero'; r.data = {id: nid(), nom: 'Trazo'}; r.insertAbove(v); if (v.fillColor) v.strokeColor = null; else v.remove(); R.push(r);
   })); S.sel = R.filter(r => r.parent instanceof Layer || r.parent === S.dentro); commit();
 }
-function txtCurva() { const t = S.sel.find(esT), c = S.sel.find(i => i !== t && i instanceof PathItem); if (!t || !c) return aviso('Selecciona un texto y un trazado.'); const p = trs(c)[0]; pliega(t); const m = t.data.m, k = Math.hypot(m[0], m[1]); t.data = {...t.data, txt: {...t.data.txt, s: t.data.txt.curva ? t.data.txt.s : t.data.txt.s * k, curva: p.pathData, al: p.closed ? 'left' : 'center', ini: 0, sep: 0, inv: false}, m: [1, 0, 0, 1, 0, 0], rot: 0}; c.remove(); S.sel = [t]; rehace(t); commit(); }
+function txtCurva() { const t = S.sel.find(esT), c = S.sel.find(i => i !== t && i instanceof PathItem); if (!t || !c) return aviso('Selecciona un texto y un trazado.'); const p = trs(c)[0]; pliega(t); const m = t.data.m, k = Math.hypot(m[0], m[1]); t.data = {...t.data, txt: {...t.data.txt, s: t.data.txt.curva ? t.data.txt.s : t.data.txt.s * k, an: 0, curva: p.pathData, al: p.closed ? 'left' : 'center', ini: 0, sep: 0, inv: false}, m: [1, 0, 0, 1, 0, 0], rot: 0}; c.remove(); S.sel = [t]; rehace(t); commit(); }
 function circulo(n, donde, tot) { const L = orden(S.sel), b = bb(), c = donde === 'hoja' ? hoja().center : donde === 'centro' ? b.center : b.bottomCenter, a = tot >= 360 ? 360 / n : tot / (n - 1), R = L.slice(); for (let k = 1; k < n; k++) { const m = new Matrix().rotate(a * k, c); L.forEach(i => { const q = renueva(i.clone(NI)); padre().addChild(q); xf(q, m); R.push(q); }); } S.sel = R; commit(); }
 function cuadricula(f, c, gx, gy, med) { const L = orden(S.sel), b = bb(), R = L.slice(); if (f * c * L.length > 1500) return aviso('Son demasiadas copias. Prueba con menos filas o columnas.'); if (f * c < 2) return; for (let y = 0; y < f; y++) for (let x = 0; x < c; x++) { if (!x && !y) continue; const v = new Point(x * (b.width + gx) + (med && y % 2 ? (b.width + gx) / 2 : 0), y * (b.height + gy)); L.forEach(i => { const q = renueva(i.clone(NI)); padre().addChild(q); mover([q], v); R.push(q); }); } S.sel = R; agrupa(); }
+
+/* ================= sombra ================= */
+/* la sombra se guarda como dato {c, a, d, g, b}. En pantalla se pinta el objeto aparte y se proyecta. En los archivos se escribe como filtro SVG */
+const dibItem = P.Item.prototype.draw, lienzos = []; let nivel = 0;
+const desSom = s => [s.d * Math.cos(s.g * Math.PI / 180), s.d * Math.sin(s.g * Math.PI / 180)];
+P.Item.prototype.draw = function (ctx, param, ps) {
+  const s = this._data && this._data.so; if (!s || param.clip || !this._visible) return dibItem.call(this, ctx, param, ps);
+  const W = ctx.canvas.width, H = ctx.canvas.height, t = ctx.getTransform(), k = Math.hypot(t.a, t.b), c = lienzos[nivel] || (lienzos[nivel] = document.createElement('canvas')); if (c.width !== W || c.height !== H) { c.width = W; c.height = H; }
+  const x = c.getContext('2d'); x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, W, H); x.setTransform(t); nivel++; try { dibItem.call(this, x, param, ps); } finally { nivel--; }
+  const [dx, dy] = desSom(s); ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.shadowColor = rgba(s.c, s.a).toCSS(); ctx.shadowBlur = s.b * k; ctx.shadowOffsetX = dx * k; ctx.shadowOffsetY = dy * k; if (this._blendMode !== 'normal') ctx.globalCompositeOperation = this._blendMode; ctx.drawImage(c, 0, 0); ctx.restore();
+};
+const repinta = () => { P.project._needsUpdate = true; P.view.requestUpdate(); pinta(); };
+const conSombra = () => visibles().some(function f(i) { return !!i.data.so || (esG(i) && i.children.some(f)); });
+function filtroSombra(i, n) {
+  const s = i.data.so; if (!s) return n; const N = (e, a, p) => { const q = document.createElementNS('http://www.w3.org/2000/svg', e); Object.entries(a).forEach(([k, v]) => q.setAttribute(k, v)); if (p) p.appendChild(q); return q; }, r3 = v => +v.toFixed(3), id = 'sombra-' + i.data.id, [dx, dy] = desSom(s), b = i.strokeBounds.expand(2 * (Math.abs(s.d) + s.b * 2 + 4)), g = N('g', {filter: 'url(#' + id + ')'}), f = N('filter', {id, filterUnits: 'userSpaceOnUse', x: r3(b.x), y: r3(b.y), width: r3(b.width), height: r3(b.height), 'color-interpolation-filters': 'sRGB'}, g);
+  N('feGaussianBlur', {in: 'SourceAlpha', stdDeviation: r3(s.b / 2), result: 'b'}, f); N('feOffset', {in: 'b', dx: r3(dx), dy: r3(dy), result: 'o'}, f); N('feFlood', {'flood-color': s.c, 'flood-opacity': s.a}, f); N('feComposite', {in2: 'o', operator: 'in', result: 's'}, f); const m = N('feMerge', {}, f); N('feMergeNode', {in: 's'}, m); N('feMergeNode', {in: 'SourceGraphic'}, m);
+  if (n.style && n.style.mixBlendMode) { g.style.mixBlendMode = n.style.mixBlendMode; n.style.mixBlendMode = ''; } if (n.getAttribute('visibility') === 'hidden') g.setAttribute('visibility', 'hidden'); g.appendChild(n); return g;
+}
+
+/* ================= recorte del fondo de una foto ================= */
+/* cada recorte es una lista de transparencias que no se modifica nunca. Así deshacer solo tiene que volver a la anterior */
+const MASK = {}, REC = {m: 'color', tol: 28, tam: 0, unida: true, sua: true}; let baseC = null;
+const medM = g => { const w = g.el.naturalWidth, h = g.el.naturalHeight, k = Math.min(1, 1400 / Math.max(w, h)); return [Math.round(w * k), Math.round(h * k)]; };
+function ponMask(w, h, d) { const id = 'm' + Date.now().toString(36) + (S.id++); MASK[id] = {w, h, d}; return id; }
+function lienzoM(m) { const c = document.createElement('canvas'); c.width = m.w; c.height = m.h; const x = c.getContext('2d'), i = x.createImageData(m.w, m.h); for (let k = 0, q = 3; k < m.d.length; k++, q += 4) i.data[q] = m.d[k]; x.putImageData(i, 0, 0); return c; }
+function deLienzoM(c) { const d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data, o = new Uint8ClampedArray(c.width * c.height); for (let k = 0, q = 3; k < o.length; k++, q += 4) o[k] = d[q]; return o; }
+const maskSrc = id => MASK[id].src || (MASK[id].src = lienzoM(MASK[id]).toDataURL());
+const cargaMask = (id, src) => new Promise((ok, ko) => { const e = new Image(); e.onload = () => { const c = document.createElement('canvas'); c.width = e.naturalWidth; c.height = e.naturalHeight; c.getContext('2d').drawImage(e, 0, 0); MASK[id] = {w: c.width, h: c.height, d: deLienzoM(c), src}; ok(); }; e.onerror = ko; e.src = src; });
+const conM = (c, m) => { const o = document.createElement('canvas'); o.width = c.width || c.naturalWidth; o.height = c.height || c.naturalHeight; const x = o.getContext('2d'); x.drawImage(c, 0, 0, o.width, o.height); if (m) { x.globalCompositeOperation = 'destination-in'; x.imageSmoothingQuality = 'high'; x.drawImage(m, 0, 0, o.width, o.height); } return o; };
+const maskDe = r => { const g = IMG[r.data.img], a = r.data.adj || {}; if (a.mk && MASK[a.mk]) return MASK[a.mk]; const [w, h] = medM(g); return {w, h, d: new Uint8ClampedArray(w * h).fill(255)}; };
+function cambiaMask(r, w, h, d) { r.data = {...r.data, adj: {...(r.data.adj || {}), mk: d ? ponMask(w, h, d) : null}}; ajusta(r); commit(); }
+/* desenfoque de caja en tres pasadas, con la transparencia ya multiplicada */
+function borroso(d, w, h, rad) {
+  let a = new Float32Array(d.length), b = new Float32Array(d.length); for (let i = 0; i < d.length; i += 4) { const k = d[i + 3] / 255; a[i] = d[i] * k; a[i + 1] = d[i + 1] * k; a[i + 2] = d[i + 2] * k; a[i + 3] = d[i + 3]; }
+  const pasa = (s, o, n, m, sn, sm) => { const f = 1 / (2 * rad + 1); for (let y = 0; y < m; y++) for (let c = 0; c < 4; c++) { const q = y * sm + c; let v = 0; for (let x = -rad; x <= rad; x++) v += s[q + Math.max(0, Math.min(n - 1, x)) * sn]; for (let x = 0; x < n; x++) { o[q + x * sn] = v * f; v += s[q + Math.min(n - 1, x + rad + 1) * sn] - s[q + Math.max(0, x - rad) * sn]; } } };
+  for (let k = 0; k < 3; k++) { pasa(a, b, w, h, 4, 4 * w); pasa(b, a, h, w, 4 * w, 4); }
+  for (let i = 0; i < a.length; i += 4) { const k = a[i + 3] ? 255 / a[i + 3] : 0; a[i] *= k; a[i + 1] *= k; a[i + 2] *= k; } return a;
+}
+function enfoca(c, v) {
+  if (!v) return c; const w = c.width, h = c.height; if (v > 0) { const x = c.getContext('2d'), i = x.getImageData(0, 0, w, h), d = i.data, b = borroso(d, w, h, Math.max(1, Math.round(Math.max(w, h) / 900))), k = v / 45; for (let q = 0; q < d.length; q += 4) for (let j = 0; j < 3; j++) d[q + j] = d[q + j] + (d[q + j] - b[q + j]) * k; x.putImageData(i, 0, 0); return c; }
+  const R = Math.max(w, h) * Math.pow(-v / 100, 1.6) * .035, f = Math.max(1, R / 4), W = Math.max(2, Math.round(w / f)), H = Math.max(2, Math.round(h / f)), s = document.createElement('canvas'); s.width = W; s.height = H; const x = s.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(c, 0, 0, W, H); const i = x.getImageData(0, 0, W, H); i.data.set(borroso(i.data, W, H, Math.max(1, Math.round(R / f)))); x.putImageData(i, 0, 0); const o = document.createElement('canvas'); o.width = w; o.height = h; const y = o.getContext('2d'); y.imageSmoothingQuality = 'high'; y.drawImage(s, 0, 0, w, h); return o;
+}
+/* quita de la transparencia lo que se parece al color de los puntos de partida */
+function quitaColor(r, puntos, auto) {
+  const g = IMG[r.data.img], m = maskDe(r), w = m.w, h = m.h, c = document.createElement('canvas'); c.width = w; c.height = h; const x = c.getContext('2d', {willReadFrequently: true}); x.drawImage(g.el, 0, 0, w, h); const d = x.getImageData(0, 0, w, h).data, z1 = new Uint8Array(w * h), T2 = Math.pow(REC.tol * 2.2, 2), pila = [];
+  const dist = (i, C) => { const q = i * 4, a = d[q] - C[0], b = d[q + 1] - C[1], e = d[q + 2] - C[2]; return .9 * a * a + 1.4 * b * b + .7 * e * e; }, media = i => { let a = 0, b = 0, e = 0, n = 0; const X = i % w, Y = (i - X) / w; for (let v = -1; v <= 1; v++) for (let u = -1; u <= 1; u++) { const p = X + u, q = Y + v; if (p < 0 || q < 0 || p >= w || q >= h) continue; const k = (q * w + p) * 4; a += d[k]; b += d[k + 1]; e += d[k + 2]; n++; } return [a / n, b / n, e / n]; };
+  const llena = (i0, C) => { if (z1[i0] || dist(i0, C) > T2) return; pila.push(i0); z1[i0] = 1; while (pila.length) { const i = pila.pop(), X = i % w; if (X > 0 && !z1[i - 1] && dist(i - 1, C) <= T2) { z1[i - 1] = 1; pila.push(i - 1); } if (X < w - 1 && !z1[i + 1] && dist(i + 1, C) <= T2) { z1[i + 1] = 1; pila.push(i + 1); } if (i >= w && !z1[i - w] && dist(i - w, C) <= T2) { z1[i - w] = 1; pila.push(i - w); } if (i < w * (h - 1) && !z1[i + w] && dist(i + w, C) <= T2) { z1[i + w] = 1; pila.push(i + w); } } };
+  if (auto) { const B = []; for (let X = 0; X < w; X += 3) B.push(X, (h - 1) * w + X); for (let Y = 0; Y < h; Y += 3) B.push(Y * w, Y * w + w - 1); const med = j => { const v = B.map(i => d[i * 4 + j]).sort((a, b) => a - b); return v[v.length >> 1]; }, M = [med(0), med(1), med(2)]; B.forEach(i => { if (dist(i, M) <= T2 * 2.2) llena(i, media(i)); }); }
+  else puntos.forEach(i => { const C = media(i); if (REC.unida) llena(i, C); else for (let k = 0; k < z1.length; k++) if (dist(k, C) <= T2) z1[k] = 1; });
+  /* borde suave. Se mira cuántos vecinos se quitan y se come medio píxel para que no quede halo */
+  const o = new Uint8ClampedArray(m.d); let n = 0; for (let Y = 0; Y < h; Y++) for (let X = 0; X < w; X++) { const i = Y * w + X; if (z1[i]) { if (o[i]) n++; o[i] = 0; continue; } if (!REC.sua || !o[i]) continue; let v = 0; for (let b = -1; b <= 1; b++) for (let a = -1; a <= 1; a++) { const p = X + a, q = Y + b; if (p >= 0 && q >= 0 && p < w && q < h && z1[q * w + p]) v++; } if (v >= 7) o[i] = 0; else if (v) o[i] = Math.min(o[i], 255 * Math.max(0, 1 - v / 6)); }
+  if (!n) return aviso('Ahí no hay nada que quitar. Prueba a subir la tolerancia.'); if (n > .985 * w * h) return aviso('Se borraría toda la foto. Baja la tolerancia.'); cambiaMask(r, w, h, o);
+}
+const enFoto = (r, p) => { const q = r.matrix.inverseTransform(p), g = IMG[r.data.img], w = g.el.naturalWidth, h = g.el.naturalHeight; return [q.x / w + .5, q.y / h + .5]; };
+const recFoto = () => S.tool === 'rec' && S.sel.length === 1 && esR(S.sel[0]) ? S.sel[0] : null;
+function abajoRec(e, p) {
+  const r = recFoto(); if (!r) { herr('sel'); return null; } const m = maskDe(r), [u, v] = enFoto(r, p);
+  if (REC.m === 'color') { if (u < 0 || v < 0 || u >= 1 || v >= 1) return null; quitaColor(r, [Math.floor(v * m.h) * m.w + Math.floor(u * m.w)]); return null; }
+  const M = lienzoM(m), x = M.getContext('2d'), base = ajusta(r, 1), k = m.w / IMG[r.data.img].el.naturalWidth / Math.sqrt(Math.abs(r.matrix.a * r.matrix.d - r.matrix.b * r.matrix.c)), R = Math.max(.7, REC.tam / 2 * k * (REC.m === 'recuperar' ? 1.18 : 1)), mt = r.matrix.clone(), da = r.data; let a = [u * m.w, v * m.h], raf = 0;
+  x.globalCompositeOperation = REC.m === 'borrar' ? 'destination-out' : 'source-over'; const pon1 = (X, Y) => { const g = x.createRadialGradient(X, Y, 0, X, Y, R); g.addColorStop(0, '#000'); g.addColorStop(REC.sua ? .7 : .97, '#000'); g.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = g; x.fillRect(X - R, Y - R, 2 * R, 2 * R); };
+  const ver = () => { raf = 0; if (!r.parent) return; r.setImage(conM(base, M)); r.matrix = mt; pinta(); }; pon1(...a); ver();
+  return {k: 'rec', move(e2, p2) { const [q, s] = enFoto(r, p2), b = [q * m.w, s * m.h], n = Math.max(1, Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / (R / 4))); for (let i = 1; i <= n; i++) pon1(a[0] + (b[0] - a[0]) * i / n, a[1] + (b[1] - a[1]) * i / n); a = b; if (!raf) raf = requestAnimationFrame(ver); }, end() { cancelAnimationFrame(raf); cambiaMask(r, m.w, m.h, deLienzoM(M)); }, cancel() { cancelAnimationFrame(raf); r.data = da; ajusta(r); }};
+}
+function dibRec() {
+  const r = recFoto(); if (!r) return; const g = IMG[r.data.img].el, v = P.view.matrix, m = r.matrix;
+  if (REC.m === 'recuperar') { ox.save(); ox.globalAlpha = .3; ox.transform(v.a, v.b, v.c, v.d, v.tx, v.ty); ox.transform(m.a, m.b, m.c, m.d, m.tx, m.ty); ox.drawImage(g, -g.naturalWidth / 2, -g.naturalHeight / 2); ox.restore(); }
+  if (REC.m !== 'color' && !T) { const q = p2s(punt), R = REC.tam / 2 * z(); [['#fff', 3], ['#1F2433', 1.2]].forEach(([c, w]) => { ox.beginPath(); ox.arc(q.x, q.y, Math.max(2, R), 0, 7); ox.strokeStyle = c; ox.lineWidth = w; ox.stroke(); }); }
+}
+function hRec() {
+  const r = recFoto(), pin = REC.m !== 'color'; return `<div class="bl"><h3>Quitar el fondo</h3><button class="b w pri" id="rA" style="margin:0 0 10px">Quitar el fondo de los bordes</button>${seg('rm', [['color', 'Por color'], ['borrar', 'Borrar'], ['recuperar', 'Recuperar']], REC.m, 'Forma de recortar')}<p class="mut">${{color: 'Pulsa en la foto sobre el color que quieras quitar. Repite las veces que haga falta.', borrar: 'Pasa el pincel por lo que sobra.', recuperar: 'Pasa el pincel por lo que se haya borrado de más. La foto entera se ve en claro como guía.'}[REC.m]}</p>${pin ? ran('rT', 'Tamaño', 2, Math.round(Math.max(S.doc.w, S.doc.h) / 5), Math.round(REC.tam)) : ran('rO', 'Tolerancia', 4, 90, REC.tol) + `<label class="f" style="margin-top:8px"><input type="checkbox" id="rU" ${REC.unida ? 'checked' : ''}> Solo la zona que toca donde pulsas</label>`}<label class="f" style="margin-top:8px"><input type="checkbox" id="rS" ${REC.sua ? 'checked' : ''}> Borde suave</label><button class="b w" id="rV" ${r.data.adj && r.data.adj.mk ? '' : 'disabled'}>Volver a la foto entera</button><button class="b w" id="rL">Listo</button><p class="mut">Funciona mejor cuando el fondo es liso. Si no lo es, quita lo que puedas por color y repasa con el pincel.</p></div>`;
+}
+function abreRec() { REC.tam = REC.tam && REC.tam < S.doc.w / 3 ? REC.tam : Math.round(Math.max(S.doc.w, S.doc.h) / 25); S.tab = 'dis'; herr('rec'); }
 
 /* ================= exportar ================= */
 function svgNodo(o) {
   o = o || {}; const s = o.sangre || 0, r = o.rect || new Rectangle(-s, -s, S.doc.w + 2 * s, S.doc.h + 2 * s); fondo.remove(); let n;
-  try { n = P.project.exportSVG({bounds: r, matrix: new Matrix(), precision: 3, embedImages: true}); } finally { P.project.insertLayer(0, fondo); if (S.capa) S.capa.activate(); }
+  try { n = P.project.exportSVG({bounds: r, matrix: new Matrix(), precision: 3, embedImages: true, onExport: filtroSombra}); } finally { P.project.insertLayer(0, fondo); if (S.capa) S.capa.activate(); }
   n.querySelectorAll('[data-paper-data]').forEach(e => e.removeAttribute('data-paper-data')); n.querySelectorAll('[visibility=hidden]').forEach(e => e.remove());
   if (o.bg !== false && S.doc.bg) { const f = document.createElementNS('http://www.w3.org/2000/svg', 'rect'); Object.entries({x: r.x, y: r.y, width: r.width, height: r.height, fill: S.doc.bg}).forEach(([k, v]) => f.setAttribute(k, v)); const g = [...n.children].find(e => e.nodeName !== 'defs'); n.insertBefore(f, g || null); }
   n.setAttribute('width', o.px ? r.width : num(uni(r.width), 3) + S.doc.u); n.setAttribute('height', o.px ? r.height : num(uni(r.height), 3) + S.doc.u); return n;
@@ -676,7 +772,7 @@ const mezcla = () => visibles().some(function f(i) { return i.blendMode !== 'nor
 async function pdf(o) {
   o = o || {}; await guion('/studio/lib/jspdf.umd.min.js'); await guion('lib/svg2pdf.umd.min.js');
   const W = S.doc.w / MM, H = S.doc.h / MM, s = o.sangre || 0, m = o.marcas ? 7 : 0, e = s + m, w = W + 2 * e, h = H + 2 * e, d = new window.jspdf.jsPDF({unit: 'mm', format: [w, h], orientation: w > h ? 'l' : 'p', compress: true}); d.setProperties({title: S.doc.nom, creator: 'CreaStudio Diseño'});
-  let ras = mezcla(); if (!ras) { const n = svgNodo({sangre: s * MM, px: 1}); n.style.cssText = 'position:absolute;left:-99999px;top:0'; document.body.appendChild(n); try { await window.svg2pdf.svg2pdf(n, d, {x: m, y: m, width: W + 2 * s, height: H + 2 * s}); } catch (x) { console.error(x); ras = true; } n.remove(); }
+  let ras = mezcla() || conSombra(); if (!ras) { const n = svgNodo({sangre: s * MM, px: 1}); n.style.cssText = 'position:absolute;left:-99999px;top:0'; document.body.appendChild(n); try { await window.svg2pdf.svg2pdf(n, d, {x: m, y: m, width: W + 2 * s, height: H + 2 * s}); } catch (x) { console.error(x); ras = true; } n.remove(); }
   if (ras) d.addImage(enBlanco(await lienzo(Math.min(300 / 96, 7000 / Math.max(S.doc.w, S.doc.h)), {sangre: s * MM})), 'JPEG', m, m, W + 2 * s, H + 2 * s);
   if (m) { d.setFillColor(255, 255, 255); [[0, 0, w, m], [0, h - m, w, m], [0, 0, m, h], [w - m, 0, m, h]].forEach(q => d.rect(...q, 'F')); d.setDrawColor(0); d.setLineWidth(.15); [e, w - e].forEach(x => { d.line(x, 0, x, m - 1); d.line(x, h - m + 1, x, h); }); [e, h - e].forEach(y => { d.line(0, y, m - 1, y); d.line(w - m + 1, y, w, y); }); }
   return d.output('blob');
@@ -709,7 +805,7 @@ function form(t, F, ok, nota) {
 }
 const conCuidado = f => { if (todos().length && !S.reto && !S.pid && !confirm('El diseño actual no está guardado en tu biblioteca. ¿Empezar otro de todos modos?')) return; f(); };
 function nuevo(ini) {
-  const w = C.ventana(ini ? '¿Qué vas a diseñar?' : 'Nuevo diseño', D.FORMATOS.map((g, a) => `<h3>${g[0]}</h3><div class="gd">${g[1].map((f, b) => { const k = 40 / Math.max(f[1], f[2]); return `<button data-f="${a},${b}"><i class="hj" style="width:${f[1] * k}px;height:${f[2] * k}px"></i><span><b>${f[0]}</b><span>${f[1]} × ${f[2]} ${f[3]}</span></span></button>`; }).join('')}</div>`).join('') + `<h3>A tu medida</h3><div class="g3" style="max-width:420px;align-items:end"><label class="f col">Ancho<input type="number" id="nw" value="200" min="5" max="4000"></label><label class="f col">Alto<input type="number" id="nh" value="200" min="5" max="4000"></label><label class="f col">Unidad<select id="nu"><option>mm</option><option>px</option></select></label></div><button class="b pri" id="nl" style="margin-top:10px">Crear</button><h3 style="margin-top:20px">Aprende haciendo</h3><div class="gd"><button data-o="ret"><span><b>Retos</b><span>Construye la figura y se corrige sola</span></span></button><button data-o="enc"><span><b>Encargos</b><span>Diseña para un cliente inventado</span></span></button><button data-o="lec"><span><b>Lecciones</b><span>Nueve recorridos paso a paso</span></span></button></div>`, false);
+  const w = C.ventana(ini ? '¿Qué vas a diseñar?' : 'Nuevo diseño', D.FORMATOS.map((g, a) => `<h3>${g[0]}</h3><div class="gd">${g[1].map((f, b) => { const k = 40 / Math.max(f[1], f[2]); return `<button data-f="${a},${b}"><i class="hj" style="width:${f[1] * k}px;height:${f[2] * k}px"></i><span><b>${f[0]}</b><span>${f[1]} × ${f[2]} ${f[3]}</span></span></button>`; }).join('')}</div>`).join('') + `<h3>A tu medida</h3><div class="g3" style="max-width:420px;align-items:end"><label class="f col">Ancho<input type="number" id="nw" value="200" min="5" max="4000"></label><label class="f col">Alto<input type="number" id="nh" value="200" min="5" max="4000"></label><label class="f col">Unidad<select id="nu"><option>mm</option><option>px</option></select></label></div><button class="b pri" id="nl" style="margin-top:10px">Crear</button><h3 style="margin-top:20px">Aprende haciendo</h3><div class="gd"><button data-o="ret"><span><b>Retos</b><span>Construye la figura y se corrige sola</span></span></button><button data-o="enc"><span><b>Encargos</b><span>Diseña para un cliente inventado</span></span></button><button data-o="lec"><span><b>Lecciones</b><span>Once recorridos paso a paso</span></span></button></div>`, false);
   $$('[data-f]', w.body).forEach(b => { b.onclick = () => { const [x, y] = b.dataset.f.split(','); w.close(); conCuidado(() => nuevoDoc(...D.FORMATOS[x][1][y])); }; });
   $('#nl', w.body).onclick = () => { const l = v => Math.max(5, Math.min(4000, +v || 200)), a = l($('#nw').value), b = l($('#nh').value), u = $('#nu').value; w.close(); conCuidado(() => nuevoDoc('Libre', a, b, u)); }; $$('[data-o]', w.body).forEach(b => { b.onclick = () => { w.close(); ({ret: retos, enc: encargos, lec: lecciones})[b.dataset.o](); }; });
 }
@@ -816,9 +912,9 @@ function hCaja(i, b) {
 }
 function hTexto(i) {
   const tx = i && i.data.txt, t = tx || S.txt, k = tx ? Math.hypot(i.data.m[0], i.data.m[1]) : 1, F = fDe(t.f), G = [...new Set(D.FUENTES.map(f => f[2]))];
-  return `<div class="bl"><h3>Texto ${tx ? '<button class="b" id="tE" style="min-height:30px;padding:2px 10px">Editar</button>' : ''}</h3><label class="f col">Tipografía<select id="tf">${G.map(g => `<optgroup label="${g}">${opc(D.FUENTES.filter(f => f[2] === g), F[0])}</optgroup>`).join('')}</select></label><div class="g2" style="margin:9px 0"><label class="f"><span>Cuerpo</span><input type="number" id="ts" min="1" max="3000" step="1" value="${num(t.s * k * .75, 1)}" title="En puntos"></label><label class="f"><input type="checkbox" id="tb1" ${t.b && F[3] ? 'checked' : ''} ${F[3] ? '' : 'disabled'}> Negrita</label></div>${seg('al', [['left', 'Izquierda'], ['center', 'Centro'], ['right', 'Derecha']], t.al, 'Alineación')}${ran('tl', 'Entre letras', -10, 60, t.ls, 86)}${t.curva ? ran('ti', 'Recorrido', 0, 100, t.ini || 0, 86) + ran('tp', 'Separación', -100, 100, t.sep || 0, 86) + '<button class="b w" id="tv">Pasar al otro lado de la línea</button>' : ran('th', 'Entre líneas', 70, 220, Math.round(t.lh * 100), 86)}</div>`;
+  return `<div class="bl"><h3>Texto ${tx ? '<button class="b" id="tE" style="min-height:30px;padding:2px 10px">Editar</button>' : ''}</h3><label class="f col">Tipografía<select id="tf">${G.map(g => `<optgroup label="${g}">${opc(D.FUENTES.filter(f => f[2] === g), F[0])}</optgroup>`).join('')}</select></label><div class="g2" style="margin:9px 0"><label class="f"><span>Cuerpo</span><input type="number" id="ts" min="1" max="3000" step="1" value="${num(t.s * k * .75, 1)}" title="En puntos"></label><label class="f"><input type="checkbox" id="tb1" ${t.b && F[3] ? 'checked' : ''} ${F[3] ? '' : 'disabled'}> Negrita</label></div>${seg('al', [['left', 'Izq.'], ['center', 'Centro'], ['right', 'Der.']].concat(t.an ? [['just', 'Justif.']] : []), t.al, 'Alineación')}${tx && !t.curva ? `<label class="f" style="margin:0 0 8px"><input type="checkbox" id="tq" ${t.an ? 'checked' : ''}> Caja con salto de línea</label>` : ''}${ran('tl', 'Entre letras', -10, 60, t.ls, 86)}${t.curva ? ran('ti', 'Recorrido', 0, 100, t.ini || 0, 86) + ran('tp', 'Separación', -100, 100, t.sep || 0, 86) + '<button class="b w" id="tv">Pasar al otro lado de la línea</button>' : ran('th', 'Entre líneas', 70, 220, Math.round(t.lh * 100), 86)}</div>`;
 }
-function hImagen(i) { const a = i.data.adj || {}; return `<div class="bl"><h3>Imagen</h3>${ran('ajbr', 'Brillo', -100, 100, a.br || 0)}${ran('ajco', 'Contraste', -100, 100, a.co || 0)}${ran('ajsa', 'Saturación', -100, 100, a.sa || 0)}<label class="f" style="margin-top:8px"><input type="checkbox" id="agr" ${a.gr ? 'checked' : ''}> Blanco y negro</label><label class="f" style="margin-top:8px"><input type="checkbox" id="adu" ${a.du ? 'checked' : ''}> Dos tintas</label>${a.du ? `<div class="cc" style="margin-top:8px"><input type="color" id="ad0" value="${a.du[0]}" aria-label="Color de las sombras"><input type="color" id="ad1" value="${a.du[1]}" aria-label="Color de las luces"><span class="mut">Sombras y luces</span></div>` : ''}<button class="b w" id="avz">Vectorizar…</button><button class="b w" id="aor" ${hayAdj(a) ? '' : 'disabled'}>Volver a la original</button></div>`; }
+function hImagen(i) { const a = i.data.adj || {}; return `<div class="bl"><h3>Imagen</h3>${ran('ajbr', 'Brillo', -100, 100, a.br || 0)}${ran('ajco', 'Contraste', -100, 100, a.co || 0)}${ran('ajsa', 'Saturación', -100, 100, a.sa || 0)}<label class="f" style="margin-top:8px"><input type="checkbox" id="agr" ${a.gr ? 'checked' : ''}> Blanco y negro</label><label class="f" style="margin-top:8px"><input type="checkbox" id="adu" ${a.du ? 'checked' : ''}> Dos tintas</label>${a.du ? `<div class="cc" style="margin-top:8px"><input type="color" id="ad0" value="${a.du[0]}" aria-label="Color de las sombras"><input type="color" id="ad1" value="${a.du[1]}" aria-label="Color de las luces"><span class="mut">Sombras y luces</span></div>` : ''}${ran('ajen', 'Enfoque', -100, 100, a.en || 0)}<button class="b w pri" id="arf">Quitar el fondo…</button><button class="b w" id="avz">Vectorizar…</button><button class="b w" id="aor" ${hayAdj(a) ? '' : 'disabled'}>Volver a la original</button></div>`; }
 function hColor() {
   const p = S.est[S.pt]; let h = `<div class="bl"><h3>Color</h3>${seg('pt', [['fill', 'Relleno'], ['stroke', 'Trazo']], S.pt, 'Qué pintas')}${seg('ti', [['no', 'Ninguno'], ['liso', 'Liso'], ['lin', 'Lineal'], ['rad', 'Radial']], p.t, 'Tipo de color')}`;
   if (p.t === 'liso') h += `<div class="cc"><input type="color" id="cc" value="${p.c}" aria-label="Color"><input class="sel" type="text" id="ch" value="${p.c}" maxlength="7" aria-label="Código del color"></div>${ran('ca', 'Opacidad', 1, 100, Math.round(p.a * 100))}`;
@@ -828,12 +924,16 @@ function hColor() {
   if (S.pt === 'stroke' && p.t !== 'no') { const ds = [0, 1, 2.5, 5].reduce((a, b) => Math.abs(b - S.est.dash) < Math.abs(a - S.est.dash) ? b : a); h += `<div class="g2"><label class="f col">Grosor<input type="number" id="tw" min="0" max="500" step=".1" value="${num(uni(S.est.sw), 2)}"></label><label class="f col">Línea<select id="td">${opc([[0, 'Continua'], [1, 'Puntos'], [2.5, 'Rayas'], [5, 'Rayas largas']], ds)}</select></label><label class="f col">Puntas<select id="tc">${opc([['butt', 'Rectas'], ['round', 'Redondas'], ['square', 'Cuadradas']], S.est.cap)}</select></label><label class="f col">Uniones<select id="tj">${opc([['miter', 'En pico'], ['round', 'Redondas'], ['bevel', 'Cortadas']], S.est.join)}</select></label></div>`; }
   return h + '</div>';
 }
+function hSombra(i) {
+  const s = i.data.so, M = Math.max(S.doc.w, S.doc.h) / 10; return `<div class="bl"><h3>Sombra</h3><label class="f"><input type="checkbox" id="so" ${s ? 'checked' : ''}> Poner sombra</label>${s ? `<div class="cc" style="margin-top:9px"><input type="color" id="soc" value="${s.c}" aria-label="Color de la sombra"><span class="mut">Color</span></div>${ran('soa', 'Opacidad', 5, 100, Math.round(s.a * 100))}${ran('sod', 'Distancia', 0, 100, Math.round(100 * s.d / M))}${ran('sob', 'Difuminado', 0, 100, Math.round(100 * s.b / M))}${ran('sog', 'Dirección', 0, 360, Math.round(((s.g % 360) + 360) % 360))}` : ''}</div>`;
+}
 function hObjeto(L) {
   return `<div class="bl"><h3>Operaciones con formas</h3><div class="ib">${Object.entries(IB).map(([k, v]) => `<button data-bo="${k}" title="${v[0]}" aria-label="${v[0]}" ${L.length > 1 ? '' : 'disabled'} style="width:49px">${ic(v[1])}</button>`).join('')}</div>${L.length > 1 ? '' : '<p class="mut">Selecciona dos formas o más.</p>'}</div><div class="bl"><h3>Alinear ${L.length > 1 ? 'entre sí' : 'con la hoja'}</h3><div class="ib">${[['iz', 'A la izquierda'], ['ch', 'Centrar en horizontal'], ['de', 'A la derecha'], ['ar', 'Arriba'], ['cv', 'Centrar en vertical'], ['ab', 'Abajo']].map(x => `<button data-a="${x[0]}" title="${x[1]}" aria-label="${x[1]}">${ic(IA[x[0]])}</button>`).join('')}${L.length > 2 ? `<button data-re="x" title="Repartir en horizontal" aria-label="Repartir en horizontal">${ic(IA.rx)}</button><button data-re="y" title="Repartir en vertical" aria-label="Repartir en vertical">${ic(IA.ry)}</button>` : ''}</div></div>
-<div class="bl"><h3>Aspecto</h3>${ran('io', 'Opacidad', 0, 100, Math.round(L[0].opacity * 100))}<label class="f" style="margin-top:8px"><span style="min-width:78px">Fusión</span><select id="ib">${opc([['normal', 'Normal'], ['multiply', 'Multiplicar'], ['screen', 'Trama'], ['overlay', 'Superponer'], ['darken', 'Oscurecer'], ['lighten', 'Aclarar'], ['color', 'Color'], ['luminosity', 'Luminosidad']], L[0].blendMode)}</select></label><label class="f" style="margin-top:8px"><input type="checkbox" id="et" ${S.escT ? 'checked' : ''}> Escalar también el trazo</label></div>`;
+<div class="bl"><h3>Aspecto</h3>${ran('io', 'Opacidad', 0, 100, Math.round(L[0].opacity * 100))}<label class="f" style="margin-top:8px"><span style="min-width:78px">Fusión</span><select id="ib">${opc([['normal', 'Normal'], ['multiply', 'Multiplicar'], ['screen', 'Trama'], ['overlay', 'Superponer'], ['darken', 'Oscurecer'], ['lighten', 'Aclarar'], ['color', 'Color'], ['luminosity', 'Luminosidad']], L[0].blendMode)}</select></label><label class="f" style="margin-top:8px"><input type="checkbox" id="et" ${S.escT ? 'checked' : ''}> Escalar también el trazo</label></div>${hSombra(L[0])}`;
 }
 function pDis() {
   const L = S.sel, i = L.length === 1 ? L[0] : null, vs = L.flatMap(vect); let h = '';
+  if (recFoto()) { $('#pb').innerHTML = hRec(); return enlaza(i, vs); }
   if (S.tool === 'nod' && S.nit) h += hNodos(); if (S.tool === 'form' && !L.length) h += hFormas();
   if (S.tool === 'pin') h += `<div class="bl"><h3>Pincel</h3>${seg('pi', [['punta', 'Punta fina'], ['plumilla', 'Plumilla'], ['redondo', 'Redondo']], S.pin.t, 'Tipo de pincel')}${ran('pw', 'Grosor', 2, Math.round(Math.max(60, S.doc.w / 8)), S.pin.w)}</div>`;
   if (L.length) h += hCaja(i, bb()); if (esT(i) || (S.tool === 'txt' && !L.length)) h += hTexto(i); if (i && esR(i)) h += hImagen(i); if (!L.length || vs.length) h += hColor(); if (L.length) h += hObjeto(L);
@@ -849,10 +949,11 @@ function enlaza(i, vs) {
   on('bg', 'change', e => gira((+e.value || 0) - (i ? i.data.rot || 0 : 0))); on('pr', 'change', e => { S.prop = e.checked; });
   const forma = (f, fin) => { const q = S.sel[0]; pliega(q); q.data = {...q.data, shape: {...q.data.shape, ...f(q.data.shape)}}; rehace(q); if (fin) commit(); };
   on('sn', 'change', e => { const n = Math.max(+e.min, Math.min(+e.max, Math.round(+e.value) || +e.min)), k = i.data.shape.k; if (k === 'poli') S.lados = n; if (k === 'estr') S.puntas = n; forma(() => ({n}), 1); }); dos('sr', (e, f) => forma(s => ({r: e.value / 200 * Math.min(s.w, s.h)}), f)); dos('sk', (e, f) => forma(() => ({r: e.value / 100}), f));
-  on('tE', 'click', () => editaTxt(S.sel[0])); on('tf', 'change', e => cambiaTxt({f: e.value}, 1)); on('tb1', 'change', e => cambiaTxt({b: e.checked ? 1 : 0}, 1)); on('ts', 'change', e => { const s = Math.max(1, +e.value || 12) / .75, q = S.sel[0]; if (!esT(q)) { S.txt.s = s; return; } pliega(q); cambiaTxt({s: s / Math.hypot(q.data.m[0], q.data.m[1])}, 1); }); dt('al', a => cambiaTxt({al: a}, 1));
+  on('tE', 'click', () => editaTxt(S.sel[0])); on('tf', 'change', e => cambiaTxt({f: e.value}, 1)); on('tb1', 'change', e => cambiaTxt({b: e.checked ? 1 : 0}, 1)); on('ts', 'change', e => { const s = Math.max(1, +e.value || 12) / .75, q = S.sel[0]; if (!esT(q)) { S.txt.s = s; return; } pliega(q); cambiaTxt({s: s / Math.hypot(q.data.m[0], q.data.m[1])}, 1); }); dt('al', a => cambiaTxt({al: a}, 1)); on('tq', 'change', e => { const q = S.sel[0]; pliega(q); const t = q.data.txt, w = haceTxt(t).bounds.width; if (e.checked) { const dx = t.al === 'center' ? -w / 2 : t.al === 'right' ? -w : 0; q.data = {...q.data, m: M6(new Matrix(...q.data.m).appended(new Matrix(1, 0, 0, 1, dx, 0)))}; cambiaTxt({an: w * 1.002}, 1); } else { const dx = t.al === 'center' ? t.an / 2 : t.al === 'right' ? t.an : 0; q.data = {...q.data, m: M6(new Matrix(...q.data.m).appended(new Matrix(1, 0, 0, 1, dx, 0)))}; cambiaTxt({an: 0, al: t.al === 'just' ? 'left' : t.al}, 1); } });
   dos('tl', (e, f) => cambiaTxt({ls: +e.value}, f)); dos('th', (e, f) => cambiaTxt({lh: e.value / 100}, f)); dos('ti', (e, f) => cambiaTxt({ini: +e.value}, f)); dos('tp', (e, f) => cambiaTxt({sep: +e.value}, f)); on('tv', 'click', () => cambiaTxt({inv: !S.sel[0].data.txt.inv}, 1));
-  const adj = (o, fin) => { const q = S.sel[0]; q.data = {...q.data, adj: {...(q.data.adj || {}), ...o}}; if (fin) { ajusta(q); return commit(); } if (!adj.t) adj.t = requestAnimationFrame(() => { adj.t = 0; if (q.parent) ajusta(q); }); }; ['br', 'co', 'sa'].forEach(k => dos('aj' + k, (e, f) => adj({[k]: +e.value}, f)));
-  on('agr', 'change', e => adj({gr: e.checked ? 1 : 0}, 1)); on('adu', 'change', e => adj({du: e.checked ? ['#2E3192', '#FFF3D6'] : null}, 1)); on('ad0', 'change', e => adj({du: [e.value, S.sel[0].data.adj.du[1]]}, 1)); on('ad1', 'change', e => adj({du: [S.sel[0].data.adj.du[0], e.value]}, 1)); on('avz', 'click', vecVent); on('aor', 'click', () => adj({br: 0, co: 0, sa: 0, gr: 0, du: null}, 1));
+  const adj = (o, fin) => { const q = S.sel[0]; q.data = {...q.data, adj: {...(q.data.adj || {}), ...o}}; if (fin) { ajusta(q); return commit(); } if (!adj.t) adj.t = requestAnimationFrame(() => { adj.t = 0; if (q.parent) ajusta(q); }); }; ['br', 'co', 'sa', 'en'].forEach(k => dos('aj' + k, (e, f) => adj({[k]: +e.value}, f)));
+  on('agr', 'change', e => adj({gr: e.checked ? 1 : 0}, 1)); on('adu', 'change', e => adj({du: e.checked ? ['#2E3192', '#FFF3D6'] : null}, 1)); on('ad0', 'change', e => adj({du: [e.value, S.sel[0].data.adj.du[1]]}, 1)); on('ad1', 'change', e => adj({du: [S.sel[0].data.adj.du[0], e.value]}, 1)); on('avz', 'click', vecVent); on('arf', 'click', abreRec);
+  on('rA', 'click', () => quitaColor(recFoto(), [], 1)); dt('rm', k => { REC.m = k; cursor(); panel(); pinta(); }); on('rT', 'input', e => { REC.tam = +e.value; pinta(); }); on('rO', 'input', e => { REC.tol = +e.value; }); on('rU', 'change', e => { REC.unida = e.checked; }); on('rS', 'change', e => { REC.sua = e.checked; }); on('rV', 'click', () => cambiaMask(recFoto())); on('rL', 'click', () => herr('sel')); on('aor', 'click', () => adj({br: 0, co: 0, sa: 0, gr: 0, du: null, en: 0, mk: null}, 1));
   dt('pt', k => { S.pt = k; panel(); pinta(); });
   const act = () => S.est[S.pt], base = () => { const p = act(); return p.c || (p.st ? p.st[0].c : S.pt === 'fill' ? '#00AEEF' : '#1F2433'); };
   const apl = (p, fin, nu) => { const w = S.est.sw || 1; S.est[S.pt] = p; vs.forEach(v => { ponPint(v, S.pt, p, nu); if (S.pt === 'stroke' && p.t !== 'no' && !v.strokeWidth) v.strokeWidth = w; }); muestras(); if (fin && vs.length) commit(); else { pinta(); if (fin) panel(); } };
@@ -864,6 +965,8 @@ function enlaza(i, vs) {
   const tr = o => { Object.assign(S.est, o); vs.forEach(v => { if ('sw' in o) v.strokeWidth = o.sw; if ('cap' in o) v.strokeCap = o.cap; if ('join' in o) v.strokeJoin = o.join; v.dashArray = rayas(S.est.dash, v.strokeWidth, v.strokeCap); }); if (vs.length) commit(); else pinta(); };
   on('tw', 'change', e => tr({sw: Math.max(0, px(+e.value || 0))})); on('td', 'change', e => tr(+e.value === 1 ? {dash: 1, cap: 'round'} : {dash: +e.value})); on('tc', 'change', e => tr({cap: e.value})); on('tj', 'change', e => tr({join: e.value}));
   dt('bo', boole); dt('a', alinea); dt('re', reparte); dos('io', (e, f) => { S.sel.forEach(q => { q.opacity = e.value / 100; }); if (f) commit(); }); on('ib', 'change', e => { S.sel.forEach(q => { q.blendMode = e.value; }); commit(); }); on('et', 'change', e => { S.escT = e.checked; });
+  const M = Math.max(S.doc.w, S.doc.h) / 10, som = (o, fin) => { S.sel.forEach(q => { q.data = {...q.data, so: o ? {c: '#1F2433', a: .4, d: M * .16, g: 45, b: M * .2, ...(q.data.so || {}), ...o} : undefined}; if (!o) delete q.data.so; }); repinta(); if (fin) commit(); };
+  on('so', 'change', e => som(e.checked ? {} : null, 1)); dos('soc', (e, f) => som({c: e.value.toUpperCase()}, f)); dos('soa', (e, f) => som({a: e.value / 100}, f)); dos('sod', (e, f) => som({d: M * e.value / 100}, f)); dos('sob', (e, f) => som({b: M * e.value / 100}, f)); dos('sog', (e, f) => som({g: +e.value}, f));
   dos('hb', (e, f) => { S.doc.bg = e.value.toUpperCase(); pintaFondo(); if (f) commit(); }); on('hn', 'change', e => { S.doc.bg = e.checked ? null : '#FFFFFF'; pintaFondo(); commit(); });
 }
 function pCap() {
@@ -932,7 +1035,7 @@ $('#zm').onclick = () => zoomEn(lz.clientWidth / 2, lz.clientHeight / 2, .8); $(
 $('#bar').replaceWith(C.barra('diseno', {guardar: () => guardar(), entregar, ayuda, onAbrir: abrir}));
 capaUI(); barraH(); mide(); let anc = lz.clientWidth; new ResizeObserver(() => { mide(); if (Math.abs(lz.clientWidth - anc) > 120 && !op) encaja(); anc = lz.clientWidth; }).observe(lz);
 nuevoDoc('Publicación cuadrada', 1080, 1080, 'px'); clearTimeout(commit.t); C.estado(''); dib();
-window.CPDIS = {S, P, D, carga, serie, svgTxt, lienzo, pdf, mosaico, boole, sel, commit, herr, abreReto, retoNota, OBJ, FORMA, nuevoDoc, vectoriza, meteImagen, entraSVG, circulo, cuadricula, contorno, hace: haceTxt, trazoForma, txtCurva, recorta, desagrupa, agrupa, nuevoTxt, cambiaTxt, todos, examen, probar, enTrazado, separa, simplifica, deshacer, rehacer, estilo, mete, p2s, encaja, guardar, abrir, exportar, entregar, retos, encargos, lecciones, nuevo, panel, MENUS};
+window.CPDIS = {S, P, D, carga, serie, svgTxt, lienzo, pdf, mosaico, boole, sel, commit, herr, abreReto, retoNota, OBJ, FORMA, nuevoDoc, vectoriza, meteImagen, entraSVG, circulo, cuadricula, contorno, hace: haceTxt, trazoForma, txtCurva, recorta, desagrupa, agrupa, nuevoTxt, cambiaTxt, REC, MASK, abreRec, quitaColor, repinta, pinta, todos, examen, probar, enTrazado, separa, simplifica, deshacer, rehacer, estilo, mete, p2s, encaja, guardar, abrir, exportar, entregar, retos, encargos, lecciones, nuevo, panel, MENUS};
 (async () => {
   const ab = C.param('abrir'); if (ab) { const p = await C.obtener(ab).catch(() => null); if (p) return abrir(p); aviso('Ese trabajo no está en la biblioteca de este navegador.'); }
   const h = location.hash.slice(1), v = {retos, encargos, lecciones}[h]; let a = null; try { a = JSON.parse(localStorage.getItem('cps.dis.auto')); } catch (e) {}
