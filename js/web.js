@@ -5168,7 +5168,7 @@ function cpMark(text,q){const toks=cpNorm(q).split(' ').filter(t=>t.length>1);le
   const open=()=>{CPIDX=null;box.hidden=false;inp.value='';draw();setTimeout(()=>inp.focus(),20);document.body.style.overflow='hidden';};
   const close=()=>{box.hidden=true;document.body.style.overflow='';};
   const go=o=>{close();if(o.tz!=null){const k=o.tz,c=TZ[k];setTimeout(()=>{const g=document.querySelector(`#tzGroups [data-tg="${c.g}"]`);if(g)g.click();const b=document.querySelector(`#tzPick [data-tz="${k}"]`);if(b)b.click();},140);}};
-  $('#srchBtn').onclick=open;$('#srchX').onclick=close;
+  $('#srchBtn').onclick=open;$('#mgSrch').onclick=()=>{$('#mega').classList.remove('open');open();};$('#srchX').onclick=close;
   box.addEventListener('click',e=>{if(e.target===box)close();const s=e.target.closest('[data-sug]');if(s){inp.value=s.dataset.sug;draw();inp.focus();return;}
     const a=e.target.closest('.srch-res a[data-i]');if(a){const o=list[+a.dataset.i];if(location.hash===a.getAttribute('href')&&!o.dl){e.preventDefault();close();route();}go(o);}
     else if(e.target.closest('.srch-empty a'))close();});

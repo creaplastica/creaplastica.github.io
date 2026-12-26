@@ -22,7 +22,7 @@
 <link rel="author" href="https://createescay.com">
 <link rel="icon" type="image/png" href="img/simbolo.png">
 <link rel="apple-touch-icon" href="img/simbolo.png">
-<link rel="preload" href="js/web.js?v=467b8f8d" as="script">
+<link rel="preload" href="js/web.js?v=a1cde206" as="script">
 <meta name="theme-color" content="#343A56">
 <title>Escuelas de Arte · CreaPlástica</title>
 <style>@font-face{font-family:'Inter';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/68f645c6b6ff.woff2) format('woff2')}
@@ -119,10 +119,11 @@ body.megaopen{overflow:hidden}
  .topnav,body.profe .topnav{gap:3px!important}
  .topnav a.navrec,.topnav a.navud,.topnav a.navstu,.topnav .locktop,.topnav #srchBtn,body.profe .topnav a.navrec{min-width:36px;padding:5px 3px!important}
  #menuBtn{min-width:44px;padding:0 4px!important;font-size:13px!important}
- body.profe .topnav a.navstu{display:none!important}
 }
-@media(max-width:379px){body.profe .topnav #srchBtn{display:none!important}body.profe .topnav a.aulabtn{width:40px}}
-@media(max-width:350px){body.profe .topnav .locktop,body.profe .topnav a.aulabtn{min-width:36px;width:36px}.topnav a.navstu{display:none!important}}
+#mgSrch{display:none}@media(max-width:430px){body.profe .topnav a.navrec,body.profe .topnav a.navud,body.profe .topnav a.navstu,body.profe .topnav .locktop,body.profe .topnav #srchBtn{min-width:36px;padding:5px 2px!important}body.profe .topnav a.aulabtn{width:38px}}
+@media(max-width:411px){body.profe .topnav #srchBtn{display:none!important}body.profe #mgSrch{display:flex}}
+@media(max-width:350px){body.profe .topnav .locktop,body.profe .topnav a.aulabtn{min-width:36px;width:36px}.topnav #srchBtn,body.profe .topnav a.navtal{display:none!important}#mgSrch{display:flex}}
+#mgSrch{width:100%;margin:0 0 10px;min-height:46px;align-items:center;gap:10px;padding:10px 16px;border:1px solid #cfd5e0;border-radius:14px;background:#fff;color:#1F2433;font:600 15px Inter,sans-serif;cursor:pointer}
 .ft-sec{border-top:1px solid rgba(52,58,86,.16);margin-top:18px;padding-top:14px;font-size:14px;line-height:2.1}.ft-sec b{margin-right:8px}
 /* Cultura Audiovisual */
 .cav-fas{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:18px 0}.cav-fas>div{background:#f0f4fb;border-radius:18px;padding:18px 20px}.cav-fas b{font-family:var(--serif);font-size:24px;color:#1F2433}.cav-fas strong{font-weight:600}.cav-fas p{margin:6px 0 0}
@@ -1041,7 +1042,7 @@ footer .ft p a{display:inline;min-height:0}
 @media(max-width:820px){.topnav a.navtal{padding:5px 8px}}
 @media(max-width:600px){.topnav a.navtal{height:42px;padding:5px 6px;gap:2px;min-width:44px;margin:0}.topnav a.navtal::after{font-size:9.5px}}
 @media(max-width:430px){.topnav a.navtal{min-width:36px;padding:5px 3px}.topnav,body.profe .topnav{gap:2px!important}header .wrap.bar{padding-left:8px;padding-right:6px;gap:6px}header{padding-left:6px!important;padding-right:6px!important}}
-@media(max-width:385px){body.profe .topnav #srchBtn{display:none!important}#menuBtn,body.profe #menuBtn{min-width:40px;padding:0 2px!important;font-size:12.5px!important}body.profe .topnav a.aulabtn{width:38px}}
+@media(max-width:385px){#menuBtn,body.profe #menuBtn{min-width:40px;padding:0 2px!important;font-size:12.5px!important}body.profe .topnav a.aulabtn{width:38px}}
 @media(max-width:340px){.topnav a::after,.topnav button::after{font-size:9px!important}}
 @media(max-width:819px){body.profe header .logo{width:28px;overflow:hidden}body.profe header .logoimg{width:auto!important;max-width:none!important;height:30px!important}}
 .mega a.mdes{padding:8px 11px;margin:4px 0;border:1px solid;border-radius:10px;font-weight:600}.mega .mt h4+a.mdes{margin-top:0}
@@ -1084,7 +1085,7 @@ footer .ft p a{display:inline;min-height:0}
       <button class="menu-btn" id="menuBtn">Menú</button>
     </nav>
   </div>
-  <div class="mega" id="mega" role="navigation" aria-label="Menú completo"><a class="mtal" href="#taller"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12"/></svg>Experiencias de taller</a><div class="wrap cols3">
+  <div class="mega" id="mega" role="navigation" aria-label="Menú completo"><button type="button" id="mgSrch"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>Buscar en CreaPlástica</button><a class="mtal" href="#taller"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12"/></svg>Experiencias de taller</a><div class="wrap cols3">
     <div><h4>Lenguaje visual</h4><a href="#percepcion">Visión y percepción</a><a href="#lenguaje">Elementos del lenguaje visual</a><a href="#composicion">La composición</a><a href="#claroscuro">La luz y el claroscuro</a></div>
     <div><h4>Diseño y comunicación visual</h4><a href="#diseno">Diseño gráfico</a><a href="#moda">Diseño de moda</a><a href="#producto">Diseño de producto</a><a href="#audiovisual">Imagen y audiovisual</a></div>
     <div><h4>Patrimonio y referentes</h4><a href="#patrimonio">Patrimonio artístico</a><a href="#movimientos">Movimientos artísticos</a><a href="#referentes">Referentes</a></div>
@@ -1353,7 +1354,7 @@ footer .ft p a{display:inline;min-height:0}
   <div><b>La web</b><span><a href="#novedades" class="verlbl" id="verLbl">Novedades</a></span><span><a href="#legal/lg-accesibilidad">Accesibilidad</a></span><span><a href="#legal">Aviso legal y privacidad</a></span></div>
 </div><nav class="ft-sec" aria-label="Todas las secciones"><b>Secciones</b> <a href="/percepcion/">Visión y percepción</a> · <a href="/lenguaje/">Elementos del lenguaje visual</a> · <a href="/composicion/">La composición</a> · <a href="/claroscuro/">La luz y el claroscuro</a> · <a href="/diseno/">Diseño gráfico</a> · <a href="/moda/">Diseño de moda</a> · <a href="/producto/">Diseño de producto</a> · <a href="/audiovisual/">Imagen y audiovisual</a> · <a href="/cultura-audiovisual/">Cultura Audiovisual, Bachillerato</a> · <a href="/patrimonio/">Patrimonio artístico</a> · <a href="/referentes/">Referentes</a> · <a href="/trazados/">Trazados geométricos</a> · <a href="/modulares2d/">Estructuras modulares bidimensionales</a> · <a href="/modulares3d/">Estructuras modulares tridimensionales</a> · <a href="/diedrico/">Sistema diédrico</a> · <a href="/vistas/">Vistas de piezas</a> · <a href="/laminas/">Láminas de vistas</a> · <a href="/perspectivas/">Perspectivas</a> · <a href="/normalizacion/">Normalización</a> · <a href="/acotados/">Sistema de planos acotados</a> · <a href="/cad/">Diseño asistido por ordenador (CAD)</a> · <a href="/taller/">Experiencias de taller</a> · <a href="/fechas/">Fechas para crear</a> · <a href="/cuaderno/">Cuaderno de artista</a> · <a href="/movimientos/">Movimientos artísticos</a> · <a href="/ud/">Unidades didácticas</a> · <a href="/proyectos/">Proyectos que cruzan la web</a> · <a href="/escuelas/">Escuelas de Arte</a></nav></div></footer>
 <script src="js/vistas.js?v=c7ad9bab"></script>
-<script src="js/web.js?v=467b8f8d"></script>
+<script src="js/web.js?v=a1cde206"></script>
 <button type="button" class="boardexit" id="boardExit">Salir del modo pizarra</button>
 <script>
 (function(){var S=document.getElementById('home-studio');if(!S)return;var n=0,fijo=false,ver=false,red=matchMedia('(prefers-reduced-motion: reduce)').matches,O=[0,1,2,3,5,6,4],V={};
