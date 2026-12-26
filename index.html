@@ -20,7 +20,7 @@
 <link rel="author" href="https://createescay.com">
 <link rel="icon" type="image/png" href="img/simbolo.png">
 <link rel="apple-touch-icon" href="img/simbolo.png">
-<link rel="preload" href="js/web.js?v=6927c42c" as="script">
+<link rel="preload" href="js/web.js?v=c786f7f2" as="script">
 <meta name="theme-color" content="#343A56">
 <title>CreaPlástica · Educación Plástica, Visual y Audiovisual</title>
 <style>@font-face{font-family:'Inter';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/68f645c6b6ff.woff2) format('woff2')}
@@ -122,6 +122,21 @@ body.megaopen{overflow:hidden}
 @media(max-width:379px){body.profe .topnav #srchBtn{display:none!important}body.profe .topnav a.aulabtn{width:40px}}
 @media(max-width:350px){body.profe .topnav .locktop,body.profe .topnav a.aulabtn{min-width:36px;width:36px}.topnav a.navstu{display:none!important}}
 .ft-sec{border-top:1px solid rgba(52,58,86,.16);margin-top:18px;padding-top:14px;font-size:14px;line-height:2.1}.ft-sec b{margin-right:8px}
+/* Cultura Audiovisual */
+.cav-fas{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:18px 0}.cav-fas>div{background:#f0f4fb;border-radius:18px;padding:18px 20px}.cav-fas b{font-family:var(--serif);font-size:24px;color:#1F2433}.cav-fas strong{font-weight:600}.cav-fas p{margin:6px 0 0}
+.cav-dl{margin:0 0 14px}.cav-dl dt{font-weight:600;color:#1F2433;margin-top:12px}.cav-dl dd{margin:2px 0 0}.cav-3{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px}.cav-3 dt{margin-top:0}.cav-3>div{border-left:4px solid #2453a6;padding-left:14px}
+.cav-n{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;background:#2453a6;color:#fff;font:700 11px Inter,sans-serif;margin-right:7px;vertical-align:1px}
+.cav-gu{background:#fff;border:1px solid #cfd5e0;border-radius:6px;box-shadow:0 6px 24px rgba(31,36,51,.1);padding:26px 24px;font-family:"Courier Prime","Courier New",Courier,monospace;font-size:14px;line-height:1.35;color:#111;min-width:0}.cav-gu p{margin:0 0 12px}.cav-gu .t{text-align:center;margin-bottom:20px;font-weight:700}.cav-gu .e{font-weight:700;margin-top:18px}.cav-gu .p{margin:0 0 0 42%}.cav-gu .a{margin:0 0 0 34%}.cav-gu .d{margin:0 12% 12px 22%}.cav-gu p:last-child{margin-bottom:0}.cav-mini{padding:18px}
+.cav-t td{vertical-align:top}.cav-t{min-width:620px}.cav-gt{min-width:760px}.cav-gt th,.cav-gt td{padding:10px 7px}.cav-t td:first-child{font-weight:600;color:#1F2433}
+.cav-voc{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:0 16px;align-items:start}.cav-lb{display:block;width:100%;font-weight:600;font-size:14px}.cav-lb input{display:block;width:100%;margin-top:8px}
+.cav-pas{counter-reset:c;list-style:none;padding:0!important}.cav-pas li{counter-increment:c;position:relative;padding:2px 0 8px 44px;min-height:34px}.cav-pas li::before{content:counter(c);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;background:#1F2433;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px}
+.cav-top,.cg-f2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.cav-top label,.cg-de label{display:block;font-size:13px;font-weight:600;color:#1F2433}.cav-top input,.cg-de input,.cg-de select,.cg-de textarea{display:block;width:100%;min-width:0;margin-top:4px;padding:10px 12px;border:1px solid #7d8496;border-radius:10px;font:400 15px Inter,sans-serif;background:#fff;color:#111}.cg-de textarea{resize:vertical;line-height:1.4}
+.cav-res{display:flex;flex-wrap:wrap;gap:8px 22px;margin:16px 0;padding:12px 18px;border-radius:14px;background:#f0f4fb;font-size:15px}
+.cg-p{display:grid;grid-template-columns:260px 1fr;gap:20px;border:1px solid #d3d9e4;border-radius:18px;padding:18px;margin-bottom:16px}.cg-de{display:grid;gap:12px;min-width:0}.cg-f4{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.cg-img{aspect-ratio:16/9;background:#f4f6fa;border:1px dashed #7d8496;border-radius:8px;display:flex;align-items:center;justify-content:center;overflow:hidden;color:var(--muted);font-size:14px}.cg-img img{width:100%;height:100%;object-fit:cover;display:block}.cg-bt{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.cg-de .cg-bt{margin-top:0}.cg-bt .chip:disabled{opacity:.35;cursor:default}
+.cav-file{position:relative;overflow:hidden;cursor:pointer}.cav-file input[type=file]{position:absolute;inset:0;opacity:0;cursor:pointer;font-size:0}.cav-file:focus-within{outline:3px solid #2453a6;outline-offset:2px}
+.cg-dl{border:0;border-radius:20px;padding:20px;width:min(960px,96vw);max-height:96vh}.cg-dl::backdrop{background:rgba(20,24,36,.6)}.cg-dl h3{margin:0 0 10px;font-family:var(--serif);font-size:26px}.cg-tz{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}.cg-lz{position:relative;max-width:calc((96vh - 260px)*16/9);margin:0 auto}.cg-lz canvas{display:block;width:100%;height:auto;border:2px solid #1F2433;border-radius:6px;touch-action:none;cursor:crosshair;background:#fff}.cg-lz i{position:absolute;inset:2px;pointer-events:none;background:linear-gradient(to right,transparent calc(33.33% - 1px),#2453a6 0,#2453a6 33.33%,transparent 0,transparent calc(66.66% - 1px),#2453a6 0,#2453a6 66.66%,transparent 0),linear-gradient(transparent calc(33.33% - 1px),#2453a6 0,#2453a6 33.33%,transparent 0,transparent calc(66.66% - 1px),#2453a6 0,#2453a6 66.66%,transparent 0);opacity:.6}.cg-lz i[hidden]{display:none}
+@media(max-width:860px){.cg-p{grid-template-columns:1fr;padding:14px}.cg-img{max-width:420px}}@media(max-width:560px){.cav-top,.cg-f2{grid-template-columns:1fr}.cg-f4{grid-template-columns:1fr 1fr}.cav-gu{padding:18px 14px;font-size:13px}.cav-gu .d{margin:0 4% 12px 12%}}
+.menu-table .mc-art{grid-column:1/-1}
 </style>
 <style>
 :root{--paper:#F5F6F8;--ink:#1F2433;--body:#3D4256;--muted:#5C6175;--line:#E3E7EE;--card:#fff;--blue:#4E6E9E;--navy:#343A56;--red:#B5584A;--yellow:#D8B04A;--green:#4F6F65;
@@ -921,7 +936,7 @@ body.profe .mega .mlock::after{content:none}
 @media(max-width:900px){.ux-t{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.ux-t a{padding:14px}.ux-t b{font-size:16px}}
 .menu-col a::after{opacity:.55}
 .ux-pausa{border:1px solid #cfd3e0;background:#fff;border-radius:99px;font:600 13px Inter,sans-serif;color:var(--body);padding:4px 12px;min-height:28px;cursor:pointer}
-@media(min-width:861px){.menu-table .menu-col:last-child{grid-column:span 2;display:grid;grid-template-columns:1fr 1fr;align-content:start}.menu-table .menu-col:last-child h3{grid-column:1/-1}}
+@media(min-width:861px){.menu-table .mc-dt{grid-column:span 2;display:grid;grid-template-columns:1fr 1fr;align-content:start}.menu-table .mc-dt h3{grid-column:1/-1}}
 /* secciones */
 section.view:not(#v-inicio){padding-top:24px}
 .ux-fila{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between;margin:4px 0 0}
@@ -1071,6 +1086,7 @@ footer .ft p a{display:inline;min-height:0}
     <div><h4>Patrimonio y referentes</h4><a href="#patrimonio">Patrimonio artístico</a><a href="#movimientos">Movimientos artísticos</a><a href="#referentes">Referentes</a></div>
     <div><h4>Geometría y forma</h4><a href="#trazados">Trazados geométricos</a><a href="#modulares2d">Estructuras modulares 2D</a><a href="#modulares3d">Estructuras modulares 3D</a></div>
     <div><h4>Dibujo técnico</h4><a href="#diedrico">Sistema diédrico</a><a href="#vistas">Vistas de piezas</a><a href="#perspectivas">Perspectivas</a><a href="#normalizacion">Normalización</a><a href="#acotados">Planos acotados</a><a href="#cad">CAD</a><a href="#laminas">Láminas de vistas</a></div>
+    <div><h4>Bachillerato artístico</h4><a href="#cultura-audiovisual">Cultura Audiovisual, 1.º</a></div>
     <div class="mt"><div><h4>Para trabajar</h4><a class="mdes d-tal" href="#taller">Experiencias de taller</a><a href="#fechas">Fechas para crear</a><a href="#cuaderno">Cuaderno de artista</a><a href="#ud">Unidades didácticas por curso</a><a href="#indice/retos">Retos para practicar</a><a href="#indice/laminas">Láminas para imprimir</a><a href="#indice/tests">Tests</a><a href="#laminas/lam-entrega">Entregar una lámina</a><a class="mdes d-pro" href="#progreso">Mi progreso y mis trabajos</a></div>
     <div><h4>Para crear</h4><a class="mdes d-stu" href="/studio/">CreaStudio</a><a href="#proyectos">Proyectos transversales</a><a href="#escuelas">Escuelas de Arte</a><a class="mdes d-jue" href="#juego">El videojuego</a><a href="#galeria">Galería</a></div>
     <div><h4>Profesorado</h4><a class="mlock mdes d-aul" href="#aula">Tu aula</a><a class="mlock mdes d-aul" href="#panel">Panel de seguimiento</a><a class="mlock" href="#profesorado">Información docente</a><a href="#descargas">Descargas en PDF</a><button type="button" class="mbtn" id="boardBtn" aria-pressed="false">Modo pizarra digital</button></div>
@@ -1093,7 +1109,7 @@ footer .ft p a{display:inline;min-height:0}
       <div class="mock"><div class="bar2"><span><i></i><i></i><i></i></span><button type="button" class="ux-pausa" id="uxPausa" aria-pressed="false">Pausar animaciones</button></div><div class="screen"><canvas id="heroCv" class="c3d" width="560" height="440" style="width:100%;height:auto;display:block"></canvas></div></div>
     </div>
     <div class="doors">
-      <a class="door al" href="#inicio" data-scroll="home-bloques"><small>ALUMNADO</small><b>Soy alumno o alumna</b><ul><li>Los cinco bloques con teoría e interactivos</li><li>Practica, comprueba y sigue tu progreso</li><li>El videojuego de CreaPlástica</li></ul><span class="go">Empezar a aprender →</span></a>
+      <a class="door al" href="#inicio" data-scroll="home-bloques"><small>ALUMNADO</small><b>Soy alumno o alumna</b><ul><li>Seis bloques con teoría e interactivos</li><li>Practica, comprueba y sigue tu progreso</li><li>El videojuego de CreaPlástica</li></ul><span class="go">Empezar a aprender →</span></a>
       <a class="door pr" href="#aula"><small>PROFESORADO</small><b>Soy profesor o profesora</b><ul><li>Tu aula, entregas y enlace de clase</li><li>Panel de seguimiento de tus grupos</li><li>Fichas, presentaciones y vídeo de 2 minutos</li></ul><span class="go">Entrar en la zona docente →</span></a>
     </div>
     <a class="cont" id="homeCont" href="#inicio" hidden><span class="ic" aria-hidden="true">↺</span><span class="tx"><small>CONTINÚA DONDE LO DEJASTE</small><b id="homeContT"></b><span class="cc" id="homeContC" hidden></span><span id="homeContS"></span></span><span class="go">Seguir →</span></a>
@@ -1103,7 +1119,7 @@ footer .ft p a{display:inline;min-height:0}
 
   <aside class="fec-av" id="fecAv" aria-label="Próximas fechas para crear" hidden></aside>
   <section class="ux-q" aria-labelledby="uxQ"><h2 id="uxQ">¿Qué quieres hacer?</h2><ul class="ux-t"><li><a class="t-ud" href="#ud"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z"/></svg><b>Seguir mi curso</b><span>Unidades didácticas, paso a paso y en orden</span></a></li><li><a class="t-re" href="#indice"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg><b>Buscar un recurso</b><span>Temas, retos y láminas sueltos, por tipo y curso</span></a></li><li><a href="#indice/retos"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><b>Practicar con retos</b><span>Partidas cortas con corrección al momento</span></a></li><li><a href="#indice/laminas"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M7 14h10v7H7z"/></svg><b>Imprimir láminas</b><span>PDF por curso para trabajar a mano</span></a></li><li><a href="#laminas/lam-entrega"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v4h16v-4"/></svg><b>Entregar una lámina</b><span>Haz una foto y envíala a tu profe</span></a></li><li><a href="#indice/tests"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><b>Hacer un test</b><span>Comprueba lo que sabes de cada sección</span></a></li><li><a href="/studio/"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/></svg><b>Crear en 2D y 3D</b><span>CAD, escultura, moda y realidad virtual</span></a></li><li><a href="#progreso"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><b>Ver mi progreso</b><span>Resultados, insignias y trabajos entregados</span></a></li></ul></section>
-  <div class="home-sec" id="home-bloques"><p class="eyebrow">Contenidos</p><h2>Cinco bloques, veinte secciones</h2><p class="lead">Organizados como en el aula y como en el currículo, del lenguaje visual a la comunicación, el patrimonio, la geometría y el dibujo técnico.</p></div>
+  <div class="home-sec" id="home-bloques"><p class="eyebrow">Contenidos</p><h2>Seis bloques, veintiuna secciones</h2><p class="lead">Organizados como en el aula y como en el currículo, del lenguaje visual a la comunicación, el patrimonio, la geometría, el dibujo técnico y el Bachillerato artístico.</p></div>
   <div class="menu-table">
     <div class="menu-col">
       <h3><svg width="12" height="12"><circle cx="6" cy="6" r="6" fill="#000"/></svg>Lenguaje visual</h3>
@@ -1130,7 +1146,7 @@ footer .ft p a{display:inline;min-height:0}
       <a href="#modulares2d">Estructuras modulares 2D <small>redes · mosaicos</small></a>
       <a href="#modulares3d">Estructuras modulares 3D <small>poliedros · desarrollos</small></a>
     </div>
-    <div class="menu-col">
+    <div class="menu-col mc-dt">
       <h3><svg width="12" height="12"><polygon points="6,0 12,12 0,12" fill="#000"/></svg>Dibujo técnico</h3>
       <a href="#diedrico">Sistema diédrico <small>punto · recta · plano</small></a>
       <a href="#vistas">Vistas de piezas <small>simulador 3D</small></a>
@@ -1139,6 +1155,10 @@ footer .ft p a{display:inline;min-height:0}
       <a href="#acotados">Sistema de planos acotados <small>cotas · pendiente · curvas de nivel</small></a>
       <a href="#cad">Diseño asistido por ordenador <small>CAD · 3D · impresión</small></a>
       <a href="#laminas">Láminas de vistas <small>imprimir y entregar</small></a>
+    </div>
+    <div class="menu-col mc-art">
+      <h3><svg width="12" height="12"><path d="M0 1h12v10H0zM2 3v6l5-3z" fill="#000" fill-rule="evenodd"/></svg>Bachillerato artístico</h3>
+      <a href="#cultura-audiovisual">Cultura Audiovisual <small>1.º de Bachillerato · guion · escaleta · guion técnico y storyboard</small></a>
     </div>
   </div>
 
@@ -3502,8 +3522,191 @@ footer .ft p a{display:inline;min-height:0}
   <nav class="duda" aria-label="Unidades o recursos"><div class="es-ud" aria-current="page"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z"/></svg><span><b>Unidades</b><small>Tu curso, paso a paso y en orden</small></span></div><a class="es-re" href="#indice"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg><span><b>Recursos</b><small>Todo suelto, para buscar lo que necesitas</small></span></a></nav>
   <p class="note udhint">¿Eres docente? Entra en el <a href="#aula">modo profesorado</a> y verás también la ficha docente de cada unidad, con su situación de aprendizaje, criterios de evaluación y rúbrica. También tienes las <a href="#profesorado/pro-rutas">rutas por evaluación</a>, sesión a sesión.</p>
   <p class="note">Además de las unidades, hay <a href="#proyectos">proyectos transversales</a> que unen varias secciones y herramientas, del boceto al modelo 3D y la realidad virtual.</p>
+  <p class="note">En 1.º de Bachillerato artístico tienes <a href="#cultura-audiovisual">Cultura Audiovisual</a>, organizada alrededor de un corto.</p>
   <div id="udTabs" class="chips udtabs"></div>
   <div id="udBody"></div>
+</section>
+
+<!-- ================= CULTURA AUDIOVISUAL ================= -->
+<section class="view" id="v-cultura-audiovisual">
+  <p class="eyebrow">Bachillerato artístico</p>
+  <h2 class="title">Cultura Audiovisual</h2>
+  <p class="lead">1.º de Bachillerato de Artes. Del guion literario al guion técnico y el storyboard, con el análisis de la imagen que hace falta para tomar decisiones de dirección.</p>
+  <details class="curr"><summary><span class="lbl"><i></i>Ficha curricular · Cultura Audiovisual, 1.º de Bachillerato</span></summary><div class="curr-body"><p>Real Decreto 243/2022. En Aragón, Orden ECD/1173/2022. El texto de los criterios está resumido.</p>
+    <ul><li><b>1.2</b> Analizar las cualidades plásticas, formales y semánticas de producciones de distintos estilos y culturas.</li><li><b>2.1</b> Diseñar producciones audiovisuales creativas a partir de un tema.</li><li><b>3.1</b> Formar equipos de trabajo y repartir las tareas.</li><li><b>3.2</b> Planificar una producción y decidir los medios y las habilidades que necesita.</li><li><b>4.1</b> Justificar el lenguaje, el formato y los medios elegidos según el público.</li></ul>
+    <p>Saberes que se trabajan aquí. Guion literario, sus fases, la escena, la secuencia y la escaleta. Guion técnico y storyboard. Plano, angulación y movimiento de cámara. Composición, color, iluminación y funciones de la imagen.</p></div></details>
+  <div class="subnav"></div>
+
+  <article class="topic" id="cav-plan" data-tcur="cav1"><span class="num">01</span><h3>Un corto, tres fases</h3>
+    <p>Todo gira alrededor de un cortometraje. Cada fase termina en un documento, y con ese documento empieza la siguiente. Si uno falla, se nota en el rodaje.</p>
+    <div class="cav-fas">
+      <div><b>Escribir</b><p>De la idea al <strong>guion literario</strong>. Responde a qué pasa y por qué importa.</p></div>
+      <div><b>Planificar</b><p>De la <strong>escaleta</strong> al <strong>guion técnico</strong> y el <strong>storyboard</strong>. Responde a cómo se ve y cómo se oye.</p></div>
+      <div><b>Hacer</b><p><strong>Producción, rodaje y montaje</strong>. Responde a con quién, dónde, cuándo y en qué orden.</p></div>
+    </div>
+    <p>El guion puede ser individual. El rodaje necesita un equipo. Lo habitual es que cada grupo lea los guiones de sus miembros y elija uno, sin votar a la persona. Se elige el que se pueda rodar y el que tenga el conflicto más claro.</p>
+    <p class="note">¿Necesitas repasar lo básico de la ESO? Tienes los <a href="#audiovisual/av-planos">planos y ángulos</a>, los <a href="#audiovisual/av-cine">movimientos de cámara</a> y la <a href="#audiovisual/av-expo">exposición</a>.</p>
+  </article>
+
+  <article class="topic" id="cav-historia" data-tcur="cav1"><span class="num">02</span><h3>Construir la historia</h3>
+    <p>Un guion bien colocado en la página puede no contar nada. Lo que sostiene un corto es alguien que quiere algo y no lo tiene fácil.</p>
+    <div class="cols"><div>
+      <h4>Las piezas</h4>
+      <dl class="cav-dl"><dt>Premisa</dt><dd>La historia en una frase, con el protagonista, lo que quiere y lo que se lo impide.</dd>
+      <dt>Objetivo</dt><dd>Lo que el personaje persigue. Tiene que poder verse. «Ser feliz» no se puede rodar, «recuperar las llaves» sí.</dd>
+      <dt>Necesidad</dt><dd>Lo que le hace falta de verdad y quizá no sabe. Cuando choca con el objetivo, el personaje gana profundidad.</dd>
+      <dt>Conflicto</dt><dd>Lo que se opone. Puede ser otra persona, el entorno o él mismo.</dd>
+      <dt>Lo que está en juego</dt><dd>Qué pierde si falla. Sin esto, al público le da igual.</dd></dl></div>
+    <div><h4>La estructura en un corto</h4>
+      <dl class="cav-dl"><dt>Detonante</dt><dd>El hecho que rompe la normalidad. En un corto llega casi al principio.</dd>
+      <dt>Escalada</dt><dd>Cada escena lo pone un poco más difícil que la anterior.</dd>
+      <dt>Giro</dt><dd>Un dato o una decisión que cambia el sentido de lo que hemos visto.</dd>
+      <dt>Clímax</dt><dd>El momento en que el personaje tiene que elegir y ya no puede esperar.</dd>
+      <dt>Desenlace</dt><dd>La consecuencia. Puede quedar abierto, pero algo tiene que haber cambiado.</dd></dl></div></div>
+    <h4>Mostrar y no explicar</h4>
+    <p>En el guion solo cabe lo que se puede ver u oír. Los pensamientos y los sentimientos hay que convertirlos en acciones.</p>
+    <div class="tscroll"><table class="t cav-t"><thead><tr><th>Explicado</th><th>Mostrado</th></tr></thead><tbody>
+      <tr><td>Vera está nerviosa porque sabe que ha hecho mal.</td><td>Vera se frota los dedos contra el pantalón. La mancha no sale.</td></tr>
+      <tr><td>Dani sospecha de ella.</td><td>Dani mira la pantalla. Mira las manos de Vera. Guarda el móvil sin decir nada.</td></tr>
+      <tr><td>Siempre vuelven juntos a casa.</td><td>Dani se para en la esquina a esperarla. Vera ya ha girado hacia el otro lado.</td></tr></tbody></table></div>
+    <h4>El subtexto</h4>
+    <p>Es lo que un diálogo dice sin decirlo. Si los personajes cuentan exactamente lo que sienten, la escena se queda plana. Prueba a quitar la frase más importante y deja que se entienda por lo que hacen.</p>
+    <div class="cols"><div class="cav-gu cav-mini"><p class="p">DANI</p><p class="d">¿Has leído mis mensajes? Me duele que no confíes en mí.</p></div><div class="cav-gu cav-mini"><p class="p">DANI</p><p class="d">¿Ha sonado?</p><p class="p">VERA</p><p class="d">No.</p></div></div>
+    <p class="note">En la segunda versión no se acusa a nadie, y se entiende todo.</p>
+  </article>
+
+  <article class="topic" id="cav-formato" data-tcur="cav1"><span class="num">03</span><h3>El guion literario</h3>
+    <p>Tiene un formato común en casi todo el mundo, y no es un capricho. Sirve para que cualquier persona del equipo encuentre lo que necesita y para calcular la duración. Una página ronda el minuto de película.</p>
+    <div class="cols wide"><div>
+      <dl class="cav-dl"><dt><i class="cav-n">1</i>Encabezado</dt><dd>Interior o exterior, lugar y momento. Cambia cuando cambia el espacio o el tiempo.</dd>
+      <dt><i class="cav-n">2</i>Acción</dt><dd>En presente y en tercera persona. Frases cortas. Cada párrafo sugiere un plano, sin nombrarlo.</dd>
+      <dt><i class="cav-n">3</i>Personaje</dt><dd>En mayúsculas sobre su diálogo. La primera vez que aparece se añade la edad y un rasgo útil.</dd>
+      <dt><i class="cav-n">4</i>Acotación</dt><dd>Entre paréntesis y solo si la frase se puede entender mal.</dd>
+      <dt><i class="cav-n">5</i>Diálogo</dt><dd>Lo que se oye. Se escribe para decirlo, no para leerlo.</dd></dl>
+      <p><b>OFF</b> marca una voz que está en la escena y no se ve. <b>V.O.</b> marca una voz que viene de fuera de la escena, como la de un narrador.</p>
+      <p>Los planos, los movimientos de cámara y la música no van aquí. Van en el guion técnico.</p></div>
+    <div class="cav-gu" role="group" aria-label="Ejemplo de página de guion">
+      <p class="t">AZUL</p>
+      <p class="e"><i class="cav-n">1</i>1. INT. AULA DE DIBUJO - TARDE</p>
+      <p><i class="cav-n">2</i>Quedan dos personas. VERA (17), con las manos manchadas de pintura azul, recoge pinceles. DANI (17), que siempre tiene prisa, llena un bote con los sucios.</p>
+      <p class="p"><i class="cav-n">3</i>DANI</p><p class="a"><i class="cav-n">4</i>(sin mirarla)</p><p class="d"><i class="cav-n">5</i>Los lavo y nos vamos.</p>
+      <p>Dani sale. Su móvil se queda en la mesa.</p>
+      <p>El móvil vibra. Vera mira de reojo. En la pantalla se lee «No se lo digas a Vera».</p>
+      <p class="e">2. INT. PASILLO - TARDE</p>
+      <p>Dani frota los pinceles bajo el grifo. El agua sale azul. Poco a poco, sale limpia.</p>
+      <p class="e">3. INT. AULA DE DIBUJO - TARDE</p>
+      <p>Vera tiene el móvil en la mano. Fuera, el grifo se cierra.</p>
+      <p>Vera deja el móvil en la mesa. En el cristal queda una huella azul.</p>
+      <p>Dani entra. Ve la huella.</p>
+      <p class="p">DANI</p><p class="d">¿Ha sonado?</p><p class="p">VERA</p><p class="d">No.</p>
+      <p>Dani limpia la pantalla con la manga. Le mira los dedos.</p>
+      <p class="p">DANI</p><p class="d">Vale.</p>
+      <p class="e">4. EXT. PUERTA DEL INSTITUTO - ATARDECER</p>
+      <p>Salen juntos, sin hablar. En la esquina, Dani se para a esperarla. Vera ya ha girado hacia el otro lado.</p>
+      <p>Vera se frota los dedos. Siguen azules.</p></div></div>
+    <p class="note">«Azul» es un guion propio, escrito para esta web. Dani entra en la tercera escena y no se abre otra, porque el lugar y el tiempo son los mismos.</p>
+  </article>
+
+  <article class="topic" id="cav-escaleta" data-tcur="cav1"><span class="num">04</span><h3>De la escena a la escaleta</h3>
+    <p>La <b>escaleta</b> es el esqueleto del guion. Cada escena se resume en una o dos líneas, sin diálogos. Vista entera, se detecta enseguida lo que sobra, lo que falta y dónde se para la historia.</p>
+    <dl class="cav-dl cav-3"><div><dt>Plano</dt><dd>Lo que se ve sin cortes.</dd></div><div><dt>Escena</dt><dd>Lo que pasa en un mismo lugar y en un tiempo continuo.</dd></div><div><dt>Secuencia</dt><dd>Varias escenas que juntas completan una parte de la historia.</dd></div></dl>
+    <p>Lo más frecuente es escribir primero la escaleta y después el guion. Si ya tienes el guion, sirve igual, y es la mejor forma de revisarlo. Este es el ejemplo de «Azul».</p>
+    <div class="tscroll"><table class="t cav-t"><thead><tr><th>Escena</th><th>Qué pasa</th><th>Para qué sirve</th><th>Qué cambia</th><th>Duración</th></tr></thead><tbody>
+      <tr><td>1. Int. aula, tarde</td><td>Dani sale y deja el móvil. Llega un mensaje que habla de Vera.</td><td>Presenta la amistad y lanza el conflicto.</td><td>Vera pasa de la confianza a la duda.</td><td>45 s</td></tr>
+      <tr><td>2. Int. pasillo, tarde</td><td>Dani lava los pinceles.</td><td>Pone un límite de tiempo.</td><td>El agua se aclara. Va a volver.</td><td>20 s</td></tr>
+      <tr><td>3. Int. aula, tarde</td><td>Vera coge el móvil, mancha la pantalla y miente.</td><td>Es el clímax. Elige y se delata.</td><td>La confianza se rompe sin decirlo.</td><td>75 s</td></tr>
+      <tr><td>4. Ext. puerta, atardecer</td><td>Cada uno se va por su lado.</td><td>Muestra la consecuencia.</td><td>Ya no vuelven juntos.</td><td>40 s</td></tr></tbody></table></div>
+    <h4>Las tres preguntas para cada escena</h4>
+    <ol><li><b>¿Para qué sirve?</b> Si no hace avanzar la historia ni descubre algo del personaje, sobra.</li><li><b>¿Qué cambia?</b> Si todo queda igual que al empezar, la escena está parada.</li><li><b>¿Se puede empezar más tarde o acabar antes?</b> Casi siempre se puede. Entrar en una escena ya empezada le da ritmo.</li></ol>
+    <div class="controls"><a class="btn primary" href="fichas/Cultura_Audiovisual_2_Escaleta.pdf" target="_blank" rel="noopener">Plantilla de escaleta (PDF)</a></div>
+  </article>
+
+  <article class="topic" id="cav-tecnico" data-tcur="cav1"><span class="num">05</span><h3>El guion técnico</h3>
+    <p>Traduce el guion literario a planos. Es el documento con el que trabajan cámara, sonido, arte y montaje. Aquí cada decisión tiene que tener un motivo. «Porque queda bien» no es un motivo.</p>
+    <h4>Qué se decide en cada plano</h4>
+    <div class="cav-voc">
+      <details class="pdet"><summary>Escala, cuánto se ve</summary><dl class="cav-dl"><dt>GPG y PG</dt><dd>Gran plano general y plano general. Sitúan. También sirven para dejar solo a un personaje.</dd><dt>PA y PM</dt><dd>Plano americano y plano medio. Muestran gesto y relación.</dd><dt>PMC y PP</dt><dd>Plano medio corto y primer plano. Dan paso a la emoción.</dd><dt>PPP y PD</dt><dd>Primerísimo primer plano y plano detalle. Obligan a mirar una cosa. Si se abusa, pierden fuerza.</dd></dl></details>
+      <details class="pdet"><summary>Ángulo, desde dónde se mira</summary><dl class="cav-dl"><dt>Normal</dt><dd>A la altura de los ojos del personaje. En un personaje sentado, la cámara baja con él.</dd><dt>Picado y contrapicado</dt><dd>Desde arriba y desde abajo. El significado depende de la escena, no es automático.</dd><dt>Cenital y nadir</dt><dd>En vertical, desde el techo o desde el suelo.</dd><dt>Aberrante</dt><dd>Con el horizonte inclinado. Crea inestabilidad.</dd><dt>Subjetivo</dt><dd>La cámara ve lo que ve el personaje.</dd></dl></details>
+      <details class="pdet"><summary>Movimiento, por qué se mueve la cámara</summary><dl class="cav-dl"><dt>Fijo</dt><dd>Es la opción por defecto. El movimiento lo ponen los personajes.</dd><dt>Panorámica</dt><dd>La cámara gira sin desplazarse. Descubre, acompaña o relaciona.</dd><dt>Travelling</dt><dd>La cámara se desplaza. Acercarse despacio a un rostro nos mete en su cabeza.</dd><dt>En mano</dt><dd>Con vibración controlada. Da urgencia o cercanía.</dd><dt>Zoom</dt><dd>No es un movimiento de cámara, cambia la distancia focal. El fondo se aplana en vez de recorrerse.</dd></dl></details>
+      <details class="pdet"><summary>Óptica, cómo se dobla el espacio</summary><dl class="cav-dl"><dt>Gran angular</dt><dd>Abre el espacio, exagera la distancia y deforma si se acerca a una cara.</dd><dt>Normal</dt><dd>Se parece a la mirada humana.</dd><dt>Teleobjetivo</dt><dd>Junta los fondos y aísla al personaje.</dd><dt>Profundidad de campo</dt><dd>Poca, y solo se ve nítido lo que tú decides. Mucha, y el público elige dónde mirar.</dd></dl><p class="note">Con el móvil, 0,5× funciona como gran angular, 1× como un angular suave y 2× o 3× como un teleobjetivo corto.</p></details>
+      <details class="pdet"><summary>Sonido, la otra mitad del plano</summary><dl class="cav-dl"><dt>Diegético</dt><dd>Existe en la escena y los personajes podrían oírlo, se vea o no de dónde sale.</dd><dt>Extradiegético</dt><dd>Solo lo oye el público, como la música de fondo o un narrador.</dd><dt>Ambiente y efectos</dt><dd>Construyen el lugar. Se graban aparte, sin actores.</dd><dt>Silencio</dt><dd>Se planifica igual que un sonido. Funciona porque antes había ruido.</dd></dl></details>
+      <details class="pdet"><summary>Transición y raccord, cómo se une con el siguiente</summary><dl class="cav-dl"><dt>Corte</dt><dd>La unión normal. Los fundidos y los encadenados marcan paso del tiempo.</dd><dt>Raccord</dt><dd>Continuidad entre planos. De mirada, de movimiento, de posición, de luz y de vestuario.</dd><dt>Regla de los 30 grados</dt><dd>Entre dos planos seguidos del mismo personaje hay que cambiar bastante el ángulo o la escala. Si no, parece un salto.</dd></dl></details>
+    </div>
+    <h4>El eje de acción</h4>
+    <p>Entre dos personajes que se miran hay una línea imaginaria. Si la cámara se queda siempre en el mismo lado, el público sabe quién está a la izquierda y quién a la derecha. Si la cruza sin avisar, parece que se han cambiado de sitio. Mueve la cámara y compruébalo.</p>
+    <div class="cols"><div class="stage"><svg id="cavEje" viewBox="0 0 420 330" role="img" aria-label="Vista desde arriba de dos personajes, el eje que los une y la cámara"></svg></div>
+      <div><p><b>Lo que ve la cámara</b></p><div class="stage"><svg id="cavVis" viewBox="0 0 320 180" role="img" aria-label="Encuadre de la cámara"></svg></div>
+      <div class="controls"><label class="cav-lb">Posición de la cámara <input type="range" id="cavAng" min="0" max="359" value="78" step="1"></label></div><p class="msg info" id="cavEjeT" role="status"></p></div></div>
+    <h4>Una escena resuelta</h4>
+    <p>Así queda la tercera escena de «Azul». La última columna es la que más cuesta y la que más importa.</p>
+    <div class="tscroll"><table class="t cav-t cav-gt"><thead><tr><th>Plano</th><th>Imagen</th><th>Acción</th><th>Sonido</th><th>Dur.</th><th>Por qué</th></tr></thead><tbody>
+      <tr><td>3.1</td><td>PM, normal, fijo, 2×</td><td>Vera, con el móvil en la mano. Detrás, la puerta abierta, desenfocada.</td><td>Grifo, lejos</td><td>8 s</td><td>La puerta es la amenaza. Tiene que estar en cuadro, pero sin protagonismo.</td></tr>
+      <tr><td>3.2</td><td>PD, cenital, fijo</td><td>El pulgar azul baja hacia la pantalla.</td><td>Grifo, lejos</td><td>4 s</td><td>El color avisa al público antes que a Vera.</td></tr>
+      <tr><td>3.3</td><td>PP, normal, travelling de acercamiento muy lento</td><td>Vera lee. No vemos lo que lee.</td><td>El grifo se cierra. Silencio</td><td>10 s</td><td>El silencio hace de reloj. Ocultar el texto mantiene la pregunta.</td></tr>
+      <tr><td>3.4</td><td>PD, picado, fijo</td><td>El móvil vuelve a la mesa. Queda la huella.</td><td>Pasos que se acercan</td><td>4 s</td><td>El público ya sabe algo que Vera no sabe.</td></tr>
+      <tr><td>3.5</td><td>PG, normal, fijo, 0,5×</td><td>Dani entra. Vera, pequeña, al fondo.</td><td>Puerta, pasos</td><td>9 s</td><td>El espacio entre los dos se ve enorme.</td></tr>
+      <tr><td>3.6</td><td>PP de Dani, normal, fijo, 2×</td><td>Mira la pantalla. Mira hacia las manos de Vera. «¿Ha sonado?»</td><td>Directo</td><td>12 s</td><td>La mirada cuenta lo que el diálogo calla.</td></tr>
+      <tr><td>3.7</td><td>PP de Vera, normal, fijo, 2×</td><td>«No.»</td><td>Directo</td><td>8 s</td><td>Contraplano con la misma escala que Dani y sin cruzar el eje. Están enfrentados.</td></tr>
+      <tr><td>3.8</td><td>PD, normal, fijo, 2×</td><td>La manga borra la huella. «Vale.»</td><td>Roce de la tela</td><td>6 s</td><td>El gesto cierra la conversación.</td></tr></tbody></table></div>
+    <p class="note">Los planos suman 61 segundos y la escaleta decía 75. Es normal. Las pausas entre planos y las miradas alargan la escena, y al montar se ajusta.</p>
+    <div class="controls"><a class="btn primary" href="#cultura-audiovisual/cav-hazlo">Hacer mi guion técnico →</a></div>
+  </article>
+
+  <article class="topic" id="cav-imagen" data-tcur="cav1"><span class="num">06</span><h3>Leer una imagen</h3>
+    <p>Ya sabes qué son el punto, la línea o el color. Aquí la pregunta es otra. Para qué los usa quien dirige. Con este método se analiza igual una pintura, una fotografía o un fotograma.</p>
+    <ol class="cav-pas"><li><b>Qué veo.</b> Describe sin interpretar. Quién, dónde, qué hace y qué momento es.</li><li><b>Cómo está hecho.</b> Punto de vista, escala, composición, líneas, luz, color, textura y profundidad.</li><li><b>Qué produce.</b> Qué hace sentir o entender, y gracias a qué recurso del paso anterior.</li></ol>
+    <p>El tercer paso solo vale si se apoya en el segundo. «Transmite soledad» es una opinión. «Transmite soledad porque la figura ocupa muy poco espacio y todas las líneas se alejan de ella» es un análisis.</p>
+    <div class="cols"><figure class="tal-fig"><img src="media/movimientos/barroco.webp" alt="Las meninas de Velázquez. Una sala grande y en penumbra con la infanta en el centro, sus damas, el pintor ante un lienzo enorme, un espejo al fondo y un hombre en una puerta iluminada" loading="lazy" decoding="async"><figcaption>Diego Velázquez, Las meninas (1656). Museo del Prado, Madrid.</figcaption></figure>
+    <div><p>Una pintura de 1656, leída como si fuera un plano.</p><dl class="cav-dl">
+      <dt>Escala y punto de vista</dt><dd>Un plano general con la cámara a la altura de los ojos. Casi media tela es techo y pared, y las figuras quedan abajo.</dd>
+      <dt>Profundidad</dt><dd>Hay varios términos, con el perro delante, el grupo, la penumbra y la puerta. Es puesta en escena en profundidad, como en el cine de Orson Welles.</dd>
+      <dt>Luz</dt><dd>Entra por la derecha sobre la infanta. La puerta del fondo es un segundo foco que tira de la mirada.</dd>
+      <dt>Fuera de campo</dt><dd>El espejo enseña a los reyes, que estarían donde estás tú. Es casi un plano subjetivo.</dd>
+      <dt>Qué produce</dt><dd>Varias figuras miran hacia fuera del cuadro. Eso te convierte en la persona que acaba de entrar en la sala.</dd></dl></div></div>
+    <h4>Cada elemento, con su pregunta</h4>
+    <div class="tscroll"><table class="t cav-t"><thead><tr><th>Elemento</th><th>Lo que se pregunta quien dirige</th><th>Dónde fijarse</th></tr></thead><tbody>
+      <tr><td>Punto</td><td>¿Adónde va el ojo primero, y qué hago para llevarlo ahí?</td><td>El abrigo rojo en <i>La lista de Schindler</i>, de Steven Spielberg</td></tr>
+      <tr><td>Línea</td><td>¿Qué líneas llevan al personaje y cuáles lo encierran?</td><td>Las puertas y los pasillos en <i>Deseando amar</i>, de Wong Kar-wai</td></tr>
+      <tr><td>Luz y textura</td><td>¿Qué se ve y qué se esconde?</td><td>La luz de miel en <i>El espíritu de la colmena</i>, de Víctor Erice, con fotografía de Luis Cuadrado</td></tr>
+      <tr><td>Color</td><td>¿Qué paleta tiene la historia y cuándo cambia?</td><td>Los vestidos y el mar en <i>Retrato de una mujer en llamas</i>, de Céline Sciamma, con fotografía de Claire Mathon</td></tr>
+      <tr><td>Punto de vista</td><td>¿A la altura de quién miramos?</td><td>La cámara junto a la niña en <i>Verano 1993</i>, de Carla Simón</td></tr></tbody></table></div>
+    <p class="note">Repaso de la ESO. <a href="#percepcion">Visión y percepción</a>, <a href="#lenguaje">elementos del lenguaje visual</a>, <a href="#composicion">composición</a> y <a href="#claroscuro">luz y claroscuro</a>.</p>
+  </article>
+
+  <article class="topic" id="cav-revisa" data-tcur="cav1"><span class="num">07</span><h3>Hazlo tú. Revisa tu guion</h3>
+    <p>La hoja tiene tres rondas. Primero te revisas tú, después te lee otra persona y al final lo hace tu profesor o profesora. Corregir no es fallar. Todos los guiones se reescriben varias veces.</p>
+    <ol class="cav-pas"><li><b>La historia.</b> Escribe la premisa en una frase. Si no te sale, el problema está en la historia y no en el formato.</li><li><b>La lectura en voz alta.</b> Repartid los papeles y leedlo con un cronómetro. Lo que suena raro, cámbialo.</li><li><b>La mirada de otra persona.</b> Que te cuente tu historia con sus palabras. Compara lo que ha entendido con lo que querías decir.</li></ol>
+    <div class="controls"><a class="btn primary" href="fichas/Cultura_Audiovisual_1_Revisa_tu_guion.pdf" target="_blank" rel="noopener">Hoja «Revisa tu guion» (PDF)</a><a class="btn" href="fichas/Cultura_Audiovisual_2_Escaleta.pdf" target="_blank" rel="noopener">Hoja «Del guion a la escaleta» (PDF)</a></div>
+  </article>
+
+  <article class="topic" id="cav-hazlo" data-tcur="cav1"><span class="num">08</span><h3>Hazlo tú. Guion técnico y storyboard</h3>
+    <p>Añade un plano, decide cada columna y dibuja o fotografía el encuadre. Al acabar descargas un PDF con el guion técnico y el storyboard, listo para el rodaje.</p>
+    <div class="cav-top"><label>Título del corto<input type="text" id="cgT" maxlength="80" autocomplete="off"></label><label>Guion y equipo<input type="text" id="cgE" maxlength="120" autocomplete="off"></label></div>
+    <div class="cav-res" id="cgRes" role="status"></div>
+    <div id="cgL"></div>
+    <div class="controls"><button type="button" class="btn primary" id="cgAdd">Añadir un plano</button><button type="button" class="btn" id="cgRev">Revisar mis decisiones</button></div>
+    <div class="msg" id="cgAv" role="status"></div>
+    <h4>Guardar y entregar</h4>
+    <div class="controls"><button type="button" class="btn primary" id="cgPdf">Descargar en PDF</button><button type="button" class="btn" id="cgSend">Entregar</button><button type="button" class="btn" id="cgSave">Guardar una copia</button><label class="btn cav-file">Abrir una copia<input type="file" id="cgOpen" accept=".json,application/json"></label><button type="button" class="btn" id="cgNew">Empezar de cero</button></div>
+    <div class="msg" id="cgMsg" role="status"></div>
+    <p class="note" id="cgNota"></p>
+  </article>
+
+  <article class="topic" id="cav-mirada" data-tcur="cav1"><span class="num">09</span><h3>Hazlo tú. El aspecto de tu corto</h3>
+    <p>Antes de rodar, decide cómo se va a ver. No hace falta inventarlo todo. Se busca, se analiza y se adapta.</p>
+    <ol class="cav-pas"><li><b>Tres imágenes de referencia.</b> Pinturas, fotografías o fotogramas. Analiza cada una con los tres pasos y escribe qué te llevas de ella.</li><li><b>Una paleta de cinco colores.</b> Sácala de tus referencias con el cuentagotas de GIMP. Señala cuál es el dominante y cuál el acento, y en qué momento de la historia aparece.</li><li><b>Una decisión de luz.</b> De dónde viene, si es dura o suave y qué deja en sombra.</li><li><b>Una prueba.</b> Haz una foto en la localización real y trátala en GIMP hasta que se acerque a lo que buscas. Esa foto puede ser el primer plano de tu storyboard.</li></ol>
+    <p class="note">Apunta siempre la autoría de cada referencia. Se usan para aprender y no se incluyen en el corto.</p>
+    <h4>Para practicar el análisis</h4>
+    <div class="cols"><figure class="tal-fig"><img src="media/09adca0f319a.webp" alt="El 3 de mayo de 1808 en Madrid, de Goya. De noche, un pelotón de soldados de espaldas apunta a un grupo de hombres junto a un farol encendido en el suelo" loading="lazy" decoding="async"><figcaption>Francisco de Goya, El 3 de mayo de 1808 en Madrid (1814). Museo del Prado, Madrid.</figcaption></figure>
+      <div><p>Imagina que es un plano de una película y analízalo con los tres pasos.</p><ul><li>¿Dónde está colocada la cámara y a quién acompaña?</li><li>¿Por qué no se ve la cara de los soldados?</li><li>¿Qué líneas se repiten y qué provocan?</li><li>Si pudieras hacer un segundo plano de esta escena, ¿cuál sería y por qué?</li></ul></div></div>
+  </article>
+
+  <article class="topic" id="cav-laminas" data-tcur="cav1"><span class="num">10</span><h3>Láminas para imprimir</h3>
+    <div class="mini-grid" style="grid-template-columns:repeat(auto-fill,minmax(250px,1fr))">
+      <div class="mini" style="text-align:left"><span class="note">Hoja 1 · 2 páginas</span><b style="display:block;margin:4px 0 10px">Revisa tu guion</b><a class="btn" href="fichas/Cultura_Audiovisual_1_Revisa_tu_guion.pdf" target="_blank" rel="noopener">Abrir e imprimir</a></div>
+      <div class="mini" style="text-align:left"><span class="note">Hoja 2 · 2 páginas</span><b style="display:block;margin:4px 0 10px">Del guion a la escaleta</b><a class="btn" href="fichas/Cultura_Audiovisual_2_Escaleta.pdf" target="_blank" rel="noopener">Abrir e imprimir</a></div>
+      <div class="mini" style="text-align:left"><span class="note">Hoja 3 · 2 páginas</span><b style="display:block;margin:4px 0 10px">Guion técnico y storyboard en papel</b><a class="btn" href="fichas/Cultura_Audiovisual_3_Guion_tecnico_y_storyboard.pdf" target="_blank" rel="noopener">Abrir e imprimir</a></div></div>
+  </article>
 </section>
 
 <!-- ================= PROYECTOS ================= -->
@@ -5993,7 +6196,8 @@ footer .ft p a{display:inline;min-height:0}
   <h2 class="title">Novedades</h2>
   <p class="lead">CreaPlástica se actualiza con frecuencia con nuevos apartados, actividades y herramientas para el aula, y cada mejora se publica en cuanto está lista.</p>
   <article class="topic" id="nov-dic"><h3>Diciembre de 2026</h3>
-    <ul><li><b><a href="/studio/diseno/">CreaStudio Diseño</a>.</b> Un programa propio para carteles, logotipos e ilustración vectorial, con lecciones, encargos y ocho retos que se corrigen solos.</li>
+    <ul><li><b><a href="#cultura-audiovisual">Cultura Audiovisual</a>.</b> Empieza el Bachillerato artístico. Del guion a la escaleta, y una herramienta para hacer el guion técnico y el storyboard y descargarlos en PDF.</li>
+    <li><b><a href="/studio/diseno/">CreaStudio Diseño</a>.</b> Un programa propio para carteles, logotipos e ilustración vectorial, con lecciones, encargos y ocho retos que se corrigen solos.</li>
     <li><b>Presentaciones para explicar.</b> 26 temas de 1.º, 2.º y 4.º de ESO, en PowerPoint y editables. Están en el modo profesorado.</li>
     <li><b>Rutas por evaluación.</b> Qué hacer en cada sesión en 1.º, 2.º y 4.º de ESO, para el profesorado.</li>
     <li><b><a href="#taller">Taller</a>.</b> 32 propuestas para trabajar con las manos.</li>
@@ -6389,8 +6593,8 @@ footer .ft p a{display:inline;min-height:0}
   <div><b>Alumnado</b><span><a href="#ud">Unidades por curso</a></span><span><a href="#indice">Todos los recursos</a></span><span><a href="#laminas/lam-entrega">Entregar una lámina</a></span><span><a href="#progreso">Mi progreso</a></span></div>
   <div><b>Profesorado</b><span><button type="button" id="profeBtn" class="lockbtn">Entrar con PIN</button></span><span class="solo-profe"><a href="#profesorado">Información docente</a></span><span><a href="#descargas">Descargas</a></span><span><button type="button" class="lockbtn" data-share>Compartir la web</button></span></div>
   <div><b>La web</b><span><a href="#novedades" class="verlbl" id="verLbl">Novedades</a></span><span><a href="#legal/lg-accesibilidad">Accesibilidad</a></span><span><a href="#legal">Aviso legal y privacidad</a></span></div>
-</div><nav class="ft-sec" aria-label="Todas las secciones"><b>Secciones</b> <a href="/percepcion/">Visión y percepción</a> · <a href="/lenguaje/">Elementos del lenguaje visual</a> · <a href="/composicion/">La composición</a> · <a href="/claroscuro/">La luz y el claroscuro</a> · <a href="/diseno/">Diseño gráfico</a> · <a href="/moda/">Diseño de moda</a> · <a href="/producto/">Diseño de producto</a> · <a href="/audiovisual/">Imagen y audiovisual</a> · <a href="/patrimonio/">Patrimonio artístico</a> · <a href="/referentes/">Referentes</a> · <a href="/trazados/">Trazados geométricos</a> · <a href="/modulares2d/">Estructuras modulares bidimensionales</a> · <a href="/modulares3d/">Estructuras modulares tridimensionales</a> · <a href="/diedrico/">Sistema diédrico</a> · <a href="/vistas/">Vistas de piezas</a> · <a href="/laminas/">Láminas de vistas</a> · <a href="/perspectivas/">Perspectivas</a> · <a href="/normalizacion/">Normalización</a> · <a href="/acotados/">Sistema de planos acotados</a> · <a href="/cad/">Diseño asistido por ordenador (CAD)</a> · <a href="/taller/">Experiencias de taller</a> · <a href="/fechas/">Fechas para crear</a> · <a href="/cuaderno/">Cuaderno de artista</a> · <a href="/movimientos/">Movimientos artísticos</a> · <a href="/ud/">Unidades didácticas</a> · <a href="/proyectos/">Proyectos que cruzan la web</a> · <a href="/escuelas/">Escuelas de Arte</a></nav></div></footer>
-<script src="js/web.js?v=6927c42c"></script>
+</div><nav class="ft-sec" aria-label="Todas las secciones"><b>Secciones</b> <a href="/percepcion/">Visión y percepción</a> · <a href="/lenguaje/">Elementos del lenguaje visual</a> · <a href="/composicion/">La composición</a> · <a href="/claroscuro/">La luz y el claroscuro</a> · <a href="/diseno/">Diseño gráfico</a> · <a href="/moda/">Diseño de moda</a> · <a href="/producto/">Diseño de producto</a> · <a href="/audiovisual/">Imagen y audiovisual</a> · <a href="/cultura-audiovisual/">Cultura Audiovisual, Bachillerato</a> · <a href="/patrimonio/">Patrimonio artístico</a> · <a href="/referentes/">Referentes</a> · <a href="/trazados/">Trazados geométricos</a> · <a href="/modulares2d/">Estructuras modulares bidimensionales</a> · <a href="/modulares3d/">Estructuras modulares tridimensionales</a> · <a href="/diedrico/">Sistema diédrico</a> · <a href="/vistas/">Vistas de piezas</a> · <a href="/laminas/">Láminas de vistas</a> · <a href="/perspectivas/">Perspectivas</a> · <a href="/normalizacion/">Normalización</a> · <a href="/acotados/">Sistema de planos acotados</a> · <a href="/cad/">Diseño asistido por ordenador (CAD)</a> · <a href="/taller/">Experiencias de taller</a> · <a href="/fechas/">Fechas para crear</a> · <a href="/cuaderno/">Cuaderno de artista</a> · <a href="/movimientos/">Movimientos artísticos</a> · <a href="/ud/">Unidades didácticas</a> · <a href="/proyectos/">Proyectos que cruzan la web</a> · <a href="/escuelas/">Escuelas de Arte</a></nav></div></footer>
+<script src="js/web.js?v=c786f7f2"></script>
 <button type="button" class="boardexit" id="boardExit">Salir del modo pizarra</button>
 <script>
 (function(){var S=document.getElementById('home-studio');if(!S)return;var n=0,fijo=false,ver=false,red=matchMedia('(prefers-reduced-motion: reduce)').matches,O=[0,1,2,3,5,6,4],V={};

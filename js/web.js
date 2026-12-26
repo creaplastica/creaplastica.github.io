@@ -1796,7 +1796,7 @@ $('#sdaList').innerHTML=Object.entries(CURR).map(([id,d])=>`<a href="#${id}" cla
 $$('section.view').forEach(sec=>{if(sec.id==='v-inicio'||sec.id==='v-profesorado')return;const d=document.createElement('div');d.className='byline';
   d.innerHTML='<span class="mono">RLF</span><div class="who"><b>Rubén López Fernández</b>Docente de Secundaria y Artes · CreaPlástica</div><a class="more" href="https://createescay.com" target="_blank" rel="noopener">Más sobre el autor →</a>';sec.appendChild(d);});
 /* ================== NAVEGACIÓN ================== */
-const VIEWS=['inicio','ud','taller','fechas','cuaderno','movimientos','proyectos','escuelas','acotados','percepcion','lenguaje','composicion','claroscuro','diseno','moda','producto','audiovisual','patrimonio','trazados','modulares2d','modulares3d','diedrico','vistas','laminas','perspectivas','normalizacion','cad','referentes','galeria','descargas','profesorado','aula','progreso','juego','legal','indice','novedades','panel'];
+const VIEWS=['inicio','ud','taller','fechas','cuaderno','movimientos','proyectos','escuelas','acotados','percepcion','lenguaje','composicion','claroscuro','diseno','moda','producto','audiovisual','cultura-audiovisual','patrimonio','trazados','modulares2d','modulares3d','diedrico','vistas','laminas','perspectivas','normalizacion','cad','referentes','galeria','descargas','profesorado','aula','progreso','juego','legal','indice','novedades','panel'];
 $$('section.view').forEach(sec=>{const nav=sec.querySelector('.subnav');if(!nav)return;nav.innerHTML=[...sec.querySelectorAll('.topic')].map(t=>`<button data-go="${t.id}">${t.querySelector('h3').textContent}</button>`).join('');});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b){document.getElementById(b.dataset.go).scrollIntoView({behavior:'smooth'});}
   const a=e.target.closest('a[data-scroll]');if(a){setTimeout(()=>document.getElementById(a.dataset.scroll).scrollIntoView({behavior:'smooth'}),60);}});
@@ -2249,7 +2249,7 @@ function progRender(){const p=perfil();$('#pfName').value=p.n;$('#pfGroup').valu
   const got=store('ap.badges')||[];$('#prBadges').innerHTML=BADGES.map(b=>`<div class="mini badge ${got.includes(b[0])?'':'off'}"><div class="bi" aria-hidden="true">${b[1]}</div>${b[2]}<small>${b[3]}</small></div>`).join('');
   trRender();}
 /* --- Mis trabajos --- */
-const BLQ=[['Lenguaje visual',['percepcion','lenguaje','composicion','claroscuro']],['Diseño y comunicación visual',['diseno','moda','producto','audiovisual','vr']],['Patrimonio y referentes',['patrimonio','referentes']],['Geometría y forma',['trazados','modulares2d','modulares3d']],['Dibujo técnico',['diedrico','vistas','laminas','perspectivas','normalizacion','cad']]];
+const BLQ=[['Lenguaje visual',['percepcion','lenguaje','composicion','claroscuro']],['Diseño y comunicación visual',['diseno','moda','producto','audiovisual','vr']],['Patrimonio y referentes',['patrimonio','referentes']],['Geometría y forma',['trazados','modulares2d','modulares3d']],['Dibujo técnico',['diedrico','vistas','laminas','perspectivas','normalizacion','cad']],['Bachillerato artístico',['cultura-audiovisual']]];
 const TRF={f:'all'},TRT={lamina:['Lámina','📄'],cad:['CAD','📐'],vr:['VR','🎬'],test:['Test','✅'],ejercicio:['Ejercicio','✏️']};
 function trCorr(){const c=store('ap.corr');return c&&c.items?c.items:{};}
 function trEstado(e){const c=e.id?trCorr()[e.id]:null;if(c&&(c.nota||c.comentario)){return /repet|rehac|corrig|mejor/i.test(c.nota||'')?['rep','Para repetir',c]:['rev','Revisado',c];}return e.enviada?['env','Enviado',null]:e.fallo?['fal','No enviado',null]:['gua','Guardado',null];}
@@ -5608,7 +5608,7 @@ syncChips();refresh();
 /* ===== Ordenadores compartidos, correo sin programa de correo y ficha DPD (dic. 2026) ===== */
 const CP_PERSONAL=['ap.tok','ap.corr','ap.qzEnv','ap.done','ap.moddone','ap.quiz','ap.badges','ap.entregas','ap.sbdone','ap.andone','ap.sb','ap.an','ap.expdone','ap.inv','ap.auto','ap.hazlo','cp.ultimo','cp.udc'];
 function cpShared(){try{return localStorage.getItem('ap.compartido')==='1';}catch(e){return false;}}
-function cpWipe(){try{indexedDB.deleteDatabase('cpstop');}catch(e){}try{CP_PERSONAL.forEach(k=>localStorage.removeItem(k));localStorage.removeItem('ap.perfil');}catch(e){}
+function cpWipe(){try{indexedDB.deleteDatabase('cpstop');indexedDB.deleteDatabase('cpguion');}catch(e){}try{CP_PERSONAL.forEach(k=>localStorage.removeItem(k));localStorage.removeItem('ap.perfil');}catch(e){}
   try{if(window.indexedDB)indexedDB.deleteDatabase('/idbfs');}catch(e){} /* progreso del videojuego (Unity) */}
 const cpHasData=()=>{try{return CP_PERSONAL.some(k=>localStorage.getItem(k))||!!((store('ap.perfil')||{}).n);}catch(e){return false;}};
 (function(){
@@ -7231,7 +7231,7 @@ addEventListener('hashchange',()=>setTimeout(zonas,900));setTimeout(zonas,1200);
 const TIPOS=[['','Todo'],['tema','Temas'],['presentacion','Presentaciones'],['reto','Retos'],['proyecto','Proyectos'],['taller','Talleres'],['fecha','Fechas'],['lamina','Láminas'],['test','Tests'],['herramienta','Herramientas']];
 const NT={presentacion:'Presentación',tema:'Tema',reto:'Reto',proyecto:'Proyecto',taller:'Taller',fecha:'Fecha',lamina:'Lámina',test:'Test',herramienta:'Programa'};
 const ALIAS={presentaciones:'presentacion',temas:'tema',retos:'reto',proyectos:'proyecto',talleres:'taller',fechas:'fecha',laminas:'lamina',tests:'test',herramientas:'herramienta'};
-const CN={eso1:'1.º ESO',eso2:'2.º ESO',eso4:'4.º ESO',bach1:'DT I · 1.º Bach',bach2:'DT II · 2.º Bach'};
+const CN={eso1:'1.º ESO',eso2:'2.º ESO',eso4:'4.º ESO',bach1:'DT I · 1.º Bach',bach2:'DT II · 2.º Bach',cav1:'Cultura Audiovisual · 1.º Bach'};
 $$('.dcv-reto').forEach(r=>{if(r.id)return;const b=r.querySelector('[id$="Start"]'),x=r.querySelector('h4');r.id=b?'reto-'+b.id.replace(/Start$/,'').toLowerCase():'act-'+cpNorm(x?x.textContent:'actividad').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');});
 let R=null;const E={t:'',c:'',q:'',v:''};
 /* curso de lo que no sale en ninguna ruta. Sin curso, solo aparece en «Todos» */
@@ -8463,6 +8463,121 @@ window.cpPendPinta=pend;
 document.addEventListener('click',e=>{const b=e.target.closest('[data-pq]');if(!b)return;const log=store('ap.entregas')||[],x=log.find(q=>q.id===b.dataset.pq);if(x){x.pno=1;store('ap.entregas',log);}pend();const f=$('#homePend:not([hidden]) a, #prPend:not([hidden]) a');if(f&&f.offsetParent)f.focus();});
 addEventListener('hashchange',()=>setTimeout(pend,60));addEventListener('focus',pend);setTimeout(pend,200);
 {const o=window.progRender||progRender;progRender=function(){o.apply(this,arguments);pend();};}
+})();
+
+/* ===== Bachillerato artístico · Cultura Audiovisual (26/12/2026) ===== */
+(function(){
+if(!$('#v-cultura-audiovisual'))return;
+/* --- el eje de acción --- */
+{const S=$('#cavEje'),V=$('#cavVis'),R=$('#cavAng'),T=$('#cavEjeT');
+ const P=[{n:'Vera',x:130,y:165,c:'#2453a6'},{n:'Dani',x:290,y:165,c:'#b8432f'}],O=[210,165],r=130;
+ const pinta=()=>{const a=+R.value*Math.PI/180,c=[O[0]+r*Math.cos(a)*1.35,O[1]+r*Math.sin(a)],d=[O[0]-c[0],O[1]-c[1]],L=Math.hypot(...d),u=[d[0]/L,d[1]/L],w=[-u[1],u[0]];
+  const ab=c[1]>=O[1],pr=P.map(p=>{const q=[p.x-c[0],p.y-c[1]];return {...p,z:Math.max(30,q[0]*u[0]+q[1]*u[1]),s:q[0]*w[0]+q[1]*w[1]};});
+  const giro=Math.atan2(u[1],u[0])*180/Math.PI,rayo=k=>{const g=Math.atan2(u[1],u[0])+k,l=420;return `${c[0]+l*Math.cos(g)} ${c[1]+l*Math.sin(g)}`;};
+  S.innerHTML=`<rect x="0" y="0" width="420" height="165" fill="#fbeceb"/><rect x="0" y="165" width="420" height="165" fill="#eaf5ee"/><path d="M${c[0]} ${c[1]}L${rayo(-.5)}L${rayo(.5)}Z" fill="#1F2433" opacity=".08"/><line x1="0" y1="165" x2="420" y2="165" stroke="#1F2433" stroke-width="2" stroke-dasharray="9 6"/><text x="10" y="158" font-family="Inter,sans-serif" font-size="13" font-weight="600" fill="#1F2433">Eje</text>`+
+   P.map(p=>`<circle cx="${p.x}" cy="${p.y}" r="21" fill="${p.c}"/><text x="${p.x}" y="${p.y+4.5}" text-anchor="middle" font-family="Inter,sans-serif" font-size="13" font-weight="700" fill="#fff">${p.n}</text>`).join('')+
+   `<g transform="translate(${c[0]} ${c[1]}) rotate(${giro})"><rect x="-17" y="-11" width="25" height="22" rx="4" fill="#1F2433"/><path d="M8 -4L19 -10V10L8 4Z" fill="#1F2433"/></g>`;
+  V.innerHTML='<rect width="320" height="180" fill="#eef1f6"/><rect y="132" width="320" height="48" fill="#dfe4ec"/>'+pr.sort((a,b)=>b.z-a.z).map(p=>{const k=175/p.z,x=160+p.s*k*.95,h=52*k;return `<g><path d="M${x-h*.62} 180V${105+h*.55}a${h*.62} ${h*.5} 0 0 1 ${h*1.24} 0V180Z" fill="${p.c}"/><circle cx="${x}" cy="${105-h*.42}" r="${h*.42}" fill="${p.c}"/><text x="${x}" y="${Math.min(172,105+h*.75)}" text-anchor="middle" font-family="Inter,sans-serif" font-size="13" font-weight="700" fill="#fff">${p.n}</text></g>`;}).join('')+'<rect x="1.5" y="1.5" width="317" height="177" fill="none" stroke="#1F2433" stroke-width="3"/>';
+  const sobre=Math.abs(c[1]-O[1])<22;T.className='msg '+(sobre?'info':ab?'ok':'ko');
+  T.textContent=sobre?'La cámara está sobre el eje. Un plano así, frontal, permite pasar al otro lado sin que se note.':ab?'Mismo lado del eje. Vera queda a la izquierda y Dani a la derecha, como en el resto de la escena.':'Has cruzado el eje. Ahora Vera está a la derecha. Si montas este plano junto a los otros, parece que se han cambiado de sitio.';};
+ R.oninput=pinta;pinta();}
+
+/* --- guion técnico y storyboard --- */
+const ESC=['Gran plano general','Plano general','Plano americano','Plano medio','Plano medio corto','Primer plano','Primerísimo primer plano','Plano detalle'],
+ ANG=['Normal','Picado','Contrapicado','Cenital','Nadir','Aberrante','Subjetivo'],
+ MOV=['Fijo','Panorámica','Travelling de acercamiento','Travelling de alejamiento','Travelling lateral','Travelling de seguimiento','Cámara en mano','Zoom'],
+ OPT=['Sin decidir','Gran angular (0,5×)','Angular (1×)','Tele corto (2×)','Tele (3× o más)'];
+const nuevo=n=>({n:n||'1.1',esc:'',ang:'Normal',mov:'Fijo',opt:'Sin decidir',acc:'',son:'',dur:'',por:'',img:''});
+let G={t:'',e:'',p:[nuevo()]},ult=null,tg=null,ocupado=false;
+const lista=$('#cgL'),comp=()=>typeof cpShared==='function'&&cpShared();
+const DB=()=>new Promise((ok,ko)=>{const r=indexedDB.open('cpguion',1);r.onupgradeneeded=()=>r.result.createObjectStore('g');r.onsuccess=()=>ok(r.result);r.onerror=ko;});
+const escribe=async()=>{if(comp())return;try{const d=await DB();await new Promise((ok,ko)=>{const t=d.transaction('g','readwrite');t.objectStore('g').put(JSON.stringify(G),'g');t.oncomplete=ok;t.onerror=ko;});d.close();}catch(e){}};
+const guarda=()=>{clearTimeout(tg);tg=setTimeout(escribe,350);resumen();};
+addEventListener('pagehide',()=>{if(tg){clearTimeout(tg);escribe();}});
+/* acepta solo lo que esperamos, porque una copia se puede haber tocado a mano */
+const limpia=o=>{if(!o||!Array.isArray(o.p))return null;const s=(v,n)=>String(v==null?'':v).slice(0,n),de=(v,L,d)=>L.includes(v)?v:d;
+ return {t:s(o.t,80),e:s(o.e,120),p:o.p.slice(0,150).map(q=>({n:s(q.n,8),esc:de(q.esc,ESC,''),ang:de(q.ang,ANG,'Normal'),mov:de(q.mov,MOV,'Fijo'),opt:de(q.opt,OPT,'Sin decidir'),acc:s(q.acc,600),son:s(q.son,300),por:s(q.por,400),dur:/^\d{1,3}$/.test(q.dur)?String(q.dur):'',img:/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(q.img||'')?q.img:''}))};};
+const tiempo=s=>s<60?s+' s':Math.floor(s/60)+' min'+(s%60?' '+s%60+' s':'');
+const escena=q=>String(q.n).split('.')[0].trim();
+const lleno=q=>!!(q.esc||q.acc.trim()||q.son.trim()||q.por.trim()||q.img||q.dur);
+function resumen(){const P=G.p.filter(lleno),d=P.reduce((a,q)=>a+(+q.dur||0),0),e=new Set(P.map(escena).filter(Boolean)).size,D=P.filter(q=>q.img).length;
+ $('#cgRes').innerHTML=P.length?`<span><b>${P.length}</b> ${P.length===1?'plano':'planos'}</span><span><b>${e}</b> ${e===1?'escena':'escenas'}</span><span><b>${tiempo(d)}</b> de duración</span><span><b>${D}</b> ${D===1?'viñeta':'viñetas'}</span>`:'<span>Todavía no hay planos. Empieza por el primero.</span>';}
+const op=(L,v,vacio)=>(vacio?`<option value="">${vacio}</option>`:'')+L.map(x=>`<option${x===v?' selected':''}>${x}</option>`).join('');
+function dib(){
+ lista.innerHTML=G.p.map((q,i)=>`<section class="cg-p" data-i="${i}" aria-label="Plano ${esc(q.n)}"><div class="cg-iz"><div class="cg-img">${q.img?`<img src="${q.img}" alt="Viñeta del plano ${esc(q.n)}">`:'<span>Sin viñeta</span>'}</div>
+  <div class="cg-bt"><button type="button" class="chip" data-a="dib">Dibujar</button><label class="chip cav-file">Foto<input type="file" accept="image/*" data-a="foto"></label>${q.img?'<button type="button" class="chip" data-a="sin">Quitar</button>':''}</div></div>
+  <div class="cg-de"><div class="cg-f4"><label class="cg-n">Plano<input type="text" data-k="n" maxlength="8" value="${esc(q.n)}"></label><label>Escala<select data-k="esc">${op(ESC,q.esc,'Elige')}</select></label><label>Ángulo<select data-k="ang">${op(ANG,q.ang)}</select></label><label>Movimiento<select data-k="mov">${op(MOV,q.mov)}</select></label><label>Óptica<select data-k="opt">${op(OPT,q.opt)}</select></label><label class="cg-n">Segundos<input type="text" inputmode="numeric" data-k="dur" maxlength="3" value="${esc(q.dur)}"></label></div>
+  <div class="cg-f2"><label>Acción y diálogo<textarea rows="3" data-k="acc" maxlength="600" placeholder="Qué se ve y qué se dice">${esc(q.acc)}</textarea></label><label>Sonido<textarea rows="3" data-k="son" maxlength="300" placeholder="Directo, ambiente, efectos, música o silencio">${esc(q.son)}</textarea></label></div>
+  <label>Por qué lo haces así<textarea rows="2" data-k="por" maxlength="400" placeholder="Qué tiene que sentir o entender el público">${esc(q.por)}</textarea></label>
+  <div class="cg-bt"><button type="button" class="chip" data-a="sube" ${i?'':'disabled'}>Subir</button><button type="button" class="chip" data-a="baja" ${i<G.p.length-1?'':'disabled'}>Bajar</button><button type="button" class="chip" data-a="dup">Duplicar</button><button type="button" class="chip" data-a="tras">Añadir debajo</button><button type="button" class="chip" data-a="borra">Borrar</button></div></div></section>`).join('');
+ lista.querySelectorAll('.cg-bt [data-a]').forEach(b=>{const n=G.p[+b.closest('.cg-p').dataset.i].n;b.setAttribute('aria-label',(b.dataset.a==='foto'?'Poner una foto':b.textContent)+', plano '+n);});
+ resumen();}
+const pon=()=>{$('#cgT').value=G.t;$('#cgE').value=G.e;dib();$('#cgNota').textContent=comp()?'En un ordenador compartido no se guarda nada al salir. Usa «Guardar una copia» y llévatela.':'Se guarda solo en este dispositivo. Para seguir en otro, o para pasárselo a tu grupo, usa «Guardar una copia».';};
+$('#cgT').oninput=e=>{G.t=e.target.value;guarda();};$('#cgE').oninput=e=>{G.e=e.target.value;guarda();};
+const sig=n=>{const m=/^(.*?)(\d+)(\D*)$/.exec(n||'');return m?m[1]+(+m[2]+1):'';};
+const foco=(i,s)=>{const c=lista.querySelectorAll('.cg-p')[i];if(!c)return;const y=c.getBoundingClientRect().top+scrollY-110;if(Math.abs(y-scrollY)>innerHeight*.5)scrollTo({top:y,behavior:'smooth'});const f=c.querySelector(s||'[data-k="esc"]');f&&f.focus({preventScroll:true});};
+lista.addEventListener('input',e=>{const k=e.target.dataset.k;if(!k)return;const q=G.p[+e.target.closest('.cg-p').dataset.i];if(k==='dur')e.target.value=e.target.value.replace(/\D/g,'');q[k]=e.target.value;guarda();});
+lista.addEventListener('change',e=>{if(e.target.dataset.a!=='foto'||!e.target.files[0])return;const i=+e.target.closest('.cg-p').dataset.i,q=G.p[i],im=new Image(),u=URL.createObjectURL(e.target.files[0]);
+ im.onload=()=>{q.img=encaja(im);URL.revokeObjectURL(u);dib();guarda();foco(i,'[data-a="dib"]');};im.onerror=()=>{URL.revokeObjectURL(u);msg($('#cgMsg'),'ko','Esa imagen no se puede abrir en este navegador. Prueba con una en JPG o PNG.');};im.src=u;});
+/* recorta al centro a 16:9 */
+function encaja(im){const c=document.createElement('canvas');c.width=800;c.height=450;const w=im.naturalWidth||im.width,h=im.naturalHeight||im.height,k=Math.max(800/w,450/h),x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,800,450);x.drawImage(im,(800-w*k)/2,(450-h*k)/2,w*k,h*k);return c.toDataURL('image/jpeg',.8);}
+lista.addEventListener('click',e=>{const b=e.target.closest('button[data-a]');if(!b)return;const i=+b.closest('.cg-p').dataset.i,q=G.p[i],a=b.dataset.a;let f=i,s=`[data-a="${a}"]`;
+ if(a==='dib'){dibuja(i);return;}
+ if(a==='sin')q.img='',s='[data-a="dib"]';
+ if(a==='sube'||a==='baja'){f=i+(a==='sube'?-1:1);G.p.splice(f,0,G.p.splice(i,1)[0]);}
+ if(a==='dup'||a==='tras'){f=i+1;G.p.splice(f,0,a==='dup'?{...q,n:sig(q.n)}:nuevo(sig(q.n)));s='';}
+ if(a==='borra'){ult={i,q};G.p.splice(i,1);if(!G.p.length)G.p.push(nuevo());f=Math.min(i,G.p.length-1);msg($('#cgAv'),'info',`Plano ${esc(q.n)} borrado. <button type="button" class="lockbtn" id="cgUndo" style="text-decoration:underline;font-weight:600;min-height:24px">Recuperarlo</button>`);$('#cgUndo').onclick=()=>{if(G.p.length===1&&!lleno(G.p[0]))G.p=[];G.p.splice(ult.i,0,ult.q);$('#cgAv').className='msg';dib();guarda();foco(ult.i);};}
+ dib();guarda();foco(f,s);});
+$('#cgAdd').onclick=()=>{const u=G.p[G.p.length-1];G.p.push(nuevo(u?sig(u.n):'1.1'));dib();guarda();foco(G.p.length-1);};
+/* revisión de decisiones, sin nota */
+$('#cgRev').onclick=()=>{const P=G.p.filter(lleno),A=[];if(!P.length){msg($('#cgAv'),'info','Añade algún plano antes de revisar.');return;}
+ const nn=L=>L.map(q=>esc(q.n)).join(', '),fal=(f,t)=>{const L=P.filter(f);if(L.length)A.push(`<b>${t}</b> ${L.length===1?'Plano':'Planos'} ${nn(L)}.`);};
+ fal(q=>!q.esc,'Falta la escala.');fal(q=>!q.dur,'Falta la duración.');fal(q=>!q.son.trim(),'Sin sonido decidido. El silencio también se escribe.');const flo=q=>/queda bien|queda mejor|porque s[ií]|mola|bonito/i.test(q.por);fal(q=>!flo(q)&&q.por.trim().split(/\s+/).filter(Boolean).length<5,'La decisión no está justificada.');fal(flo,'Ese motivo no convence. Di qué provoca en el público.');
+ const rep=P.map(q=>q.n).filter((n,i,a)=>a.indexOf(n)!==i);if(rep.length)A.push(`<b>Número de plano repetido.</b> ${[...new Set(rep)].map(esc).join(', ')}.`);
+ const sal=[];for(let i=1;i<P.length;i++){const a=P[i-1],b=P[i];if(a.esc&&a.esc===b.esc&&a.ang===b.ang&&escena(a)===escena(b)&&b.mov==='Fijo'&&a.mov==='Fijo')sal.push(`${esc(a.n)} y ${esc(b.n)}`);}if(sal.length)A.push(`<b>Posible salto.</b> Misma escala y mismo ángulo seguidos en ${sal.join(', ')}. Si es el mismo personaje, cambia uno de los dos. Si es un plano y su contraplano, está bien.`);
+ const cu={};P.forEach(q=>q.esc&&(cu[q.esc]=(cu[q.esc]||0)+1));const m=Object.entries(cu).sort((a,b)=>b[1]-a[1])[0];if(m&&P.length>=6&&m[1]/P.length>.6)A.push(`<b>Casi todo es ${m[0].toLowerCase()}.</b> ¿Es una decisión o una costumbre?`);
+ const es={};P.forEach(q=>(es[escena(q)]=es[escena(q)]||[]).push(q.esc));Object.entries(es).forEach(([k,L])=>{if(k&&L.length>=4&&!L.some(x=>/general/i.test(x)))A.push(`<b>La escena ${esc(k)} no tiene ningún plano general.</b> ¿Se entiende dónde estamos?`);});
+ msg($('#cgAv'),A.length?'info':'ok',A.length?'<p style="margin:0 0 6px">Esto no es una nota. Son cosas para pensar antes de rodar.</p><ul style="margin:0">'+A.map(x=>`<li>${x}</li>`).join('')+'</ul>':'Todos los planos tienen escala, duración, sonido y motivo. Ahora léelos seguidos en voz alta y comprueba si ves la película.');};
+/* dibujo */
+let D=null;
+function dibuja(i){const q=G.p[i];if(!D){D=document.createElement('dialog');D.className='cg-dl';D.setAttribute('aria-labelledby','cgDt');D.innerHTML=`<h3 id="cgDt"></h3><div class="cg-tz" role="group" aria-label="Herramientas de dibujo"><button type="button" class="chip on" data-h="1.6">Lápiz fino</button><button type="button" class="chip" data-h="4">Lápiz</button><button type="button" class="chip" data-h="14">Rotulador</button><button type="button" class="chip" data-h="t">Sombra</button><button type="button" class="chip" data-h="g">Goma</button><button type="button" class="chip" data-h="u">Deshacer</button><button type="button" class="chip" data-h="x">Limpiar</button><label class="chip cav-file"><input type="checkbox" id="cgTer"> Tercios</label></div><div class="cg-lz"><canvas width="1280" height="720" aria-label="Lienzo para dibujar la viñeta"></canvas><i hidden></i></div><p class="note">Un storyboard no pide dibujar bien. Basta con que se entienda dónde está cada cosa y qué se mueve. Puedes añadir flechas.</p><div class="controls"><button type="button" class="btn primary" data-h="ok">Guardar la viñeta</button><button type="button" class="btn" data-h="no">Cancelar</button></div>`;document.body.appendChild(D);
+  const cv=D.querySelector('canvas'),x=cv.getContext('2d',{willReadFrequently:true});let h='1.6',p=null,H=[];D.cv=cv;D.H=()=>H=[];
+  const xy=e=>{const r=cv.getBoundingClientRect();return [(e.clientX-r.left)*1280/r.width,(e.clientY-r.top)*720/r.height];};
+  const foto=()=>{H.push(x.getImageData(0,0,1280,720));if(H.length>12)H.shift();};
+  const raya=(a,b,e)=>{const pr=e.pointerType==='pen'&&e.pressure?.4+e.pressure*1.2:1;x.lineCap=x.lineJoin='round';x.strokeStyle=h==='g'?'#fff':h==='t'?'#c3c9d4':'#1F2433';x.lineWidth=(h==='g'?46:h==='t'?40:+h*1.6)*pr;x.globalCompositeOperation=h==='t'?'darken':'source-over';x.beginPath();x.moveTo(...a);x.lineTo(b[0]+.01,b[1]);x.stroke();x.globalCompositeOperation='source-over';};
+  cv.onpointerdown=e=>{if(e.button)return;e.preventDefault();cv.setPointerCapture(e.pointerId);foto();p=xy(e);raya(p,p,e);};
+  cv.onpointermove=e=>{if(!p)return;(e.getCoalescedEvents?e.getCoalescedEvents():[e]).forEach(v=>{const q=xy(v);raya(p,q,v);p=q;});};
+  cv.onpointerup=cv.onpointercancel=()=>p=null;
+  D.querySelector('#cgTer').onchange=e=>D.querySelector('.cg-lz i').hidden=!e.target.checked;
+  D.addEventListener('click',e=>{const b=e.target.closest('[data-h]');if(!b)return;const k=b.dataset.h;if(k==='u'){const m=H.pop();if(m)x.putImageData(m,0,0);return;}if(k==='x'){foto();x.fillStyle='#fff';x.fillRect(0,0,1280,720);return;}if(k==='no'){D.close();return;}if(k==='ok'){G.p[D.i].img=encaja(cv);D.close();dib();guarda();foco(D.i,'[data-a="dib"]');return;}h=k;D.querySelectorAll('.cg-tz button').forEach(z=>{z.classList.toggle('on',z===b);if(/^(\d|t|g)/.test(z.dataset.h))z.setAttribute('aria-pressed',z===b);});});}
+ D.i=i;D.H();D.querySelector('h3').textContent='Viñeta del plano '+q.n;const x=D.cv.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,1280,720);if(q.img){const im=new Image();im.onload=()=>x.drawImage(im,0,0,1280,720);im.src=q.img;}D.showModal();}
+/* PDF */
+const carga=s=>new Promise((ok,ko)=>{if(window.jspdf){ok();return;}const e=document.createElement('script');e.src=s;e.onload=ok;e.onerror=ko;document.head.appendChild(e);});
+const lat=s=>String(s||'').replace(/[“”]/g,'"').replace(/[‘’]/g,"'").replace(/[–—]/g,'-').replace(/…/g,'...').replace(/\t/g,' ').replace(/[^\n\x20-\x7E\u00A0-\u00FF]/g,'');
+async function hazPdf(){await carga('/studio/lib/jspdf.umd.min.js');const P=G.p.filter(lleno),d=new window.jspdf.jsPDF({orientation:'landscape',unit:'mm',format:'a4',compress:true}),M=12,W=297,HH=210,tit=lat(G.t).trim()||'Sin título',AZ=[36,83,166],NE=[31,36,51];
+ d.setProperties({title:'Guion técnico y storyboard. '+tit,author:lat(G.e)});d.setLanguage&&d.setLanguage('es-ES');let y=0;
+ const tx=(s,x,Y,q,b,c)=>{d.setFont('helvetica',b?'bold':'normal');d.setFontSize(q);d.setTextColor(...(c||NE));d.text(s,x,Y);};
+ const cabeza=t=>{d.setFont('helvetica','bold');d.setFontSize(16);tx(d.splitTextToSize(tit,180)[0],M,M+5,16,1);d.setFont('helvetica','normal');d.setFontSize(11);const a=d.getTextWidth(t);tx(t,W-M-a,M+5,11,0,AZ);y=M+10;const e=lat(G.e).trim();if(e){d.setFontSize(9);tx(d.splitTextToSize(e,260)[0],M,y+1,9);y+=6;}};
+ const C=[['Plano',15],['Imagen',43],['Escala, ángulo, movimiento y óptica',46],['Acción y diálogo',66],['Sonido',37],['Dur.',13],['Por qué',53]];
+ const cols=()=>{d.setFillColor(...AZ);d.rect(M,y,W-2*M,7,'F');let x=M;C.forEach(([t,w])=>{tx(t,x+1.5,y+4.7,t.length>30?6.4:8,1,[255,255,255]);x+=w;});y+=7;};
+ cabeza('Guion técnico');cols();
+ P.forEach(q=>{d.setFont('helvetica','normal');d.setFontSize(8.5);const im=[q.esc,q.ang,q.mov,q.opt==='Sin decidir'?'':q.opt].filter(Boolean).map(lat).join('\n').replace(/×/g,'x'),T=[lat(q.n),'',im,lat(q.acc),lat(q.son),q.dur?q.dur+' s':'',lat(q.por)].map((t,i)=>d.splitTextToSize(t,C[i][1]-3)),h=Math.max(q.img?26:11,Math.max(...T.map(l=>l.length))*3.7+4);
+  if(y+h>HH-M-4){d.addPage();cabeza('Guion técnico');cols();}
+  let x=M;d.setDrawColor(200);d.setLineWidth(.2);T.forEach((l,i)=>{d.rect(x,y,C[i][1],h);if(i===1){if(q.img)d.addImage(q.img,'JPEG',x+1.5,y+1.5,40,22.5);}else tx(l,x+1.5,y+4.4,8.5,i===0);x+=C[i][1];});y+=h;});
+ const dur=P.reduce((a,q)=>a+(+q.dur||0),0);if(y>HH-M-9){d.addPage();cabeza('Guion técnico');}tx(`${P.length} ${P.length===1?'plano':'planos'}. Duración aproximada, ${tiempo(dur)}.`,M,y+6,9,1);
+ P.forEach((q,i)=>{const k=i%6;if(!k){d.addPage();cabeza('Storyboard');}const w=87,x=M+(k%3)*(w+6),Y=30+Math.floor(k/3)*85,h=w*9/16;d.setDrawColor(...NE);d.setLineWidth(.4);if(q.img)d.addImage(q.img,'JPEG',x,Y,w,h);d.rect(x,Y,w,h);
+  tx(lat(q.n),x,Y+h+5,10,1);const r=[q.esc,q.ang==='Normal'?'':q.ang,q.mov,q.dur?q.dur+' s':''].filter(Boolean).join(' · ');d.setFontSize(8);d.setFont('helvetica','normal');tx(d.splitTextToSize(lat(r),w-14)[0]||'',x+13,Y+h+5,8,0,AZ);d.setFont('helvetica','normal');d.setFontSize(8);const L=d.splitTextToSize(lat(q.acc.replace(/\s+/g,' ')),w);tx(L.length>5?L.slice(0,4).concat(L[4].replace(/.{0,4}$/,'...')):L,x,Y+h+9.5,8);});
+ const n=d.getNumberOfPages();for(let i=1;i<=n;i++){d.setPage(i);tx(`${i} de ${n}`,W-M-12,HH-6,8,0,[110,110,110]);}
+ return d;}
+const nombre=()=>'guion_tecnico'+(G.t.trim()?'_'+cpNorm(G.t).replace(/[^a-z0-9]+/g,'_').replace(/^_|_$/g,''):'');
+const con=async f=>{if(ocupado)return;if(!G.p.some(lleno)){msg($('#cgMsg'),'info','Añade algún plano antes.');return;}ocupado=true;msg($('#cgMsg'),'info','Preparando el PDF.');try{await f(await hazPdf());}catch(e){msg($('#cgMsg'),'ko','No se ha podido preparar el PDF. Comprueba la conexión y prueba otra vez.');}ocupado=false;};
+$('#cgPdf').onclick=()=>con(async d=>{d.save(nombre()+'.pdf');msg($('#cgMsg'),'ok','PDF descargado, con el guion técnico y el storyboard.');});
+$('#cgSend').onclick=()=>con(async d=>{const P=G.p.filter(lleno),b=d.output('datauristring').split(',')[1];$('#cgMsg').className='msg';entregar('Cultura Audiovisual · Guion técnico y storyboard',`${P.length} planos, ${tiempo(P.reduce((a,q)=>a+(+q.dur||0),0))}`,(G.t.trim()||'Sin título')+(G.e.trim()?' · '+G.e.trim():''),'',$('#cgMsg'),{archivo:b,mime:'application/pdf'});});
+$('#cgSave').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({creaplastica:'guion-tecnico',...G})],{type:'application/json'}));a.download=nombre()+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);msg($('#cgMsg'),'ok','Copia guardada. Ábrela en otro ordenador con «Abrir una copia».');};
+$('#cgOpen').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;let o=null;try{o=limpia(JSON.parse(await f.text()));}catch(x){}if(!o||!o.p.length){msg($('#cgMsg'),'ko','Ese archivo no es una copia de un guion técnico.');return;}const an=JSON.stringify(G),ha=G.p.some(lleno);G=o;pon();guarda();msg($('#cgMsg'),'ok','Copia abierta.'+(ha?' <button type="button" class="lockbtn" id="cgVu" style="text-decoration:underline;font-weight:600;min-height:24px">Volver a lo que tenía</button>':''));const v=$('#cgVu');if(v)v.onclick=()=>{G=JSON.parse(an);pon();guarda();$('#cgMsg').className='msg';};};
+$('#cgNew').onclick=()=>{if(!G.p.some(lleno)&&!G.t&&!G.e)return;const an=JSON.stringify(G);G={t:'',e:'',p:[nuevo()]};pon();guarda();msg($('#cgMsg'),'info','Guion vacío. <button type="button" class="lockbtn" id="cgVu" style="text-decoration:underline;font-weight:600;min-height:24px">Recuperar lo anterior</button>');$('#cgVu').onclick=()=>{G=JSON.parse(an);pon();guarda();$('#cgMsg').className='msg';};};
+pon();
+if(!comp()&&window.indexedDB)(async()=>{try{const d=await DB(),v=await new Promise((ok,ko)=>{const r=d.transaction('g').objectStore('g').get('g');r.onsuccess=()=>ok(r.result);r.onerror=ko;});d.close();const o=v&&limpia(JSON.parse(v));if(o&&o.p.length&&!G.p.some(lleno)){G=o;pon();}}catch(e){}})();
 })();
 
 /* las secciones del pie llevan su dirección propia, para los buscadores. Al pulsarlas se abre sin recargar */
